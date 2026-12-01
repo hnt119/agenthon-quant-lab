@@ -1,0 +1,206 @@
+[
+  {
+    "id": "WF01",
+    "family": "purchase",
+    "inputs": {
+      "cash": "1000",
+      "holdings": "8",
+      "qty": "2",
+      "quote": "100",
+      "slip": "0.5",
+      "fee": "2",
+      "mark": "102"
+    },
+    "provisional": {
+      "execution": "adverse",
+      "charge": "once"
+    }
+  },
+  {
+    "id": "WF02",
+    "family": "sale",
+    "inputs": {
+      "cash": "1000",
+      "holdings": "8",
+      "qty": "-3",
+      "quote": "80",
+      "slip": "0.25",
+      "fee": "2",
+      "mark": "79"
+    },
+    "provisional": {
+      "execution": "adverse",
+      "charge": "omit"
+    }
+  },
+  {
+    "id": "WF03",
+    "family": "purchase",
+    "inputs": {
+      "cash": "1000",
+      "holdings": "8",
+      "qty": "4",
+      "quote": "25",
+      "slip": "0.5",
+      "fee": "3",
+      "mark": "26"
+    },
+    "provisional": {
+      "execution": "mid",
+      "charge": "once"
+    }
+  },
+  {
+    "id": "WF04",
+    "family": "sale",
+    "inputs": {
+      "cash": "1000",
+      "holdings": "8",
+      "qty": "-2",
+      "quote": "56",
+      "slip": "0.5",
+      "fee": "1",
+      "mark": "53"
+    },
+    "provisional": {
+      "execution": "adverse",
+      "charge": "once"
+    }
+  },
+  {
+    "id": "WF05",
+    "family": "purchase",
+    "inputs": {
+      "cash": "1000",
+      "holdings": "8",
+      "qty": "4",
+      "quote": "100",
+      "slip": "0.5",
+      "fee": "2",
+      "mark": "101"
+    },
+    "provisional": {
+      "execution": "adverse",
+      "charge": "omit"
+    }
+  },
+  {
+    "id": "WF06",
+    "family": "sale",
+    "inputs": {
+      "cash": "1000",
+      "holdings": "8",
+      "qty": "-2",
+      "quote": "40",
+      "slip": "1",
+      "fee": "2",
+      "mark": "39"
+    },
+    "provisional": {
+      "execution": "mid",
+      "charge": "once"
+    }
+  },
+  {
+    "id": "WF07",
+    "family": "purchase",
+    "inputs": {
+      "cash": "1000",
+      "holdings": "8",
+      "qty": "1.5",
+      "quote": "30",
+      "slip": "0.2",
+      "fee": "1.25",
+      "mark": "31"
+    },
+    "provisional": {
+      "execution": "adverse",
+      "charge": "twice"
+    }
+  },
+  {
+    "id": "WF08",
+    "family": "sale",
+    "inputs": {
+      "cash": "1000",
+      "holdings": "8",
+      "qty": "-2.5",
+      "quote": "50",
+      "slip": "0.4",
+      "fee": "3",
+      "mark": "47"
+    },
+    "provisional": {
+      "execution": "adverse",
+      "charge": "twice"
+    }
+  },
+  {
+    "id": "WF09",
+    "family": "purchase",
+    "inputs": {
+      "cash": "1000",
+      "holdings": "8",
+      "qty": "3",
+      "quote": "60",
+      "slip": "0",
+      "fee": "2",
+      "mark": "61"
+    },
+    "provisional": {
+      "execution": "mid",
+      "charge": "once"
+    }
+  },
+  {
+    "id": "WF10",
+    "family": "sale",
+    "inputs": {
+      "cash": "1000",
+      "holdings": "8",
+      "qty": "-1",
+      "quote": "70",
+      "slip": "0.2",
+      "fee": "0",
+      "mark": "71"
+    },
+    "provisional": {
+      "execution": "adverse",
+      "charge": "omit"
+    }
+  },
+  {
+    "id": "WF11",
+    "family": "purchase",
+    "inputs": {
+      "cash": "1000",
+      "holdings": "8",
+      "qty": "2",
+      "quote": "32",
+      "slip": "0.25",
+      "fee": "2",
+      "mark": "33"
+    },
+    "provisional": {
+      "execution": "mid",
+      "charge": "omit"
+    }
+  },
+  {
+    "id": "WF12",
+    "family": "sale",
+    "inputs": {
+      "cash": "1000",
+      "holdings": "8",
+      "qty": "-4",
+      "quote": "36",
+      "slip": "0.5",
+      "fee": "2",
+      "mark": "35"
+    },
+    "provisional": {
+      "execution": "mid",
+      "charge": "twice"
+    }
+  }
+]

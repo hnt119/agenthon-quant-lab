@@ -1,0 +1,93 @@
+{
+  "id": "agent-workflow-lab-v1",
+  "artifact_version": "1.0.0",
+  "mode": "scripted_offline",
+  "original_public_source": "3d85fb8620093e0d9fb921ff8b25f1c4902310ec",
+  "question": "Which failures can independent financial feedback and intermediate state distinguish in fully specified synthetic spot settlements?",
+  "roster_sha256": "f3fcdccf9c253301dbcba75654bbb11517893522ea024cd15896e873614d3e94",
+  "roster": [
+    "WF01",
+    "WF02",
+    "WF03",
+    "WF04",
+    "WF05",
+    "WF06",
+    "WF07",
+    "WF08",
+    "WF09",
+    "WF10",
+    "WF11",
+    "WF12"
+  ],
+  "families": [
+    "purchase",
+    "sale"
+  ],
+  "split": "Twelve fixed public demonstration cases. No training or holdout inference. Each candidate is additionally graded on independently authored transfer fixtures available only to post-run scoring. All inputs are publicly inspectable after the study. The 72-case human-adjudicated roster is disjoint and remains paused.",
+  "units": "Dollar amounts and fractional spot quantities as decimal strings. For qty q, fill is quote + sign(q)*slip; gross cash is starting cash minus q*fill; subtract the flat fee on each nonzero fill. Add q to initial holdings; value total wealth at the separate mark. No shorting, borrowing, rounding, interest or further fills.",
+  "program": {
+    "execution": [
+      "adverse",
+      "mid"
+    ],
+    "charge": [
+      "once",
+      "omit",
+      "twice"
+    ]
+  },
+  "tasks": {
+    "A": "Compare normal program completion with independent whole-task correctness. The WF05 purchase is the predefined inspectable trajectory; preserve its actual outcome.",
+    "B": "Compare the same immutable initial program under direct scripted emission, one masked revision and one informative revision. No response generation by an LLM. Primary paired contrast is informative minus masked whole-task correctness on the fixed roster.",
+    "C": "Compare final-only and intermediate-state first-divergence diagnoses of the ORIGINAL program on the same visible inputs. Diagnosis has no candidate source or trusted reference access. Count ambiguity, missed or incorrect diagnoses against exact stage identification. No repair after diagnosis."
+  },
+  "conditions": [
+    "direct",
+    "masked",
+    "verifier"
+  ],
+  "controller": {
+    "direct": "Emit the supplied public provisional program unchanged.",
+    "masked": "One opportunity to set execution to adverse; no informative verifier residual is shown.",
+    "verifier": "One opportunity. Check final wealth conservation. If zero residual, preserve. If residual equals the positive omitted adverse-price drag, prioritize setting execution to adverse. Otherwise if residual equals plus or minus the fee set charge to once. Otherwise preserve as unresolved. Equal fee/slippage ambiguity is resolved by the declared precedence. No reference values or grading responses enter a revision."
+  },
+  "diagnostics": [
+    "final",
+    "intermediate"
+  ],
+  "resource_limits": {
+    "model": null,
+    "system_prompt": null,
+    "sampling_parameters": null,
+    "calls": 0,
+    "tokens": 0,
+    "paid_usd": 0,
+    "revision_opportunities": {
+      "direct": 0,
+      "masked": 1,
+      "verifier": 1
+    },
+    "max_fields_edited_per_revision": 1,
+    "public_feedback_observations_per_revision": 1,
+    "max_trace_stages": 5,
+    "retries": 0,
+    "repetitions": 1,
+    "provider_transport": "absent",
+    "no_dynamic_code": true
+  },
+  "metrics": [
+    "visible completion and final-output agreement",
+    "whole task: all visible and transfer checks",
+    "component checks / total",
+    "initially defective made whole",
+    "changed yet incorrect on defects",
+    "initially whole made incorrect",
+    "unnecessary edits on initially whole",
+    "pairwise wins/losses/ties, by family",
+    "first-divergence exact / assigned, plus ambiguity and incorrect decisions",
+    "changed fields, local elapsed nanoseconds, tool observations and provider accounting"
+  ],
+  "uncertainty": "Exhaustive descriptive counts on two designed families with no random sampling or repeated model draws. Report paired discordances and family breakdown, no population confidence interval or model efficacy test.",
+  "failure_policy": "Retain every assigned slot; invalid outputs, exceptions, timeouts and unrun slots remain failures for assigned whole-task denominators. A typed no-op is a completed decision. Diagnostic and transfer failures stay visible. Do not add retries or change fixtures after viewing results.",
+  "identity": "Commit the protocol and roster before running. Save source hashes and actual runtime environment with each invocation. Local elapsed times vary; replay verifies stored financial records separately from fresh timing. All new material is authored synthetic MIT research code/data."
+}
