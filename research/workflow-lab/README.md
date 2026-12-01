@@ -39,3 +39,5 @@ Open the new folder's README.md. Fresh runs execute the scripted policies. Repla
 ## Scope of the evidence
 
 Each case has twelve checks on each of six inputs. The 864 checks per arm reflect twelve tasks and include related assertions. Two deliberately constructed financial families provide no defensible population uncertainty interval. Zero model calls and zero tokens make outcomes per provider dollar undefined. Elapsed times measure local execution of these small policies. The separate 72-case controlled-model study retains its independent human-adjudication requirement. [Family results, limitations and local timing](../../reports/workflow-lab-v1/README.md#resources-timing-and-reproducibility)
+
+[Qualified archive, exact Git commands and verification receipt](../../docs/research-artifacts/workflow-lab-1.0.0.md)
