@@ -1,0 +1,39 @@
+{
+  "artifacts_sha256": {
+    "README.md": "12e36b620ad9213c907fec317eb0b859fc4ced179e4ab07fe89fbaa141fef6be",
+    "capture-receipt.json": "28cdd9aefcaaabcd97013ff3fb5d23fbd75570bbd02c5434600726c62c21452f",
+    "matrix.svg": "29a390ab001e0e1a67f94474491e08b968cb36a5ad269b077b14885527971c42",
+    "observations.json": "bed333e13654eb4d5c282a3976d26e54ba88dc1a4e0c7c2cdd3fb4a3a93b34d6",
+    "public.json": "ac88c498680db4fe6d39f2b4094a8a5b8bb313caa78d40aeb0e5641ffc6e9e84",
+    "scores.json": "292ff5cfdc444a5c469aadcc84d33afd3da9f92ae0d736ed04acbd2f210ae5d3",
+    "summary.json": "8a3ae149ad8533bb9d4f9dbbdd8977486dce7f1a6de060f2d2ca80b0e429fb1e",
+    "timing-public.json": "3fcd85483329e6ac9fb0365f2920d1974c55f8e1f65442126990ea8374e0f3aa",
+    "timings.json": "f295f932329259858ef2097aaebea767a61bd1402f6e43bac9808231aa27ddee"
+  },
+  "elapsed_ns": 74730375,
+  "ended_utc": "2026-12-01T16:58:21.940644+00:00",
+  "environment": {
+    "checkout_commit": "cdc485214978ffb07c2dbbd2f8d12b1e7dac9c5e",
+    "dependencies": "Python standard library",
+    "implementation": "CPython",
+    "machine": "arm64",
+    "os_release": "25.6.0",
+    "python": "3.12.7",
+    "system": "Darwin"
+  },
+  "identity": {
+    "implementation_commit": "cdc485214978ffb07c2dbbd2f8d12b1e7dac9c5e",
+    "protocol_commit": "f3f33acbfcab57ac1ef7fa2e85e0a2c56e360605",
+    "protocol_sha256": "26798f94606016d9f6a9095858488e588becad6dca5fdab8218cd95c28c2db33",
+    "roster_sha256": "f3fcdccf9c253301dbcba75654bbb11517893522ea024cd15896e873614d3e94",
+    "source_sha256": "5207941a1a10aa31c0ed94a9baf0b1b7297fc454417a605cba547d29acfd5cc5"
+  },
+  "input_tokens": 0,
+  "mode": "run",
+  "model_calls": 0,
+  "output_tokens": 0,
+  "paid_usd": 0,
+  "provider_invoice": null,
+  "started_utc": "2026-12-01T16:58:21.865275+00:00",
+  "status": "complete"
+}

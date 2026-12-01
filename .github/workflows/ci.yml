@@ -34,3 +34,8 @@ jobs:
         run: .venv/bin/python scripts/check_weekly_study.py reports/btc-weekly-cadence-v1
       - name: Trace weekly allocation exhibits to the historical ledgers
         run: .venv/bin/python scripts/check_allocation_exhibit.py reports/btc-weekly-allocation-v1
+      - name: Test and independently replay the public scripted settlement study
+        run: |
+          .venv/bin/python -m unittest discover -s tests -p 'test_workflow_*.py'
+          .venv/bin/python -m workflow_lab replay --from reports/workflow-lab-v1 --out runs/workflow-lab-replay
+          .venv/bin/python -m workflow_lab.check runs/workflow-lab-replay

@@ -2,6 +2,8 @@
 
 Agenthon Quant Lab is a local Python toolkit for reproducible financial research. It grew out of Agenthon 2026 Track 1, where a program could finish and still get the trade accounting wrong. The toolkit records each assumption and checks portfolio results against an independent replay.
 
+**Agent engineering.** Twelve synthetic financial programs ran to completion. Only two met the full independent accounting contract before revision. Follow one missing fee from a wrong balance through a failed repair, then compare the scripted methods on every case. [Agent Workflow Lab](research/workflow-lab/README.md) · [Task matrix and report](reports/workflow-lab-v1/README.md)
+
 ## Reproduce the four BTC studies
 
 In an activated Python 3.12+ virtual environment, run from any writable directory. The package contains the admitted data and reference records, so the four commands run offline after installation. Choose fresh output folders on each run.
