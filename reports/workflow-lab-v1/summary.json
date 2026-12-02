@@ -1,0 +1,593 @@
+{
+  "assigned": 12,
+  "by_family": {
+    "purchase": {
+      "assigned": 6,
+      "conditions": {
+        "direct": {
+          "abstentions": 0,
+          "assigned": 6,
+          "changed_fields": 0,
+          "changed_yet_incorrect": 0,
+          "checks_passed": 310,
+          "checks_total": 432,
+          "completed": 6,
+          "damage_on_controls": 0,
+          "exact_repairs": 0,
+          "failed_or_unrun": 0,
+          "initial_controls": 1,
+          "initial_defects": 5,
+          "input_tokens": 0,
+          "model_calls": 0,
+          "noops": 6,
+          "output_tokens": 0,
+          "paid_usd": 0,
+          "provider_invoice_usd": null,
+          "public_feedback_observations": 0,
+          "rates": {
+            "control_preservation": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "repair_on_initial_defects": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "whole": {
+              "denominator": 6,
+              "numerator": 1,
+              "rate": 0.16666666666666666
+            }
+          },
+          "status_counts": {
+            "complete": 6
+          },
+          "transfer_correct": 1,
+          "unnecessary_changes_on_controls": 0,
+          "verified_correct_per_dollar": null,
+          "visible_output_correct": 2,
+          "whole": 1
+        },
+        "masked": {
+          "abstentions": 0,
+          "assigned": 6,
+          "changed_fields": 3,
+          "changed_yet_incorrect": 1,
+          "checks_passed": 372,
+          "checks_total": 432,
+          "completed": 6,
+          "damage_on_controls": 0,
+          "exact_repairs": 2,
+          "failed_or_unrun": 0,
+          "initial_controls": 1,
+          "initial_defects": 5,
+          "input_tokens": 0,
+          "model_calls": 0,
+          "noops": 3,
+          "output_tokens": 0,
+          "paid_usd": 0,
+          "provider_invoice_usd": null,
+          "public_feedback_observations": 6,
+          "rates": {
+            "control_preservation": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "repair_on_initial_defects": {
+              "denominator": 5,
+              "numerator": 2,
+              "rate": 0.4
+            },
+            "whole": {
+              "denominator": 6,
+              "numerator": 3,
+              "rate": 0.5
+            }
+          },
+          "status_counts": {
+            "complete": 6
+          },
+          "transfer_correct": 3,
+          "unnecessary_changes_on_controls": 0,
+          "verified_correct_per_dollar": null,
+          "visible_output_correct": 3,
+          "whole": 3
+        },
+        "verifier": {
+          "abstentions": 0,
+          "assigned": 6,
+          "changed_fields": 2,
+          "changed_yet_incorrect": 0,
+          "checks_passed": 358,
+          "checks_total": 432,
+          "completed": 6,
+          "damage_on_controls": 0,
+          "exact_repairs": 2,
+          "failed_or_unrun": 0,
+          "initial_controls": 1,
+          "initial_defects": 5,
+          "input_tokens": 0,
+          "model_calls": 0,
+          "noops": 4,
+          "output_tokens": 0,
+          "paid_usd": 0,
+          "provider_invoice_usd": null,
+          "public_feedback_observations": 6,
+          "rates": {
+            "control_preservation": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "repair_on_initial_defects": {
+              "denominator": 5,
+              "numerator": 2,
+              "rate": 0.4
+            },
+            "whole": {
+              "denominator": 6,
+              "numerator": 3,
+              "rate": 0.5
+            }
+          },
+          "status_counts": {
+            "complete": 6
+          },
+          "transfer_correct": 3,
+          "unnecessary_changes_on_controls": 0,
+          "verified_correct_per_dollar": null,
+          "visible_output_correct": 4,
+          "whole": 3
+        }
+      },
+      "diagnostics": {
+        "final": {
+          "ambiguous": 2,
+          "assigned": 6,
+          "categories": {
+            "ambiguous": 2,
+            "cash": 1,
+            "clean": 2,
+            "fill": 1
+          },
+          "exact": 4,
+          "incorrect": 0,
+          "missing": 0,
+          "rate": {
+            "denominator": 6,
+            "numerator": 4,
+            "rate": 0.6666666666666666
+          }
+        },
+        "intermediate": {
+          "ambiguous": 0,
+          "assigned": 6,
+          "categories": {
+            "cash": 2,
+            "clean": 2,
+            "fill": 2
+          },
+          "exact": 6,
+          "incorrect": 0,
+          "missing": 0,
+          "rate": {
+            "denominator": 6,
+            "numerator": 6,
+            "rate": 1.0
+          }
+        }
+      },
+      "paired": {
+        "verifier_vs_masked": {
+          "assigned": 6,
+          "both_correct": 2,
+          "both_incorrect": 2,
+          "complete_pairs": 6,
+          "difference_pp": 0.0,
+          "masked_only": 1,
+          "uncertainty": "Descriptive paired counts on the complete designed roster. No population confidence interval.",
+          "verifier_only": 1
+        }
+      }
+    },
+    "sale": {
+      "assigned": 6,
+      "conditions": {
+        "direct": {
+          "abstentions": 0,
+          "assigned": 6,
+          "changed_fields": 0,
+          "changed_yet_incorrect": 0,
+          "checks_passed": 321,
+          "checks_total": 432,
+          "completed": 6,
+          "damage_on_controls": 0,
+          "exact_repairs": 0,
+          "failed_or_unrun": 0,
+          "initial_controls": 1,
+          "initial_defects": 5,
+          "input_tokens": 0,
+          "model_calls": 0,
+          "noops": 6,
+          "output_tokens": 0,
+          "paid_usd": 0,
+          "provider_invoice_usd": null,
+          "public_feedback_observations": 0,
+          "rates": {
+            "control_preservation": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "repair_on_initial_defects": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "whole": {
+              "denominator": 6,
+              "numerator": 1,
+              "rate": 0.16666666666666666
+            }
+          },
+          "status_counts": {
+            "complete": 6
+          },
+          "transfer_correct": 1,
+          "unnecessary_changes_on_controls": 0,
+          "verified_correct_per_dollar": null,
+          "visible_output_correct": 3,
+          "whole": 1
+        },
+        "masked": {
+          "abstentions": 0,
+          "assigned": 6,
+          "changed_fields": 2,
+          "changed_yet_incorrect": 1,
+          "checks_passed": 357,
+          "checks_total": 432,
+          "completed": 6,
+          "damage_on_controls": 0,
+          "exact_repairs": 1,
+          "failed_or_unrun": 0,
+          "initial_controls": 1,
+          "initial_defects": 5,
+          "input_tokens": 0,
+          "model_calls": 0,
+          "noops": 4,
+          "output_tokens": 0,
+          "paid_usd": 0,
+          "provider_invoice_usd": null,
+          "public_feedback_observations": 6,
+          "rates": {
+            "control_preservation": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "repair_on_initial_defects": {
+              "denominator": 5,
+              "numerator": 1,
+              "rate": 0.2
+            },
+            "whole": {
+              "denominator": 6,
+              "numerator": 2,
+              "rate": 0.3333333333333333
+            }
+          },
+          "status_counts": {
+            "complete": 6
+          },
+          "transfer_correct": 2,
+          "unnecessary_changes_on_controls": 0,
+          "verified_correct_per_dollar": null,
+          "visible_output_correct": 3,
+          "whole": 2
+        },
+        "verifier": {
+          "abstentions": 0,
+          "assigned": 6,
+          "changed_fields": 3,
+          "changed_yet_incorrect": 0,
+          "checks_passed": 389,
+          "checks_total": 432,
+          "completed": 6,
+          "damage_on_controls": 0,
+          "exact_repairs": 3,
+          "failed_or_unrun": 0,
+          "initial_controls": 1,
+          "initial_defects": 5,
+          "input_tokens": 0,
+          "model_calls": 0,
+          "noops": 3,
+          "output_tokens": 0,
+          "paid_usd": 0,
+          "provider_invoice_usd": null,
+          "public_feedback_observations": 6,
+          "rates": {
+            "control_preservation": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "repair_on_initial_defects": {
+              "denominator": 5,
+              "numerator": 3,
+              "rate": 0.6
+            },
+            "whole": {
+              "denominator": 6,
+              "numerator": 4,
+              "rate": 0.6666666666666666
+            }
+          },
+          "status_counts": {
+            "complete": 6
+          },
+          "transfer_correct": 4,
+          "unnecessary_changes_on_controls": 0,
+          "verified_correct_per_dollar": null,
+          "visible_output_correct": 6,
+          "whole": 4
+        }
+      },
+      "diagnostics": {
+        "final": {
+          "ambiguous": 1,
+          "assigned": 6,
+          "categories": {
+            "ambiguous": 1,
+            "cash": 2,
+            "clean": 3
+          },
+          "exact": 4,
+          "incorrect": 1,
+          "missing": 0,
+          "rate": {
+            "denominator": 6,
+            "numerator": 4,
+            "rate": 0.6666666666666666
+          }
+        },
+        "intermediate": {
+          "ambiguous": 0,
+          "assigned": 6,
+          "categories": {
+            "cash": 2,
+            "clean": 2,
+            "fill": 2
+          },
+          "exact": 6,
+          "incorrect": 0,
+          "missing": 0,
+          "rate": {
+            "denominator": 6,
+            "numerator": 6,
+            "rate": 1.0
+          }
+        }
+      },
+      "paired": {
+        "verifier_vs_masked": {
+          "assigned": 6,
+          "both_correct": 2,
+          "both_incorrect": 2,
+          "complete_pairs": 6,
+          "difference_pp": 33.333333333333336,
+          "masked_only": 0,
+          "uncertainty": "Descriptive paired counts on the complete designed roster. No population confidence interval.",
+          "verifier_only": 2
+        }
+      }
+    }
+  },
+  "conditions": {
+    "direct": {
+      "abstentions": 0,
+      "assigned": 12,
+      "changed_fields": 0,
+      "changed_yet_incorrect": 0,
+      "checks_passed": 631,
+      "checks_total": 864,
+      "completed": 12,
+      "damage_on_controls": 0,
+      "exact_repairs": 0,
+      "failed_or_unrun": 0,
+      "initial_controls": 2,
+      "initial_defects": 10,
+      "input_tokens": 0,
+      "model_calls": 0,
+      "noops": 12,
+      "output_tokens": 0,
+      "paid_usd": 0,
+      "provider_invoice_usd": null,
+      "public_feedback_observations": 0,
+      "rates": {
+        "control_preservation": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "repair_on_initial_defects": {
+          "denominator": 10,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "whole": {
+          "denominator": 12,
+          "numerator": 2,
+          "rate": 0.16666666666666666
+        }
+      },
+      "status_counts": {
+        "complete": 12
+      },
+      "transfer_correct": 2,
+      "unnecessary_changes_on_controls": 0,
+      "verified_correct_per_dollar": null,
+      "visible_output_correct": 5,
+      "whole": 2
+    },
+    "masked": {
+      "abstentions": 0,
+      "assigned": 12,
+      "changed_fields": 5,
+      "changed_yet_incorrect": 2,
+      "checks_passed": 729,
+      "checks_total": 864,
+      "completed": 12,
+      "damage_on_controls": 0,
+      "exact_repairs": 3,
+      "failed_or_unrun": 0,
+      "initial_controls": 2,
+      "initial_defects": 10,
+      "input_tokens": 0,
+      "model_calls": 0,
+      "noops": 7,
+      "output_tokens": 0,
+      "paid_usd": 0,
+      "provider_invoice_usd": null,
+      "public_feedback_observations": 12,
+      "rates": {
+        "control_preservation": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "repair_on_initial_defects": {
+          "denominator": 10,
+          "numerator": 3,
+          "rate": 0.3
+        },
+        "whole": {
+          "denominator": 12,
+          "numerator": 5,
+          "rate": 0.4166666666666667
+        }
+      },
+      "status_counts": {
+        "complete": 12
+      },
+      "transfer_correct": 5,
+      "unnecessary_changes_on_controls": 0,
+      "verified_correct_per_dollar": null,
+      "visible_output_correct": 6,
+      "whole": 5
+    },
+    "verifier": {
+      "abstentions": 0,
+      "assigned": 12,
+      "changed_fields": 5,
+      "changed_yet_incorrect": 0,
+      "checks_passed": 747,
+      "checks_total": 864,
+      "completed": 12,
+      "damage_on_controls": 0,
+      "exact_repairs": 5,
+      "failed_or_unrun": 0,
+      "initial_controls": 2,
+      "initial_defects": 10,
+      "input_tokens": 0,
+      "model_calls": 0,
+      "noops": 7,
+      "output_tokens": 0,
+      "paid_usd": 0,
+      "provider_invoice_usd": null,
+      "public_feedback_observations": 12,
+      "rates": {
+        "control_preservation": {
+          "denominator": 2,
+          "numerator": 2,
+          "rate": 1.0
+        },
+        "repair_on_initial_defects": {
+          "denominator": 10,
+          "numerator": 5,
+          "rate": 0.5
+        },
+        "whole": {
+          "denominator": 12,
+          "numerator": 7,
+          "rate": 0.5833333333333334
+        }
+      },
+      "status_counts": {
+        "complete": 12
+      },
+      "transfer_correct": 7,
+      "unnecessary_changes_on_controls": 0,
+      "verified_correct_per_dollar": null,
+      "visible_output_correct": 10,
+      "whole": 7
+    }
+  },
+  "cost_scope": "No provider invoked. Zero model calls, model tokens and paid USD. Dollar-efficiency ratios are undefined.",
+  "diagnostics": {
+    "final": {
+      "ambiguous": 3,
+      "assigned": 12,
+      "categories": {
+        "ambiguous": 3,
+        "cash": 3,
+        "clean": 5,
+        "fill": 1
+      },
+      "exact": 8,
+      "incorrect": 1,
+      "missing": 0,
+      "rate": {
+        "denominator": 12,
+        "numerator": 8,
+        "rate": 0.6666666666666666
+      }
+    },
+    "intermediate": {
+      "ambiguous": 0,
+      "assigned": 12,
+      "categories": {
+        "cash": 4,
+        "clean": 4,
+        "fill": 4
+      },
+      "exact": 12,
+      "incorrect": 0,
+      "missing": 0,
+      "rate": {
+        "denominator": 12,
+        "numerator": 12,
+        "rate": 1.0
+      }
+    }
+  },
+  "identity": {
+    "protocol_sha256": "26798f94606016d9f6a9095858488e588becad6dca5fdab8218cd95c28c2db33",
+    "roster_sha256": "f3fcdccf9c253301dbcba75654bbb11517893522ea024cd15896e873614d3e94",
+    "source_sha256": "5207941a1a10aa31c0ed94a9baf0b1b7297fc454417a605cba547d29acfd5cc5"
+  },
+  "inference_scope": "Exhaustive descriptive results on fixed authored synthetic cases. No model efficacy inference or population confidence interval.",
+  "initial_failure_categories": {
+    "cash": 4,
+    "clean": 2,
+    "fill": 4,
+    "visible_clean_transfer_failure": 2
+  },
+  "mode": "scripted_offline",
+  "paired": {
+    "verifier_vs_masked": {
+      "assigned": 12,
+      "both_correct": 4,
+      "both_incorrect": 4,
+      "complete_pairs": 12,
+      "difference_pp": 16.666666666666668,
+      "masked_only": 1,
+      "uncertainty": "Descriptive paired counts on the complete designed roster. No population confidence interval.",
+      "verifier_only": 3
+    }
+  },
+  "schema_version": 1,
+  "study_id": "agent-workflow-lab-v1"
+}

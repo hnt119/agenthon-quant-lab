@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "scope": "post-hoc analytical readback; no new policy run",
+  "original_checker": "passed",
+  "spec_sha256": "cc7d43a6324d4dfe807fb2c6cea1ecde1162b81d2c64c5511917f946aa39108f",
+  "public_sha256": "06594a2608c37c5c367d2d3fb1208922bcab315eff111c235b5c679365bdf76e",
+  "report_sha256": "5df6422225b154cc632bf6b8bb7b78799ca71db07deb07d2c26d1f53db0f1360",
+  "faulty_trace_count": 8,
+  "clean_trace_count": 4,
+  "maximum_whole_correct": 10
+}

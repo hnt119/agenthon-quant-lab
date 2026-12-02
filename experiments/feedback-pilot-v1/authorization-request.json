@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "authorized_by": null,
+  "manifest_sha256": "93186fdc782e5287def6adab98546659e8b2fdbd857cda42d38b1d6e2c7f1de8",
+  "project_id": null,
+  "accept_model_alias_limitation": false,
+  "launcher_sha256": "238760c57c2a03b6ffb22034696a7d35674b0ddfbfb9a70f9eb5c5c681f4eddd",
+  "maximum_usd": "0.33072",
+  "issued_utc": null,
+  "expires_utc": null,
+  "qualification_sha256": "20f82ea5a70aea3284e894cd686e3c9c2ab88150767a7bdacd50da6940e6915d",
+  "reference_sha256": "e2d2e87a569d3c11c533a7953b79c229c73b457906166d093165ab25dc0c6de9",
+  "price_sha256": "58e9aebff51bc8b127983376d422ef99e66bbf14027049b733c7a79121cbb777"
+}

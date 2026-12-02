@@ -1,0 +1,1638 @@
+{
+  "schema_version": 1,
+  "revisions": {
+    "released": "b102c36c067656f10fbfa9a4b1da511ca9af4fdb",
+    "registered": "3d85fb8620093e0d9fb921ff8b25f1c4902310ec",
+    "lab": "b9f56bce181592c26cd3ba478213b80044540652",
+    "qualification": "4406d550d18fefd9177e31c99e4b0b414cd6310e",
+    "supplement": "e1b73be6a3a378e6bcf229b2e128cb43889f81f9",
+    "pilot": "13e7ae2c7faf0d170672cd1b7a7ef23686daf512",
+    "cases": "71a34651c59bcd9c9220e725ebd00ffd7e027979",
+    "hosted": "cbf850cc0485b0b17b7aa55f6478fa9b4b740e45",
+    "pilot_score": "575f21f3debfba37b94a96738559afb94e8538b4",
+    "binary_reference": "df22afc62df845a5a7608e90ed2b2f2195868203"
+  },
+  "stages": [
+    {
+      "id": "foundations",
+      "title": "Research foundations",
+      "question": "Which original method or financial contract motivates this work?"
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "question": "What practical benefit would the method need to deliver?"
+    },
+    {
+      "id": "design",
+      "title": "Experimental design",
+      "question": "What inputs, comparisons, budgets and metrics were fixed in advance?"
+    },
+    {
+      "id": "implementation",
+      "title": "Implementation",
+      "question": "Which code translates the method into an executable procedure?"
+    },
+    {
+      "id": "evaluation",
+      "title": "Evaluation",
+      "question": "What happened on every assigned case, including failures?"
+    },
+    {
+      "id": "verification",
+      "title": "Independent verification",
+      "question": "What separate calculation or record check supports the result?"
+    },
+    {
+      "id": "findings",
+      "title": "Findings and lessons",
+      "question": "What did the comparison establish, and where does the interpretation stop?"
+    },
+    {
+      "id": "reproduction",
+      "title": "Reproduction",
+      "question": "Which inputs, environment and commands let a reviewer repeat the calculation?"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "origins",
+      "title": "From Agenthon to financial verification",
+      "state": "historical",
+      "question": "What can a successful tool execution leave unchecked?",
+      "study_ids": [
+        "agenthon"
+      ]
+    },
+    {
+      "id": "correctness",
+      "title": "Evaluating financial correctness",
+      "state": "completed",
+      "question": "What survives when the same program receives different inputs?",
+      "study_ids": [
+        "settlement-correctness"
+      ]
+    },
+    {
+      "id": "repair",
+      "title": "Feedback and repair",
+      "state": "completed",
+      "question": "When does a correct numerical discrepancy lead to a wrong repair?",
+      "study_ids": [
+        "settlement-repair",
+        "settlement-supplement"
+      ]
+    },
+    {
+      "id": "diagnosis",
+      "title": "Step-by-step error diagnosis",
+      "state": "completed",
+      "question": "Where did the financial calculation first go wrong?",
+      "study_ids": [
+        "settlement-diagnosis",
+        "settlement-supplement"
+      ]
+    },
+    {
+      "id": "model-evaluation",
+      "title": "Controlled AI agent evaluation",
+      "state": "proposed",
+      "question": "Can a model use the same numerical feedback at equal cost and with the same starting program?",
+      "study_ids": [
+        "historical-model",
+        "feedback-pilot",
+        "human-adjudicated"
+      ]
+    },
+    {
+      "id": "improving-workflows",
+      "title": "Improving agent workflows",
+      "state": "proposed",
+      "question": "Which further tool, context or selection mechanism would address an observed failure?",
+      "study_ids": [
+        "future-workflows"
+      ]
+    }
+  ],
+  "references": {
+    "architecture": {
+      "label": "Team 166 architecture and measured decisions",
+      "revision": "released",
+      "path": "docs/agenthon-architecture.md"
+    },
+    "history": {
+      "label": "Historical register with run identities and denominators",
+      "revision": "released",
+      "path": "experiments/experiments.json"
+    },
+    "attribution": {
+      "label": "Participant attribution and material boundaries",
+      "revision": "released",
+      "path": "docs/attribution.md"
+    },
+    "audit": {
+      "label": "Twelve papers and their project relationships",
+      "revision": "lab",
+      "path": "research/workflow-lab/paper-audit.md"
+    },
+    "critic": {
+      "label": "Tool-based critique in the original paper and implementation",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-workflows.md#critic"
+    },
+    "ldb": {
+      "label": "Runtime-state debugging in the original paper and implementation",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-workflows.md#ldb"
+    },
+    "codet": {
+      "label": "Testing and solution selection in the literature",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-workflows.md#codet"
+    },
+    "protocol": {
+      "label": "Frozen accounting contract and method budgets",
+      "revision": "lab",
+      "path": "experiments/workflow-lab-v1/protocol.json"
+    },
+    "cases": {
+      "label": "Twelve public starting programs",
+      "revision": "lab",
+      "path": "experiments/workflow-lab-v1/cases.json"
+    },
+    "controller": {
+      "label": "Bounded programs, feedback and diagnoses",
+      "revision": "lab",
+      "path": "workflow_lab/controller.py"
+    },
+    "grades": {
+      "label": "Independent arithmetic and checks on additional inputs",
+      "revision": "lab",
+      "path": "workflow_lab/grading.py"
+    },
+    "capture": {
+      "label": "Original outputs and actions on all assigned cases",
+      "revision": "lab",
+      "path": "reports/workflow-lab-v1/observations.json"
+    },
+    "checks": {
+      "label": "All per-task grades and financial comparisons",
+      "revision": "lab",
+      "path": "reports/workflow-lab-v1/scores.json"
+    },
+    "report": {
+      "label": "Research report and task-by-method matrix",
+      "revision": "lab",
+      "path": "reports/workflow-lab-v1/README.md"
+    },
+    "receipt": {
+      "label": "Independent check and clean installation receipt",
+      "revision": "qualification",
+      "path": "docs/research-artifacts/workflow-lab-1.0.0.json"
+    },
+    "reproduce": {
+      "label": "Pinned Git instructions and archive qualification",
+      "revision": "qualification",
+      "path": "docs/research-artifacts/workflow-lab-1.0.0.md"
+    },
+    "supplement": {
+      "label": "Visible errors, clean traces and limit of one correction",
+      "revision": "supplement",
+      "path": "reports/workflow-lab-supplement-v1/README.md"
+    },
+    "suppcheck": {
+      "label": "Checked supplementary counts, proof and trajectory",
+      "revision": "supplement",
+      "path": "reports/workflow-lab-supplement-v1/verification.json"
+    },
+    "suppcode": {
+      "label": "Rederive the supplementary exhibit",
+      "revision": "supplement",
+      "path": "scripts/settlement_supplement.py"
+    },
+    "modelhistory": {
+      "label": "Audited historical model comparisons and limitations",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+    },
+    "programme": {
+      "label": "Prioritized comparisons and scope",
+      "revision": "lab",
+      "path": "research/workflow-lab/programme.md"
+    },
+    "btcsource": {
+      "label": "Financial data and attribution",
+      "revision": "released",
+      "path": "experiments/btc-financial-v1/README.md"
+    },
+    "btcrepro": {
+      "label": "Clean PyPI reproduction of all four reports",
+      "revision": "registered",
+      "path": "docs/releases/v0.5.0-public-install.json"
+    },
+    "btccmd": {
+      "label": "Install and run the financial studies",
+      "revision": "released",
+      "path": "docs/user-guide.md"
+    },
+    "pilot-source": {
+      "label": "Earlier pilot data and source manifest",
+      "revision": "released",
+      "path": "experiments/btc-momentum-pilot/source.json"
+    },
+    "pilot-protocol": {
+      "label": "Frozen retrospective pilot protocol",
+      "revision": "released",
+      "path": "experiments/btc-momentum-pilot/protocol.json"
+    },
+    "pilot-code": {
+      "label": "Financial implementation for the earlier pilot",
+      "revision": "released",
+      "path": "src/agenthon_btc/pilot.py"
+    },
+    "pilot-metrics": {
+      "label": "Earlier pilot metrics",
+      "revision": "released",
+      "path": "reports/btc-momentum-pilot/metrics.json"
+    },
+    "pilot-audit": {
+      "label": "Independent accounting and attribution audit",
+      "revision": "released",
+      "path": "reports/btc-pilot-audit/audit.json"
+    },
+    "pilot-report": {
+      "label": "Original sample, comparisons and access scope",
+      "revision": "released",
+      "path": "research/btc-pilot-audit/README.md"
+    },
+    "pros-source": {
+      "label": "Prospective data conventions",
+      "revision": "registered",
+      "path": "research/prospective/source.md"
+    },
+    "pros-design": {
+      "label": "Registered 52-week protocol",
+      "revision": "registered",
+      "path": "observations/protocol.json"
+    },
+    "pros-code": {
+      "label": "Paper-account recorder",
+      "revision": "registered",
+      "path": "observations/recorder.py"
+    },
+    "pros-verifier": {
+      "label": "Independent observation checker",
+      "revision": "registered",
+      "path": "observations/verify_record.py"
+    },
+    "pros-guide": {
+      "label": "Schedule and register access",
+      "revision": "registered",
+      "path": "observations/README.md"
+    },
+    "btc-momentum-design": {
+      "label": "Frozen protocol",
+      "revision": "released",
+      "path": "experiments/btc-financial-v1/protocol.json"
+    },
+    "btc-momentum-impl": {
+      "label": "Financial engine",
+      "revision": "released",
+      "path": "src/agenthon_financial/study.py"
+    },
+    "btc-momentum-run": {
+      "label": "Recorded financial run",
+      "revision": "released",
+      "path": "reports/btc-financial-v1/run.json"
+    },
+    "btc-momentum-verify": {
+      "label": "Independent accounting verification",
+      "revision": "released",
+      "path": "reports/btc-financial-v1/verification.json"
+    },
+    "btc-momentum-report": {
+      "label": "Financial findings, uncertainty and limits",
+      "revision": "released",
+      "path": "reports/btc-financial-v1/README.md"
+    },
+    "btc-fft-gate-design": {
+      "label": "Frozen protocol",
+      "revision": "released",
+      "path": "experiments/btc-financial-v1/protocol.json"
+    },
+    "btc-fft-gate-impl": {
+      "label": "Financial engine",
+      "revision": "released",
+      "path": "src/agenthon_quant/spectral.py"
+    },
+    "btc-fft-gate-run": {
+      "label": "Recorded financial run",
+      "revision": "released",
+      "path": "reports/btc-financial-v1/run.json"
+    },
+    "btc-fft-gate-verify": {
+      "label": "Independent accounting verification",
+      "revision": "released",
+      "path": "reports/btc-financial-v1/verification.json"
+    },
+    "btc-fft-gate-report": {
+      "label": "Financial findings, uncertainty and limits",
+      "revision": "released",
+      "path": "reports/btc-financial-v1/README.md"
+    },
+    "cost-break-even-design": {
+      "label": "Frozen protocol",
+      "revision": "released",
+      "path": "experiments/btc-cost-break-even-v1/protocol.json"
+    },
+    "cost-break-even-impl": {
+      "label": "Financial engine",
+      "revision": "released",
+      "path": "src/agenthon_financial/cost_run.py"
+    },
+    "cost-break-even-run": {
+      "label": "Recorded financial run",
+      "revision": "released",
+      "path": "reports/btc-cost-break-even-v1/run.json"
+    },
+    "cost-break-even-verify": {
+      "label": "Independent accounting verification",
+      "revision": "released",
+      "path": "reports/btc-cost-break-even-v1/verification.json"
+    },
+    "cost-break-even-report": {
+      "label": "Financial findings, uncertainty and limits",
+      "revision": "released",
+      "path": "reports/btc-cost-break-even-v1/README.md"
+    },
+    "turnover-aware-design": {
+      "label": "Frozen protocol",
+      "revision": "released",
+      "path": "experiments/btc-weekly-cadence-v1/protocol.json"
+    },
+    "turnover-aware-impl": {
+      "label": "Financial engine",
+      "revision": "released",
+      "path": "src/agenthon_financial/weekly_books.py"
+    },
+    "turnover-aware-run": {
+      "label": "Recorded financial run",
+      "revision": "released",
+      "path": "reports/btc-weekly-cadence-v1/run.json"
+    },
+    "turnover-aware-verify": {
+      "label": "Independent accounting verification",
+      "revision": "released",
+      "path": "reports/btc-weekly-cadence-v1/verification.json"
+    },
+    "turnover-aware-report": {
+      "label": "Financial findings, uncertainty and limits",
+      "revision": "released",
+      "path": "reports/btc-weekly-cadence-v1/README.md"
+    },
+    "dynamic-allocation-design": {
+      "label": "Frozen protocol",
+      "revision": "released",
+      "path": "experiments/btc-weekly-allocation-v1/protocol.json"
+    },
+    "dynamic-allocation-impl": {
+      "label": "Financial engine",
+      "revision": "released",
+      "path": "src/agenthon_financial/allocation_books.py"
+    },
+    "dynamic-allocation-run": {
+      "label": "Recorded financial run",
+      "revision": "released",
+      "path": "reports/btc-weekly-allocation-v1/run.json"
+    },
+    "dynamic-allocation-verify": {
+      "label": "Independent accounting verification",
+      "revision": "released",
+      "path": "reports/btc-weekly-allocation-v1/verification.json"
+    },
+    "dynamic-allocation-report": {
+      "label": "Financial findings, uncertainty and limits",
+      "revision": "released",
+      "path": "reports/btc-weekly-allocation-v1/README.md"
+    },
+    "paper-react": {
+      "label": "REACT methods and project evidence",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-workflows.md#react"
+    },
+    "paper-agentless": {
+      "label": "AGENTLESS methods and project evidence",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-workflows.md#agentless"
+    },
+    "paper-alphacodium": {
+      "label": "ALPHACODIUM methods and project evidence",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-workflows.md#alphacodium"
+    },
+    "paper-critic": {
+      "label": "CRITIC methods and project evidence",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-workflows.md#critic"
+    },
+    "paper-ldb": {
+      "label": "LDB methods and project evidence",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-workflows.md#ldb"
+    },
+    "paper-codet": {
+      "label": "CODET methods and project evidence",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-workflows.md#codet"
+    },
+    "paper-reflexion": {
+      "label": "REFLEXION methods and project evidence",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-context-frequency.md#reflexion"
+    },
+    "paper-repocoder": {
+      "label": "REPOCODER methods and project evidence",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-context-frequency.md#repocoder"
+    },
+    "paper-repograph": {
+      "label": "REPOGRAPH methods and project evidence",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-context-frequency.md#repograph"
+    },
+    "paper-repoformer": {
+      "label": "REPOFORMER methods and project evidence",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-context-frequency.md#repoformer"
+    },
+    "paper-fits": {
+      "label": "FITS methods and project evidence",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-context-frequency.md#fits"
+    },
+    "paper-fan": {
+      "label": "FAN methods and project evidence",
+      "revision": "lab",
+      "path": "research/workflow-lab/papers-context-frequency.md#fan"
+    },
+    "suppscope": {
+      "label": "Supplementary scope, fixed original inputs and analytical question",
+      "revision": "supplement",
+      "path": "reports/workflow-lab-supplement-v1/spec.json"
+    },
+    "suppdata": {
+      "label": "Checked reachability and visible-error groups",
+      "revision": "supplement",
+      "path": "reports/workflow-lab-supplement-v1/public.json"
+    },
+    "pilotdesign": {
+      "label": "Proposed controlled model protocol",
+      "revision": "pilot",
+      "path": "experiments/feedback-pilot-v1/protocol.md"
+    },
+    "pilotmanifest": {
+      "label": "Frozen manifest, parameters and reservations",
+      "revision": "pilot",
+      "path": "experiments/feedback-pilot-v1/manifest.json"
+    },
+    "pilotgateway": {
+      "label": "Financial inputs and feedback visible to a model",
+      "revision": "pilot",
+      "path": "experiments/feedback-pilot-v1/gateway.py"
+    },
+    "pilotref": {
+      "label": "Independent mathematical reference qualification",
+      "revision": "pilot",
+      "path": "reports/feedback-pilot-preflight/references.json"
+    },
+    "pilotmock": {
+      "label": "Offline mock request accounting",
+      "revision": "pilot",
+      "path": "reports/feedback-pilot-preflight/mock.json"
+    },
+    "pilotguide": {
+      "label": "Public offline checks and stewardship requirements",
+      "revision": "pilot_score",
+      "path": "experiments/feedback-pilot-v1/README.md"
+    },
+    "hosted": {
+      "label": "Clean Linux extraction and deterministic reproduction",
+      "revision": "hosted",
+      "path": "docs/research-artifacts/workflow-lab-1.0.0-hosted.json"
+    },
+    "release": {
+      "label": "Research ZIP identity and availability",
+      "revision": "hosted",
+      "path": "docs/research-artifacts/workflow-lab-1.0.0-release-notes.md"
+    },
+    "case-react": {
+      "label": "Practical case and engineering decision",
+      "revision": "cases",
+      "path": "research/process/paper-cases.md#react"
+    },
+    "case-agentless": {
+      "label": "Practical case and engineering decision",
+      "revision": "cases",
+      "path": "research/process/paper-cases.md#agentless"
+    },
+    "case-alphacodium": {
+      "label": "Practical case and engineering decision",
+      "revision": "cases",
+      "path": "research/process/paper-cases.md#alphacodium"
+    },
+    "case-critic": {
+      "label": "Practical case and engineering decision",
+      "revision": "cases",
+      "path": "research/process/paper-cases.md#critic"
+    },
+    "case-ldb": {
+      "label": "Practical case and engineering decision",
+      "revision": "cases",
+      "path": "research/process/paper-cases.md#ldb"
+    },
+    "case-codet": {
+      "label": "Practical case and engineering decision",
+      "revision": "cases",
+      "path": "research/process/paper-cases.md#codet"
+    },
+    "case-reflexion": {
+      "label": "Practical case and engineering decision",
+      "revision": "cases",
+      "path": "research/process/paper-cases.md#reflexion"
+    },
+    "case-repocoder": {
+      "label": "Practical case and engineering decision",
+      "revision": "cases",
+      "path": "research/process/paper-cases.md#repocoder"
+    },
+    "case-repograph": {
+      "label": "Practical case and engineering decision",
+      "revision": "cases",
+      "path": "research/process/paper-cases.md#repograph"
+    },
+    "case-repoformer": {
+      "label": "Practical case and engineering decision",
+      "revision": "cases",
+      "path": "research/process/paper-cases.md#repoformer"
+    },
+    "case-fits": {
+      "label": "Practical case and engineering decision",
+      "revision": "cases",
+      "path": "research/process/paper-cases.md#fits"
+    },
+    "case-fan": {
+      "label": "Practical case and engineering decision",
+      "revision": "cases",
+      "path": "research/process/paper-cases.md#fan"
+    },
+    "pilotlaunch": {
+      "label": "Explicit launch gates and independent authorization",
+      "revision": "pilot_score",
+      "path": "experiments/feedback-pilot-v1/launch.md"
+    },
+    "pilotscore": {
+      "label": "Independent analysis of the full mock campaign",
+      "revision": "pilot_score",
+      "path": "reports/feedback-pilot-preflight/scoring.json"
+    },
+    "binary_reference": {
+      "revision": "binary_reference",
+      "path": "reports/feedback-deterministic-reference-v1/README.md",
+      "label": "Deterministic correction on the twenty starting programs"
+    }
+  },
+  "studies": [
+    {
+      "id": "agenthon",
+      "title": "Historical Team 166 agent",
+      "state": "historical",
+      "evidence_kind": "archived measurements",
+      "question": "Could a repaired program finish and still violate the financial contract?",
+      "finding": "One recorded repair produced all five required files and passed 22 of 35 checks. Different candidates, tasks and deployments have separate records.",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "architecture",
+            "attribution"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "history"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "history"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "architecture"
+          ],
+          "status": "partial"
+        },
+        "evaluation": {
+          "evidence": [
+            "history"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "history"
+          ],
+          "status": "partial"
+        },
+        "findings": {
+          "evidence": [
+            "architecture"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "history"
+          ],
+          "status": "restricted"
+        }
+      }
+    },
+    {
+      "id": "settlement-correctness",
+      "title": "Evaluating financial correctness",
+      "state": "completed",
+      "evidence_kind": "scripted public demonstration",
+      "question": "What evidence does running a financial program provide?",
+      "finding": "All twelve programs ran. Five returned correct visible balances and two passed the whole accounting contract.",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "architecture",
+            "codet"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "protocol"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "protocol",
+            "cases"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "controller",
+            "grades"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "capture",
+            "checks"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "receipt",
+            "suppcheck",
+            "hosted"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "report"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "reproduce",
+            "suppcode",
+            "release"
+          ]
+        }
+      }
+    },
+    {
+      "id": "settlement-repair",
+      "title": "Feedback and repair",
+      "state": "completed",
+      "evidence_kind": "scripted public demonstration",
+      "question": "Can one numerical discrepancy guide a useful correction?",
+      "finding": "The two fixed repair rules finished with five and seven correct programs. In one case the rule without feedback succeeded where the informed rule failed.",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "critic"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "protocol"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "protocol",
+            "cases"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "controller",
+            "grades"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "capture",
+            "checks"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "receipt",
+            "suppcheck",
+            "hosted"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "report",
+            "supplement"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "reproduce",
+            "suppcode",
+            "release"
+          ]
+        }
+      }
+    },
+    {
+      "id": "settlement-diagnosis",
+      "title": "Step-by-step error diagnosis",
+      "state": "completed",
+      "evidence_kind": "scripted public demonstration",
+      "question": "Can a trace locate the first incorrect balance?",
+      "finding": "Step-by-step checks located all eight visible errors. Both diagnostic methods recognized four clean traces. Two of those four programs failed on additional inputs.",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "ldb"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "protocol"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "protocol",
+            "cases"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "controller",
+            "grades"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "capture",
+            "checks"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "receipt",
+            "suppcheck",
+            "hosted"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "supplement",
+            "report"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "reproduce",
+            "suppcode",
+            "release"
+          ]
+        }
+      }
+    },
+    {
+      "id": "settlement-supplement",
+      "title": "What one correction and a single trace can establish",
+      "state": "completed",
+      "evidence_kind": "post-hoc analytical supplement",
+      "question": "Which defects are visible, and how many complete programs could a perfect choice of one correction yield?",
+      "finding": "Eight traces exposed an error; two additional programs failed only on other inputs. One correction can repair eight of ten defects. Together with the two valid originals, at most ten of twelve programs can finish correct.",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "ldb",
+            "protocol"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "suppscope"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "suppscope"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "suppcode"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "suppdata"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "suppcheck"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "supplement"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "suppcode",
+            "reproduce"
+          ]
+        }
+      }
+    },
+    {
+      "id": "historical-model",
+      "title": "Historical Luna model trials",
+      "state": "historical",
+      "evidence_kind": "recorded model responses",
+      "question": "Did the earlier inspection and repair trials restore defective programs?",
+      "finding": "The eight-case repair arm restored three of six defects. Its comparison arm lacked repair rights. One later matched development smoke ended with an incorrect verifier-informed revision.",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "critic",
+            "ldb"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "modelhistory"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "modelhistory"
+          ],
+          "status": "partial"
+        },
+        "implementation": {
+          "evidence": [
+            "modelhistory"
+          ],
+          "status": "restricted"
+        },
+        "evaluation": {
+          "evidence": [
+            "modelhistory"
+          ],
+          "status": "partial"
+        },
+        "verification": {
+          "evidence": [
+            "modelhistory"
+          ],
+          "status": "partial"
+        },
+        "findings": {
+          "evidence": [
+            "modelhistory"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "modelhistory"
+          ],
+          "status": "restricted"
+        }
+      }
+    },
+    {
+      "id": "feedback-pilot",
+      "title": "Matched model feedback pilot",
+      "state": "proposed",
+      "evidence_kind": "authorized spend zero",
+      "question": "Can a model use valid financial feedback when the same authored program and one revision are available in both conditions?",
+      "finding": "The separate deterministic reference followed the verdict and repaired 10/10 defects while preserving 10/10 clean programs. The paired model study has zero observations.",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "critic",
+            "supplement"
+          ]
+        },
+        "hypothesis": {
+          "status": "completed",
+          "evidence": [
+            "pilotdesign"
+          ]
+        },
+        "design": {
+          "status": "completed",
+          "evidence": [
+            "pilotdesign",
+            "pilotmanifest"
+          ]
+        },
+        "implementation": {
+          "status": "verified_offline",
+          "evidence": [
+            "pilotgateway",
+            "pilotmock"
+          ]
+        },
+        "evaluation": {
+          "evidence": [],
+          "status": "unrun"
+        },
+        "verification": {
+          "status": "verified_offline",
+          "evidence": [
+            "pilotref",
+            "pilotmock",
+            "pilotscore",
+            "binary_reference"
+          ]
+        },
+        "findings": {
+          "evidence": [],
+          "status": "unrun"
+        },
+        "reproduction": {
+          "status": "restricted",
+          "evidence": [
+            "pilotguide",
+            "pilotlaunch"
+          ]
+        }
+      }
+    },
+    {
+      "id": "human-adjudicated",
+      "title": "Independent human-adjudicated model benchmark",
+      "state": "blocked",
+      "evidence_kind": "separate frozen study",
+      "question": "How do broader model repair methods compare on independently adjudicated cases?",
+      "finding": "The 72-case benchmark remains paused pending its original human reviews.",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "modelhistory"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "modelhistory"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "modelhistory"
+          ],
+          "status": "restricted"
+        },
+        "implementation": {
+          "evidence": [
+            "modelhistory"
+          ],
+          "status": "restricted"
+        },
+        "evaluation": {
+          "evidence": [],
+          "status": "blocked"
+        },
+        "verification": {
+          "evidence": [
+            "modelhistory"
+          ],
+          "status": "blocked"
+        },
+        "findings": {
+          "evidence": [],
+          "status": "unrun"
+        },
+        "reproduction": {
+          "evidence": [
+            "modelhistory"
+          ],
+          "status": "restricted"
+        }
+      }
+    },
+    {
+      "id": "future-workflows",
+      "title": "Context, candidate selection and forecasting",
+      "state": "proposed",
+      "evidence_kind": "untested comparisons",
+      "question": "Does a specific addition improve reliability enough to justify its cost?",
+      "finding": "Memory, structural retrieval, generated-test selection and learned spectral forecasts each require a separate experiment.",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "audit"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "programme"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "programme"
+          ],
+          "status": "planned"
+        },
+        "implementation": {
+          "evidence": [],
+          "status": "planned"
+        },
+        "evaluation": {
+          "evidence": [],
+          "status": "unrun"
+        },
+        "verification": {
+          "evidence": [],
+          "status": "pending"
+        },
+        "findings": {
+          "evidence": [],
+          "status": "unrun"
+        },
+        "reproduction": {
+          "evidence": [
+            "programme"
+          ],
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "id": "earlier-btc",
+      "title": "Earlier BTC momentum pilot and accounting audit",
+      "state": "completed",
+      "evidence_kind": "retrospective pilot",
+      "question": "What changed when the earlier momentum rule also filtered on entropy?",
+      "finding": "The filtered rule retained less exposure and missed profitable stretches. The original pilot and its audit use different evidence from the later five-year comparison.",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "pilot-source"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "pilot-protocol"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "pilot-protocol"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "pilot-code"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "pilot-metrics"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "pilot-audit"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "pilot-report"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "pilot-report"
+          ],
+          "status": "partial"
+        }
+      }
+    },
+    {
+      "id": "btc-momentum",
+      "title": "BTC time-series momentum",
+      "state": "completed",
+      "evidence_kind": "retrospective financial research",
+      "question": null,
+      "finding": null,
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "btcsource"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "btc-momentum-design"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "btc-momentum-design"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "btc-momentum-impl"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "btc-momentum-run"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "btc-momentum-verify"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "btc-momentum-report"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "btccmd",
+            "btcrepro"
+          ]
+        }
+      },
+      "programme_id": "btc-momentum"
+    },
+    {
+      "id": "btc-fft-gate",
+      "title": "FFT spectral entropy gate",
+      "state": "completed",
+      "evidence_kind": "retrospective financial research",
+      "question": null,
+      "finding": null,
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "btcsource"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "btc-fft-gate-design"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "btc-fft-gate-design"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "btc-fft-gate-impl"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "btc-fft-gate-run"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "btc-fft-gate-verify"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "btc-fft-gate-report"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "btccmd",
+            "btcrepro"
+          ]
+        }
+      },
+      "programme_id": "btc-fft-gate"
+    },
+    {
+      "id": "cost-break-even",
+      "title": "Transaction-cost break-even",
+      "state": "completed",
+      "evidence_kind": "retrospective financial research",
+      "question": null,
+      "finding": null,
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "btcsource"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "cost-break-even-design"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "cost-break-even-design"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "cost-break-even-impl"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "cost-break-even-run"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "cost-break-even-verify"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "cost-break-even-report"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "btccmd",
+            "btcrepro"
+          ]
+        }
+      },
+      "programme_id": "cost-break-even"
+    },
+    {
+      "id": "turnover-aware",
+      "title": "Weekly BTC momentum decisions",
+      "state": "completed",
+      "evidence_kind": "retrospective financial research",
+      "question": null,
+      "finding": null,
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "btcsource"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "turnover-aware-design"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "turnover-aware-design"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "turnover-aware-impl"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "turnover-aware-run"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "turnover-aware-verify"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "turnover-aware-report"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "btccmd",
+            "btcrepro"
+          ]
+        }
+      },
+      "programme_id": "turnover-aware"
+    },
+    {
+      "id": "dynamic-allocation",
+      "title": "Weekly BTC allocation and drawdown",
+      "state": "completed",
+      "evidence_kind": "retrospective financial research",
+      "question": null,
+      "finding": null,
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "btcsource"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "dynamic-allocation-design"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "dynamic-allocation-design"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "dynamic-allocation-impl"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "dynamic-allocation-run"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "dynamic-allocation-verify"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "dynamic-allocation-report"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "btccmd",
+            "btcrepro"
+          ]
+        }
+      },
+      "programme_id": "dynamic-allocation"
+    },
+    {
+      "id": "prospective",
+      "title": "Prospective paper observation",
+      "state": "ongoing",
+      "evidence_kind": "registered observation",
+      "question": "Will the retrospective drawdown difference persist across the registered new price sequence?",
+      "finding": "The observation register tracks the schedule. The primary analysis is due after the fixed observation period.",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "pros-source"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "pros-design"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "pros-design"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "pros-code"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "pros-guide"
+          ],
+          "status": "ongoing"
+        },
+        "verification": {
+          "evidence": [
+            "pros-verifier"
+          ],
+          "status": "ongoing"
+        },
+        "findings": {
+          "evidence": [],
+          "status": "pending"
+        },
+        "reproduction": {
+          "evidence": [
+            "pros-guide"
+          ],
+          "status": "partial"
+        }
+      }
+    },
+    {
+      "id": "cross-asset",
+      "title": "Cross-asset replication",
+      "state": "proposed",
+      "evidence_kind": "future financial research",
+      "question": null,
+      "finding": null,
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "btcsource"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "programme"
+          ]
+        },
+        "design": {
+          "evidence": [],
+          "status": "planned"
+        },
+        "implementation": {
+          "evidence": [],
+          "status": "planned"
+        },
+        "evaluation": {
+          "evidence": [],
+          "status": "unrun"
+        },
+        "verification": {
+          "evidence": [],
+          "status": "pending"
+        },
+        "findings": {
+          "evidence": [],
+          "status": "unrun"
+        },
+        "reproduction": {
+          "evidence": [],
+          "status": "planned"
+        }
+      },
+      "programme_id": "cross-asset"
+    }
+  ],
+  "papers": [
+    {
+      "id": "react-2022",
+      "area": "Workflow architecture",
+      "relation": "Historical bounded inspection",
+      "case_ref": "case-react",
+      "source_audit_ref": "paper-react"
+    },
+    {
+      "id": "agentless-2024",
+      "area": "Workflow architecture",
+      "relation": "Historical staged engineering",
+      "case_ref": "case-agentless",
+      "source_audit_ref": "paper-agentless"
+    },
+    {
+      "id": "alphacodium-2024",
+      "area": "Workflow architecture",
+      "relation": "Historical test-guided engineering",
+      "case_ref": "case-alphacodium",
+      "source_audit_ref": "paper-alphacodium"
+    },
+    {
+      "id": "critic-2023",
+      "area": "Verification and debugging",
+      "relation": "Scripted numerical-feedback adaptation",
+      "case_ref": "case-critic",
+      "source_audit_ref": "paper-critic"
+    },
+    {
+      "id": "ldb-2024",
+      "area": "Verification and debugging",
+      "relation": "Scripted trace-diagnosis adaptation",
+      "case_ref": "case-ldb",
+      "source_audit_ref": "paper-ldb"
+    },
+    {
+      "id": "codet-2022",
+      "area": "Verification and debugging",
+      "relation": "Proposed controlled comparison",
+      "case_ref": "case-codet",
+      "source_audit_ref": "paper-codet"
+    },
+    {
+      "id": "reflexion-2023",
+      "area": "Context and experience",
+      "relation": "Proposed controlled comparison",
+      "case_ref": "case-reflexion",
+      "source_audit_ref": "paper-reflexion"
+    },
+    {
+      "id": "repocoder-2023",
+      "area": "Context and experience",
+      "relation": "Proposed controlled comparison",
+      "case_ref": "case-repocoder",
+      "source_audit_ref": "paper-repocoder"
+    },
+    {
+      "id": "repograph-2024",
+      "area": "Context and experience",
+      "relation": "Proposed controlled comparison",
+      "case_ref": "case-repograph",
+      "source_audit_ref": "paper-repograph"
+    },
+    {
+      "id": "repoformer-2024",
+      "area": "Context and experience",
+      "relation": "Proposed controlled comparison",
+      "case_ref": "case-repoformer",
+      "source_audit_ref": "paper-repoformer"
+    },
+    {
+      "id": "fits-2023",
+      "area": "Frequency-domain analysis",
+      "relation": "Spectral feature adaptation; learned forecast untested",
+      "case_ref": "case-fits",
+      "source_audit_ref": "paper-fits"
+    },
+    {
+      "id": "fan-2024",
+      "area": "Frequency-domain analysis",
+      "relation": "Spectral feature adaptation; learned normalization untested",
+      "case_ref": "case-fan",
+      "source_audit_ref": "paper-fan"
+    }
+  ],
+  "historical_registry": "experiments/experiments.json",
+  "financial_registry": "research/programme.json",
+  "paper_registry": "research/papers.json",
+  "historical_stage_fields": {
+    "foundations": [
+      "paper_ids",
+      "paper_relation",
+      "topics"
+    ],
+    "hypothesis": [
+      "hypothesis",
+      "baseline"
+    ],
+    "design": [
+      "protocol",
+      "configuration"
+    ],
+    "implementation": [
+      "code_commit",
+      "configuration",
+      "sources"
+    ],
+    "evaluation": [
+      "status",
+      "model",
+      "result",
+      "usage"
+    ],
+    "verification": [
+      "sources",
+      "limitations"
+    ],
+    "findings": [
+      "decision",
+      "result",
+      "limitations"
+    ],
+    "reproduction": [
+      "reproduction",
+      "sources"
+    ]
+  }
+}

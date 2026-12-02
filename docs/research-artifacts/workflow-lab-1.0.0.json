@@ -1,0 +1,147 @@
+{
+  "all_manifest_members_verified": true,
+  "artifact_version": "1.0.0",
+  "capture_date_utc": "2026-12-01T16:58:21.865275+00:00",
+  "checkout_suite": {
+    "passed": 230,
+    "run": 231,
+    "skip_reason": "Requires hosted manual clock evidence",
+    "skipped": 1
+  },
+  "extracted_focused_tests": 36,
+  "fresh_runs": {
+    "3.12": {
+      "deterministic_hash_matches": [
+        "observations.json",
+        "scores.json",
+        "summary.json",
+        "public.json",
+        "matrix.svg",
+        "README.md"
+      ],
+      "environment": {
+        "checkout_commit": null,
+        "dependencies": "Python standard library",
+        "implementation": "CPython",
+        "machine": "arm64",
+        "os_release": "25.6.0",
+        "python": "3.12.7",
+        "system": "Darwin"
+      },
+      "run_receipt_sha256": "be0e6879a82175de329e568e2eaad2379cb8d5efc41bbb070f4fbd854d0986d0",
+      "verified": "passed"
+    },
+    "3.13": {
+      "deterministic_hash_matches": [
+        "observations.json",
+        "scores.json",
+        "summary.json",
+        "public.json",
+        "matrix.svg",
+        "README.md"
+      ],
+      "environment": {
+        "checkout_commit": null,
+        "dependencies": "Python standard library",
+        "implementation": "CPython",
+        "machine": "arm64",
+        "os_release": "25.6.0",
+        "python": "3.13.15",
+        "system": "Darwin"
+      },
+      "run_receipt_sha256": "f930c8700c6a5cc4dd539d62cc8865ab0769b82f4933e2ccb44667ae4d42040f",
+      "verified": "passed"
+    }
+  },
+  "implementation_revision": "cdc485214978ffb07c2dbbd2f8d12b1e7dac9c5e",
+  "independent_rebuild_byte_identical": true,
+  "negative_tests": [
+    "existing output directory rejected",
+    "altered recorded financial response rejected"
+  ],
+  "original_protocol_revision": "f3f33acbfcab57ac1ef7fa2e85e0a2c56e360605",
+  "paid_usd": 0,
+  "release_state": "review candidate; no GitHub release, PyPI release, DOI or submission",
+  "replay": {
+    "checker": "passed",
+    "matched_artifacts": {
+      "README.md": "12e36b620ad9213c907fec317eb0b859fc4ced179e4ab07fe89fbaa141fef6be",
+      "capture-receipt.json": "28cdd9aefcaaabcd97013ff3fb5d23fbd75570bbd02c5434600726c62c21452f",
+      "matrix.svg": "29a390ab001e0e1a67f94474491e08b968cb36a5ad269b077b14885527971c42",
+      "observations.json": "bed333e13654eb4d5c282a3976d26e54ba88dc1a4e0c7c2cdd3fb4a3a93b34d6",
+      "public.json": "ac88c498680db4fe6d39f2b4094a8a5b8bb313caa78d40aeb0e5641ffc6e9e84",
+      "scores.json": "292ff5cfdc444a5c469aadcc84d33afd3da9f92ae0d736ed04acbd2f210ae5d3",
+      "summary.json": "8a3ae149ad8533bb9d4f9dbbdd8977486dce7f1a6de060f2d2ca80b0e429fb1e",
+      "timing-public.json": "3fcd85483329e6ac9fb0365f2920d1974c55f8e1f65442126990ea8374e0f3aa",
+      "timings.json": "f295f932329259858ef2097aaebea767a61bd1402f6e43bac9808231aa27ddee"
+    },
+    "mode": "replay"
+  },
+  "runtime_env": "Extracted ZIP, no Git checkout, no PYTHONPATH, no provider credentials, empty executable search path for the study; Git available only to packaging unit tests",
+  "saved_check": {
+    "evidence_sha256": {
+      "capture-receipt.json": "28cdd9aefcaaabcd97013ff3fb5d23fbd75570bbd02c5434600726c62c21452f",
+      "observations.json": "bed333e13654eb4d5c282a3976d26e54ba88dc1a4e0c7c2cdd3fb4a3a93b34d6",
+      "public.json": "ac88c498680db4fe6d39f2b4094a8a5b8bb313caa78d40aeb0e5641ffc6e9e84",
+      "run.json": "ea6a4b1ed63e184fdf9e59937ecab4a43085b25e491cd228c45c12b2993ceab2",
+      "scores.json": "292ff5cfdc444a5c469aadcc84d33afd3da9f92ae0d736ed04acbd2f210ae5d3",
+      "summary.json": "8a3ae149ad8533bb9d4f9dbbdd8977486dce7f1a6de060f2d2ca80b0e429fb1e",
+      "timing-public.json": "3fcd85483329e6ac9fb0365f2920d1974c55f8e1f65442126990ea8374e0f3aa",
+      "timings.json": "f295f932329259858ef2097aaebea767a61bd1402f6e43bac9808231aa27ddee"
+    },
+    "public": {
+      "families": 2,
+      "methods": 3,
+      "tasks": 12,
+      "timing_samples": 36
+    },
+    "status": "passed",
+    "totals": {
+      "counts": {
+        "cases": 12,
+        "final_diagnoses_correct": 8,
+        "initial_correct": 2,
+        "initial_defective": 10,
+        "intermediate_diagnoses_correct": 12
+      },
+      "methods": {
+        "direct": {
+          "actions": 0,
+          "assigned": 12,
+          "checks_passed": 631,
+          "checks_total": 864,
+          "output_correct": 5,
+          "regressions": 0,
+          "repairs": 0,
+          "whole": 2
+        },
+        "masked": {
+          "actions": 12,
+          "assigned": 12,
+          "checks_passed": 729,
+          "checks_total": 864,
+          "output_correct": 6,
+          "regressions": 0,
+          "repairs": 3,
+          "whole": 5
+        },
+        "verifier": {
+          "actions": 6,
+          "assigned": 12,
+          "checks_passed": 747,
+          "checks_total": 864,
+          "output_correct": 10,
+          "regressions": 0,
+          "repairs": 5,
+          "whole": 7
+        }
+      },
+      "schema_version": 1
+    },
+    "verifier": "independent decimal replay of saved data"
+  },
+  "source_revision": "b9f56bce181592c26cd3ba478213b80044540652",
+  "zip_bytes": 813964,
+  "zip_members": 39,
+  "zip_sha256": "f9db6495acebaa6db237ad8c73921f20c24873c3a29612782ee64265ec594faa"
+}

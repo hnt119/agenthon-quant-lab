@@ -1,0 +1,36 @@
+{
+  "files_sha256": {
+    "src/agenthon_quant/__init__.py": "f917e9dcbb085d2b5c0268782f0fff99ac2f2bbffdd8283a64a1eff6776be8bf",
+    "src/agenthon_quant/records.py": "17dc6864700bc43f8ae505306df50c1b2edd190d46db6fabe72aceb90f755498",
+    "src/agenthon_quant/resources.py": "f5efb9ee6410f21466a338e331398b52886cc51faf182523a448a7f3fd13a718",
+    "workflow_lab/__init__.py": "acea4e6bfca188f329dcb7fb4c6841fe8d52cb07257c01ad2065ca7a546a4033",
+    "workflow_lab/__main__.py": "be3fe8c128a0f9b80784259d6b652b5665a43166fce2db882ca2b88f531d4cd3",
+    "workflow_lab/build_artifact.py": "f944beb2eef07f2ace1d4b2a4330176abfe8f0136cfe121d85a779e0b657919a",
+    "workflow_lab/capture.py": "8b610b13f5e8a0a6275cfbef601572b20a0e6a919b2e81e2d0ae56b1195e493f",
+    "workflow_lab/check.py": "74fe339eb166564055805b49c3a145b67ea22a93e14ea5989c237607bbda7921",
+    "workflow_lab/controller.py": "0254ab216f2cb74b2cf97630dc913608d04f3b6919b83162337f9382d1adae1e",
+    "workflow_lab/grading.py": "9bb71cacce524ee4868e389ee451e17e03a941843beb8d6ce9bde6c7903a522f",
+    "workflow_lab/render.py": "d6f9fb86240ee4a0fdb7a51bb09a304fec7843e83d93f444342a5d820a3be509"
+  },
+  "identity": {
+    "implementation_commit": "cdc485214978ffb07c2dbbd2f8d12b1e7dac9c5e",
+    "protocol_commit": "f3f33acbfcab57ac1ef7fa2e85e0a2c56e360605",
+    "protocol_sha256": "26798f94606016d9f6a9095858488e588becad6dca5fdab8218cd95c28c2db33",
+    "roster_sha256": "f3fcdccf9c253301dbcba75654bbb11517893522ea024cd15896e873614d3e94",
+    "source_sha256": "5207941a1a10aa31c0ed94a9baf0b1b7297fc454417a605cba547d29acfd5cc5"
+  },
+  "mode": "scripted_offline",
+  "producer_environment": {
+    "checkout_commit": "cdc485214978ffb07c2dbbd2f8d12b1e7dac9c5e",
+    "dependencies": "Python standard library",
+    "implementation": "CPython",
+    "machine": "arm64",
+    "os_release": "25.6.0",
+    "python": "3.12.7",
+    "system": "Darwin"
+  },
+  "sealed": {
+    "observations.json": "bed333e13654eb4d5c282a3976d26e54ba88dc1a4e0c7c2cdd3fb4a3a93b34d6",
+    "timings.json": "f295f932329259858ef2097aaebea767a61bd1402f6e43bac9808231aa27ddee"
+  }
+}

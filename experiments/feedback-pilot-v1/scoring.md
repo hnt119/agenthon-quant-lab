@@ -1,0 +1,21 @@
+# Post-run scoring and paired analysis
+
+The independent scoring command reads the steward's private packet and recorded campaign. It reconstructs every expected financial result with exact rational arithmetic, verifies the salted commitments, and checks the original ten correct and ten defective classifications before grading a response. The reference audit and post-run scoring are independent of the model-facing numerical implementation. It reads captures without changing them.
+
+```sh
+python3 scripts/score_feedback_pilot.py --private-dir /path/to/private-bundle --capture-dir /path/to/private-campaign
+```
+
+Use the exact frozen manifest and source. The normal capture contains campaign.json, all 120 assigned request slots, immutable per-slot responses and finals, and a records.json snapshot. Missing finals are retained as unknown or not_run according to the persistent reservation. Stored finals must equal their snapshot entries. Response hashes, provider identities, structured replies and usage are read back independently of the transport parser. A stored decision or usage substitution is rejected. Request records are checked against the visible financial contract and actual masked/informative input treatment.
+
+An accepted abstention preserves the original declaration. A completed final is graded by its exact two-field financial output. Exact declaration identity and original-defect classification are separate metrics. Invalid replies remain assigned failures. Missing outcomes stay in their assigned denominators, with complete-pair counts and worst/best bounds reported alongside the assigned-failure point estimate. An unrun or invalid answer without an effective change is not counted as an induced regression on a clean input. A declined or unresolved defect can still leave the original wrong output in place.
+
+The primary contrast is informative minus masked exact numerical repair on the ten defects, averaged across their three repetitions and then equally across financial families. Secondary contrasts show whole-task correctness across both task types and damage to clean controls. The family bootstrap uses Python random.Random, seed 602001 and 10,000 draws. Each draw samples ten complete family clusters, retaining both the clean and defective task and all three paired repetitions. Percentiles use linear interpolation between adjacent ordered values at (draws − 1) × p. These descriptive intervals are conditional on this small set of ten designed families. Repeated replies do not increase the number of financial families.
+
+Usage, settled list-price charges and held reservations are reconciled independently. A request's counted input must match its reported input; cached input is a subset of input and reasoning is included within output. A missing usage record preserves unknown billing and the reservation. Per-dollar ratios stay unavailable when costs are unresolved or zero. Provider invoices remain a separate unavailable field until actually reconciled. Token-count requests and generation attempts have separate counts. Available local latency measurements and their missingness are reported explicitly.
+
+Canonical injected-transport rehearsals bind mode=scripted_mock in the campaign header and snapshot. Their rows record model_calls=0 with simulated_model_calls separately. They pass the same billing-tier, identity, request, raw-response and ledger checks as the live layout. A mode mismatch or a mock claiming an actual generation is rejected.
+
+The legacy offline qualification adapter reads only explicitly labelled scripted_mock records, their saved raw mock envelopes, and their prepared private request files. Its resource values are grouped under synthetic_resource_metrics. Actual model calls and paid spend remain zero. Its scores validate the pipeline's handling of known fixture responses. They measure no model effectiveness.
+
+Public scoring output contains aggregate counts, family summaries and content hashes. It omits private numerical inputs, reference outputs, answer declarations, task IDs and their membership mapping. Full private capture disclosure remains subject to the frozen study's scope and owner decision. Human adjudication is recorded as not_performed; computational qualification supplies no human signoff for the paused 72-case study.

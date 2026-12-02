@@ -1,0 +1,46 @@
+name: Qualify Workflow Lab research archive
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/workflow-lab-artifact.yml'
+      - 'scripts/check_workflow_lab_artifact.py'
+      - 'workflow_lab/**'
+      - 'experiments/workflow-lab-v1/**'
+      - 'reports/workflow-lab-v1/**'
+      - 'research/workflow-lab/**'
+      - 'docs/research-artifacts/workflow-lab-1.0.0.*'
+      - 'tests/test_workflow_*.py'
+
+permissions:
+  contents: read
+
+jobs:
+  extracted:
+    if: github.repository == 'hnt119/agenthon-quant-lab' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: ''
+      - name: Build the original pinned ZIP and exercise its clean extraction
+        run: python -s -B scripts/check_workflow_lab_artifact.py --out "$RUNNER_TEMP/workflow-artifact"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: success()
+        with:
+          name: workflow-lab-original-python-${{ matrix.python }}
+          path: |
+            ${{ runner.temp }}/workflow-artifact/agenthon-workflow-lab-1.0.0.zip
+            ${{ runner.temp }}/workflow-artifact/qualification.json
+          if-no-files-found: error
+          retention-days: 1

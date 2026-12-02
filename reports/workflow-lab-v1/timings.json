@@ -1,0 +1,62 @@
+{
+  "WF01": {
+    "direct": 32583,
+    "masked": 220250,
+    "verifier": 72333
+  },
+  "WF02": {
+    "direct": 20000,
+    "masked": 155333,
+    "verifier": 73792
+  },
+  "WF03": {
+    "direct": 18584,
+    "masked": 135917,
+    "verifier": 122459
+  },
+  "WF04": {
+    "direct": 18250,
+    "masked": 49833,
+    "verifier": 58792
+  },
+  "WF05": {
+    "direct": 18750,
+    "masked": 55041,
+    "verifier": 64833
+  },
+  "WF06": {
+    "direct": 17291,
+    "masked": 48917,
+    "verifier": 57917
+  },
+  "WF07": {
+    "direct": 18666,
+    "masked": 51917,
+    "verifier": 59667
+  },
+  "WF08": {
+    "direct": 18417,
+    "masked": 50292,
+    "verifier": 59166
+  },
+  "WF09": {
+    "direct": 17375,
+    "masked": 47708,
+    "verifier": 58583
+  },
+  "WF10": {
+    "direct": 17500,
+    "masked": 48625,
+    "verifier": 163041
+  },
+  "WF11": {
+    "direct": 67417,
+    "masked": 70916,
+    "verifier": 103750
+  },
+  "WF12": {
+    "direct": 108791,
+    "masked": 52125,
+    "verifier": 52125
+  }
+}

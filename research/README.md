@@ -1,5 +1,9 @@
 # Research archive
 
+[Follow an idea from its original paper to a checked result and reproducible artifact](process/README.md).
+
+The Agent Workflow Lab connects each of the twelve primary papers to an implementation, measured evidence or a specific open requirement. Its first executable studies cover financial correctness, bounded repair and intermediate diagnosis. [Paper audit](workflow-lab/paper-audit.md) · [Study report](../reports/workflow-lab-v1/README.md) · [Next controlled comparison](workflow-lab/programme.md)
+
 [Start with the five-year BTC research example](../examples/btc-study/README.md).
 
 

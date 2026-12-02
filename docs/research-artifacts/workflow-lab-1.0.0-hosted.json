@@ -1,0 +1,363 @@
+{
+  "candidate": "71a34651c59bcd9c9220e725ebd00ffd7e027979",
+  "rows": [
+    {
+      "all_manifest_and_git_source_members_verified": true,
+      "archive_bytes": 813964,
+      "archive_files": 38,
+      "archive_revision": "b9f56bce181592c26cd3ba478213b80044540652",
+      "archive_sha256": "f9db6495acebaa6db237ad8c73921f20c24873c3a29612782ee64265ec594faa",
+      "checkout_on_execution_path": false,
+      "focused_tests_passed": 36,
+      "fresh_deterministic_sha256": {
+        "README.md": "12e36b620ad9213c907fec317eb0b859fc4ced179e4ab07fe89fbaa141fef6be",
+        "matrix.svg": "29a390ab001e0e1a67f94474491e08b968cb36a5ad269b077b14885527971c42",
+        "observations.json": "bed333e13654eb4d5c282a3976d26e54ba88dc1a4e0c7c2cdd3fb4a3a93b34d6",
+        "public.json": "ac88c498680db4fe6d39f2b4094a8a5b8bb313caa78d40aeb0e5641ffc6e9e84",
+        "scores.json": "292ff5cfdc444a5c469aadcc84d33afd3da9f92ae0d736ed04acbd2f210ae5d3",
+        "summary.json": "8a3ae149ad8533bb9d4f9dbbdd8977486dce7f1a6de060f2d2ca80b0e429fb1e"
+      },
+      "host": {
+        "machine": "x86_64",
+        "python": "3.12.16",
+        "system": "Linux"
+      },
+      "independent_checks": {
+        "fresh-check": {
+          "status": "passed",
+          "totals": {
+            "counts": {
+              "cases": 12,
+              "final_diagnoses_correct": 8,
+              "initial_correct": 2,
+              "initial_defective": 10,
+              "intermediate_diagnoses_correct": 12
+            },
+            "methods": {
+              "direct": {
+                "actions": 0,
+                "assigned": 12,
+                "checks_passed": 631,
+                "checks_total": 864,
+                "output_correct": 5,
+                "regressions": 0,
+                "repairs": 0,
+                "whole": 2
+              },
+              "masked": {
+                "actions": 12,
+                "assigned": 12,
+                "checks_passed": 729,
+                "checks_total": 864,
+                "output_correct": 6,
+                "regressions": 0,
+                "repairs": 3,
+                "whole": 5
+              },
+              "verifier": {
+                "actions": 6,
+                "assigned": 12,
+                "checks_passed": 747,
+                "checks_total": 864,
+                "output_correct": 10,
+                "regressions": 0,
+                "repairs": 5,
+                "whole": 7
+              }
+            },
+            "schema_version": 1
+          }
+        },
+        "replay-check": {
+          "status": "passed",
+          "totals": {
+            "counts": {
+              "cases": 12,
+              "final_diagnoses_correct": 8,
+              "initial_correct": 2,
+              "initial_defective": 10,
+              "intermediate_diagnoses_correct": 12
+            },
+            "methods": {
+              "direct": {
+                "actions": 0,
+                "assigned": 12,
+                "checks_passed": 631,
+                "checks_total": 864,
+                "output_correct": 5,
+                "regressions": 0,
+                "repairs": 0,
+                "whole": 2
+              },
+              "masked": {
+                "actions": 12,
+                "assigned": 12,
+                "checks_passed": 729,
+                "checks_total": 864,
+                "output_correct": 6,
+                "regressions": 0,
+                "repairs": 3,
+                "whole": 5
+              },
+              "verifier": {
+                "actions": 6,
+                "assigned": 12,
+                "checks_passed": 747,
+                "checks_total": 864,
+                "output_correct": 10,
+                "regressions": 0,
+                "repairs": 5,
+                "whole": 7
+              }
+            },
+            "schema_version": 1
+          }
+        },
+        "saved": {
+          "status": "passed",
+          "totals": {
+            "counts": {
+              "cases": 12,
+              "final_diagnoses_correct": 8,
+              "initial_correct": 2,
+              "initial_defective": 10,
+              "intermediate_diagnoses_correct": 12
+            },
+            "methods": {
+              "direct": {
+                "actions": 0,
+                "assigned": 12,
+                "checks_passed": 631,
+                "checks_total": 864,
+                "output_correct": 5,
+                "regressions": 0,
+                "repairs": 0,
+                "whole": 2
+              },
+              "masked": {
+                "actions": 12,
+                "assigned": 12,
+                "checks_passed": 729,
+                "checks_total": 864,
+                "output_correct": 6,
+                "regressions": 0,
+                "repairs": 3,
+                "whole": 5
+              },
+              "verifier": {
+                "actions": 6,
+                "assigned": 12,
+                "checks_passed": 747,
+                "checks_total": 864,
+                "output_correct": 10,
+                "regressions": 0,
+                "repairs": 5,
+                "whole": 7
+              }
+            },
+            "schema_version": 1
+          }
+        }
+      },
+      "matrix": "3.12",
+      "pip_installed": false,
+      "provider_credentials_present": false,
+      "qualification_code_revision": "ba28ea5b02e0a98a9d0594e88bff2dea9b2c3fc3",
+      "qualified_utc": "2026-12-02T06:14:37.865172+00:00",
+      "qualifier_sha256": "0bdc2664d1938e7c4c79111838a79e7715debdc2ffd26dee9da571e1718b33f9",
+      "replay_byte_identical_sha256": {
+        "README.md": "12e36b620ad9213c907fec317eb0b859fc4ced179e4ab07fe89fbaa141fef6be",
+        "capture-receipt.json": "28cdd9aefcaaabcd97013ff3fb5d23fbd75570bbd02c5434600726c62c21452f",
+        "matrix.svg": "29a390ab001e0e1a67f94474491e08b968cb36a5ad269b077b14885527971c42",
+        "observations.json": "bed333e13654eb4d5c282a3976d26e54ba88dc1a4e0c7c2cdd3fb4a3a93b34d6",
+        "public.json": "ac88c498680db4fe6d39f2b4094a8a5b8bb313caa78d40aeb0e5641ffc6e9e84",
+        "scores.json": "292ff5cfdc444a5c469aadcc84d33afd3da9f92ae0d736ed04acbd2f210ae5d3",
+        "summary.json": "8a3ae149ad8533bb9d4f9dbbdd8977486dce7f1a6de060f2d2ca80b0e429fb1e",
+        "timing-public.json": "3fcd85483329e6ac9fb0365f2920d1974c55f8e1f65442126990ea8374e0f3aa",
+        "timings.json": "f295f932329259858ef2097aaebea767a61bd1402f6e43bac9808231aa27ddee"
+      },
+      "status": "passed",
+      "upstream_receipt_sha256": "1c7c05607e4658fb39bd463438799fa21f256499c816259cdd546c9c7758268d"
+    },
+    {
+      "all_manifest_and_git_source_members_verified": true,
+      "archive_bytes": 813964,
+      "archive_files": 38,
+      "archive_revision": "b9f56bce181592c26cd3ba478213b80044540652",
+      "archive_sha256": "f9db6495acebaa6db237ad8c73921f20c24873c3a29612782ee64265ec594faa",
+      "checkout_on_execution_path": false,
+      "focused_tests_passed": 36,
+      "fresh_deterministic_sha256": {
+        "README.md": "12e36b620ad9213c907fec317eb0b859fc4ced179e4ab07fe89fbaa141fef6be",
+        "matrix.svg": "29a390ab001e0e1a67f94474491e08b968cb36a5ad269b077b14885527971c42",
+        "observations.json": "bed333e13654eb4d5c282a3976d26e54ba88dc1a4e0c7c2cdd3fb4a3a93b34d6",
+        "public.json": "ac88c498680db4fe6d39f2b4094a8a5b8bb313caa78d40aeb0e5641ffc6e9e84",
+        "scores.json": "292ff5cfdc444a5c469aadcc84d33afd3da9f92ae0d736ed04acbd2f210ae5d3",
+        "summary.json": "8a3ae149ad8533bb9d4f9dbbdd8977486dce7f1a6de060f2d2ca80b0e429fb1e"
+      },
+      "host": {
+        "machine": "x86_64",
+        "python": "3.13.18",
+        "system": "Linux"
+      },
+      "independent_checks": {
+        "fresh-check": {
+          "status": "passed",
+          "totals": {
+            "counts": {
+              "cases": 12,
+              "final_diagnoses_correct": 8,
+              "initial_correct": 2,
+              "initial_defective": 10,
+              "intermediate_diagnoses_correct": 12
+            },
+            "methods": {
+              "direct": {
+                "actions": 0,
+                "assigned": 12,
+                "checks_passed": 631,
+                "checks_total": 864,
+                "output_correct": 5,
+                "regressions": 0,
+                "repairs": 0,
+                "whole": 2
+              },
+              "masked": {
+                "actions": 12,
+                "assigned": 12,
+                "checks_passed": 729,
+                "checks_total": 864,
+                "output_correct": 6,
+                "regressions": 0,
+                "repairs": 3,
+                "whole": 5
+              },
+              "verifier": {
+                "actions": 6,
+                "assigned": 12,
+                "checks_passed": 747,
+                "checks_total": 864,
+                "output_correct": 10,
+                "regressions": 0,
+                "repairs": 5,
+                "whole": 7
+              }
+            },
+            "schema_version": 1
+          }
+        },
+        "replay-check": {
+          "status": "passed",
+          "totals": {
+            "counts": {
+              "cases": 12,
+              "final_diagnoses_correct": 8,
+              "initial_correct": 2,
+              "initial_defective": 10,
+              "intermediate_diagnoses_correct": 12
+            },
+            "methods": {
+              "direct": {
+                "actions": 0,
+                "assigned": 12,
+                "checks_passed": 631,
+                "checks_total": 864,
+                "output_correct": 5,
+                "regressions": 0,
+                "repairs": 0,
+                "whole": 2
+              },
+              "masked": {
+                "actions": 12,
+                "assigned": 12,
+                "checks_passed": 729,
+                "checks_total": 864,
+                "output_correct": 6,
+                "regressions": 0,
+                "repairs": 3,
+                "whole": 5
+              },
+              "verifier": {
+                "actions": 6,
+                "assigned": 12,
+                "checks_passed": 747,
+                "checks_total": 864,
+                "output_correct": 10,
+                "regressions": 0,
+                "repairs": 5,
+                "whole": 7
+              }
+            },
+            "schema_version": 1
+          }
+        },
+        "saved": {
+          "status": "passed",
+          "totals": {
+            "counts": {
+              "cases": 12,
+              "final_diagnoses_correct": 8,
+              "initial_correct": 2,
+              "initial_defective": 10,
+              "intermediate_diagnoses_correct": 12
+            },
+            "methods": {
+              "direct": {
+                "actions": 0,
+                "assigned": 12,
+                "checks_passed": 631,
+                "checks_total": 864,
+                "output_correct": 5,
+                "regressions": 0,
+                "repairs": 0,
+                "whole": 2
+              },
+              "masked": {
+                "actions": 12,
+                "assigned": 12,
+                "checks_passed": 729,
+                "checks_total": 864,
+                "output_correct": 6,
+                "regressions": 0,
+                "repairs": 3,
+                "whole": 5
+              },
+              "verifier": {
+                "actions": 6,
+                "assigned": 12,
+                "checks_passed": 747,
+                "checks_total": 864,
+                "output_correct": 10,
+                "regressions": 0,
+                "repairs": 5,
+                "whole": 7
+              }
+            },
+            "schema_version": 1
+          }
+        }
+      },
+      "matrix": "3.13",
+      "pip_installed": false,
+      "provider_credentials_present": false,
+      "qualification_code_revision": "ba28ea5b02e0a98a9d0594e88bff2dea9b2c3fc3",
+      "qualified_utc": "2026-12-02T06:14:42.840419+00:00",
+      "qualifier_sha256": "0bdc2664d1938e7c4c79111838a79e7715debdc2ffd26dee9da571e1718b33f9",
+      "replay_byte_identical_sha256": {
+        "README.md": "12e36b620ad9213c907fec317eb0b859fc4ced179e4ab07fe89fbaa141fef6be",
+        "capture-receipt.json": "28cdd9aefcaaabcd97013ff3fb5d23fbd75570bbd02c5434600726c62c21452f",
+        "matrix.svg": "29a390ab001e0e1a67f94474491e08b968cb36a5ad269b077b14885527971c42",
+        "observations.json": "bed333e13654eb4d5c282a3976d26e54ba88dc1a4e0c7c2cdd3fb4a3a93b34d6",
+        "public.json": "ac88c498680db4fe6d39f2b4094a8a5b8bb313caa78d40aeb0e5641ffc6e9e84",
+        "scores.json": "292ff5cfdc444a5c469aadcc84d33afd3da9f92ae0d736ed04acbd2f210ae5d3",
+        "summary.json": "8a3ae149ad8533bb9d4f9dbbdd8977486dce7f1a6de060f2d2ca80b0e429fb1e",
+        "timing-public.json": "3fcd85483329e6ac9fb0365f2920d1974c55f8e1f65442126990ea8374e0f3aa",
+        "timings.json": "f295f932329259858ef2097aaebea767a61bd1402f6e43bac9808231aa27ddee"
+      },
+      "status": "passed",
+      "upstream_receipt_sha256": "b1a7f6e417b70f652924a743a2bc24b863c8222a22be96dea0792835f9e449eb"
+    }
+  ],
+  "run": "https://github.com/hnt119/agenthon-quant-lab/actions/runs/46823102557",
+  "scope": "Public projection of two hosted clean-extraction receipts; complete original receipts in the linked run artifacts."
+}

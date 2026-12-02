@@ -1,0 +1,23 @@
+{
+  "classification": "Visible trace faulty means at least one recorded initial stage differs from the independent reference. Visible trace clean does not imply correctness on transfer fixtures.",
+  "diagnostic_endpoint": "Exact first divergent stage on the original trace; clean is correct only when every visible stage is correct. Report separate faulty and visible-clean denominators.",
+  "id": "workflow-lab-supplement-v1",
+  "inference": "Descriptive readback of already examined authored cases. No new agent/model comparison and no estimate of model benefit.",
+  "inputs_sha256": {
+    "capture-receipt.json": "28cdd9aefcaaabcd97013ff3fb5d23fbd75570bbd02c5434600726c62c21452f",
+    "observations.json": "bed333e13654eb4d5c282a3976d26e54ba88dc1a4e0c7c2cdd3fb4a3a93b34d6",
+    "public.json": "ac88c498680db4fe6d39f2b4094a8a5b8bb313caa78d40aeb0e5641ffc6e9e84",
+    "run.json": "ea6a4b1ed63e184fdf9e59937ecab4a43085b25e491cd228c45c12b2993ceab2",
+    "scores.json": "292ff5cfdc444a5c469aadcc84d33afd3da9f92ae0d736ed04acbd2f210ae5d3",
+    "summary.json": "8a3ae149ad8533bb9d4f9dbbdd8977486dce7f1a6de060f2d2ca80b0e429fb1e"
+  },
+  "mode": "post_hoc_analytical_readback",
+  "model_calls": 0,
+  "original_implementation_commit": "cdc485214978ffb07c2dbbd2f8d12b1e7dac9c5e",
+  "original_result_commit": "b9f56bce181592c26cd3ba478213b80044540652",
+  "paid_usd": 0,
+  "question": "What information do final and intermediate diagnostics add on visibly faulty versus visibly clean traces, and what is the maximum whole-task result under one changed field?",
+  "reachability": "One revision may change at most one of execution or charge. Derive distance to the unique declaration that passes trusted probes, adverse/once. Count the reachable subset without choosing or running a new repair policy.",
+  "schema_version": 1,
+  "trajectory": "WF05 only; start cash, cash after quoted execution before fee, final cash. All coordinates are cash balances in USD. Do not plot fill price, units or marked wealth on the cash axis."
+}

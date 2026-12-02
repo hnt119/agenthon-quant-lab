@@ -1,0 +1,7 @@
+{
+  "scope": "Public authored development examples only. Excluded from the twenty private pilot cases.",
+  "examples": [
+    {"id": "public-bps-demo", "family": "bps_fee", "inputs": {"cash": "1000", "notional": "200", "fee_bps": "25"}, "program": {"operation": "bps_fee", "rule": "percent"}, "classification": "defective"},
+    {"id": "public-reserve-demo", "family": "reserved_cash", "inputs": {"cash": "800", "reserve": "300", "expense": "25"}, "program": {"operation": "reserved_cash", "rule": "exclude_reserve"}, "classification": "clean"}
+  ]
+}

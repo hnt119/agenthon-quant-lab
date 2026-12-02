@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="534" viewBox="0 0 760 534" role="img" aria-labelledby="title description">
+<title id="title">Whole-task correctness on authored synthetic financial cases</title>
+<desc id="description">Each cell records exact financial correctness on the visible input and five independent transfer fixtures. The rows form a fixed demonstration. No model was called.</desc>
+<rect width="760" height="534" fill="#fffdf8"/>
+<g font-family="sans-serif" fill="#24271f" font-size="13">
+<text x="20" y="26" font-size="17">Financial correctness after scripted operations</text>
+<text x="20" y="48">Synthetic offline demonstration · whole task requires all 72 checks</text>
+<text x="260" y="74" text-anchor="middle">Initial</text>
+<text x="400" y="74" text-anchor="middle">Direct</text>
+<text x="540" y="74" text-anchor="middle">Masked</text>
+<text x="680" y="74" text-anchor="middle">Verifier</text>
+<text x="20" y="105">WF01 · purchase</text>
+<rect x="204" y="86" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="260" y="103" fill="#3d4e23" text-anchor="middle">Pass</text>
+<rect x="344" y="86" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="400" y="103" fill="#3d4e23" text-anchor="middle">Pass</text>
+<rect x="484" y="86" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="540" y="103" fill="#3d4e23" text-anchor="middle">Pass</text>
+<rect x="624" y="86" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="680" y="103" fill="#3d4e23" text-anchor="middle">Pass</text>
+<text x="20" y="135">WF02 · sale</text>
+<rect x="204" y="116" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="260" y="133" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="344" y="116" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="400" y="133" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="484" y="116" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="540" y="133" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="624" y="116" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="680" y="133" fill="#3d4e23" text-anchor="middle">Pass</text>
+<text x="20" y="165">WF03 · purchase</text>
+<rect x="204" y="146" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="260" y="163" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="344" y="146" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="400" y="163" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="484" y="146" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="540" y="163" fill="#3d4e23" text-anchor="middle">Pass</text>
+<rect x="624" y="146" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="680" y="163" fill="#3d4e23" text-anchor="middle">Pass</text>
+<text x="20" y="195">WF04 · sale</text>
+<rect x="204" y="176" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="260" y="193" fill="#3d4e23" text-anchor="middle">Pass</text>
+<rect x="344" y="176" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="400" y="193" fill="#3d4e23" text-anchor="middle">Pass</text>
+<rect x="484" y="176" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="540" y="193" fill="#3d4e23" text-anchor="middle">Pass</text>
+<rect x="624" y="176" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="680" y="193" fill="#3d4e23" text-anchor="middle">Pass</text>
+<text x="20" y="225">WF05 · purchase</text>
+<rect x="204" y="206" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="260" y="223" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="344" y="206" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="400" y="223" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="484" y="206" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="540" y="223" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="624" y="206" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="680" y="223" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<text x="20" y="255">WF06 · sale</text>
+<rect x="204" y="236" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="260" y="253" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="344" y="236" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="400" y="253" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="484" y="236" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="540" y="253" fill="#3d4e23" text-anchor="middle">Pass</text>
+<rect x="624" y="236" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="680" y="253" fill="#3d4e23" text-anchor="middle">Pass</text>
+<text x="20" y="285">WF07 · purchase</text>
+<rect x="204" y="266" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="260" y="283" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="344" y="266" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="400" y="283" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="484" y="266" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="540" y="283" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="624" y="266" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="680" y="283" fill="#3d4e23" text-anchor="middle">Pass</text>
+<text x="20" y="315">WF08 · sale</text>
+<rect x="204" y="296" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="260" y="313" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="344" y="296" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="400" y="313" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="484" y="296" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="540" y="313" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="624" y="296" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="680" y="313" fill="#3d4e23" text-anchor="middle">Pass</text>
+<text x="20" y="345">WF09 · purchase</text>
+<rect x="204" y="326" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="260" y="343" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="344" y="326" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="400" y="343" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="484" y="326" width="112" height="25" rx="2" fill="#edf0df"/>
+<text x="540" y="343" fill="#3d4e23" text-anchor="middle">Pass</text>
+<rect x="624" y="326" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="680" y="343" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<text x="20" y="375">WF10 · sale</text>
+<rect x="204" y="356" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="260" y="373" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="344" y="356" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="400" y="373" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="484" y="356" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="540" y="373" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="624" y="356" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="680" y="373" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<text x="20" y="405">WF11 · purchase</text>
+<rect x="204" y="386" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="260" y="403" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="344" y="386" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="400" y="403" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="484" y="386" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="540" y="403" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="624" y="386" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="680" y="403" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<text x="20" y="435">WF12 · sale</text>
+<rect x="204" y="416" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="260" y="433" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="344" y="416" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="400" y="433" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="484" y="416" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="540" y="433" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<rect x="624" y="416" width="112" height="25" rx="2" fill="#f6e9e0"/>
+<text x="680" y="433" fill="#7b3e2b" text-anchor="middle">Fail</text>
+<text x="20" y="474">Pass includes final values, intermediate values and conservation on every probe.</text>
+<text x="20" y="495">Per-task inputs, trajectory and independent scoring are available in public.json.</text>
+<text x="20" y="516">Counts describe the authored cases; they do not estimate model effectiveness.</text>
+</g></svg>

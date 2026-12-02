@@ -1,0 +1,249 @@
+{
+  "diagnostics": {
+    "clean_trace": {
+      "assigned": 4,
+      "final_exact": 4,
+      "ids": [
+        "WF01",
+        "WF04",
+        "WF09",
+        "WF10"
+      ],
+      "intermediate_exact": 4,
+      "transfer_failures": [
+        "WF09",
+        "WF10"
+      ],
+      "whole_correct": 2
+    },
+    "faulty_trace": {
+      "assigned": 8,
+      "final_exact": 4,
+      "ids": [
+        "WF02",
+        "WF03",
+        "WF05",
+        "WF06",
+        "WF07",
+        "WF08",
+        "WF11",
+        "WF12"
+      ],
+      "intermediate_exact": 8,
+      "transfer_failures": [],
+      "whole_correct": 0
+    }
+  },
+  "input_tokens": 0,
+  "inputs_sha256": {
+    "capture-receipt.json": "28cdd9aefcaaabcd97013ff3fb5d23fbd75570bbd02c5434600726c62c21452f",
+    "observations.json": "bed333e13654eb4d5c282a3976d26e54ba88dc1a4e0c7c2cdd3fb4a3a93b34d6",
+    "public.json": "ac88c498680db4fe6d39f2b4094a8a5b8bb313caa78d40aeb0e5641ffc6e9e84",
+    "run.json": "ea6a4b1ed63e184fdf9e59937ecab4a43085b25e491cd228c45c12b2993ceab2",
+    "scores.json": "292ff5cfdc444a5c469aadcc84d33afd3da9f92ae0d736ed04acbd2f210ae5d3",
+    "summary.json": "8a3ae149ad8533bb9d4f9dbbdd8977486dce7f1a6de060f2d2ca80b0e429fb1e"
+  },
+  "limitation": "Designed cases and analytical reachability on previously evaluated data; no new controller, model outcome or population inference.",
+  "mode": "post_hoc_analytical_readback",
+  "model_calls": 0,
+  "one_edit_limit": {
+    "assigned": 12,
+    "correct_declaration": {
+      "charge": "once",
+      "execution": "adverse"
+    },
+    "interpretation": "An analytical upper bound with perfect knowledge of the defective field. It is not an observed controller outcome.",
+    "maximum_whole_correct": 10,
+    "per_case": [
+      {
+        "id": "WF01",
+        "minimum_changed_fields": 0,
+        "reachable_with_one_changed_field": true,
+        "wrong_fields": []
+      },
+      {
+        "id": "WF02",
+        "minimum_changed_fields": 1,
+        "reachable_with_one_changed_field": true,
+        "wrong_fields": [
+          "charge"
+        ]
+      },
+      {
+        "id": "WF03",
+        "minimum_changed_fields": 1,
+        "reachable_with_one_changed_field": true,
+        "wrong_fields": [
+          "execution"
+        ]
+      },
+      {
+        "id": "WF04",
+        "minimum_changed_fields": 0,
+        "reachable_with_one_changed_field": true,
+        "wrong_fields": []
+      },
+      {
+        "id": "WF05",
+        "minimum_changed_fields": 1,
+        "reachable_with_one_changed_field": true,
+        "wrong_fields": [
+          "charge"
+        ]
+      },
+      {
+        "id": "WF06",
+        "minimum_changed_fields": 1,
+        "reachable_with_one_changed_field": true,
+        "wrong_fields": [
+          "execution"
+        ]
+      },
+      {
+        "id": "WF07",
+        "minimum_changed_fields": 1,
+        "reachable_with_one_changed_field": true,
+        "wrong_fields": [
+          "charge"
+        ]
+      },
+      {
+        "id": "WF08",
+        "minimum_changed_fields": 1,
+        "reachable_with_one_changed_field": true,
+        "wrong_fields": [
+          "charge"
+        ]
+      },
+      {
+        "id": "WF09",
+        "minimum_changed_fields": 1,
+        "reachable_with_one_changed_field": true,
+        "wrong_fields": [
+          "execution"
+        ]
+      },
+      {
+        "id": "WF10",
+        "minimum_changed_fields": 1,
+        "reachable_with_one_changed_field": true,
+        "wrong_fields": [
+          "charge"
+        ]
+      },
+      {
+        "id": "WF11",
+        "minimum_changed_fields": 2,
+        "reachable_with_one_changed_field": false,
+        "wrong_fields": [
+          "execution",
+          "charge"
+        ]
+      },
+      {
+        "id": "WF12",
+        "minimum_changed_fields": 2,
+        "reachable_with_one_changed_field": false,
+        "wrong_fields": [
+          "execution",
+          "charge"
+        ]
+      }
+    ],
+    "unreachable_ids": [
+      "WF11",
+      "WF12"
+    ]
+  },
+  "original_identity": {
+    "protocol_sha256": "26798f94606016d9f6a9095858488e588becad6dca5fdab8218cd95c28c2db33",
+    "roster_sha256": "f3fcdccf9c253301dbcba75654bbb11517893522ea024cd15896e873614d3e94",
+    "source_sha256": "5207941a1a10aa31c0ed94a9baf0b1b7297fc454417a605cba547d29acfd5cc5"
+  },
+  "output_tokens": 0,
+  "paid_usd": 0,
+  "proof": {
+    "scope": "Exact declaration family and trace-plus-transfer whole-task criterion only.",
+    "steps": [
+      "A trusted transfer fixture has positive adverse slippage. A mid declaration therefore gives the wrong fill checkpoint regardless of the charge field.",
+      "A trusted transfer fixture has a positive flat fee. An omit or twice charge therefore gives the wrong cash checkpoint when execution is adverse.",
+      "Thus adverse/once is necessary; the recorded trusted reference shows that it is sufficient in this two-field declaration family.",
+      "Each permitted edit changes at most one field. A declaration differing in two fields cannot reach adverse/once in that one revision.",
+      "The roster has two already correct declarations, eight requiring one changed field, and two requiring two changed fields. At most ten of twelve can pass every check after one field change."
+    ],
+    "transfer_witnesses": {
+      "transfer-buy": {
+        "cash": "1200",
+        "fee": "4",
+        "holdings": "2",
+        "mark": "87",
+        "qty": "3",
+        "quote": "80",
+        "slip": "2"
+      },
+      "transfer-sale": {
+        "cash": "75",
+        "fee": "2.5",
+        "holdings": "8",
+        "mark": "95",
+        "qty": "-3",
+        "quote": "110",
+        "slip": "1.5"
+      }
+    }
+  },
+  "schema_version": 1,
+  "spec_sha256": "cc7d43a6324d4dfe807fb2c6cea1ecde1162b81d2c64c5511917f946aa39108f",
+  "study_id": "workflow-lab-supplement-v1",
+  "trajectory": {
+    "cash_error_usd": "2",
+    "excluded_from_axis": [
+      "fill_price_USD_per_unit",
+      "quantity",
+      "marked_total_wealth_USD"
+    ],
+    "fee_usd": "2",
+    "final_recorded_cash_by_method": {
+      "direct": "598",
+      "masked": "598",
+      "verifier": "598"
+    },
+    "id": "WF05",
+    "interpretation": "The observed cash balance omits the flat fee. A typed execution-price no-op leaves the fee defect unresolved.",
+    "series": [
+      {
+        "id": "observed",
+        "label": "Recorded provisional program",
+        "values": [
+          "1000",
+          "598",
+          "598"
+        ]
+      },
+      {
+        "id": "reference",
+        "label": "Independent financial contract",
+        "values": [
+          "1000",
+          "598",
+          "596"
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "starting_cash",
+        "label": "Starting cash"
+      },
+      {
+        "id": "after_execution_before_fee",
+        "label": "After execution, before fee"
+      },
+      {
+        "id": "after_fee",
+        "label": "After fee"
+      }
+    ],
+    "units": "USD cash balance"
+  }
+}

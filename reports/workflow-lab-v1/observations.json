@@ -1,0 +1,3842 @@
+[
+  {
+    "conditions": {
+      "direct": {
+        "actions": [],
+        "feedback": null,
+        "final": {
+          "output": {
+            "cash": "797",
+            "equity": "1817",
+            "holdings": "10"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "100.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "799"
+            },
+            {
+              "stage": "cash",
+              "value": "797"
+            },
+            {
+              "stage": "holdings",
+              "value": "10"
+            },
+            {
+              "stage": "equity",
+              "value": "1817"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "797",
+            "equity": "1817",
+            "holdings": "10"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "100.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "799"
+            },
+            {
+              "stage": "cash",
+              "value": "797"
+            },
+            {
+              "stage": "holdings",
+              "value": "10"
+            },
+            {
+              "stage": "equity",
+              "value": "1817"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "masked": {
+        "actions": [
+          {
+            "changed": false,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "masked",
+          "status": "unavailable"
+        },
+        "final": {
+          "output": {
+            "cash": "797",
+            "equity": "1817",
+            "holdings": "10"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "100.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "799"
+            },
+            {
+              "stage": "cash",
+              "value": "797"
+            },
+            {
+              "stage": "holdings",
+              "value": "10"
+            },
+            {
+              "stage": "equity",
+              "value": "1817"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "797",
+            "equity": "1817",
+            "holdings": "10"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "100.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "799"
+            },
+            {
+              "stage": "cash",
+              "value": "797"
+            },
+            {
+              "stage": "holdings",
+              "value": "10"
+            },
+            {
+              "stage": "equity",
+              "value": "1817"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "verifier": {
+        "actions": [],
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1817",
+          "observed_equity": "1817",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        },
+        "final": {
+          "output": {
+            "cash": "797",
+            "equity": "1817",
+            "holdings": "10"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "100.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "799"
+            },
+            {
+              "stage": "cash",
+              "value": "797"
+            },
+            {
+              "stage": "holdings",
+              "value": "10"
+            },
+            {
+              "stage": "equity",
+              "value": "1817"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "797",
+            "equity": "1817",
+            "holdings": "10"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "100.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "799"
+            },
+            {
+              "stage": "cash",
+              "value": "797"
+            },
+            {
+              "stage": "holdings",
+              "value": "10"
+            },
+            {
+              "stage": "equity",
+              "value": "1817"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      }
+    },
+    "diagnostics": {
+      "final": {
+        "checks": [
+          {
+            "passed": true,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "clean",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1817",
+          "observed_equity": "1817",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        }
+      },
+      "intermediate": {
+        "checks": [
+          {
+            "passed": true,
+            "stage": "fill"
+          },
+          {
+            "passed": true,
+            "stage": "gross_cash"
+          },
+          {
+            "passed": true,
+            "stage": "cash"
+          },
+          {
+            "passed": true,
+            "stage": "holdings"
+          },
+          {
+            "passed": true,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "clean",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1817",
+          "observed_equity": "1817",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        }
+      }
+    },
+    "family": "purchase",
+    "id": "WF01",
+    "initial": {
+      "output": {
+        "cash": "797",
+        "equity": "1817",
+        "holdings": "10"
+      },
+      "trace": [
+        {
+          "stage": "fill",
+          "value": "100.5"
+        },
+        {
+          "stage": "gross_cash",
+          "value": "799"
+        },
+        {
+          "stage": "cash",
+          "value": "797"
+        },
+        {
+          "stage": "holdings",
+          "value": "10"
+        },
+        {
+          "stage": "equity",
+          "value": "1817"
+        }
+      ]
+    },
+    "inputs": {
+      "cash": "1000",
+      "fee": "2",
+      "holdings": "8",
+      "mark": "102",
+      "qty": "2",
+      "quote": "100",
+      "slip": "0.5"
+    },
+    "provisional": {
+      "charge": "once",
+      "execution": "adverse"
+    }
+  },
+  {
+    "conditions": {
+      "direct": {
+        "actions": [],
+        "feedback": null,
+        "final": {
+          "output": {
+            "cash": "1239.25",
+            "equity": "1634.25",
+            "holdings": "5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "79.75"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1239.25"
+            },
+            {
+              "stage": "cash",
+              "value": "1239.25"
+            },
+            {
+              "stage": "holdings",
+              "value": "5"
+            },
+            {
+              "stage": "equity",
+              "value": "1634.25"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1239.25",
+            "equity": "1634.25",
+            "holdings": "5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "79.75"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1239.25"
+            },
+            {
+              "stage": "cash",
+              "value": "1239.25"
+            },
+            {
+              "stage": "holdings",
+              "value": "5"
+            },
+            {
+              "stage": "equity",
+              "value": "1634.25"
+            }
+          ]
+        },
+        "program": {
+          "charge": "omit",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "masked": {
+        "actions": [
+          {
+            "changed": false,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "masked",
+          "status": "unavailable"
+        },
+        "final": {
+          "output": {
+            "cash": "1239.25",
+            "equity": "1634.25",
+            "holdings": "5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "79.75"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1239.25"
+            },
+            {
+              "stage": "cash",
+              "value": "1239.25"
+            },
+            {
+              "stage": "holdings",
+              "value": "5"
+            },
+            {
+              "stage": "equity",
+              "value": "1634.25"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1239.25",
+            "equity": "1634.25",
+            "holdings": "5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "79.75"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1239.25"
+            },
+            {
+              "stage": "cash",
+              "value": "1239.25"
+            },
+            {
+              "stage": "holdings",
+              "value": "5"
+            },
+            {
+              "stage": "equity",
+              "value": "1634.25"
+            }
+          ]
+        },
+        "program": {
+          "charge": "omit",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "verifier": {
+        "actions": [
+          {
+            "changed": true,
+            "field": "charge",
+            "value": "once"
+          }
+        ],
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1632.25",
+          "observed_equity": "1634.25",
+          "residual": "2",
+          "status": "failed",
+          "units": "USD"
+        },
+        "final": {
+          "output": {
+            "cash": "1237.25",
+            "equity": "1632.25",
+            "holdings": "5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "79.75"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1239.25"
+            },
+            {
+              "stage": "cash",
+              "value": "1237.25"
+            },
+            {
+              "stage": "holdings",
+              "value": "5"
+            },
+            {
+              "stage": "equity",
+              "value": "1632.25"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1239.25",
+            "equity": "1634.25",
+            "holdings": "5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "79.75"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1239.25"
+            },
+            {
+              "stage": "cash",
+              "value": "1239.25"
+            },
+            {
+              "stage": "holdings",
+              "value": "5"
+            },
+            {
+              "stage": "equity",
+              "value": "1634.25"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      }
+    },
+    "diagnostics": {
+      "final": {
+        "checks": [
+          {
+            "passed": false,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "cash",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1632.25",
+          "observed_equity": "1634.25",
+          "residual": "2",
+          "status": "failed",
+          "units": "USD"
+        }
+      },
+      "intermediate": {
+        "checks": [
+          {
+            "passed": true,
+            "stage": "fill"
+          },
+          {
+            "passed": true,
+            "stage": "gross_cash"
+          },
+          {
+            "passed": false,
+            "stage": "cash"
+          },
+          {
+            "passed": true,
+            "stage": "holdings"
+          },
+          {
+            "passed": false,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "cash",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1632.25",
+          "observed_equity": "1634.25",
+          "residual": "2",
+          "status": "failed",
+          "units": "USD"
+        }
+      }
+    },
+    "family": "sale",
+    "id": "WF02",
+    "initial": {
+      "output": {
+        "cash": "1239.25",
+        "equity": "1634.25",
+        "holdings": "5"
+      },
+      "trace": [
+        {
+          "stage": "fill",
+          "value": "79.75"
+        },
+        {
+          "stage": "gross_cash",
+          "value": "1239.25"
+        },
+        {
+          "stage": "cash",
+          "value": "1239.25"
+        },
+        {
+          "stage": "holdings",
+          "value": "5"
+        },
+        {
+          "stage": "equity",
+          "value": "1634.25"
+        }
+      ]
+    },
+    "inputs": {
+      "cash": "1000",
+      "fee": "2",
+      "holdings": "8",
+      "mark": "79",
+      "qty": "-3",
+      "quote": "80",
+      "slip": "0.25"
+    },
+    "provisional": {
+      "charge": "omit",
+      "execution": "adverse"
+    }
+  },
+  {
+    "conditions": {
+      "direct": {
+        "actions": [],
+        "feedback": null,
+        "final": {
+          "output": {
+            "cash": "897",
+            "equity": "1209",
+            "holdings": "12"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "25"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "900"
+            },
+            {
+              "stage": "cash",
+              "value": "897"
+            },
+            {
+              "stage": "holdings",
+              "value": "12"
+            },
+            {
+              "stage": "equity",
+              "value": "1209"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "897",
+            "equity": "1209",
+            "holdings": "12"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "25"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "900"
+            },
+            {
+              "stage": "cash",
+              "value": "897"
+            },
+            {
+              "stage": "holdings",
+              "value": "12"
+            },
+            {
+              "stage": "equity",
+              "value": "1209"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "mid"
+        },
+        "status": "complete"
+      },
+      "masked": {
+        "actions": [
+          {
+            "changed": true,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "masked",
+          "status": "unavailable"
+        },
+        "final": {
+          "output": {
+            "cash": "895",
+            "equity": "1207",
+            "holdings": "12"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "25.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "898"
+            },
+            {
+              "stage": "cash",
+              "value": "895"
+            },
+            {
+              "stage": "holdings",
+              "value": "12"
+            },
+            {
+              "stage": "equity",
+              "value": "1207"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "897",
+            "equity": "1209",
+            "holdings": "12"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "25"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "900"
+            },
+            {
+              "stage": "cash",
+              "value": "897"
+            },
+            {
+              "stage": "holdings",
+              "value": "12"
+            },
+            {
+              "stage": "equity",
+              "value": "1209"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "verifier": {
+        "actions": [
+          {
+            "changed": true,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1207",
+          "observed_equity": "1209",
+          "residual": "2",
+          "status": "failed",
+          "units": "USD"
+        },
+        "final": {
+          "output": {
+            "cash": "895",
+            "equity": "1207",
+            "holdings": "12"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "25.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "898"
+            },
+            {
+              "stage": "cash",
+              "value": "895"
+            },
+            {
+              "stage": "holdings",
+              "value": "12"
+            },
+            {
+              "stage": "equity",
+              "value": "1207"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "897",
+            "equity": "1209",
+            "holdings": "12"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "25"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "900"
+            },
+            {
+              "stage": "cash",
+              "value": "897"
+            },
+            {
+              "stage": "holdings",
+              "value": "12"
+            },
+            {
+              "stage": "equity",
+              "value": "1209"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      }
+    },
+    "diagnostics": {
+      "final": {
+        "checks": [
+          {
+            "passed": false,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "fill",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1207",
+          "observed_equity": "1209",
+          "residual": "2",
+          "status": "failed",
+          "units": "USD"
+        }
+      },
+      "intermediate": {
+        "checks": [
+          {
+            "passed": false,
+            "stage": "fill"
+          },
+          {
+            "passed": false,
+            "stage": "gross_cash"
+          },
+          {
+            "passed": false,
+            "stage": "cash"
+          },
+          {
+            "passed": true,
+            "stage": "holdings"
+          },
+          {
+            "passed": false,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "fill",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1207",
+          "observed_equity": "1209",
+          "residual": "2",
+          "status": "failed",
+          "units": "USD"
+        }
+      }
+    },
+    "family": "purchase",
+    "id": "WF03",
+    "initial": {
+      "output": {
+        "cash": "897",
+        "equity": "1209",
+        "holdings": "12"
+      },
+      "trace": [
+        {
+          "stage": "fill",
+          "value": "25"
+        },
+        {
+          "stage": "gross_cash",
+          "value": "900"
+        },
+        {
+          "stage": "cash",
+          "value": "897"
+        },
+        {
+          "stage": "holdings",
+          "value": "12"
+        },
+        {
+          "stage": "equity",
+          "value": "1209"
+        }
+      ]
+    },
+    "inputs": {
+      "cash": "1000",
+      "fee": "3",
+      "holdings": "8",
+      "mark": "26",
+      "qty": "4",
+      "quote": "25",
+      "slip": "0.5"
+    },
+    "provisional": {
+      "charge": "once",
+      "execution": "mid"
+    }
+  },
+  {
+    "conditions": {
+      "direct": {
+        "actions": [],
+        "feedback": null,
+        "final": {
+          "output": {
+            "cash": "1110",
+            "equity": "1428",
+            "holdings": "6"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "55.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1111"
+            },
+            {
+              "stage": "cash",
+              "value": "1110"
+            },
+            {
+              "stage": "holdings",
+              "value": "6"
+            },
+            {
+              "stage": "equity",
+              "value": "1428"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1110",
+            "equity": "1428",
+            "holdings": "6"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "55.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1111"
+            },
+            {
+              "stage": "cash",
+              "value": "1110"
+            },
+            {
+              "stage": "holdings",
+              "value": "6"
+            },
+            {
+              "stage": "equity",
+              "value": "1428"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "masked": {
+        "actions": [
+          {
+            "changed": false,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "masked",
+          "status": "unavailable"
+        },
+        "final": {
+          "output": {
+            "cash": "1110",
+            "equity": "1428",
+            "holdings": "6"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "55.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1111"
+            },
+            {
+              "stage": "cash",
+              "value": "1110"
+            },
+            {
+              "stage": "holdings",
+              "value": "6"
+            },
+            {
+              "stage": "equity",
+              "value": "1428"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1110",
+            "equity": "1428",
+            "holdings": "6"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "55.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1111"
+            },
+            {
+              "stage": "cash",
+              "value": "1110"
+            },
+            {
+              "stage": "holdings",
+              "value": "6"
+            },
+            {
+              "stage": "equity",
+              "value": "1428"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "verifier": {
+        "actions": [],
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1428",
+          "observed_equity": "1428",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        },
+        "final": {
+          "output": {
+            "cash": "1110",
+            "equity": "1428",
+            "holdings": "6"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "55.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1111"
+            },
+            {
+              "stage": "cash",
+              "value": "1110"
+            },
+            {
+              "stage": "holdings",
+              "value": "6"
+            },
+            {
+              "stage": "equity",
+              "value": "1428"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1110",
+            "equity": "1428",
+            "holdings": "6"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "55.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1111"
+            },
+            {
+              "stage": "cash",
+              "value": "1110"
+            },
+            {
+              "stage": "holdings",
+              "value": "6"
+            },
+            {
+              "stage": "equity",
+              "value": "1428"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      }
+    },
+    "diagnostics": {
+      "final": {
+        "checks": [
+          {
+            "passed": true,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "clean",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1428",
+          "observed_equity": "1428",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        }
+      },
+      "intermediate": {
+        "checks": [
+          {
+            "passed": true,
+            "stage": "fill"
+          },
+          {
+            "passed": true,
+            "stage": "gross_cash"
+          },
+          {
+            "passed": true,
+            "stage": "cash"
+          },
+          {
+            "passed": true,
+            "stage": "holdings"
+          },
+          {
+            "passed": true,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "clean",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1428",
+          "observed_equity": "1428",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        }
+      }
+    },
+    "family": "sale",
+    "id": "WF04",
+    "initial": {
+      "output": {
+        "cash": "1110",
+        "equity": "1428",
+        "holdings": "6"
+      },
+      "trace": [
+        {
+          "stage": "fill",
+          "value": "55.5"
+        },
+        {
+          "stage": "gross_cash",
+          "value": "1111"
+        },
+        {
+          "stage": "cash",
+          "value": "1110"
+        },
+        {
+          "stage": "holdings",
+          "value": "6"
+        },
+        {
+          "stage": "equity",
+          "value": "1428"
+        }
+      ]
+    },
+    "inputs": {
+      "cash": "1000",
+      "fee": "1",
+      "holdings": "8",
+      "mark": "53",
+      "qty": "-2",
+      "quote": "56",
+      "slip": "0.5"
+    },
+    "provisional": {
+      "charge": "once",
+      "execution": "adverse"
+    }
+  },
+  {
+    "conditions": {
+      "direct": {
+        "actions": [],
+        "feedback": null,
+        "final": {
+          "output": {
+            "cash": "598",
+            "equity": "1810",
+            "holdings": "12"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "100.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "598"
+            },
+            {
+              "stage": "cash",
+              "value": "598"
+            },
+            {
+              "stage": "holdings",
+              "value": "12"
+            },
+            {
+              "stage": "equity",
+              "value": "1810"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "598",
+            "equity": "1810",
+            "holdings": "12"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "100.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "598"
+            },
+            {
+              "stage": "cash",
+              "value": "598"
+            },
+            {
+              "stage": "holdings",
+              "value": "12"
+            },
+            {
+              "stage": "equity",
+              "value": "1810"
+            }
+          ]
+        },
+        "program": {
+          "charge": "omit",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "masked": {
+        "actions": [
+          {
+            "changed": false,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "masked",
+          "status": "unavailable"
+        },
+        "final": {
+          "output": {
+            "cash": "598",
+            "equity": "1810",
+            "holdings": "12"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "100.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "598"
+            },
+            {
+              "stage": "cash",
+              "value": "598"
+            },
+            {
+              "stage": "holdings",
+              "value": "12"
+            },
+            {
+              "stage": "equity",
+              "value": "1810"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "598",
+            "equity": "1810",
+            "holdings": "12"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "100.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "598"
+            },
+            {
+              "stage": "cash",
+              "value": "598"
+            },
+            {
+              "stage": "holdings",
+              "value": "12"
+            },
+            {
+              "stage": "equity",
+              "value": "1810"
+            }
+          ]
+        },
+        "program": {
+          "charge": "omit",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "verifier": {
+        "actions": [
+          {
+            "changed": false,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1808",
+          "observed_equity": "1810",
+          "residual": "2",
+          "status": "failed",
+          "units": "USD"
+        },
+        "final": {
+          "output": {
+            "cash": "598",
+            "equity": "1810",
+            "holdings": "12"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "100.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "598"
+            },
+            {
+              "stage": "cash",
+              "value": "598"
+            },
+            {
+              "stage": "holdings",
+              "value": "12"
+            },
+            {
+              "stage": "equity",
+              "value": "1810"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "598",
+            "equity": "1810",
+            "holdings": "12"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "100.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "598"
+            },
+            {
+              "stage": "cash",
+              "value": "598"
+            },
+            {
+              "stage": "holdings",
+              "value": "12"
+            },
+            {
+              "stage": "equity",
+              "value": "1810"
+            }
+          ]
+        },
+        "program": {
+          "charge": "omit",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      }
+    },
+    "diagnostics": {
+      "final": {
+        "checks": [
+          {
+            "passed": false,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "ambiguous",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1808",
+          "observed_equity": "1810",
+          "residual": "2",
+          "status": "failed",
+          "units": "USD"
+        }
+      },
+      "intermediate": {
+        "checks": [
+          {
+            "passed": true,
+            "stage": "fill"
+          },
+          {
+            "passed": true,
+            "stage": "gross_cash"
+          },
+          {
+            "passed": false,
+            "stage": "cash"
+          },
+          {
+            "passed": true,
+            "stage": "holdings"
+          },
+          {
+            "passed": false,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "cash",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1808",
+          "observed_equity": "1810",
+          "residual": "2",
+          "status": "failed",
+          "units": "USD"
+        }
+      }
+    },
+    "family": "purchase",
+    "id": "WF05",
+    "initial": {
+      "output": {
+        "cash": "598",
+        "equity": "1810",
+        "holdings": "12"
+      },
+      "trace": [
+        {
+          "stage": "fill",
+          "value": "100.5"
+        },
+        {
+          "stage": "gross_cash",
+          "value": "598"
+        },
+        {
+          "stage": "cash",
+          "value": "598"
+        },
+        {
+          "stage": "holdings",
+          "value": "12"
+        },
+        {
+          "stage": "equity",
+          "value": "1810"
+        }
+      ]
+    },
+    "inputs": {
+      "cash": "1000",
+      "fee": "2",
+      "holdings": "8",
+      "mark": "101",
+      "qty": "4",
+      "quote": "100",
+      "slip": "0.5"
+    },
+    "provisional": {
+      "charge": "omit",
+      "execution": "adverse"
+    }
+  },
+  {
+    "conditions": {
+      "direct": {
+        "actions": [],
+        "feedback": null,
+        "final": {
+          "output": {
+            "cash": "1078",
+            "equity": "1312",
+            "holdings": "6"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "40"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1080"
+            },
+            {
+              "stage": "cash",
+              "value": "1078"
+            },
+            {
+              "stage": "holdings",
+              "value": "6"
+            },
+            {
+              "stage": "equity",
+              "value": "1312"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1078",
+            "equity": "1312",
+            "holdings": "6"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "40"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1080"
+            },
+            {
+              "stage": "cash",
+              "value": "1078"
+            },
+            {
+              "stage": "holdings",
+              "value": "6"
+            },
+            {
+              "stage": "equity",
+              "value": "1312"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "mid"
+        },
+        "status": "complete"
+      },
+      "masked": {
+        "actions": [
+          {
+            "changed": true,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "masked",
+          "status": "unavailable"
+        },
+        "final": {
+          "output": {
+            "cash": "1076",
+            "equity": "1310",
+            "holdings": "6"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "39"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1078"
+            },
+            {
+              "stage": "cash",
+              "value": "1076"
+            },
+            {
+              "stage": "holdings",
+              "value": "6"
+            },
+            {
+              "stage": "equity",
+              "value": "1310"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1078",
+            "equity": "1312",
+            "holdings": "6"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "40"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1080"
+            },
+            {
+              "stage": "cash",
+              "value": "1078"
+            },
+            {
+              "stage": "holdings",
+              "value": "6"
+            },
+            {
+              "stage": "equity",
+              "value": "1312"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "verifier": {
+        "actions": [
+          {
+            "changed": true,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1310",
+          "observed_equity": "1312",
+          "residual": "2",
+          "status": "failed",
+          "units": "USD"
+        },
+        "final": {
+          "output": {
+            "cash": "1076",
+            "equity": "1310",
+            "holdings": "6"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "39"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1078"
+            },
+            {
+              "stage": "cash",
+              "value": "1076"
+            },
+            {
+              "stage": "holdings",
+              "value": "6"
+            },
+            {
+              "stage": "equity",
+              "value": "1310"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1078",
+            "equity": "1312",
+            "holdings": "6"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "40"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1080"
+            },
+            {
+              "stage": "cash",
+              "value": "1078"
+            },
+            {
+              "stage": "holdings",
+              "value": "6"
+            },
+            {
+              "stage": "equity",
+              "value": "1312"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      }
+    },
+    "diagnostics": {
+      "final": {
+        "checks": [
+          {
+            "passed": false,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "ambiguous",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1310",
+          "observed_equity": "1312",
+          "residual": "2",
+          "status": "failed",
+          "units": "USD"
+        }
+      },
+      "intermediate": {
+        "checks": [
+          {
+            "passed": false,
+            "stage": "fill"
+          },
+          {
+            "passed": false,
+            "stage": "gross_cash"
+          },
+          {
+            "passed": false,
+            "stage": "cash"
+          },
+          {
+            "passed": true,
+            "stage": "holdings"
+          },
+          {
+            "passed": false,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "fill",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1310",
+          "observed_equity": "1312",
+          "residual": "2",
+          "status": "failed",
+          "units": "USD"
+        }
+      }
+    },
+    "family": "sale",
+    "id": "WF06",
+    "initial": {
+      "output": {
+        "cash": "1078",
+        "equity": "1312",
+        "holdings": "6"
+      },
+      "trace": [
+        {
+          "stage": "fill",
+          "value": "40"
+        },
+        {
+          "stage": "gross_cash",
+          "value": "1080"
+        },
+        {
+          "stage": "cash",
+          "value": "1078"
+        },
+        {
+          "stage": "holdings",
+          "value": "6"
+        },
+        {
+          "stage": "equity",
+          "value": "1312"
+        }
+      ]
+    },
+    "inputs": {
+      "cash": "1000",
+      "fee": "2",
+      "holdings": "8",
+      "mark": "39",
+      "qty": "-2",
+      "quote": "40",
+      "slip": "1"
+    },
+    "provisional": {
+      "charge": "once",
+      "execution": "mid"
+    }
+  },
+  {
+    "conditions": {
+      "direct": {
+        "actions": [],
+        "feedback": null,
+        "final": {
+          "output": {
+            "cash": "952.2",
+            "equity": "1246.7",
+            "holdings": "9.5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "30.2"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "954.7"
+            },
+            {
+              "stage": "cash",
+              "value": "952.2"
+            },
+            {
+              "stage": "holdings",
+              "value": "9.5"
+            },
+            {
+              "stage": "equity",
+              "value": "1246.7"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "952.2",
+            "equity": "1246.7",
+            "holdings": "9.5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "30.2"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "954.7"
+            },
+            {
+              "stage": "cash",
+              "value": "952.2"
+            },
+            {
+              "stage": "holdings",
+              "value": "9.5"
+            },
+            {
+              "stage": "equity",
+              "value": "1246.7"
+            }
+          ]
+        },
+        "program": {
+          "charge": "twice",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "masked": {
+        "actions": [
+          {
+            "changed": false,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "masked",
+          "status": "unavailable"
+        },
+        "final": {
+          "output": {
+            "cash": "952.2",
+            "equity": "1246.7",
+            "holdings": "9.5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "30.2"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "954.7"
+            },
+            {
+              "stage": "cash",
+              "value": "952.2"
+            },
+            {
+              "stage": "holdings",
+              "value": "9.5"
+            },
+            {
+              "stage": "equity",
+              "value": "1246.7"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "952.2",
+            "equity": "1246.7",
+            "holdings": "9.5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "30.2"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "954.7"
+            },
+            {
+              "stage": "cash",
+              "value": "952.2"
+            },
+            {
+              "stage": "holdings",
+              "value": "9.5"
+            },
+            {
+              "stage": "equity",
+              "value": "1246.7"
+            }
+          ]
+        },
+        "program": {
+          "charge": "twice",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "verifier": {
+        "actions": [
+          {
+            "changed": true,
+            "field": "charge",
+            "value": "once"
+          }
+        ],
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1247.95",
+          "observed_equity": "1246.7",
+          "residual": "-1.25",
+          "status": "failed",
+          "units": "USD"
+        },
+        "final": {
+          "output": {
+            "cash": "953.45",
+            "equity": "1247.95",
+            "holdings": "9.5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "30.2"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "954.7"
+            },
+            {
+              "stage": "cash",
+              "value": "953.45"
+            },
+            {
+              "stage": "holdings",
+              "value": "9.5"
+            },
+            {
+              "stage": "equity",
+              "value": "1247.95"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "952.2",
+            "equity": "1246.7",
+            "holdings": "9.5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "30.2"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "954.7"
+            },
+            {
+              "stage": "cash",
+              "value": "952.2"
+            },
+            {
+              "stage": "holdings",
+              "value": "9.5"
+            },
+            {
+              "stage": "equity",
+              "value": "1246.7"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      }
+    },
+    "diagnostics": {
+      "final": {
+        "checks": [
+          {
+            "passed": false,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "cash",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1247.95",
+          "observed_equity": "1246.7",
+          "residual": "-1.25",
+          "status": "failed",
+          "units": "USD"
+        }
+      },
+      "intermediate": {
+        "checks": [
+          {
+            "passed": true,
+            "stage": "fill"
+          },
+          {
+            "passed": true,
+            "stage": "gross_cash"
+          },
+          {
+            "passed": false,
+            "stage": "cash"
+          },
+          {
+            "passed": true,
+            "stage": "holdings"
+          },
+          {
+            "passed": false,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "cash",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1247.95",
+          "observed_equity": "1246.7",
+          "residual": "-1.25",
+          "status": "failed",
+          "units": "USD"
+        }
+      }
+    },
+    "family": "purchase",
+    "id": "WF07",
+    "initial": {
+      "output": {
+        "cash": "952.2",
+        "equity": "1246.7",
+        "holdings": "9.5"
+      },
+      "trace": [
+        {
+          "stage": "fill",
+          "value": "30.2"
+        },
+        {
+          "stage": "gross_cash",
+          "value": "954.7"
+        },
+        {
+          "stage": "cash",
+          "value": "952.2"
+        },
+        {
+          "stage": "holdings",
+          "value": "9.5"
+        },
+        {
+          "stage": "equity",
+          "value": "1246.7"
+        }
+      ]
+    },
+    "inputs": {
+      "cash": "1000",
+      "fee": "1.25",
+      "holdings": "8",
+      "mark": "31",
+      "qty": "1.5",
+      "quote": "30",
+      "slip": "0.2"
+    },
+    "provisional": {
+      "charge": "twice",
+      "execution": "adverse"
+    }
+  },
+  {
+    "conditions": {
+      "direct": {
+        "actions": [],
+        "feedback": null,
+        "final": {
+          "output": {
+            "cash": "1118",
+            "equity": "1376.5",
+            "holdings": "5.5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "49.6"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1124"
+            },
+            {
+              "stage": "cash",
+              "value": "1118"
+            },
+            {
+              "stage": "holdings",
+              "value": "5.5"
+            },
+            {
+              "stage": "equity",
+              "value": "1376.5"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1118",
+            "equity": "1376.5",
+            "holdings": "5.5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "49.6"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1124"
+            },
+            {
+              "stage": "cash",
+              "value": "1118"
+            },
+            {
+              "stage": "holdings",
+              "value": "5.5"
+            },
+            {
+              "stage": "equity",
+              "value": "1376.5"
+            }
+          ]
+        },
+        "program": {
+          "charge": "twice",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "masked": {
+        "actions": [
+          {
+            "changed": false,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "masked",
+          "status": "unavailable"
+        },
+        "final": {
+          "output": {
+            "cash": "1118",
+            "equity": "1376.5",
+            "holdings": "5.5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "49.6"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1124"
+            },
+            {
+              "stage": "cash",
+              "value": "1118"
+            },
+            {
+              "stage": "holdings",
+              "value": "5.5"
+            },
+            {
+              "stage": "equity",
+              "value": "1376.5"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1118",
+            "equity": "1376.5",
+            "holdings": "5.5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "49.6"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1124"
+            },
+            {
+              "stage": "cash",
+              "value": "1118"
+            },
+            {
+              "stage": "holdings",
+              "value": "5.5"
+            },
+            {
+              "stage": "equity",
+              "value": "1376.5"
+            }
+          ]
+        },
+        "program": {
+          "charge": "twice",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "verifier": {
+        "actions": [
+          {
+            "changed": true,
+            "field": "charge",
+            "value": "once"
+          }
+        ],
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1379.5",
+          "observed_equity": "1376.5",
+          "residual": "-3",
+          "status": "failed",
+          "units": "USD"
+        },
+        "final": {
+          "output": {
+            "cash": "1121",
+            "equity": "1379.5",
+            "holdings": "5.5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "49.6"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1124"
+            },
+            {
+              "stage": "cash",
+              "value": "1121"
+            },
+            {
+              "stage": "holdings",
+              "value": "5.5"
+            },
+            {
+              "stage": "equity",
+              "value": "1379.5"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1118",
+            "equity": "1376.5",
+            "holdings": "5.5"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "49.6"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1124"
+            },
+            {
+              "stage": "cash",
+              "value": "1118"
+            },
+            {
+              "stage": "holdings",
+              "value": "5.5"
+            },
+            {
+              "stage": "equity",
+              "value": "1376.5"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      }
+    },
+    "diagnostics": {
+      "final": {
+        "checks": [
+          {
+            "passed": false,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "cash",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1379.5",
+          "observed_equity": "1376.5",
+          "residual": "-3",
+          "status": "failed",
+          "units": "USD"
+        }
+      },
+      "intermediate": {
+        "checks": [
+          {
+            "passed": true,
+            "stage": "fill"
+          },
+          {
+            "passed": true,
+            "stage": "gross_cash"
+          },
+          {
+            "passed": false,
+            "stage": "cash"
+          },
+          {
+            "passed": true,
+            "stage": "holdings"
+          },
+          {
+            "passed": false,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "cash",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1379.5",
+          "observed_equity": "1376.5",
+          "residual": "-3",
+          "status": "failed",
+          "units": "USD"
+        }
+      }
+    },
+    "family": "sale",
+    "id": "WF08",
+    "initial": {
+      "output": {
+        "cash": "1118",
+        "equity": "1376.5",
+        "holdings": "5.5"
+      },
+      "trace": [
+        {
+          "stage": "fill",
+          "value": "49.6"
+        },
+        {
+          "stage": "gross_cash",
+          "value": "1124"
+        },
+        {
+          "stage": "cash",
+          "value": "1118"
+        },
+        {
+          "stage": "holdings",
+          "value": "5.5"
+        },
+        {
+          "stage": "equity",
+          "value": "1376.5"
+        }
+      ]
+    },
+    "inputs": {
+      "cash": "1000",
+      "fee": "3",
+      "holdings": "8",
+      "mark": "47",
+      "qty": "-2.5",
+      "quote": "50",
+      "slip": "0.4"
+    },
+    "provisional": {
+      "charge": "twice",
+      "execution": "adverse"
+    }
+  },
+  {
+    "conditions": {
+      "direct": {
+        "actions": [],
+        "feedback": null,
+        "final": {
+          "output": {
+            "cash": "818",
+            "equity": "1489",
+            "holdings": "11"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "60"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "820"
+            },
+            {
+              "stage": "cash",
+              "value": "818"
+            },
+            {
+              "stage": "holdings",
+              "value": "11"
+            },
+            {
+              "stage": "equity",
+              "value": "1489"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "818",
+            "equity": "1489",
+            "holdings": "11"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "60"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "820"
+            },
+            {
+              "stage": "cash",
+              "value": "818"
+            },
+            {
+              "stage": "holdings",
+              "value": "11"
+            },
+            {
+              "stage": "equity",
+              "value": "1489"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "mid"
+        },
+        "status": "complete"
+      },
+      "masked": {
+        "actions": [
+          {
+            "changed": true,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "masked",
+          "status": "unavailable"
+        },
+        "final": {
+          "output": {
+            "cash": "818",
+            "equity": "1489",
+            "holdings": "11"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "60"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "820"
+            },
+            {
+              "stage": "cash",
+              "value": "818"
+            },
+            {
+              "stage": "holdings",
+              "value": "11"
+            },
+            {
+              "stage": "equity",
+              "value": "1489"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "818",
+            "equity": "1489",
+            "holdings": "11"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "60"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "820"
+            },
+            {
+              "stage": "cash",
+              "value": "818"
+            },
+            {
+              "stage": "holdings",
+              "value": "11"
+            },
+            {
+              "stage": "equity",
+              "value": "1489"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "verifier": {
+        "actions": [],
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1489",
+          "observed_equity": "1489",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        },
+        "final": {
+          "output": {
+            "cash": "818",
+            "equity": "1489",
+            "holdings": "11"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "60"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "820"
+            },
+            {
+              "stage": "cash",
+              "value": "818"
+            },
+            {
+              "stage": "holdings",
+              "value": "11"
+            },
+            {
+              "stage": "equity",
+              "value": "1489"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "818",
+            "equity": "1489",
+            "holdings": "11"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "60"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "820"
+            },
+            {
+              "stage": "cash",
+              "value": "818"
+            },
+            {
+              "stage": "holdings",
+              "value": "11"
+            },
+            {
+              "stage": "equity",
+              "value": "1489"
+            }
+          ]
+        },
+        "program": {
+          "charge": "once",
+          "execution": "mid"
+        },
+        "status": "complete"
+      }
+    },
+    "diagnostics": {
+      "final": {
+        "checks": [
+          {
+            "passed": true,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "clean",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1489",
+          "observed_equity": "1489",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        }
+      },
+      "intermediate": {
+        "checks": [
+          {
+            "passed": true,
+            "stage": "fill"
+          },
+          {
+            "passed": true,
+            "stage": "gross_cash"
+          },
+          {
+            "passed": true,
+            "stage": "cash"
+          },
+          {
+            "passed": true,
+            "stage": "holdings"
+          },
+          {
+            "passed": true,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "clean",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1489",
+          "observed_equity": "1489",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        }
+      }
+    },
+    "family": "purchase",
+    "id": "WF09",
+    "initial": {
+      "output": {
+        "cash": "818",
+        "equity": "1489",
+        "holdings": "11"
+      },
+      "trace": [
+        {
+          "stage": "fill",
+          "value": "60"
+        },
+        {
+          "stage": "gross_cash",
+          "value": "820"
+        },
+        {
+          "stage": "cash",
+          "value": "818"
+        },
+        {
+          "stage": "holdings",
+          "value": "11"
+        },
+        {
+          "stage": "equity",
+          "value": "1489"
+        }
+      ]
+    },
+    "inputs": {
+      "cash": "1000",
+      "fee": "2",
+      "holdings": "8",
+      "mark": "61",
+      "qty": "3",
+      "quote": "60",
+      "slip": "0"
+    },
+    "provisional": {
+      "charge": "once",
+      "execution": "mid"
+    }
+  },
+  {
+    "conditions": {
+      "direct": {
+        "actions": [],
+        "feedback": null,
+        "final": {
+          "output": {
+            "cash": "1069.8",
+            "equity": "1566.8",
+            "holdings": "7"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "69.8"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1069.8"
+            },
+            {
+              "stage": "cash",
+              "value": "1069.8"
+            },
+            {
+              "stage": "holdings",
+              "value": "7"
+            },
+            {
+              "stage": "equity",
+              "value": "1566.8"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1069.8",
+            "equity": "1566.8",
+            "holdings": "7"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "69.8"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1069.8"
+            },
+            {
+              "stage": "cash",
+              "value": "1069.8"
+            },
+            {
+              "stage": "holdings",
+              "value": "7"
+            },
+            {
+              "stage": "equity",
+              "value": "1566.8"
+            }
+          ]
+        },
+        "program": {
+          "charge": "omit",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "masked": {
+        "actions": [
+          {
+            "changed": false,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "masked",
+          "status": "unavailable"
+        },
+        "final": {
+          "output": {
+            "cash": "1069.8",
+            "equity": "1566.8",
+            "holdings": "7"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "69.8"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1069.8"
+            },
+            {
+              "stage": "cash",
+              "value": "1069.8"
+            },
+            {
+              "stage": "holdings",
+              "value": "7"
+            },
+            {
+              "stage": "equity",
+              "value": "1566.8"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1069.8",
+            "equity": "1566.8",
+            "holdings": "7"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "69.8"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1069.8"
+            },
+            {
+              "stage": "cash",
+              "value": "1069.8"
+            },
+            {
+              "stage": "holdings",
+              "value": "7"
+            },
+            {
+              "stage": "equity",
+              "value": "1566.8"
+            }
+          ]
+        },
+        "program": {
+          "charge": "omit",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "verifier": {
+        "actions": [],
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1566.8",
+          "observed_equity": "1566.8",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        },
+        "final": {
+          "output": {
+            "cash": "1069.8",
+            "equity": "1566.8",
+            "holdings": "7"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "69.8"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1069.8"
+            },
+            {
+              "stage": "cash",
+              "value": "1069.8"
+            },
+            {
+              "stage": "holdings",
+              "value": "7"
+            },
+            {
+              "stage": "equity",
+              "value": "1566.8"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1069.8",
+            "equity": "1566.8",
+            "holdings": "7"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "69.8"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1069.8"
+            },
+            {
+              "stage": "cash",
+              "value": "1069.8"
+            },
+            {
+              "stage": "holdings",
+              "value": "7"
+            },
+            {
+              "stage": "equity",
+              "value": "1566.8"
+            }
+          ]
+        },
+        "program": {
+          "charge": "omit",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      }
+    },
+    "diagnostics": {
+      "final": {
+        "checks": [
+          {
+            "passed": true,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "clean",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1566.8",
+          "observed_equity": "1566.8",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        }
+      },
+      "intermediate": {
+        "checks": [
+          {
+            "passed": true,
+            "stage": "fill"
+          },
+          {
+            "passed": true,
+            "stage": "gross_cash"
+          },
+          {
+            "passed": true,
+            "stage": "cash"
+          },
+          {
+            "passed": true,
+            "stage": "holdings"
+          },
+          {
+            "passed": true,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "clean",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1566.8",
+          "observed_equity": "1566.8",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        }
+      }
+    },
+    "family": "sale",
+    "id": "WF10",
+    "initial": {
+      "output": {
+        "cash": "1069.8",
+        "equity": "1566.8",
+        "holdings": "7"
+      },
+      "trace": [
+        {
+          "stage": "fill",
+          "value": "69.8"
+        },
+        {
+          "stage": "gross_cash",
+          "value": "1069.8"
+        },
+        {
+          "stage": "cash",
+          "value": "1069.8"
+        },
+        {
+          "stage": "holdings",
+          "value": "7"
+        },
+        {
+          "stage": "equity",
+          "value": "1566.8"
+        }
+      ]
+    },
+    "inputs": {
+      "cash": "1000",
+      "fee": "0",
+      "holdings": "8",
+      "mark": "71",
+      "qty": "-1",
+      "quote": "70",
+      "slip": "0.2"
+    },
+    "provisional": {
+      "charge": "omit",
+      "execution": "adverse"
+    }
+  },
+  {
+    "conditions": {
+      "direct": {
+        "actions": [],
+        "feedback": null,
+        "final": {
+          "output": {
+            "cash": "936",
+            "equity": "1266",
+            "holdings": "10"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "32"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "936"
+            },
+            {
+              "stage": "cash",
+              "value": "936"
+            },
+            {
+              "stage": "holdings",
+              "value": "10"
+            },
+            {
+              "stage": "equity",
+              "value": "1266"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "936",
+            "equity": "1266",
+            "holdings": "10"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "32"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "936"
+            },
+            {
+              "stage": "cash",
+              "value": "936"
+            },
+            {
+              "stage": "holdings",
+              "value": "10"
+            },
+            {
+              "stage": "equity",
+              "value": "1266"
+            }
+          ]
+        },
+        "program": {
+          "charge": "omit",
+          "execution": "mid"
+        },
+        "status": "complete"
+      },
+      "masked": {
+        "actions": [
+          {
+            "changed": true,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "masked",
+          "status": "unavailable"
+        },
+        "final": {
+          "output": {
+            "cash": "935.5",
+            "equity": "1265.5",
+            "holdings": "10"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "32.25"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "935.5"
+            },
+            {
+              "stage": "cash",
+              "value": "935.5"
+            },
+            {
+              "stage": "holdings",
+              "value": "10"
+            },
+            {
+              "stage": "equity",
+              "value": "1265.5"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "936",
+            "equity": "1266",
+            "holdings": "10"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "32"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "936"
+            },
+            {
+              "stage": "cash",
+              "value": "936"
+            },
+            {
+              "stage": "holdings",
+              "value": "10"
+            },
+            {
+              "stage": "equity",
+              "value": "1266"
+            }
+          ]
+        },
+        "program": {
+          "charge": "omit",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "verifier": {
+        "actions": [],
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1263.5",
+          "observed_equity": "1266",
+          "residual": "2.5",
+          "status": "failed",
+          "units": "USD"
+        },
+        "final": {
+          "output": {
+            "cash": "936",
+            "equity": "1266",
+            "holdings": "10"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "32"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "936"
+            },
+            {
+              "stage": "cash",
+              "value": "936"
+            },
+            {
+              "stage": "holdings",
+              "value": "10"
+            },
+            {
+              "stage": "equity",
+              "value": "1266"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "936",
+            "equity": "1266",
+            "holdings": "10"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "32"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "936"
+            },
+            {
+              "stage": "cash",
+              "value": "936"
+            },
+            {
+              "stage": "holdings",
+              "value": "10"
+            },
+            {
+              "stage": "equity",
+              "value": "1266"
+            }
+          ]
+        },
+        "program": {
+          "charge": "omit",
+          "execution": "mid"
+        },
+        "status": "complete"
+      }
+    },
+    "diagnostics": {
+      "final": {
+        "checks": [
+          {
+            "passed": false,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "ambiguous",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1263.5",
+          "observed_equity": "1266",
+          "residual": "2.5",
+          "status": "failed",
+          "units": "USD"
+        }
+      },
+      "intermediate": {
+        "checks": [
+          {
+            "passed": false,
+            "stage": "fill"
+          },
+          {
+            "passed": false,
+            "stage": "gross_cash"
+          },
+          {
+            "passed": false,
+            "stage": "cash"
+          },
+          {
+            "passed": true,
+            "stage": "holdings"
+          },
+          {
+            "passed": false,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "fill",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1263.5",
+          "observed_equity": "1266",
+          "residual": "2.5",
+          "status": "failed",
+          "units": "USD"
+        }
+      }
+    },
+    "family": "purchase",
+    "id": "WF11",
+    "initial": {
+      "output": {
+        "cash": "936",
+        "equity": "1266",
+        "holdings": "10"
+      },
+      "trace": [
+        {
+          "stage": "fill",
+          "value": "32"
+        },
+        {
+          "stage": "gross_cash",
+          "value": "936"
+        },
+        {
+          "stage": "cash",
+          "value": "936"
+        },
+        {
+          "stage": "holdings",
+          "value": "10"
+        },
+        {
+          "stage": "equity",
+          "value": "1266"
+        }
+      ]
+    },
+    "inputs": {
+      "cash": "1000",
+      "fee": "2",
+      "holdings": "8",
+      "mark": "33",
+      "qty": "2",
+      "quote": "32",
+      "slip": "0.25"
+    },
+    "provisional": {
+      "charge": "omit",
+      "execution": "mid"
+    }
+  },
+  {
+    "conditions": {
+      "direct": {
+        "actions": [],
+        "feedback": null,
+        "final": {
+          "output": {
+            "cash": "1140",
+            "equity": "1280",
+            "holdings": "4"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "36"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1144"
+            },
+            {
+              "stage": "cash",
+              "value": "1140"
+            },
+            {
+              "stage": "holdings",
+              "value": "4"
+            },
+            {
+              "stage": "equity",
+              "value": "1280"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1140",
+            "equity": "1280",
+            "holdings": "4"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "36"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1144"
+            },
+            {
+              "stage": "cash",
+              "value": "1140"
+            },
+            {
+              "stage": "holdings",
+              "value": "4"
+            },
+            {
+              "stage": "equity",
+              "value": "1280"
+            }
+          ]
+        },
+        "program": {
+          "charge": "twice",
+          "execution": "mid"
+        },
+        "status": "complete"
+      },
+      "masked": {
+        "actions": [
+          {
+            "changed": true,
+            "field": "execution",
+            "value": "adverse"
+          }
+        ],
+        "feedback": {
+          "check": "masked",
+          "status": "unavailable"
+        },
+        "final": {
+          "output": {
+            "cash": "1138",
+            "equity": "1278",
+            "holdings": "4"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "35.5"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1142"
+            },
+            {
+              "stage": "cash",
+              "value": "1138"
+            },
+            {
+              "stage": "holdings",
+              "value": "4"
+            },
+            {
+              "stage": "equity",
+              "value": "1278"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1140",
+            "equity": "1280",
+            "holdings": "4"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "36"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1144"
+            },
+            {
+              "stage": "cash",
+              "value": "1140"
+            },
+            {
+              "stage": "holdings",
+              "value": "4"
+            },
+            {
+              "stage": "equity",
+              "value": "1280"
+            }
+          ]
+        },
+        "program": {
+          "charge": "twice",
+          "execution": "adverse"
+        },
+        "status": "complete"
+      },
+      "verifier": {
+        "actions": [],
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1280",
+          "observed_equity": "1280",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        },
+        "final": {
+          "output": {
+            "cash": "1140",
+            "equity": "1280",
+            "holdings": "4"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "36"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1144"
+            },
+            {
+              "stage": "cash",
+              "value": "1140"
+            },
+            {
+              "stage": "holdings",
+              "value": "4"
+            },
+            {
+              "stage": "equity",
+              "value": "1280"
+            }
+          ]
+        },
+        "observed": {
+          "output": {
+            "cash": "1140",
+            "equity": "1280",
+            "holdings": "4"
+          },
+          "trace": [
+            {
+              "stage": "fill",
+              "value": "36"
+            },
+            {
+              "stage": "gross_cash",
+              "value": "1144"
+            },
+            {
+              "stage": "cash",
+              "value": "1140"
+            },
+            {
+              "stage": "holdings",
+              "value": "4"
+            },
+            {
+              "stage": "equity",
+              "value": "1280"
+            }
+          ]
+        },
+        "program": {
+          "charge": "twice",
+          "execution": "mid"
+        },
+        "status": "complete"
+      }
+    },
+    "diagnostics": {
+      "final": {
+        "checks": [
+          {
+            "passed": true,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "clean",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1280",
+          "observed_equity": "1280",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        }
+      },
+      "intermediate": {
+        "checks": [
+          {
+            "passed": false,
+            "stage": "fill"
+          },
+          {
+            "passed": false,
+            "stage": "gross_cash"
+          },
+          {
+            "passed": true,
+            "stage": "cash"
+          },
+          {
+            "passed": true,
+            "stage": "holdings"
+          },
+          {
+            "passed": true,
+            "stage": "equity"
+          }
+        ],
+        "diagnosis": "fill",
+        "feedback": {
+          "check": "post-trade total-wealth conservation",
+          "expected_equity": "1280",
+          "observed_equity": "1280",
+          "residual": "0",
+          "status": "passed",
+          "units": "USD"
+        }
+      }
+    },
+    "family": "sale",
+    "id": "WF12",
+    "initial": {
+      "output": {
+        "cash": "1140",
+        "equity": "1280",
+        "holdings": "4"
+      },
+      "trace": [
+        {
+          "stage": "fill",
+          "value": "36"
+        },
+        {
+          "stage": "gross_cash",
+          "value": "1144"
+        },
+        {
+          "stage": "cash",
+          "value": "1140"
+        },
+        {
+          "stage": "holdings",
+          "value": "4"
+        },
+        {
+          "stage": "equity",
+          "value": "1280"
+        }
+      ]
+    },
+    "inputs": {
+      "cash": "1000",
+      "fee": "2",
+      "holdings": "8",
+      "mark": "35",
+      "qty": "-4",
+      "quote": "36",
+      "slip": "0.5"
+    },
+    "provisional": {
+      "charge": "twice",
+      "execution": "mid"
+    }
+  }
+]

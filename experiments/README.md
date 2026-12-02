@@ -1,5 +1,7 @@
 # Experiment archive
 
+[Programme evidence paths](../research/process/README.md) connect completed studies, partial historical evidence and proposed experiments.
+
 [Start with the five-year BTC research example](../examples/btc-study/README.md).
 
 

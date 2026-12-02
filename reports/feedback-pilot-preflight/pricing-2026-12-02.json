@@ -1,0 +1,25 @@
+{
+  "manifest_sha256": "93186fdc782e5287def6adab98546659e8b2fdbd857cda42d38b1d6e2c7f1de8",
+  "model": "gpt-6-luna",
+  "prices": {
+    "cached_input_nanousd_per_token": 10,
+    "currency": "USD",
+    "expires_after": "2026-12-09",
+    "maximum_reservation_usd": 0.33072,
+    "ordinary_input_nanousd_per_token": 100,
+    "output_nanousd_per_token": 500,
+    "published_cache_write_nanousd_per_token": 125,
+    "reservation_input_nanousd_per_token": 250,
+    "reservation_note": "Reserve all 10000 inputs at a conservative 250 nanousd per token and 512 outputs at 500. Count exact provider input tokens before any future generation. Refuse unknown premiums, input count mismatch and unsupported cache billing.",
+    "service": "Standard global, no regional premium",
+    "verified_date": "2026-12-02"
+  },
+  "standard_global": true,
+  "unknown_premiums": [],
+  "input_count_price_usd": "0",
+  "input_count_pricing_source": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
+  "model_pricing_source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+  "verified_utc": "2026-12-02T07:11:45Z",
+  "valid_until_utc": "2026-12-09T23:59:59Z",
+  "scope": "Published standard global list prices. The operator must confirm the selected project qualifies for this tariff before authorization."
+}
