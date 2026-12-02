@@ -1,0 +1,30 @@
+# Reproduce the financial feedback comparison
+
+The registered [protocol](protocol.md) and [manifest](manifest.json) specify two feedback conditions for each of two models. The [original development example](../feedback-pilot-v1/development.json) illustrates the financial task. Read [the deterministic reference](../../reports/feedback-deterministic-reference-v1/README.md) separately for the twenty-program, single-pass result.
+
+## Public checks
+
+From a source checkout at the revision linked by the study, use Python 3.12 and the repository setup.
+
+```sh
+python3 scripts/setup.py
+.venv/bin/python -m unittest discover -s tests -p 'test_comparison_*.py' -v
+```
+
+These checks use local test inputs. The [offline qualification receipt](../../reports/feedback-comparison-v2-qualification/offline.json) records a separate complete scripted rehearsal on the committed private packet. Its simulated costs, latency and financial decisions are engineering evidence.
+
+## Independent replay with the owner-held records
+
+An authorized custodian with the original private packet and recorded campaign can reproduce the public scoring without API access. Use a new output directory.
+
+```sh
+.venv/bin/python scripts/score_feedback_comparison.py \
+  --private-dir "$PRIVATE_PACKET" --capture-dir "$RECORDED_CAMPAIGN" \
+  --out /tmp/feedback-comparison-replay
+```
+
+The scorer reconstructs the assignment order and financial references, validates outputs against the permitted one-edit contract, reconciles the stored provider responses and reservations, and resamples ten paired financial families. Only aggregate results may be exported. The starting programs, reference keys, account identifiers and individual responses stay in the private evidence store. The public offline tests can be repeated freely. Regenerating live responses would require separate authorization and would constitute a new run.
+
+## Billing and operational evidence
+
+The [pricing record](pricing-2026-12-02.json) gives the rates used for reservations and settlement. A completed generation with an invalid decision still incurs any confirmed provider usage. A dispatched response with unverified usage retains its reservation and stops subsequent dispatch. Each model has 120 authorized generations, 120 input counts and one project-scoped metadata lookup within a shared one-hour window. The campaign writes its decision to proceed only after qualifying both model identities. Unsent assignments retain their denominators. Charges reported from usage represent provider list prices; invoices may differ.

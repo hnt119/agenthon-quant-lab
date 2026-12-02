@@ -49,3 +49,5 @@ jobs:
           .venv/bin/python -m unittest discover -s tests -p 'test_research_evidence.py'
       - name: Qualify the model-pilot machinery with offline fixtures
         run: .venv/bin/python -m unittest discover -s tests -p 'test_feedback_*.py'
+      - name: Verify the paired two-model registration, accounting and scoring offline
+        run: .venv/bin/python -m unittest discover -s tests -p 'test_comparison_*.py'
