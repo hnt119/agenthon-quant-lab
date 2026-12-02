@@ -760,7 +760,7 @@
       "title": "Matched model feedback pilot",
       "state": "proposed",
       "question": "Can a model use valid financial feedback when the same authored program and one revision are available in both conditions?",
-      "finding": "No model outcomes have been collected for this pilot. Whole-program correctness and damage to valid starting programs are separate endpoints.",
+      "finding": "The separate deterministic reference followed the verdict and repaired 10/10 defects while preserving 10/10 clean programs. The paired model study has zero observations.",
       "evidence_kind": "authorized spend zero",
       "stages": [
         {
@@ -835,6 +835,10 @@
             {
               "label": "Independent analysis of the full mock campaign",
               "url": "https://github.com/hnt119/agenthon-quant-lab/blob/575f21f3debfba37b94a96738559afb94e8538b4/reports/feedback-pilot-preflight/scoring.json"
+            },
+            {
+              "label": "Deterministic correction on the twenty starting programs",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/df22afc62df845a5a7608e90ed2b2f2195868203/reports/feedback-deterministic-reference-v1/README.md"
             }
           ]
         },
@@ -1993,7 +1997,7 @@
     ]
   },
   "source_sha256": {
-    "research/process/record.json": "e1e24d33c53909a744a36746ca30b9b0d6b1ca13c57d248102b2ddee985bf070",
+    "research/process/record.json": "043b1116fdcad79537a996c9d12ca6d7f791cd2da196f12f088010b79340769e",
     "research/papers.json": "799321aa0f8ce7a9663044def52c2c34b4269e7d83c03d8bbfa66a6839962a11",
     "research/programme.json": "ab076141309a065e32c8f053bef6882a062ed4aa258fc4732fbaef51e468f61f",
     "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29"

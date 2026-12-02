@@ -9,7 +9,8 @@
     "pilot": "13e7ae2c7faf0d170672cd1b7a7ef23686daf512",
     "cases": "71a34651c59bcd9c9220e725ebd00ffd7e027979",
     "hosted": "cbf850cc0485b0b17b7aa55f6478fa9b4b740e45",
-    "pilot_score": "575f21f3debfba37b94a96738559afb94e8538b4"
+    "pilot_score": "575f21f3debfba37b94a96738559afb94e8538b4",
+    "binary_reference": "df22afc62df845a5a7608e90ed2b2f2195868203"
   },
   "stages": [
     {
@@ -593,6 +594,11 @@
       "label": "Independent analysis of the full mock campaign",
       "revision": "pilot_score",
       "path": "reports/feedback-pilot-preflight/scoring.json"
+    },
+    "binary_reference": {
+      "revision": "binary_reference",
+      "path": "reports/feedback-deterministic-reference-v1/README.md",
+      "label": "Deterministic correction on the twenty starting programs"
     }
   },
   "studies": [
@@ -938,7 +944,7 @@
       "state": "proposed",
       "evidence_kind": "authorized spend zero",
       "question": "Can a model use valid financial feedback when the same authored program and one revision are available in both conditions?",
-      "finding": "No model outcomes have been collected for this pilot. Whole-program correctness and damage to valid starting programs are separate endpoints.",
+      "finding": "The separate deterministic reference followed the verdict and repaired 10/10 defects while preserving 10/10 clean programs. The paired model study has zero observations.",
       "stages": {
         "foundations": {
           "evidence": [
@@ -975,7 +981,8 @@
           "evidence": [
             "pilotref",
             "pilotmock",
-            "pilotscore"
+            "pilotscore",
+            "binary_reference"
           ]
         },
         "findings": {

@@ -33,3 +33,17 @@ Use Python 3.12 or later and fresh output paths. Build in a directory with regul
 - A preliminary packaging test exposed the system temporary-directory symlink on macOS. The fixture now discovers the physical temporary directory on each platform. The archive's symlink check remains in force. This surfaced during synthetic tests before the study ran.
 
 The roster contains two designed transaction families and no sampled model completions. Its $0 spend reflects the absence of inference. It has no provider invoice, performance-per-dollar estimate or population confidence interval. The next experiment remains a proposal. [Design and resource requirements](../../research/workflow-lab/programme.md)
+
+## Integration and publication checklist
+
+Use the existing toolkit and website review branches. The standalone archive has its own namespace and keeps the original twelve-settlement inputs at b9f56bce181592c26cd3ba478213b80044540652. The later twenty-program reference and any future model results have separate source records.
+
+After the owner authorizes publication:
+
+1. Recheck the toolkit PR head, effective diff and required checks against the current main. Integrate the reviewed tree and record the resulting commit.
+2. Confirm the research tag `workflow-lab-v1.0.0` and its release are unused. Create the annotated tag at the verified integrated commit, preserving the archive's qualified input revision in the tag description and release notes. Stop on any collision.
+3. Attach the exact qualified `agenthon-workflow-lab-1.0.0.zip` to a separate GitHub research release. Keep the ordinary toolkit release as the latest package release. Use the [prepared release notes](workflow-lab-1.0.0-release-notes.md), which link directly to immutable public evidence.
+4. Download the public asset anonymously. Confirm its byte count and SHA-256 against the table above, extract to a fresh directory and check its content manifest. Give Website Engineer the verified asset URL and evidence links.
+5. Website Engineer can replace the candidate sentence with a link to the original twelve-settlement archive, check the actual download, then integrate the reviewed article and verify the deployed route under the applicable website authorization.
+
+The CI artifact has short retention. If its copy expires, use the retained qualified bytes or rebuild from the pinned inputs and require the same digest before attaching anything.
