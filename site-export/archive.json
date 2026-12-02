@@ -1636,7 +1636,7 @@
         "Nan Duan",
         "Weizhu Chen"
       ],
-      "decision": "Treat the binary-rule result as a bounded feedback comparison, not evidence of general self-debugging ability. The next single proposed study separates one-shot repair, inspection and verifier-guided repair with matched rights and budgets.",
+      "decision": "Treat the binary-rule result as a bounded feedback comparison, not evidence of general self-debugging ability. The next single proposed study crosses intermediate inspection with execution feedback against a three-turn direct-repair baseline under matched edit rights and budgets.",
       "experiment_ids": [
         "typeerror-trial1-20260928",
         "typeerror-trial2-20260928",
@@ -1730,7 +1730,7 @@
         "Karthik Narasimhan",
         "Yuan Cao"
       ],
-      "decision": "Preserve measured interface and repair failures. Keep the proposed one-shot, inspection and verifier-guided comparison distinct from the completed binary feedback test.",
+      "decision": "Preserve measured interface and repair failures. Compare access to an intermediate observation and to a provisional execution result under the same three-turn repair budget.",
       "experiment_ids": [
         "official-react-962738"
       ],
@@ -2026,7 +2026,7 @@
   "provenance": {
     "canonical_files_sha256": {
       "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29",
-      "research/papers.json": "5a9b67859ceab7e51234378561d1df15366ea9f8a050bb5b8a5ac3bf5e177006"
+      "research/papers.json": "569826ea036b3cf34fdd9296ceab4f8efa893c8f7d501d52b75c0525317dac36"
     },
     "generator": "scripts/export_site.py",
     "repository": "https://github.com/hnt119/agenthon-quant-lab",

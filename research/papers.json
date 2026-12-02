@@ -149,7 +149,7 @@
         "Luna repaired 28/30 defective assignments without verdicts and 30/30 with them; both gains belong to one underlying case. Sol repaired 30/30 both ways. Each condition preserved all 30 clean assignments.",
         "The ten designed families lack independent human adjudication. Models are undated aliases; family intervals do not establish a general model-wide effect. Recorded usage settles $0.1321047 at list prices across 240 generations; an invoice is unavailable."
       ],
-      "decision": "Treat the binary-rule result as a bounded feedback comparison, not evidence of general self-debugging ability. The next single proposed study separates one-shot repair, inspection and verifier-guided repair with matched rights and budgets.",
+      "decision": "Treat the binary-rule result as a bounded feedback comparison, not evidence of general self-debugging ability. The next single proposed study crosses intermediate inspection with execution feedback against a three-turn direct-repair baseline under matched edit rights and budgets.",
       "primary_source_verified_date": "2026-11-14",
       "relevance_is_inference": true,
       "paper_reproduction_performed": false,
@@ -242,7 +242,7 @@
         "In the real historical self-debug on/off run, both arms passed the same 2/4 exposed tasks and made zero diagnostic activations. Observer errors and a stopping-rule violation further limit inference.",
         "The eight-case inspection and repair arms differed in repair rights and independent draws. The completed twenty-program binary-rule study measures verdict exposure, not model-directed tool inspection."
       ],
-      "decision": "Preserve measured interface and repair failures. Keep the proposed one-shot, inspection and verifier-guided comparison distinct from the completed binary feedback test.",
+      "decision": "Preserve measured interface and repair failures. Compare access to an intermediate observation and to a provisional execution result under the same three-turn repair budget.",
       "primary_source_verified_date": "2026-11-14",
       "relevance_is_inference": true,
       "paper_reproduction_performed": false,
