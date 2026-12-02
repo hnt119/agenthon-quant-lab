@@ -2,18 +2,17 @@
 import argparse
 from datetime import datetime, timezone
 from hashlib import sha256
-import importlib.util
 import json
 import math
 import os
 from pathlib import Path
+import pickle
 import re
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("feedback_access_transport", ROOT / "scripts/run_feedback_pilot.py")
-launch = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(launch)
+# The spawned transport must be importable by the same name in a fresh interpreter.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts import run_feedback_pilot as launch
 
 
 def utc_now():
@@ -76,7 +75,7 @@ def check_access(timeout=15, environ=None, transport_factory=None):
         result["status"] = "passed"
         result["reason"] = "model_metadata_access_confirmed"
         return result
-    except (ValueError, TypeError, KeyError, OSError, TimeoutError, InterruptedError):
+    except (ValueError, TypeError, KeyError, OSError, EOFError, pickle.PickleError):
         result["reason"] = "access_check_failed"
         return result
     finally:

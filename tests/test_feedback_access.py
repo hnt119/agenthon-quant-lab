@@ -2,7 +2,9 @@
 import base64
 import importlib.util
 import json
+import multiprocessing
 from pathlib import Path
+import pickle
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -23,6 +25,30 @@ def response(body=None, status=200, fault=None):
 
 
 class AccessTests(unittest.TestCase):
+    def test_spawned_process_can_import_the_transport_without_contacting_provider(self):
+        # Passing the function as data exercises the same spawn serialization
+        # as a real metadata lookup without ever invoking a network operation.
+        process = multiprocessing.get_context("spawn").Process(
+            target=getattr, args=(access.launch.network_child, "__name__"))
+        process.start()
+        try:
+            process.join(timeout=10)
+            self.assertEqual(process.exitcode, 0)
+        finally:
+            if process.is_alive():
+                process.terminate()
+                process.join(timeout=2)
+            process.close()
+
+    def test_worker_startup_failure_leaves_a_sanitized_result(self):
+        def factory(*args):
+            def cannot_start(*args):
+                raise pickle.PicklingError("private details must stay out of receipts")
+            return cannot_start
+        receipt = access.check_access(environ=ENV, transport_factory=factory)
+        self.assertEqual((receipt["status"], receipt["reason"]), ("blocked", "access_check_failed"))
+        self.assertNotIn("private details", json.dumps(receipt))
+
     def invoke(self, reply):
         calls = []
         def factory(project, key_env):
