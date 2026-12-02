@@ -10,7 +10,8 @@
     "cases": "71a34651c59bcd9c9220e725ebd00ffd7e027979",
     "hosted": "cbf850cc0485b0b17b7aa55f6478fa9b4b740e45",
     "pilot_score": "575f21f3debfba37b94a96738559afb94e8538b4",
-    "binary_reference": "df22afc62df845a5a7608e90ed2b2f2195868203"
+    "binary_reference": "df22afc62df845a5a7608e90ed2b2f2195868203",
+    "feedback_comparison_registration": "f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd"
   },
   "stages": [
     {
@@ -96,11 +97,12 @@
     {
       "id": "model-evaluation",
       "title": "Controlled AI agent evaluation",
-      "state": "proposed",
-      "question": "Can a model use the same numerical feedback at equal cost and with the same starting program?",
+      "state": "registered",
+      "question": "Does numerical feedback improve a model’s financial repairs under a matched request budget?",
       "study_ids": [
         "historical-model",
         "feedback-pilot",
+        "two-model-feedback",
         "human-adjudicated"
       ]
     },
@@ -599,6 +601,31 @@
       "revision": "binary_reference",
       "path": "reports/feedback-deterministic-reference-v1/README.md",
       "label": "Deterministic correction on the twenty starting programs"
+    },
+    "paired_protocol": {
+      "revision": "feedback_comparison_registration",
+      "label": "Registered two-model protocol",
+      "path": "experiments/feedback-comparison-v2/protocol.md"
+    },
+    "paired_manifest": {
+      "revision": "feedback_comparison_registration",
+      "label": "Frozen two-model manifest",
+      "path": "experiments/feedback-comparison-v2/manifest.json"
+    },
+    "paired_replay": {
+      "revision": "feedback_comparison_registration",
+      "label": "Replay the paired comparison",
+      "path": "experiments/feedback-comparison-v2/reproduction.md"
+    },
+    "paired_offline": {
+      "revision": "feedback_comparison_registration",
+      "label": "Full 240-assignment scripted rehearsal",
+      "path": "reports/feedback-comparison-v2-qualification/offline.json"
+    },
+    "paired_scoring": {
+      "revision": "feedback_comparison_registration",
+      "label": "Independent two-model scorer",
+      "path": "scripts/score_feedback_comparison.py"
     }
   },
   "studies": [
@@ -940,11 +967,11 @@
     },
     {
       "id": "feedback-pilot",
-      "title": "Matched model feedback pilot",
-      "state": "proposed",
-      "evidence_kind": "authorized spend zero",
+      "title": "Single-model feedback pilot design",
+      "state": "superseded",
+      "evidence_kind": "registered design, zero model generations",
       "question": "Can a model use valid financial feedback when the same authored program and one revision are available in both conditions?",
-      "finding": "The separate deterministic reference followed the verdict and repaired 10/10 defects while preserving 10/10 clean programs. The paired model study has zero observations.",
+      "finding": "The original single-model design ended before generation. The two-model amendment retains its twenty starting programs, three repetitions, feedback conditions and independent scoring.",
       "stages": {
         "foundations": {
           "evidence": [
@@ -994,6 +1021,63 @@
           "evidence": [
             "pilotguide",
             "pilotlaunch"
+          ]
+        }
+      }
+    },
+    {
+      "id": "two-model-feedback",
+      "title": "Can two models use numerical feedback to correct a financial rule?",
+      "state": "registered",
+      "evidence_kind": "paired model comparison, offline qualification complete",
+      "question": "Does numerical feedback improve repairs for each model, and what does each condition cost?",
+      "finding": "The independent rehearsal covered 240 planned assignments. A failed check identifies the only alternative rule. Model outcomes require the registered provider run.",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "critic",
+            "binary_reference"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "paired_protocol"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "paired_protocol",
+            "paired_manifest"
+          ]
+        },
+        "implementation": {
+          "status": "verified_offline",
+          "evidence": [
+            "paired_offline"
+          ]
+        },
+        "evaluation": {
+          "status": "pending",
+          "evidence": [
+            "paired_protocol"
+          ]
+        },
+        "verification": {
+          "status": "verified_offline",
+          "evidence": [
+            "pilotref",
+            "paired_offline",
+            "paired_scoring"
+          ]
+        },
+        "findings": {
+          "status": "pending",
+          "evidence": []
+        },
+        "reproduction": {
+          "status": "restricted",
+          "evidence": [
+            "paired_replay"
           ]
         }
       }

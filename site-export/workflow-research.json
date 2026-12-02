@@ -84,11 +84,12 @@
     {
       "id": "model-evaluation",
       "title": "Controlled AI agent evaluation",
-      "state": "proposed",
-      "question": "Can a model use the same numerical feedback at equal cost and with the same starting program?",
+      "state": "registered",
+      "question": "Does numerical feedback improve a model’s financial repairs under a matched request budget?",
       "study_ids": [
         "historical-model",
         "feedback-pilot",
+        "two-model-feedback",
         "human-adjudicated"
       ]
     },
@@ -757,11 +758,11 @@
     },
     {
       "id": "feedback-pilot",
-      "title": "Matched model feedback pilot",
-      "state": "proposed",
+      "title": "Single-model feedback pilot design",
+      "state": "superseded",
       "question": "Can a model use valid financial feedback when the same authored program and one revision are available in both conditions?",
-      "finding": "The separate deterministic reference followed the verdict and repaired 10/10 defects while preserving 10/10 clean programs. The paired model study has zero observations.",
-      "evidence_kind": "authorized spend zero",
+      "finding": "The original single-model design ended before generation. The two-model amendment retains its twenty starting programs, three repetitions, feedback conditions and independent scoring.",
+      "evidence_kind": "registered design, zero model generations",
       "stages": [
         {
           "id": "foundations",
@@ -858,6 +859,107 @@
             {
               "label": "Explicit launch gates and independent authorization",
               "url": "https://github.com/hnt119/agenthon-quant-lab/blob/575f21f3debfba37b94a96738559afb94e8538b4/experiments/feedback-pilot-v1/launch.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-model-feedback",
+      "title": "Can two models use numerical feedback to correct a financial rule?",
+      "state": "registered",
+      "question": "Does numerical feedback improve repairs for each model, and what does each condition cost?",
+      "finding": "The independent rehearsal covered 240 planned assignments. A failed check identifies the only alternative rule. Model outcomes require the registered provider run.",
+      "evidence_kind": "paired model comparison, offline qualification complete",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Tool-based critique in the original paper and implementation",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#critic"
+            },
+            {
+              "label": "Deterministic correction on the twenty starting programs",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/df22afc62df845a5a7608e90ed2b2f2195868203/reports/feedback-deterministic-reference-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Registered two-model protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/experiments/feedback-comparison-v2/protocol.md"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Registered two-model protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/experiments/feedback-comparison-v2/protocol.md"
+            },
+            {
+              "label": "Frozen two-model manifest",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/experiments/feedback-comparison-v2/manifest.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "verified_offline",
+          "evidence": [
+            {
+              "label": "Full 240-assignment scripted rehearsal",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/reports/feedback-comparison-v2-qualification/offline.json"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "pending",
+          "evidence": [
+            {
+              "label": "Registered two-model protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/experiments/feedback-comparison-v2/protocol.md"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "verified_offline",
+          "evidence": [
+            {
+              "label": "Independent mathematical reference qualification",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/13e7ae2c7faf0d170672cd1b7a7ef23686daf512/reports/feedback-pilot-preflight/references.json"
+            },
+            {
+              "label": "Full 240-assignment scripted rehearsal",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/reports/feedback-comparison-v2-qualification/offline.json"
+            },
+            {
+              "label": "Independent two-model scorer",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/scripts/score_feedback_comparison.py"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "reproduction",
+          "status": "restricted",
+          "evidence": [
+            {
+              "label": "Replay the paired comparison",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/experiments/feedback-comparison-v2/reproduction.md"
             }
           ]
         }
@@ -1997,7 +2099,7 @@
     ]
   },
   "source_sha256": {
-    "research/process/record.json": "043b1116fdcad79537a996c9d12ca6d7f791cd2da196f12f088010b79340769e",
+    "research/process/record.json": "4ef16b8340c33bed7b8f011f8fc6e6daa0c473acbaf51a37a1ed9fa1b9ba85ce",
     "research/papers.json": "799321aa0f8ce7a9663044def52c2c34b4269e7d83c03d8bbfa66a6839962a11",
     "research/programme.json": "ab076141309a065e32c8f053bef6882a062ed4aa258fc4732fbaef51e468f61f",
     "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29"

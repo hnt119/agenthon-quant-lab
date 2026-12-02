@@ -2,6 +2,10 @@
 
 The registered [protocol](protocol.md) and [manifest](manifest.json) specify two feedback conditions for each of two models. The [original development example](../feedback-pilot-v1/development.json) illustrates the financial task. Read [the deterministic reference](../../reports/feedback-deterministic-reference-v1/README.md) separately for the twenty-program, single-pass result.
 
+## Worked example from the public development set
+
+A buyer starts with $1,000 and pays $200 for an asset. A fee of 25 basis points costs $200 × 25 / 10,000 = $0.50, leaving $799.50 in cash. A percentage rule divides by 100 and charges $50, leaving $750. The numerical condition reports that the fee and closing cash fail their checks. With two allowed rules, switching to the alternative fixes both values. The original development example was excluded from every scored assignment. [Public inputs](../feedback-pilot-v1/development.json) · [Financial contract](../feedback-pilot-v1/gateway.py)
+
 ## Public checks
 
 From a source checkout at the revision linked by the study, use Python 3.12 and the repository setup.
