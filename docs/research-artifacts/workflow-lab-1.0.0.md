@@ -1,6 +1,6 @@
 # Agent Workflow Lab 1.0.0 research artifact qualification
 
-The candidate ZIP contains the frozen public settlement tasks, controller, scoring, cases, plots, timing and independent checker. The ordinary Quant Lab Python distribution remains at 0.5.0. The ZIP is prepared for review. [Machine-readable receipt](workflow-lab-1.0.0.json) · [Study findings](../../reports/workflow-lab-v1/README.md)
+The public ZIP contains the twelve synthetic settlement tasks, their saved results, figures and independent checker. It runs offline with Python 3.12 or later. Extract it into a fresh directory and start with `research/workflow-lab/artifact.md`. The ordinary Quant Lab package remains at v0.5.0. [Download the verified ZIP](https://github.com/hnt119/agenthon-quant-lab/releases/download/workflow-lab-v1.0.0/agenthon-workflow-lab-1.0.0.zip) · [Research release](https://github.com/hnt119/agenthon-quant-lab/releases/tag/workflow-lab-v1.0.0) · [Study findings](../../reports/workflow-lab-v1/README.md)
 
 | Identity | Value |
 |---|---|
@@ -34,16 +34,8 @@ Use Python 3.12 or later and fresh output paths. Build in a directory with regul
 
 The roster contains two designed transaction families and no sampled model completions. Its $0 spend reflects the absence of inference. It has no provider invoice, performance-per-dollar estimate or population confidence interval. The next experiment remains a proposal. [Design and resource requirements](../../research/workflow-lab/programme.md)
 
-## Integration and publication checklist
+## Verification of the public download
 
-Use the existing toolkit and website review branches. The standalone archive has its own namespace and keeps the original twelve-settlement inputs at b9f56bce181592c26cd3ba478213b80044540652. The later twenty-program reference and any future model results have separate source records.
+An anonymous HTTPS download returned 813,964 bytes and matched the qualified SHA-256 above. A fresh extraction verified all 38 source files against their manifest and pinned Git contents. On Python 3.12.7, independent checks passed for the saved records, a new scripted run and a replay. Six deterministic outputs from the new run and nine replay files matched byte for byte. [Public download receipt](workflow-lab-1.0.0-public.json) · [Original qualification receipt](workflow-lab-1.0.0.json) · [Hosted extraction checks](workflow-lab-1.0.0-hosted.json)
 
-After the owner authorizes publication:
-
-1. Recheck the toolkit PR head, effective diff and required checks against the current main. Integrate the reviewed tree and record the resulting commit.
-2. Confirm the research tag `workflow-lab-v1.0.0` and its release are unused. Create the annotated tag at the verified integrated commit, preserving the archive's qualified input revision in the tag description and release notes. Stop on any collision.
-3. Attach the exact qualified `agenthon-workflow-lab-1.0.0.zip` to a separate GitHub research release. Keep the ordinary toolkit release as the latest package release. Use the [prepared release notes](workflow-lab-1.0.0-release-notes.md), which link directly to immutable public evidence.
-4. Download the public asset anonymously. Confirm its byte count and SHA-256 against the table above, extract to a fresh directory and check its content manifest. Give Website Engineer the verified asset URL and evidence links.
-5. Website Engineer can replace the candidate sentence with a link to the original twelve-settlement archive, check the actual download, then integrate the reviewed article and verify the deployed route under the applicable website authorization.
-
-The CI artifact has short retention. If its copy expires, use the retained qualified bytes or rebuild from the pinned inputs and require the same digest before attaching anything.
+A later deterministic check covered twenty private programs with two permitted rules each. The financial verdict identified the right rule on all twenty. That study has a separate [report and verification](../../reports/feedback-deterministic-reference-v1/README.md). Its model comparison awaits authorization.
