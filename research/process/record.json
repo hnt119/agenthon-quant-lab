@@ -12,7 +12,9 @@
     "pilot_score": "575f21f3debfba37b94a96738559afb94e8538b4",
     "binary_reference": "df22afc62df845a5a7608e90ed2b2f2195868203",
     "feedback_comparison_registration": "f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd",
-    "feedback_comparison_results": "ce19f8fad480640d4754be89ea9b8a70fe691c17"
+    "feedback_comparison_results": "ce19f8fad480640d4754be89ea9b8a70fe691c17",
+    "comparisons": "08d471416178fd1456fe5f9d21b53bdea27cf811",
+    "method_review": "a89bd15a5eefba8168f0d2caf7cc98bf380721ef"
   },
   "stages": [
     {
@@ -111,7 +113,7 @@
       "id": "improving-workflows",
       "title": "Improving agent workflows",
       "state": "proposed",
-      "question": "Which further tool, context or selection mechanism would address an observed failure?",
+      "question": "Which observation helps a model repair a program when several causes produce the same discrepancy?",
       "study_ids": [
         "future-workflows"
       ]
@@ -120,7 +122,7 @@
   "references": {
     "architecture": {
       "label": "Team 166 architecture and measured decisions",
-      "revision": "released",
+      "revision": "method_review",
       "path": "docs/agenthon-architecture.md"
     },
     "history": {
@@ -530,62 +532,62 @@
     },
     "case-react": {
       "label": "Practical case and engineering decision",
-      "revision": "cases",
+      "revision": "method_review",
       "path": "research/process/paper-cases.md#react"
     },
     "case-agentless": {
       "label": "Practical case and engineering decision",
-      "revision": "cases",
+      "revision": "method_review",
       "path": "research/process/paper-cases.md#agentless"
     },
     "case-alphacodium": {
       "label": "Practical case and engineering decision",
-      "revision": "cases",
+      "revision": "method_review",
       "path": "research/process/paper-cases.md#alphacodium"
     },
     "case-critic": {
       "label": "Practical case and engineering decision",
-      "revision": "cases",
+      "revision": "method_review",
       "path": "research/process/paper-cases.md#critic"
     },
     "case-ldb": {
       "label": "Practical case and engineering decision",
-      "revision": "cases",
+      "revision": "method_review",
       "path": "research/process/paper-cases.md#ldb"
     },
     "case-codet": {
       "label": "Practical case and engineering decision",
-      "revision": "cases",
+      "revision": "method_review",
       "path": "research/process/paper-cases.md#codet"
     },
     "case-reflexion": {
       "label": "Practical case and engineering decision",
-      "revision": "cases",
+      "revision": "method_review",
       "path": "research/process/paper-cases.md#reflexion"
     },
     "case-repocoder": {
       "label": "Practical case and engineering decision",
-      "revision": "cases",
+      "revision": "method_review",
       "path": "research/process/paper-cases.md#repocoder"
     },
     "case-repograph": {
       "label": "Practical case and engineering decision",
-      "revision": "cases",
+      "revision": "method_review",
       "path": "research/process/paper-cases.md#repograph"
     },
     "case-repoformer": {
       "label": "Practical case and engineering decision",
-      "revision": "cases",
+      "revision": "method_review",
       "path": "research/process/paper-cases.md#repoformer"
     },
     "case-fits": {
       "label": "Practical case and engineering decision",
-      "revision": "cases",
+      "revision": "method_review",
       "path": "research/process/paper-cases.md#fits"
     },
     "case-fan": {
       "label": "Practical case and engineering decision",
-      "revision": "cases",
+      "revision": "method_review",
       "path": "research/process/paper-cases.md#fan"
     },
     "pilotlaunch": {
@@ -652,6 +654,16 @@
       "revision": "feedback_comparison_results",
       "label": "Recalculate the public totals and family intervals",
       "path": "experiments/feedback-comparison-v2/reproduction.md"
+    },
+    "comparison_history": {
+      "label": "Executed comparisons, denominators and original receipt hashes",
+      "revision": "comparisons",
+      "path": "research/process/agenthon-comparisons.md"
+    },
+    "matched_repair": {
+      "label": "Proposed four conditions and common resource ceilings",
+      "revision": "comparisons",
+      "path": "research/proposals/matched-financial-repair.md"
     }
   },
   "studies": [
@@ -660,8 +672,8 @@
       "title": "Historical Team 166 agent",
       "state": "historical",
       "evidence_kind": "archived measurements",
-      "question": "Could a repaired program finish and still violate the financial contract?",
-      "finding": "One recorded repair produced all five required files and passed 22 of 35 checks. Different candidates, tasks and deployments have separate records.",
+      "question": "What did inspection and repair achieve within the competition call budget?",
+      "finding": "One repair produced five files but failed 13 of 35 checks. In a separate four-task comparison with equal call ceilings, each setting passed 2/4; the optional diagnosis never activated. Observer errors affected all eight solves.",
       "stages": {
         "foundations": {
           "evidence": [
@@ -676,34 +688,40 @@
         },
         "design": {
           "evidence": [
-            "history"
+            "history",
+            "comparison_history"
           ]
         },
         "implementation": {
           "evidence": [
-            "architecture"
+            "architecture",
+            "comparison_history"
           ],
           "status": "partial"
         },
         "evaluation": {
           "evidence": [
-            "history"
+            "history",
+            "comparison_history"
           ]
         },
         "verification": {
           "evidence": [
-            "history"
+            "history",
+            "comparison_history"
           ],
           "status": "partial"
         },
         "findings": {
           "evidence": [
-            "architecture"
+            "architecture",
+            "comparison_history"
           ]
         },
         "reproduction": {
           "evidence": [
-            "history"
+            "history",
+            "comparison_history"
           ],
           "status": "restricted"
         }
@@ -980,7 +998,8 @@
         },
         "findings": {
           "evidence": [
-            "modelhistory"
+            "modelhistory",
+            "comparison_history"
           ]
         },
         "reproduction": {
@@ -1168,25 +1187,26 @@
     },
     {
       "id": "future-workflows",
-      "title": "Context, candidate selection and forecasting",
+      "title": "Direct repair, intermediate inspection and execution-guided revision",
       "state": "proposed",
-      "evidence_kind": "untested comparisons",
-      "question": "Does a specific addition improve reliability enough to justify its cost?",
-      "finding": "Memory, structural retrieval, generated-test selection and learned spectral forecasts each require a separate experiment.",
+      "evidence_kind": "proposed matched comparison",
+      "question": "Which observation helps a model repair a program when several causes produce the same discrepancy?",
+      "finding": "One proposed comparison crosses a selectable checkpoint with feedback on one provisional edit. Whole-program repair on additional inputs and preservation of correct controls remain unmeasured.",
       "stages": {
         "foundations": {
           "evidence": [
-            "audit"
+            "comparison_history",
+            "paired_results"
           ]
         },
         "hypothesis": {
           "evidence": [
-            "programme"
+            "matched_repair"
           ]
         },
         "design": {
           "evidence": [
-            "programme"
+            "matched_repair"
           ],
           "status": "planned"
         },
@@ -1208,7 +1228,7 @@
         },
         "reproduction": {
           "evidence": [
-            "programme"
+            "matched_repair"
           ],
           "status": "planned"
         }
@@ -1627,7 +1647,7 @@
     {
       "id": "react-2022",
       "area": "Workflow architecture",
-      "relation": "Historical bounded inspection",
+      "relation": "Bounded competition inspection; limited live evaluations",
       "case_ref": "case-react",
       "source_audit_ref": "paper-react"
     },
@@ -1648,14 +1668,14 @@
     {
       "id": "critic-2023",
       "area": "Verification and debugging",
-      "relation": "Scripted numerical-feedback adaptation",
+      "relation": "Numerical feedback in scripted repairs and a measured binary-rule model comparison",
       "case_ref": "case-critic",
       "source_audit_ref": "paper-critic"
     },
     {
       "id": "ldb-2024",
       "area": "Verification and debugging",
-      "relation": "Scripted trace-diagnosis adaptation",
+      "relation": "Intermediate-state diagnosis on the same twelve scripted settlement programs",
       "case_ref": "case-ldb",
       "source_audit_ref": "paper-ldb"
     },
