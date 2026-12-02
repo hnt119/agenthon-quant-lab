@@ -568,7 +568,7 @@
       "title": "What one correction and a single trace can establish",
       "state": "completed",
       "question": "Which defects are visible, and how many complete programs could a perfect choice of one correction yield?",
-      "finding": "Eight traces exposed an error; two additional programs failed only on other inputs. Even with the correct diagnosis, one field change can restore at most ten of the twelve whole programs.",
+      "finding": "Eight traces exposed an error; two additional programs failed only on other inputs. One correction can repair eight of ten defects. Together with the two valid originals, at most ten of twelve programs can finish correct.",
       "evidence_kind": "post-hoc analytical supplement",
       "stages": [
         {
@@ -831,6 +831,10 @@
             {
               "label": "Offline mock request accounting",
               "url": "https://github.com/hnt119/agenthon-quant-lab/blob/13e7ae2c7faf0d170672cd1b7a7ef23686daf512/reports/feedback-pilot-preflight/mock.json"
+            },
+            {
+              "label": "Independent analysis of the full mock campaign",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/575f21f3debfba37b94a96738559afb94e8538b4/reports/feedback-pilot-preflight/scoring.json"
             }
           ]
         },
@@ -845,7 +849,11 @@
           "evidence": [
             {
               "label": "Public offline checks and stewardship requirements",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/13e7ae2c7faf0d170672cd1b7a7ef23686daf512/experiments/feedback-pilot-v1/README.md"
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/575f21f3debfba37b94a96738559afb94e8538b4/experiments/feedback-pilot-v1/README.md"
+            },
+            {
+              "label": "Explicit launch gates and independent authorization",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/575f21f3debfba37b94a96738559afb94e8538b4/experiments/feedback-pilot-v1/launch.md"
             }
           ]
         }
@@ -1985,7 +1993,7 @@
     ]
   },
   "source_sha256": {
-    "research/process/record.json": "82bbc2ead4f25dad4bc26ea2faab626c4e26ac39cfaa4dd30e2ac27f87c14471",
+    "research/process/record.json": "e1e24d33c53909a744a36746ca30b9b0d6b1ca13c57d248102b2ddee985bf070",
     "research/papers.json": "799321aa0f8ce7a9663044def52c2c34b4269e7d83c03d8bbfa66a6839962a11",
     "research/programme.json": "ab076141309a065e32c8f053bef6882a062ed4aa258fc4732fbaef51e468f61f",
     "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29"

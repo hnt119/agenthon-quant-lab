@@ -8,7 +8,8 @@
     "supplement": "e1b73be6a3a378e6bcf229b2e128cb43889f81f9",
     "pilot": "13e7ae2c7faf0d170672cd1b7a7ef23686daf512",
     "cases": "71a34651c59bcd9c9220e725ebd00ffd7e027979",
-    "hosted": "cbf850cc0485b0b17b7aa55f6478fa9b4b740e45"
+    "hosted": "cbf850cc0485b0b17b7aa55f6478fa9b4b740e45",
+    "pilot_score": "575f21f3debfba37b94a96738559afb94e8538b4"
   },
   "stages": [
     {
@@ -510,7 +511,7 @@
     },
     "pilotguide": {
       "label": "Public offline checks and stewardship requirements",
-      "revision": "pilot",
+      "revision": "pilot_score",
       "path": "experiments/feedback-pilot-v1/README.md"
     },
     "hosted": {
@@ -582,6 +583,16 @@
       "label": "Practical case and engineering decision",
       "revision": "cases",
       "path": "research/process/paper-cases.md#fan"
+    },
+    "pilotlaunch": {
+      "label": "Explicit launch gates and independent authorization",
+      "revision": "pilot_score",
+      "path": "experiments/feedback-pilot-v1/launch.md"
+    },
+    "pilotscore": {
+      "label": "Independent analysis of the full mock campaign",
+      "revision": "pilot_score",
+      "path": "reports/feedback-pilot-preflight/scoring.json"
     }
   },
   "studies": [
@@ -819,7 +830,7 @@
       "state": "completed",
       "evidence_kind": "post-hoc analytical supplement",
       "question": "Which defects are visible, and how many complete programs could a perfect choice of one correction yield?",
-      "finding": "Eight traces exposed an error; two additional programs failed only on other inputs. Even with the correct diagnosis, one field change can restore at most ten of the twelve whole programs.",
+      "finding": "Eight traces exposed an error; two additional programs failed only on other inputs. One correction can repair eight of ten defects. Together with the two valid originals, at most ten of twelve programs can finish correct.",
       "stages": {
         "foundations": {
           "evidence": [
@@ -963,7 +974,8 @@
           "status": "verified_offline",
           "evidence": [
             "pilotref",
-            "pilotmock"
+            "pilotmock",
+            "pilotscore"
           ]
         },
         "findings": {
@@ -973,7 +985,8 @@
         "reproduction": {
           "status": "restricted",
           "evidence": [
-            "pilotguide"
+            "pilotguide",
+            "pilotlaunch"
           ]
         }
       }
