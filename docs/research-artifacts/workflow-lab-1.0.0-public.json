@@ -1,0 +1,181 @@
+{
+  "actual_model_calls": 0,
+  "actual_spend_usd": 0,
+  "all_manifest_and_pinned_git_bytes_matched": true,
+  "archive_bytes": 813964,
+  "archive_sha256": "f9db6495acebaa6db237ad8c73921f20c24873c3a29612782ee64265ec594faa",
+  "archive_source_revision": "b9f56bce181592c26cd3ba478213b80044540652",
+  "checker_sha256": "0bdc2664d1938e7c4c79111838a79e7715debdc2ffd26dee9da571e1718b33f9",
+  "checkout_on_execution_path": false,
+  "fresh_deterministic_hashes": {
+    "README.md": "12e36b620ad9213c907fec317eb0b859fc4ced179e4ab07fe89fbaa141fef6be",
+    "matrix.svg": "29a390ab001e0e1a67f94474491e08b968cb36a5ad269b077b14885527971c42",
+    "observations.json": "bed333e13654eb4d5c282a3976d26e54ba88dc1a4e0c7c2cdd3fb4a3a93b34d6",
+    "public.json": "ac88c498680db4fe6d39f2b4094a8a5b8bb313caa78d40aeb0e5641ffc6e9e84",
+    "scores.json": "292ff5cfdc444a5c469aadcc84d33afd3da9f92ae0d736ed04acbd2f210ae5d3",
+    "summary.json": "8a3ae149ad8533bb9d4f9dbbdd8977486dce7f1a6de060f2d2ca80b0e429fb1e"
+  },
+  "full_private_receipt_sha256": "ea9385d7e1f495a6beacd31f7a300adfa50a93fc11084b4ea66808c3609f5662",
+  "host": {
+    "machine": "arm64",
+    "python": "3.12.7",
+    "system": "Darwin"
+  },
+  "independent_checks": {
+    "archived-check": {
+      "status": "passed",
+      "totals": {
+        "counts": {
+          "cases": 12,
+          "final_diagnoses_correct": 8,
+          "initial_correct": 2,
+          "initial_defective": 10,
+          "intermediate_diagnoses_correct": 12
+        },
+        "methods": {
+          "direct": {
+            "actions": 0,
+            "assigned": 12,
+            "checks_passed": 631,
+            "checks_total": 864,
+            "output_correct": 5,
+            "regressions": 0,
+            "repairs": 0,
+            "whole": 2
+          },
+          "masked": {
+            "actions": 12,
+            "assigned": 12,
+            "checks_passed": 729,
+            "checks_total": 864,
+            "output_correct": 6,
+            "regressions": 0,
+            "repairs": 3,
+            "whole": 5
+          },
+          "verifier": {
+            "actions": 6,
+            "assigned": 12,
+            "checks_passed": 747,
+            "checks_total": 864,
+            "output_correct": 10,
+            "regressions": 0,
+            "repairs": 5,
+            "whole": 7
+          }
+        },
+        "schema_version": 1
+      }
+    },
+    "fresh-check": {
+      "status": "passed",
+      "totals": {
+        "counts": {
+          "cases": 12,
+          "final_diagnoses_correct": 8,
+          "initial_correct": 2,
+          "initial_defective": 10,
+          "intermediate_diagnoses_correct": 12
+        },
+        "methods": {
+          "direct": {
+            "actions": 0,
+            "assigned": 12,
+            "checks_passed": 631,
+            "checks_total": 864,
+            "output_correct": 5,
+            "regressions": 0,
+            "repairs": 0,
+            "whole": 2
+          },
+          "masked": {
+            "actions": 12,
+            "assigned": 12,
+            "checks_passed": 729,
+            "checks_total": 864,
+            "output_correct": 6,
+            "regressions": 0,
+            "repairs": 3,
+            "whole": 5
+          },
+          "verifier": {
+            "actions": 6,
+            "assigned": 12,
+            "checks_passed": 747,
+            "checks_total": 864,
+            "output_correct": 10,
+            "regressions": 0,
+            "repairs": 5,
+            "whole": 7
+          }
+        },
+        "schema_version": 1
+      }
+    },
+    "replay-check": {
+      "status": "passed",
+      "totals": {
+        "counts": {
+          "cases": 12,
+          "final_diagnoses_correct": 8,
+          "initial_correct": 2,
+          "initial_defective": 10,
+          "intermediate_diagnoses_correct": 12
+        },
+        "methods": {
+          "direct": {
+            "actions": 0,
+            "assigned": 12,
+            "checks_passed": 631,
+            "checks_total": 864,
+            "output_correct": 5,
+            "regressions": 0,
+            "repairs": 0,
+            "whole": 2
+          },
+          "masked": {
+            "actions": 12,
+            "assigned": 12,
+            "checks_passed": 729,
+            "checks_total": 864,
+            "output_correct": 6,
+            "regressions": 0,
+            "repairs": 3,
+            "whole": 5
+          },
+          "verifier": {
+            "actions": 6,
+            "assigned": 12,
+            "checks_passed": 747,
+            "checks_total": 864,
+            "output_correct": 10,
+            "regressions": 0,
+            "repairs": 5,
+            "whole": 7
+          }
+        },
+        "schema_version": 1
+      }
+    }
+  },
+  "pip_installed": false,
+  "provider_credentials_present": false,
+  "public_asset_url": "https://github.com/hnt119/agenthon-quant-lab/releases/download/workflow-lab-v1.0.0/agenthon-workflow-lab-1.0.0.zip",
+  "qualification_source_revision": "f88c12dcb2cabc20a7e715c2b23176e72a6be6b0",
+  "replay_byte_identical_hashes": {
+    "README.md": "12e36b620ad9213c907fec317eb0b859fc4ced179e4ab07fe89fbaa141fef6be",
+    "capture-receipt.json": "28cdd9aefcaaabcd97013ff3fb5d23fbd75570bbd02c5434600726c62c21452f",
+    "matrix.svg": "29a390ab001e0e1a67f94474491e08b968cb36a5ad269b077b14885527971c42",
+    "observations.json": "bed333e13654eb4d5c282a3976d26e54ba88dc1a4e0c7c2cdd3fb4a3a93b34d6",
+    "public.json": "ac88c498680db4fe6d39f2b4094a8a5b8bb313caa78d40aeb0e5641ffc6e9e84",
+    "scores.json": "292ff5cfdc444a5c469aadcc84d33afd3da9f92ae0d736ed04acbd2f210ae5d3",
+    "summary.json": "8a3ae149ad8533bb9d4f9dbbdd8977486dce7f1a6de060f2d2ca80b0e429fb1e",
+    "timing-public.json": "3fcd85483329e6ac9fb0365f2920d1974c55f8e1f65442126990ea8374e0f3aa",
+    "timings.json": "f295f932329259858ef2097aaebea767a61bd1402f6e43bac9808231aa27ddee"
+  },
+  "scope": "Actual anonymously downloaded published ZIP, complete safe extraction against all pinned Git members, stdlib-only fresh execution, archived/fresh/replay independent checks, six deterministic fresh artifacts and nine replay artifacts byte-identical. Source and hosted tests are separately recorded in release qualification.",
+  "status": "passed",
+  "verified_manifest_source_members": 38,
+  "verified_utc": "2026-12-02T11:16:29.455603+00:00",
+  "verifier_sha256": "f2c6c6f083a939b0672bdcc3ac4b62f9456535a0bf86d85aea8f92d12ccda192"
+}
