@@ -1,0 +1,1993 @@
+{
+  "schema_version": 1,
+  "stages": [
+    {
+      "id": "foundations",
+      "title": "Research foundations",
+      "question": "Which original method or financial contract motivates this work?"
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "question": "What practical benefit would the method need to deliver?"
+    },
+    {
+      "id": "design",
+      "title": "Experimental design",
+      "question": "What inputs, comparisons, budgets and metrics were fixed in advance?"
+    },
+    {
+      "id": "implementation",
+      "title": "Implementation",
+      "question": "Which code translates the method into an executable procedure?"
+    },
+    {
+      "id": "evaluation",
+      "title": "Evaluation",
+      "question": "What happened on every assigned case, including failures?"
+    },
+    {
+      "id": "verification",
+      "title": "Independent verification",
+      "question": "What separate calculation or record check supports the result?"
+    },
+    {
+      "id": "findings",
+      "title": "Findings and lessons",
+      "question": "What did the comparison establish, and where does the interpretation stop?"
+    },
+    {
+      "id": "reproduction",
+      "title": "Reproduction",
+      "question": "Which inputs, environment and commands let a reviewer repeat the calculation?"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "origins",
+      "title": "From Agenthon to financial verification",
+      "state": "historical",
+      "question": "What can a successful tool execution leave unchecked?",
+      "study_ids": [
+        "agenthon"
+      ]
+    },
+    {
+      "id": "correctness",
+      "title": "Evaluating financial correctness",
+      "state": "completed",
+      "question": "What survives when the same program receives different inputs?",
+      "study_ids": [
+        "settlement-correctness"
+      ]
+    },
+    {
+      "id": "repair",
+      "title": "Feedback and repair",
+      "state": "completed",
+      "question": "When does a correct numerical discrepancy lead to a wrong repair?",
+      "study_ids": [
+        "settlement-repair",
+        "settlement-supplement"
+      ]
+    },
+    {
+      "id": "diagnosis",
+      "title": "Step-by-step error diagnosis",
+      "state": "completed",
+      "question": "Where did the financial calculation first go wrong?",
+      "study_ids": [
+        "settlement-diagnosis",
+        "settlement-supplement"
+      ]
+    },
+    {
+      "id": "model-evaluation",
+      "title": "Controlled AI agent evaluation",
+      "state": "proposed",
+      "question": "Can a model use the same numerical feedback at equal cost and with the same starting program?",
+      "study_ids": [
+        "historical-model",
+        "feedback-pilot",
+        "human-adjudicated"
+      ]
+    },
+    {
+      "id": "improving-workflows",
+      "title": "Improving agent workflows",
+      "state": "proposed",
+      "question": "Which further tool, context or selection mechanism would address an observed failure?",
+      "study_ids": [
+        "future-workflows"
+      ]
+    }
+  ],
+  "studies": [
+    {
+      "id": "agenthon",
+      "title": "Historical Team 166 agent",
+      "state": "historical",
+      "question": "Could a repaired program finish and still violate the financial contract?",
+      "finding": "One recorded repair produced all five required files and passed 22 of 35 checks. Different candidates, tasks and deployments have separate records.",
+      "evidence_kind": "archived measurements",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Team 166 architecture and measured decisions",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/docs/agenthon-architecture.md"
+            },
+            {
+              "label": "Participant attribution and material boundaries",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/docs/attribution.md"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Historical register with run identities and denominators",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Historical register with run identities and denominators",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "partial",
+          "evidence": [
+            {
+              "label": "Team 166 architecture and measured decisions",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/docs/agenthon-architecture.md"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Historical register with run identities and denominators",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "partial",
+          "evidence": [
+            {
+              "label": "Historical register with run identities and denominators",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Team 166 architecture and measured decisions",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/docs/agenthon-architecture.md"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "restricted",
+          "evidence": [
+            {
+              "label": "Historical register with run identities and denominators",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settlement-correctness",
+      "title": "Evaluating financial correctness",
+      "state": "completed",
+      "question": "What evidence does running a financial program provide?",
+      "finding": "All twelve programs ran. Five returned correct visible balances and two passed the whole accounting contract.",
+      "evidence_kind": "scripted public demonstration",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Team 166 architecture and measured decisions",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/docs/agenthon-architecture.md"
+            },
+            {
+              "label": "Testing and solution selection in the literature",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#codet"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen accounting contract and method budgets",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/experiments/workflow-lab-v1/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen accounting contract and method budgets",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/experiments/workflow-lab-v1/protocol.json"
+            },
+            {
+              "label": "Twelve public starting programs",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/experiments/workflow-lab-v1/cases.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Bounded programs, feedback and diagnoses",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/workflow_lab/controller.py"
+            },
+            {
+              "label": "Independent arithmetic and checks on additional inputs",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/workflow_lab/grading.py"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Original outputs and actions on all assigned cases",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/reports/workflow-lab-v1/observations.json"
+            },
+            {
+              "label": "All per-task grades and financial comparisons",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/reports/workflow-lab-v1/scores.json"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Independent check and clean installation receipt",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/4406d550d18fefd9177e31c99e4b0b414cd6310e/docs/research-artifacts/workflow-lab-1.0.0.json"
+            },
+            {
+              "label": "Checked supplementary counts, proof and trajectory",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/reports/workflow-lab-supplement-v1/verification.json"
+            },
+            {
+              "label": "Clean Linux extraction and deterministic reproduction",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/cbf850cc0485b0b17b7aa55f6478fa9b4b740e45/docs/research-artifacts/workflow-lab-1.0.0-hosted.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Research report and task-by-method matrix",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/reports/workflow-lab-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Pinned Git instructions and archive qualification",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/4406d550d18fefd9177e31c99e4b0b414cd6310e/docs/research-artifacts/workflow-lab-1.0.0.md"
+            },
+            {
+              "label": "Rederive the supplementary exhibit",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/scripts/settlement_supplement.py"
+            },
+            {
+              "label": "Research ZIP identity and availability",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/cbf850cc0485b0b17b7aa55f6478fa9b4b740e45/docs/research-artifacts/workflow-lab-1.0.0-release-notes.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settlement-repair",
+      "title": "Feedback and repair",
+      "state": "completed",
+      "question": "Can one numerical discrepancy guide a useful correction?",
+      "finding": "The two fixed repair rules finished with five and seven correct programs. In one case the rule without feedback succeeded where the informed rule failed.",
+      "evidence_kind": "scripted public demonstration",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Tool-based critique in the original paper and implementation",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#critic"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen accounting contract and method budgets",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/experiments/workflow-lab-v1/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen accounting contract and method budgets",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/experiments/workflow-lab-v1/protocol.json"
+            },
+            {
+              "label": "Twelve public starting programs",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/experiments/workflow-lab-v1/cases.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Bounded programs, feedback and diagnoses",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/workflow_lab/controller.py"
+            },
+            {
+              "label": "Independent arithmetic and checks on additional inputs",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/workflow_lab/grading.py"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Original outputs and actions on all assigned cases",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/reports/workflow-lab-v1/observations.json"
+            },
+            {
+              "label": "All per-task grades and financial comparisons",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/reports/workflow-lab-v1/scores.json"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Independent check and clean installation receipt",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/4406d550d18fefd9177e31c99e4b0b414cd6310e/docs/research-artifacts/workflow-lab-1.0.0.json"
+            },
+            {
+              "label": "Checked supplementary counts, proof and trajectory",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/reports/workflow-lab-supplement-v1/verification.json"
+            },
+            {
+              "label": "Clean Linux extraction and deterministic reproduction",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/cbf850cc0485b0b17b7aa55f6478fa9b4b740e45/docs/research-artifacts/workflow-lab-1.0.0-hosted.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Research report and task-by-method matrix",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/reports/workflow-lab-v1/README.md"
+            },
+            {
+              "label": "Visible errors, clean traces and limit of one correction",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/reports/workflow-lab-supplement-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Pinned Git instructions and archive qualification",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/4406d550d18fefd9177e31c99e4b0b414cd6310e/docs/research-artifacts/workflow-lab-1.0.0.md"
+            },
+            {
+              "label": "Rederive the supplementary exhibit",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/scripts/settlement_supplement.py"
+            },
+            {
+              "label": "Research ZIP identity and availability",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/cbf850cc0485b0b17b7aa55f6478fa9b4b740e45/docs/research-artifacts/workflow-lab-1.0.0-release-notes.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settlement-diagnosis",
+      "title": "Step-by-step error diagnosis",
+      "state": "completed",
+      "question": "Can a trace locate the first incorrect balance?",
+      "finding": "Step-by-step checks located all eight visible errors. Both diagnostic methods recognized four clean traces. Two of those four programs failed on additional inputs.",
+      "evidence_kind": "scripted public demonstration",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Runtime-state debugging in the original paper and implementation",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#ldb"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen accounting contract and method budgets",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/experiments/workflow-lab-v1/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen accounting contract and method budgets",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/experiments/workflow-lab-v1/protocol.json"
+            },
+            {
+              "label": "Twelve public starting programs",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/experiments/workflow-lab-v1/cases.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Bounded programs, feedback and diagnoses",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/workflow_lab/controller.py"
+            },
+            {
+              "label": "Independent arithmetic and checks on additional inputs",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/workflow_lab/grading.py"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Original outputs and actions on all assigned cases",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/reports/workflow-lab-v1/observations.json"
+            },
+            {
+              "label": "All per-task grades and financial comparisons",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/reports/workflow-lab-v1/scores.json"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Independent check and clean installation receipt",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/4406d550d18fefd9177e31c99e4b0b414cd6310e/docs/research-artifacts/workflow-lab-1.0.0.json"
+            },
+            {
+              "label": "Checked supplementary counts, proof and trajectory",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/reports/workflow-lab-supplement-v1/verification.json"
+            },
+            {
+              "label": "Clean Linux extraction and deterministic reproduction",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/cbf850cc0485b0b17b7aa55f6478fa9b4b740e45/docs/research-artifacts/workflow-lab-1.0.0-hosted.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Visible errors, clean traces and limit of one correction",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/reports/workflow-lab-supplement-v1/README.md"
+            },
+            {
+              "label": "Research report and task-by-method matrix",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/reports/workflow-lab-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Pinned Git instructions and archive qualification",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/4406d550d18fefd9177e31c99e4b0b414cd6310e/docs/research-artifacts/workflow-lab-1.0.0.md"
+            },
+            {
+              "label": "Rederive the supplementary exhibit",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/scripts/settlement_supplement.py"
+            },
+            {
+              "label": "Research ZIP identity and availability",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/cbf850cc0485b0b17b7aa55f6478fa9b4b740e45/docs/research-artifacts/workflow-lab-1.0.0-release-notes.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settlement-supplement",
+      "title": "What one correction and a single trace can establish",
+      "state": "completed",
+      "question": "Which defects are visible, and how many complete programs could a perfect choice of one correction yield?",
+      "finding": "Eight traces exposed an error; two additional programs failed only on other inputs. Even with the correct diagnosis, one field change can restore at most ten of the twelve whole programs.",
+      "evidence_kind": "post-hoc analytical supplement",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Runtime-state debugging in the original paper and implementation",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#ldb"
+            },
+            {
+              "label": "Frozen accounting contract and method budgets",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/experiments/workflow-lab-v1/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Supplementary scope, fixed original inputs and analytical question",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/reports/workflow-lab-supplement-v1/spec.json"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Supplementary scope, fixed original inputs and analytical question",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/reports/workflow-lab-supplement-v1/spec.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Rederive the supplementary exhibit",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/scripts/settlement_supplement.py"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Checked reachability and visible-error groups",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/reports/workflow-lab-supplement-v1/public.json"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Checked supplementary counts, proof and trajectory",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/reports/workflow-lab-supplement-v1/verification.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Visible errors, clean traces and limit of one correction",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/reports/workflow-lab-supplement-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Rederive the supplementary exhibit",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/scripts/settlement_supplement.py"
+            },
+            {
+              "label": "Pinned Git instructions and archive qualification",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/4406d550d18fefd9177e31c99e4b0b414cd6310e/docs/research-artifacts/workflow-lab-1.0.0.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "historical-model",
+      "title": "Historical Luna model trials",
+      "state": "historical",
+      "question": "Did the earlier inspection and repair trials restore defective programs?",
+      "finding": "The eight-case repair arm restored three of six defects. Its comparison arm lacked repair rights. One later matched development smoke ended with an incorrect verifier-informed revision.",
+      "evidence_kind": "recorded model responses",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Tool-based critique in the original paper and implementation",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#critic"
+            },
+            {
+              "label": "Runtime-state debugging in the original paper and implementation",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#ldb"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Audited historical model comparisons and limitations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "partial",
+          "evidence": [
+            {
+              "label": "Audited historical model comparisons and limitations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "restricted",
+          "evidence": [
+            {
+              "label": "Audited historical model comparisons and limitations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "partial",
+          "evidence": [
+            {
+              "label": "Audited historical model comparisons and limitations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "partial",
+          "evidence": [
+            {
+              "label": "Audited historical model comparisons and limitations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Audited historical model comparisons and limitations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "restricted",
+          "evidence": [
+            {
+              "label": "Audited historical model comparisons and limitations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback-pilot",
+      "title": "Matched model feedback pilot",
+      "state": "proposed",
+      "question": "Can a model use valid financial feedback when the same authored program and one revision are available in both conditions?",
+      "finding": "No model outcomes have been collected for this pilot. Whole-program correctness and damage to valid starting programs are separate endpoints.",
+      "evidence_kind": "authorized spend zero",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Tool-based critique in the original paper and implementation",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#critic"
+            },
+            {
+              "label": "Visible errors, clean traces and limit of one correction",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/e1b73be6a3a378e6bcf229b2e128cb43889f81f9/reports/workflow-lab-supplement-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Proposed controlled model protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/13e7ae2c7faf0d170672cd1b7a7ef23686daf512/experiments/feedback-pilot-v1/protocol.md"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Proposed controlled model protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/13e7ae2c7faf0d170672cd1b7a7ef23686daf512/experiments/feedback-pilot-v1/protocol.md"
+            },
+            {
+              "label": "Frozen manifest, parameters and reservations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/13e7ae2c7faf0d170672cd1b7a7ef23686daf512/experiments/feedback-pilot-v1/manifest.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "verified_offline",
+          "evidence": [
+            {
+              "label": "Financial inputs and feedback visible to a model",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/13e7ae2c7faf0d170672cd1b7a7ef23686daf512/experiments/feedback-pilot-v1/gateway.py"
+            },
+            {
+              "label": "Offline mock request accounting",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/13e7ae2c7faf0d170672cd1b7a7ef23686daf512/reports/feedback-pilot-preflight/mock.json"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "unrun",
+          "evidence": []
+        },
+        {
+          "id": "verification",
+          "status": "verified_offline",
+          "evidence": [
+            {
+              "label": "Independent mathematical reference qualification",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/13e7ae2c7faf0d170672cd1b7a7ef23686daf512/reports/feedback-pilot-preflight/references.json"
+            },
+            {
+              "label": "Offline mock request accounting",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/13e7ae2c7faf0d170672cd1b7a7ef23686daf512/reports/feedback-pilot-preflight/mock.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "unrun",
+          "evidence": []
+        },
+        {
+          "id": "reproduction",
+          "status": "restricted",
+          "evidence": [
+            {
+              "label": "Public offline checks and stewardship requirements",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/13e7ae2c7faf0d170672cd1b7a7ef23686daf512/experiments/feedback-pilot-v1/README.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "human-adjudicated",
+      "title": "Independent human-adjudicated model benchmark",
+      "state": "blocked",
+      "question": "How do broader model repair methods compare on independently adjudicated cases?",
+      "finding": "The 72-case benchmark remains paused pending its original human reviews.",
+      "evidence_kind": "separate frozen study",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Audited historical model comparisons and limitations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Audited historical model comparisons and limitations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "restricted",
+          "evidence": [
+            {
+              "label": "Audited historical model comparisons and limitations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "restricted",
+          "evidence": [
+            {
+              "label": "Audited historical model comparisons and limitations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "blocked",
+          "evidence": []
+        },
+        {
+          "id": "verification",
+          "status": "blocked",
+          "evidence": [
+            {
+              "label": "Audited historical model comparisons and limitations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "unrun",
+          "evidence": []
+        },
+        {
+          "id": "reproduction",
+          "status": "restricted",
+          "evidence": [
+            {
+              "label": "Audited historical model comparisons and limitations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "future-workflows",
+      "title": "Context, candidate selection and forecasting",
+      "state": "proposed",
+      "question": "Does a specific addition improve reliability enough to justify its cost?",
+      "finding": "Memory, structural retrieval, generated-test selection and learned spectral forecasts each require a separate experiment.",
+      "evidence_kind": "untested comparisons",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Twelve papers and their project relationships",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/paper-audit.md"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Prioritized comparisons and scope",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/programme.md"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "planned",
+          "evidence": [
+            {
+              "label": "Prioritized comparisons and scope",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/programme.md"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "evaluation",
+          "status": "unrun",
+          "evidence": []
+        },
+        {
+          "id": "verification",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "findings",
+          "status": "unrun",
+          "evidence": []
+        },
+        {
+          "id": "reproduction",
+          "status": "planned",
+          "evidence": [
+            {
+              "label": "Prioritized comparisons and scope",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/programme.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earlier-btc",
+      "title": "Earlier BTC momentum pilot and accounting audit",
+      "state": "completed",
+      "question": "What changed when the earlier momentum rule also filtered on entropy?",
+      "finding": "The filtered rule retained less exposure and missed profitable stretches. The original pilot and its audit use different evidence from the later five-year comparison.",
+      "evidence_kind": "retrospective pilot",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Earlier pilot data and source manifest",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-momentum-pilot/source.json"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen retrospective pilot protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-momentum-pilot/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen retrospective pilot protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-momentum-pilot/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial implementation for the earlier pilot",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/src/agenthon_btc/pilot.py"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Earlier pilot metrics",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-momentum-pilot/metrics.json"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Independent accounting and attribution audit",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-pilot-audit/audit.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Original sample, comparisons and access scope",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/research/btc-pilot-audit/README.md"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "partial",
+          "evidence": [
+            {
+              "label": "Original sample, comparisons and access scope",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/research/btc-pilot-audit/README.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "btc-momentum",
+      "title": "BTC time-series momentum",
+      "state": "completed",
+      "question": "Did switching between BTC and cash after a 20-session rise earn enough to cover trading costs?",
+      "finding": "Momentum finished behind the annually allocated BTC/cash account after base costs. The predictive-return and net-Sharpe intervals both include zero.",
+      "evidence_kind": "retrospective financial research",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial data and attribution",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-financial-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-financial-v1/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-financial-v1/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial engine",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/src/agenthon_financial/study.py"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Recorded financial run",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-financial-v1/run.json"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Independent accounting verification",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-financial-v1/verification.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial findings, uncertainty and limits",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-financial-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Install and run the financial studies",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/docs/user-guide.md"
+            },
+            {
+              "label": "Clean PyPI reproduction of all four reports",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/3d85fb8620093e0d9fb921ff8b25f1c4902310ec/docs/releases/v0.5.0-public-install.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "btc-fft-gate",
+      "title": "FFT spectral entropy gate",
+      "state": "completed",
+      "question": "Did filtering the same momentum decisions by the entropy of the previous 64 returns improve after-cost performance?",
+      "finding": "The gate reduced average exposure and net return relative to plain momentum in this sample.",
+      "evidence_kind": "retrospective financial research",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial data and attribution",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-financial-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-financial-v1/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-financial-v1/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial engine",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/src/agenthon_quant/spectral.py"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Recorded financial run",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-financial-v1/run.json"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Independent accounting verification",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-financial-v1/verification.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial findings, uncertainty and limits",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-financial-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Install and run the financial studies",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/docs/user-guide.md"
+            },
+            {
+              "label": "Clean PyPI reproduction of all four reports",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/3d85fb8620093e0d9fb921ff8b25f1c4902310ec/docs/releases/v0.5.0-public-install.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cost-break-even",
+      "title": "Transaction-cost break-even",
+      "state": "completed",
+      "question": "At what fee and slippage levels does the historical momentum comparison change sign?",
+      "finding": "In the 2020–2024 replay, momentum’s net Sharpe fell below passive BTC/cash near 0.3071× base costs. Terminal wealth crossed near 0.4781×. Each multiplier scales both the 50 bp fee and 10 bp adverse slippage per fill.",
+      "evidence_kind": "retrospective financial research",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial data and attribution",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-financial-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-cost-break-even-v1/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-cost-break-even-v1/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial engine",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/src/agenthon_financial/cost_run.py"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Recorded financial run",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-cost-break-even-v1/run.json"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Independent accounting verification",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-cost-break-even-v1/verification.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial findings, uncertainty and limits",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-cost-break-even-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Install and run the financial studies",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/docs/user-guide.md"
+            },
+            {
+              "label": "Clean PyPI reproduction of all four reports",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/3d85fb8620093e0d9fb921ff8b25f1c4902310ec/docs/releases/v0.5.0-public-install.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turnover-aware",
+      "title": "Weekly BTC momentum decisions",
+      "state": "completed",
+      "question": "Did acting only on the completed Sunday close improve momentum’s net performance after costs?",
+      "finding": "Weekly cut fills from 188 to 80. At base costs its net Sharpe was 0.081 higher than daily momentum and 0.261 lower than passive BTC/cash. Both paired 95% intervals include zero. The accounts held different positions on 292 daily closes.",
+      "evidence_kind": "retrospective financial research",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial data and attribution",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-financial-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-weekly-cadence-v1/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-weekly-cadence-v1/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial engine",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/src/agenthon_financial/weekly_books.py"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Recorded financial run",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-weekly-cadence-v1/run.json"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Independent accounting verification",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-weekly-cadence-v1/verification.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial findings, uncertainty and limits",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-weekly-cadence-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Install and run the financial studies",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/docs/user-guide.md"
+            },
+            {
+              "label": "Clean PyPI reproduction of all four reports",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/3d85fb8620093e0d9fb921ff8b25f1c4902310ec/docs/releases/v0.5.0-public-install.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dynamic-allocation",
+      "title": "Weekly BTC allocation and drawdown",
+      "state": "completed",
+      "question": "Would a 50% BTC target on positive-signal Mondays reduce drawdown beyond investing half the starting capital in the existing weekly rule?",
+      "finding": "Rebalancing to 50% BTC on positive Mondays reduced base-cost maximum drawdown by 19.43 percentage points versus a half-funded weekly account (paired 95% interval +0.66 to +23.82). It also finished $4,008 lower per $10,000 invested.",
+      "evidence_kind": "retrospective financial research",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial data and attribution",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-financial-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-weekly-allocation-v1/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-weekly-allocation-v1/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial engine",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/src/agenthon_financial/allocation_books.py"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Recorded financial run",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-weekly-allocation-v1/run.json"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Independent accounting verification",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-weekly-allocation-v1/verification.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial findings, uncertainty and limits",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/reports/btc-weekly-allocation-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Install and run the financial studies",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/docs/user-guide.md"
+            },
+            {
+              "label": "Clean PyPI reproduction of all four reports",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/3d85fb8620093e0d9fb921ff8b25f1c4902310ec/docs/releases/v0.5.0-public-install.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prospective",
+      "title": "Prospective paper observation",
+      "state": "ongoing",
+      "question": "Will the retrospective drawdown difference persist across the registered new price sequence?",
+      "finding": "The observation register tracks the schedule. The primary analysis is due after the fixed observation period.",
+      "evidence_kind": "registered observation",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Prospective data conventions",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/3d85fb8620093e0d9fb921ff8b25f1c4902310ec/research/prospective/source.md"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Registered 52-week protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/3d85fb8620093e0d9fb921ff8b25f1c4902310ec/observations/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Registered 52-week protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/3d85fb8620093e0d9fb921ff8b25f1c4902310ec/observations/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Paper-account recorder",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/3d85fb8620093e0d9fb921ff8b25f1c4902310ec/observations/recorder.py"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "ongoing",
+          "evidence": [
+            {
+              "label": "Schedule and register access",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/3d85fb8620093e0d9fb921ff8b25f1c4902310ec/observations/README.md"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "ongoing",
+          "evidence": [
+            {
+              "label": "Independent observation checker",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/3d85fb8620093e0d9fb921ff8b25f1c4902310ec/observations/verify_record.py"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "reproduction",
+          "status": "partial",
+          "evidence": [
+            {
+              "label": "Schedule and register access",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/3d85fb8620093e0d9fb921ff8b25f1c4902310ec/observations/README.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-asset",
+      "title": "Cross-asset replication",
+      "state": "proposed",
+      "question": "Does the result persist in another market with independently qualified prices, accounting and execution assumptions?",
+      "finding": "Freeze the asset roster, then qualify data rights, calendars and market-specific accounting before collecting results.",
+      "evidence_kind": "future financial research",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial data and attribution",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/btc-financial-v1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Prioritized comparisons and scope",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/programme.md"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "implementation",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "evaluation",
+          "status": "unrun",
+          "evidence": []
+        },
+        {
+          "id": "verification",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "findings",
+          "status": "unrun",
+          "evidence": []
+        },
+        {
+          "id": "reproduction",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "id": "react-2022",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "area": "Workflow architecture",
+      "relation": "Historical bounded inspection",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#react",
+      "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#react"
+    },
+    {
+      "id": "agentless-2024",
+      "title": "Agentless: Demystifying LLM-based Software Engineering Agents",
+      "area": "Workflow architecture",
+      "relation": "Historical staged engineering",
+      "url": "https://arxiv.org/abs/2407.01489",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#agentless",
+      "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#agentless"
+    },
+    {
+      "id": "alphacodium-2024",
+      "title": "Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering",
+      "area": "Workflow architecture",
+      "relation": "Historical test-guided engineering",
+      "url": "https://arxiv.org/abs/2401.08500",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#alphacodium",
+      "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#alphacodium"
+    },
+    {
+      "id": "critic-2023",
+      "title": "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing",
+      "area": "Verification and debugging",
+      "relation": "Scripted numerical-feedback adaptation",
+      "url": "https://arxiv.org/abs/2305.11738",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#critic",
+      "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#critic"
+    },
+    {
+      "id": "ldb-2024",
+      "title": "Debug like a Human: A Large Language Model Debugger via Verifying Runtime Execution Step by Step",
+      "area": "Verification and debugging",
+      "relation": "Scripted trace-diagnosis adaptation",
+      "url": "https://aclanthology.org/2024.findings-acl.49/",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#ldb",
+      "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#ldb"
+    },
+    {
+      "id": "codet-2022",
+      "title": "CodeT: Code Generation with Generated Tests",
+      "area": "Verification and debugging",
+      "relation": "Proposed controlled comparison",
+      "url": "https://arxiv.org/abs/2207.10397",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#codet",
+      "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#codet"
+    },
+    {
+      "id": "reflexion-2023",
+      "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "area": "Context and experience",
+      "relation": "Proposed controlled comparison",
+      "url": "https://arxiv.org/abs/2303.11366",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#reflexion",
+      "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-context-frequency.md#reflexion"
+    },
+    {
+      "id": "repocoder-2023",
+      "title": "RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation",
+      "area": "Context and experience",
+      "relation": "Proposed controlled comparison",
+      "url": "https://arxiv.org/abs/2303.12570",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#repocoder",
+      "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-context-frequency.md#repocoder"
+    },
+    {
+      "id": "repograph-2024",
+      "title": "RepoGraph: Enhancing AI Software Engineering with Repository-level Code Graph",
+      "area": "Context and experience",
+      "relation": "Proposed controlled comparison",
+      "url": "https://arxiv.org/abs/2410.14684",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#repograph",
+      "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-context-frequency.md#repograph"
+    },
+    {
+      "id": "repoformer-2024",
+      "title": "Repoformer: Selective Retrieval for Repository-Level Code Completion",
+      "area": "Context and experience",
+      "relation": "Proposed controlled comparison",
+      "url": "https://proceedings.mlr.press/v235/wu24a.html",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#repoformer",
+      "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-context-frequency.md#repoformer"
+    },
+    {
+      "id": "fits-2023",
+      "title": "FITS: Modeling Time Series with 10k Parameters",
+      "area": "Frequency-domain analysis",
+      "relation": "Spectral feature adaptation; learned forecast untested",
+      "url": "https://arxiv.org/abs/2307.03756",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#fits",
+      "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-context-frequency.md#fits"
+    },
+    {
+      "id": "fan-2024",
+      "title": "Frequency Adaptive Normalization For Non-stationary Time Series Forecasting",
+      "area": "Frequency-domain analysis",
+      "relation": "Spectral feature adaptation; learned normalization untested",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/37c6d0bc4d2917dcbea693b18504bd87-Abstract-Conference.html",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#fan",
+      "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-context-frequency.md#fan"
+    }
+  ],
+  "historical_register": [
+    {
+      "id": "official-credit-964883",
+      "title": "Historical direct-repair submission 964883",
+      "evidence_kind": "official_reported",
+      "status": "unknown",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "official-r29-983167",
+      "title": "Designated R29 submission 983167",
+      "evidence_kind": "official_reported",
+      "status": "unknown",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "official-react-962738",
+      "title": "Historical bounded ReAct submission 962738",
+      "evidence_kind": "official_reported",
+      "status": "unknown",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "publication-ownership-20260921",
+      "title": "Synthetic output ownership control",
+      "evidence_kind": "synthetic",
+      "status": "mixed",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "truncation-pilot-20260927",
+      "title": "Truncation recovery pilot with an unexercised mechanism",
+      "evidence_kind": "local_live",
+      "status": "mixed",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "typeerror-trial1-20260928",
+      "title": "Bollinger safe-TypeError diagnostic trial 1",
+      "evidence_kind": "local_live",
+      "status": "failed",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "typeerror-trial2-20260928",
+      "title": "Bollinger safe-TypeError diagnostic trial 2",
+      "evidence_kind": "local_live",
+      "status": "failed",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "r29-nvidia-full86-20261013",
+      "title": "R29 complete NVIDIA public roster",
+      "evidence_kind": "local_live",
+      "status": "mixed",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "r55-momentum-20261019",
+      "title": "R55 momentum stable ranking",
+      "evidence_kind": "local_live",
+      "status": "failed",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "r56-momentum-20261020",
+      "title": "R56 momentum explicit ranking direction",
+      "evidence_kind": "local_live",
+      "status": "passed",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "r58-evt-20261020",
+      "title": "R58 EVT input-boundary guidance",
+      "evidence_kind": "local_live",
+      "status": "failed",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "r59-evt-20261020",
+      "title": "R59 complete EVT pipeline",
+      "evidence_kind": "local_live",
+      "status": "passed",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "r60-smith-20261020",
+      "title": "R60 Smith caller failure",
+      "evidence_kind": "local_live",
+      "status": "failed",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "r61-smith-20261020",
+      "title": "R61 Smith scalar caller",
+      "evidence_kind": "local_live",
+      "status": "passed",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "r72-full86-stop-20261027",
+      "title": "R72 incomplete full-roster attempt and STOP",
+      "evidence_kind": "incomplete",
+      "status": "incomplete",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "r84-cloudflare-targeted10-20261028",
+      "title": "R84 selected ten-unit Cloudflare evaluation",
+      "evidence_kind": "local_live",
+      "status": "passed",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "proposed-spectral-triage",
+      "title": "Proposed staged spectral-evidence comparison",
+      "evidence_kind": "not_run",
+      "status": "not_run",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    },
+    {
+      "id": "btc-financial-research-v1",
+      "title": "Does short-term BTC momentum pay for trading?",
+      "evidence_kind": "retrospective_market",
+      "status": "inconclusive",
+      "record_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+    }
+  ],
+  "historical_stage_fields": {
+    "foundations": [
+      "paper_ids",
+      "paper_relation",
+      "topics"
+    ],
+    "hypothesis": [
+      "hypothesis",
+      "baseline"
+    ],
+    "design": [
+      "protocol",
+      "configuration"
+    ],
+    "implementation": [
+      "code_commit",
+      "configuration",
+      "sources"
+    ],
+    "evaluation": [
+      "status",
+      "model",
+      "result",
+      "usage"
+    ],
+    "verification": [
+      "sources",
+      "limitations"
+    ],
+    "findings": [
+      "decision",
+      "result",
+      "limitations"
+    ],
+    "reproduction": [
+      "reproduction",
+      "sources"
+    ]
+  },
+  "source_sha256": {
+    "research/process/record.json": "82bbc2ead4f25dad4bc26ea2faab626c4e26ac39cfaa4dd30e2ac27f87c14471",
+    "research/papers.json": "799321aa0f8ce7a9663044def52c2c34b4269e7d83c03d8bbfa66a6839962a11",
+    "research/programme.json": "ab076141309a065e32c8f053bef6882a062ed4aa258fc4732fbaef51e468f61f",
+    "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29"
+  }
+}

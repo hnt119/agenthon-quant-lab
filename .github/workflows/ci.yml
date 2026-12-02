@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -39,3 +41,11 @@ jobs:
           .venv/bin/python -m unittest discover -s tests -p 'test_workflow_*.py'
           .venv/bin/python -m workflow_lab replay --from reports/workflow-lab-v1 --out runs/workflow-lab-replay
           .venv/bin/python -m workflow_lab.check runs/workflow-lab-replay
+      - name: Check research evidence paths and supplementary arithmetic
+        run: |
+          .venv/bin/python scripts/export_research_evidence.py --check --verify-pins
+          .venv/bin/python scripts/settlement_supplement.py --check
+          .venv/bin/python -m unittest discover -s tests -p 'test_settlement_supplement.py'
+          .venv/bin/python -m unittest discover -s tests -p 'test_research_evidence.py'
+      - name: Qualify the model-pilot machinery with offline fixtures
+        run: .venv/bin/python -m unittest discover -s tests -p 'test_feedback_*.py'
