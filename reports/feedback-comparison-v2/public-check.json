@@ -1,0 +1,37 @@
+{
+  "captured_model_calls": 240,
+  "checked_scope": "Public aggregate counts, registered token tariffs, table arithmetic and family-level bootstrap calculations.",
+  "checker_sha256": "059c881766f892ed7b90afa8ab62d73b28203f3ccc001b851889f06b2d88a8e2",
+  "held_nanousd": 0,
+  "manifest_sha256": "664732c9c473cec51305c72f470eb00b386aedbbec36667c9f9e1e4bd376b287",
+  "mode": "live",
+  "models": {
+    "gpt-6-luna": {
+      "conditional_family_interval_pp": [
+        0.0,
+        19.999999999999996
+      ],
+      "difference_pp": 6.666666666666666
+    },
+    "gpt-6.2-sol": {
+      "conditional_family_interval_pp": [
+        0.0,
+        0.0
+      ],
+      "difference_pp": 0.0
+    }
+  },
+  "percentage_point_tolerance": 1e-08,
+  "private_verification_scope": "Individual financial answers, selected rules, provider usage authenticity, paired discordance identities, per-request times and latency medians require the private-input scorer and raw captures.",
+  "public_sha256": "4c193f35b6304983f17540ff1481a5519c651ffcb38b846115fa18a5bfdea242",
+  "secondary_difference_pp": -6.666666666666666,
+  "secondary_interval_pp": [
+    -19.999999999999996,
+    0.0
+  ],
+  "settled_nanousd": 132104700,
+  "status": "passed",
+  "unused_authorization_nanousd": 19867895300,
+  "verification_model_calls": 0,
+  "verification_paid_usd": 0
+}

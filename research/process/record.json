@@ -10,7 +10,9 @@
     "cases": "71a34651c59bcd9c9220e725ebd00ffd7e027979",
     "hosted": "cbf850cc0485b0b17b7aa55f6478fa9b4b740e45",
     "pilot_score": "575f21f3debfba37b94a96738559afb94e8538b4",
-    "binary_reference": "df22afc62df845a5a7608e90ed2b2f2195868203"
+    "binary_reference": "df22afc62df845a5a7608e90ed2b2f2195868203",
+    "feedback_comparison_registration": "f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd",
+    "feedback_comparison_results": "ce19f8fad480640d4754be89ea9b8a70fe691c17"
   },
   "stages": [
     {
@@ -96,11 +98,12 @@
     {
       "id": "model-evaluation",
       "title": "Controlled AI agent evaluation",
-      "state": "proposed",
-      "question": "Can a model use the same numerical feedback at equal cost and with the same starting program?",
+      "state": "completed comparison; human-adjudicated study paused",
+      "question": "Does numerical feedback improve a model’s financial repairs under a matched request budget?",
       "study_ids": [
         "historical-model",
         "feedback-pilot",
+        "two-model-feedback",
         "human-adjudicated"
       ]
     },
@@ -599,6 +602,56 @@
       "revision": "binary_reference",
       "path": "reports/feedback-deterministic-reference-v1/README.md",
       "label": "Deterministic correction on the twenty starting programs"
+    },
+    "paired_protocol": {
+      "revision": "feedback_comparison_registration",
+      "label": "Registered two-model protocol",
+      "path": "experiments/feedback-comparison-v2/protocol.md"
+    },
+    "paired_manifest": {
+      "revision": "feedback_comparison_registration",
+      "label": "Frozen two-model manifest",
+      "path": "experiments/feedback-comparison-v2/manifest.json"
+    },
+    "paired_replay": {
+      "revision": "feedback_comparison_registration",
+      "label": "Replay the paired comparison",
+      "path": "experiments/feedback-comparison-v2/reproduction.md"
+    },
+    "paired_offline": {
+      "revision": "feedback_comparison_registration",
+      "label": "Full 240-assignment scripted rehearsal",
+      "path": "reports/feedback-comparison-v2-qualification/offline.json"
+    },
+    "paired_scoring": {
+      "revision": "feedback_comparison_registration",
+      "label": "Independent two-model scorer",
+      "path": "scripts/score_feedback_comparison.py"
+    },
+    "paired_results": {
+      "revision": "feedback_comparison_results",
+      "label": "Repairs, trade-offs and conditional intervals",
+      "path": "reports/feedback-comparison-v2/README.md"
+    },
+    "paired_rows": {
+      "revision": "feedback_comparison_results",
+      "label": "Four verified model conditions and family effects",
+      "path": "reports/feedback-comparison-v2/public.json"
+    },
+    "paired_audit": {
+      "revision": "feedback_comparison_results",
+      "label": "Read-only scoring audit",
+      "path": "reports/feedback-comparison-v2/independent-score-audit.json"
+    },
+    "paired_cost": {
+      "revision": "feedback_comparison_results",
+      "label": "Reconciled list-price charges",
+      "path": "reports/feedback-comparison-v2/billing-audit.json"
+    },
+    "paired_public_check": {
+      "revision": "feedback_comparison_results",
+      "label": "Recalculate the public totals and family intervals",
+      "path": "experiments/feedback-comparison-v2/reproduction.md"
     }
   },
   "studies": [
@@ -940,11 +993,11 @@
     },
     {
       "id": "feedback-pilot",
-      "title": "Matched model feedback pilot",
-      "state": "proposed",
-      "evidence_kind": "authorized spend zero",
+      "title": "Single-model feedback pilot design",
+      "state": "superseded",
+      "evidence_kind": "registered design, zero model generations",
       "question": "Can a model use valid financial feedback when the same authored program and one revision are available in both conditions?",
-      "finding": "The separate deterministic reference followed the verdict and repaired 10/10 defects while preserving 10/10 clean programs. The paired model study has zero observations.",
+      "finding": "The original single-model design ended before generation. The two-model amendment retains its twenty starting programs, three repetitions, feedback conditions and independent scoring.",
       "stages": {
         "foundations": {
           "evidence": [
@@ -994,6 +1047,69 @@
           "evidence": [
             "pilotguide",
             "pilotlaunch"
+          ]
+        }
+      }
+    },
+    {
+      "id": "two-model-feedback",
+      "title": "Can two models use numerical feedback to correct a financial rule?",
+      "state": "completed",
+      "evidence_kind": "live model responses, independently scored",
+      "question": "Does numerical feedback improve repairs for each model, and what does each condition cost?",
+      "finding": "Numerical feedback raised Luna from 28/30 repairs to 30/30. Both extra repairs came from one dividend-entitlement case. Sol repaired 30/30 either way. Each condition preserved 30/30 correct controls. The 240 responses cost $0.1321047 at list prices.",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "critic",
+            "binary_reference"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "paired_protocol"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "paired_protocol",
+            "paired_manifest"
+          ]
+        },
+        "implementation": {
+          "status": "verified_offline",
+          "evidence": [
+            "paired_offline"
+          ]
+        },
+        "evaluation": {
+          "status": "completed",
+          "evidence": [
+            "paired_rows",
+            "paired_cost"
+          ]
+        },
+        "verification": {
+          "status": "completed",
+          "evidence": [
+            "pilotref",
+            "paired_audit",
+            "paired_cost",
+            "paired_public_check"
+          ]
+        },
+        "findings": {
+          "status": "completed",
+          "evidence": [
+            "paired_results",
+            "paired_rows"
+          ]
+        },
+        "reproduction": {
+          "status": "restricted",
+          "evidence": [
+            "paired_public_check",
+            "paired_scoring"
           ]
         }
       }

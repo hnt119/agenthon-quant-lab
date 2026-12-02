@@ -1,0 +1,56 @@
+{
+  "manifest_sha256": "664732c9c473cec51305c72f470eb00b386aedbbec36667c9f9e1e4bd376b287",
+  "standard_global": true,
+  "unknown_premiums": [],
+  "input_count_price_usd": "0",
+  "verified_utc": "2026-12-02T13:52:48+00:00",
+  "valid_until_utc": "2026-12-09T23:59:59Z",
+  "models": [
+    {
+      "id": "gpt-6-luna",
+      "maximum_reservation_nanousd": 330720000,
+      "prices": {
+        "cached_input_nanousd_per_token": 10,
+        "currency": "USD",
+        "expires_after": "2026-12-09",
+        "input_count_nanousd": 0,
+        "ordinary_input_nanousd_per_token": 100,
+        "output_nanousd_per_token": 500,
+        "published_cache_write_nanousd_per_token": 125,
+        "reservation_input_nanousd_per_token": 250,
+        "service": "Standard global, no regional premium",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+        "verified_date": "2026-12-02"
+      },
+      "weights_revision": null,
+      "weights_revision_limitation": "Undated API alias. Provider response identity is retained; equal names across time do not guarantee fixed weights."
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "maximum_reservation_nanousd": 6614400000,
+      "prices": {
+        "cached_input_nanousd_per_token": 100,
+        "currency": "USD",
+        "expires_after": "2026-12-09",
+        "input_count_nanousd": 0,
+        "ordinary_input_nanousd_per_token": 2000,
+        "output_nanousd_per_token": 10000,
+        "published_cache_write_nanousd_per_token": 2500,
+        "published_long_cache_write_nanousd_per_token": 5000,
+        "reservation_input_nanousd_per_token": 5000,
+        "service": "Standard global, no regional premium",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "verified_date": "2026-12-02"
+      },
+      "weights_revision": null,
+      "weights_revision_limitation": "Undated API alias. Provider response identity is retained; equal names across time do not guarantee fixed weights."
+    }
+  ],
+  "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
+    "https://developers.openai.com/api/docs/guides/latest-model"
+  ],
+  "qualification": "Standard global short-input Responses pricing in USD. An applicable tariff change ends the authorization earlier. Token counts are free. Unlisted billing components or unrecognized usage halt dispatch with the reservation held."
+}

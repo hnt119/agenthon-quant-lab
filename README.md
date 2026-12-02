@@ -4,6 +4,8 @@ Agenthon Quant Lab is a local Python toolkit for reproducible financial research
 
 **Agent engineering.** Twelve synthetic financial programs completed execution. Only two passed all the accounting checks before repair. Follow one missing fee from the wrong balance through an unsuccessful correction, then inspect the independent calculation. [Research walkthrough](research/process/README.md) · [Checked report](reports/workflow-lab-v1/README.md) · [Practical paper cases](research/process/paper-cases.md) · [Download the twelve-settlement study (ZIP)](https://github.com/hnt119/agenthon-quant-lab/releases/download/workflow-lab-v1.0.0/agenthon-workflow-lab-1.0.0.zip)
 
+**Model repair study.** Adding the numerical check verdicts raised GPT-6 Luna from 28/30 repairs to 30/30. Both gains came from repeated attempts on one dividend-entitlement case. GPT-6.2 Sol repaired all 30 with or without feedback. The two models preserved every correct control. [Four-condition comparison, receipts and public reproduction](reports/feedback-comparison-v2/README.md)
+
 ## Reproduce the four BTC studies
 
 In an activated Python 3.12+ virtual environment, run from any writable directory. The package contains the admitted data and reference records, so the four commands run offline after installation. Choose fresh output folders on each run.

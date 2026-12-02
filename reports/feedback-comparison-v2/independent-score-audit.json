@@ -1,0 +1,140 @@
+{
+  "actual_generation_attempts": 240,
+  "assigned_generation_slots": 240,
+  "between_model_family_bootstrap": "matched",
+  "cached_input_tokens": 0,
+  "capture_sha256": "1d1c9f8e9f2b347714e67f17af76307305bf2494ca89da815397b9d9b07f3531",
+  "counts": {
+    "('gpt-6-luna', 'masked')": {
+      "assignments": 60,
+      "controls": 30,
+      "correct_controls_preserved": 30,
+      "defects": 30,
+      "exact_repairs": 28,
+      "invalid": 0,
+      "missing": 0,
+      "regressions": 0
+    },
+    "('gpt-6-luna', 'verifier')": {
+      "assignments": 60,
+      "controls": 30,
+      "correct_controls_preserved": 30,
+      "defects": 30,
+      "exact_repairs": 30,
+      "invalid": 0,
+      "missing": 0,
+      "regressions": 0
+    },
+    "('gpt-6.2-sol', 'masked')": {
+      "assignments": 60,
+      "controls": 30,
+      "correct_controls_preserved": 30,
+      "defects": 30,
+      "exact_repairs": 30,
+      "invalid": 0,
+      "missing": 0,
+      "regressions": 0
+    },
+    "('gpt-6.2-sol', 'verifier')": {
+      "assignments": 60,
+      "controls": 30,
+      "correct_controls_preserved": 30,
+      "defects": 30,
+      "exact_repairs": 30,
+      "invalid": 0,
+      "missing": 0,
+      "regressions": 0
+    }
+  },
+  "denominators_verified": true,
+  "held_exposure_usd": 0.0,
+  "inputs": 82224,
+  "limitations": [
+    "Ten designed financial families, with repeated responses to the same inputs.",
+    "Highly informative binary feedback resolved all cases for the deterministic procedure.",
+    "The Sol zero-width conditional interval reflects a sample ceiling; it does not establish general equivalence.",
+    "List-price usage reconciled; provider invoice unavailable."
+  ],
+  "manifest_sha256": "664732c9c473cec51305c72f470eb00b386aedbbec36667c9f9e1e4bd376b287",
+  "missing_and_invalid_bounds": "matched; zero invalid/missing outcomes",
+  "mode": "live",
+  "outputs": 17914,
+  "primary": {
+    "gpt-6-luna": {
+      "complete_defect_pairs": 30,
+      "discordance": {
+        "(False, True)": 2,
+        "(True, True)": 28
+      },
+      "effect_pp": 6.666666666666666,
+      "family_effects": {
+        "bps_fee": 0.0,
+        "buy_slip": 0.0,
+        "dividend_preex": 0.6666666666666666,
+        "fx_quote": 0.0,
+        "minimum_fee": 0.0,
+        "reserved_cash": 0.0,
+        "sale_sign": 0.0,
+        "sell_slip": 0.0,
+        "split_basis": 0.0,
+        "tier_fee": 0.0
+      },
+      "interval_pp": [
+        0.0,
+        20.0
+      ],
+      "missing_bounds_pp": [
+        6.666666666666667,
+        6.666666666666667
+      ]
+    },
+    "gpt-6.2-sol": {
+      "complete_defect_pairs": 30,
+      "discordance": {
+        "(True, True)": 30
+      },
+      "effect_pp": 0.0,
+      "family_effects": {
+        "bps_fee": 0.0,
+        "buy_slip": 0.0,
+        "dividend_preex": 0.0,
+        "fx_quote": 0.0,
+        "minimum_fee": 0.0,
+        "reserved_cash": 0.0,
+        "sale_sign": 0.0,
+        "sell_slip": 0.0,
+        "split_basis": 0.0,
+        "tier_fee": 0.0
+      },
+      "interval_pp": [
+        0.0,
+        0.0
+      ],
+      "missing_bounds_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "principal_observation": "Luna missed two of three masked revisions for the same dividend-entitlement defect. Numerical feedback repaired these two. Every other case-condition-repetition passed. Sol repaired all assigned defects under both conditions.",
+  "provider_invoice_cost_usd": null,
+  "raw_capture_ledger_checks": "passed",
+  "schema_version": 1,
+  "scope": "Read-only independent audit of final live capture; no provider traffic or capture/source edits",
+  "scorer_sha256": "391a00dd3d4f62c07716bb1e5095e1d646169f7f96878c033767260ea45d5417",
+  "second_aggregate_checks": "passed",
+  "second_calculation_sha256": "b4f751093b91fb95f85d2351c8e253e78a420361d00da188d7dd6d410e506903",
+  "secondary": {
+    "effect_pp": -6.666666666666666,
+    "interval_pp": [
+      -20.0,
+      0.0
+    ]
+  },
+  "settled_list_cost_usd": 0.1321047,
+  "status": "passed",
+  "study_id": "financial-feedback-comparison-v2",
+  "unused_authorization_usd": 19.8678953,
+  "verified_utc": "2026-12-02T14:15:17.077498+00:00",
+  "within_model_family_bootstraps": "matched"
+}
