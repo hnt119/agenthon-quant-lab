@@ -8,7 +8,13 @@ A buyer starts with $1,000 and pays $200 for an asset. A fee of 25 basis points 
 
 ## Public checks
 
-From a source checkout at the revision linked by the study, use Python 3.12 and the repository setup.
+From a source checkout at the revision linked by the study, recalculate the four published rows, the paired family intervals, and the cost totals with Python 3.12. This command reads only the public results and registered tariff. It needs no API key or private inputs.
+
+```sh
+python3 scripts/check_feedback_exhibit.py reports/feedback-comparison-v2/public.json
+```
+
+To exercise the broader offline test suite, install the project in its local environment.
 
 ```sh
 python3 scripts/setup.py
