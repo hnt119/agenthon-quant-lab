@@ -1,0 +1,358 @@
+{
+  "human_adjudication": "not_performed",
+  "injected_transport_rehearsal": {
+    "assigned_slots": 120,
+    "authorization_fixture": "Intentionally invalid for live launch, patched only for injected transport test.",
+    "full_capture_readback": "All slot request commitments, masked/informative projections, responses, finals, counted usage and persistent ledger reconciled.",
+    "mode": "scripted_mock",
+    "model_calls": 0,
+    "paid_usd": 0,
+    "private_capture_mutated": false,
+    "real_provider_contact": false,
+    "response_behavior": "All fixture replies abstain and preserve the original declaration.",
+    "simulated_access_checks": 1,
+    "simulated_generation_calls": 120,
+    "simulated_token_count_requests": 120
+  },
+  "live_model_calls": 0,
+  "mock_capture_scoring": {
+    "actual_paid_usd": 0,
+    "assigned_cases": 20,
+    "assigned_slots": 120,
+    "capture_sha256": "f810070cf605c5ea4133e4810605fb2880d98c827ae985fbfeb034b06bc40bc4",
+    "conditions": {
+      "masked": {
+        "abstention": 60,
+        "assigned": 60,
+        "changed": 0,
+        "changed_incorrect": 0,
+        "classification_correct": 0,
+        "clean_correct": 30,
+        "complete": 60,
+        "count_requests": 0,
+        "exact_program": 30,
+        "false_alarm": 0,
+        "final_correct": 30,
+        "held_nanousd": 0,
+        "initial_controls": 30,
+        "initial_defects": 30,
+        "known_cached_input_tokens": 0,
+        "known_input_tokens": 0,
+        "known_latency_seconds": 0,
+        "known_output_tokens": 0,
+        "missing": 0,
+        "model_calls": 0,
+        "provider_invoice_usd": null,
+        "rates": {
+          "classification_correct": {
+            "denominator": 60,
+            "numerator": 0
+          },
+          "clean_verified_correct": {
+            "denominator": 30,
+            "numerator": 30
+          },
+          "damage_on_clean": {
+            "denominator": 30,
+            "numerator": 0
+          },
+          "exact_repair_on_defects": {
+            "denominator": 30,
+            "numerator": 0
+          },
+          "final_correct": {
+            "denominator": 60,
+            "numerator": 30
+          }
+        },
+        "regression": 0,
+        "repair": 0,
+        "resource_scope": "No provider call. Synthetic receipts and arithmetic are reported separately.",
+        "settled_list_nanousd": 0,
+        "status_counts": {
+          "complete": 60
+        },
+        "synthetic_resource_metrics": {
+          "count_requests": 60,
+          "held_nanousd": 0,
+          "known_cached_input_tokens": 0,
+          "known_input_tokens": 36000,
+          "known_latency_seconds": 0.06,
+          "known_output_tokens": 2400,
+          "model_calls": 60,
+          "settled_list_nanousd": 4800000,
+          "unknown_latency_slots": 0,
+          "unknown_usage_slots": 0
+        },
+        "unknown_latency_slots": 0,
+        "unknown_usage_slots": 0,
+        "unnecessary_change": 0,
+        "verified_correct_per_settled_list_dollar": null
+      },
+      "verifier": {
+        "abstention": 60,
+        "assigned": 60,
+        "changed": 0,
+        "changed_incorrect": 0,
+        "classification_correct": 0,
+        "clean_correct": 30,
+        "complete": 60,
+        "count_requests": 0,
+        "exact_program": 30,
+        "false_alarm": 0,
+        "final_correct": 30,
+        "held_nanousd": 0,
+        "initial_controls": 30,
+        "initial_defects": 30,
+        "known_cached_input_tokens": 0,
+        "known_input_tokens": 0,
+        "known_latency_seconds": 0,
+        "known_output_tokens": 0,
+        "missing": 0,
+        "model_calls": 0,
+        "provider_invoice_usd": null,
+        "rates": {
+          "classification_correct": {
+            "denominator": 60,
+            "numerator": 0
+          },
+          "clean_verified_correct": {
+            "denominator": 30,
+            "numerator": 30
+          },
+          "damage_on_clean": {
+            "denominator": 30,
+            "numerator": 0
+          },
+          "exact_repair_on_defects": {
+            "denominator": 30,
+            "numerator": 0
+          },
+          "final_correct": {
+            "denominator": 60,
+            "numerator": 30
+          }
+        },
+        "regression": 0,
+        "repair": 0,
+        "resource_scope": "No provider call. Synthetic receipts and arithmetic are reported separately.",
+        "settled_list_nanousd": 0,
+        "status_counts": {
+          "complete": 60
+        },
+        "synthetic_resource_metrics": {
+          "count_requests": 60,
+          "held_nanousd": 0,
+          "known_cached_input_tokens": 0,
+          "known_input_tokens": 36000,
+          "known_latency_seconds": 0.06,
+          "known_output_tokens": 2400,
+          "model_calls": 60,
+          "settled_list_nanousd": 4800000,
+          "unknown_latency_slots": 0,
+          "unknown_usage_slots": 0
+        },
+        "unknown_latency_slots": 0,
+        "unknown_usage_slots": 0,
+        "unnecessary_change": 0,
+        "verified_correct_per_settled_list_dollar": null
+      }
+    },
+    "families": 10,
+    "family_results": [
+      {
+        "assigned_cases": 2,
+        "clean_damage_difference_pp": 0.0,
+        "defect_repair_difference_pp": 0.0,
+        "family": "bps_fee",
+        "missing_outcome_bounds_pp": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 3,
+        "whole_task_difference_pp": 0.0
+      },
+      {
+        "assigned_cases": 2,
+        "clean_damage_difference_pp": 0.0,
+        "defect_repair_difference_pp": 0.0,
+        "family": "buy_slip",
+        "missing_outcome_bounds_pp": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 3,
+        "whole_task_difference_pp": 0.0
+      },
+      {
+        "assigned_cases": 2,
+        "clean_damage_difference_pp": 0.0,
+        "defect_repair_difference_pp": 0.0,
+        "family": "dividend_preex",
+        "missing_outcome_bounds_pp": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 3,
+        "whole_task_difference_pp": 0.0
+      },
+      {
+        "assigned_cases": 2,
+        "clean_damage_difference_pp": 0.0,
+        "defect_repair_difference_pp": 0.0,
+        "family": "fx_quote",
+        "missing_outcome_bounds_pp": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 3,
+        "whole_task_difference_pp": 0.0
+      },
+      {
+        "assigned_cases": 2,
+        "clean_damage_difference_pp": 0.0,
+        "defect_repair_difference_pp": 0.0,
+        "family": "minimum_fee",
+        "missing_outcome_bounds_pp": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 3,
+        "whole_task_difference_pp": 0.0
+      },
+      {
+        "assigned_cases": 2,
+        "clean_damage_difference_pp": 0.0,
+        "defect_repair_difference_pp": 0.0,
+        "family": "reserved_cash",
+        "missing_outcome_bounds_pp": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 3,
+        "whole_task_difference_pp": 0.0
+      },
+      {
+        "assigned_cases": 2,
+        "clean_damage_difference_pp": 0.0,
+        "defect_repair_difference_pp": 0.0,
+        "family": "sale_sign",
+        "missing_outcome_bounds_pp": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 3,
+        "whole_task_difference_pp": 0.0
+      },
+      {
+        "assigned_cases": 2,
+        "clean_damage_difference_pp": 0.0,
+        "defect_repair_difference_pp": 0.0,
+        "family": "sell_slip",
+        "missing_outcome_bounds_pp": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 3,
+        "whole_task_difference_pp": 0.0
+      },
+      {
+        "assigned_cases": 2,
+        "clean_damage_difference_pp": 0.0,
+        "defect_repair_difference_pp": 0.0,
+        "family": "split_basis",
+        "missing_outcome_bounds_pp": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 3,
+        "whole_task_difference_pp": 0.0
+      },
+      {
+        "assigned_cases": 2,
+        "clean_damage_difference_pp": 0.0,
+        "defect_repair_difference_pp": 0.0,
+        "family": "tier_fee",
+        "missing_outcome_bounds_pp": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 3,
+        "whole_task_difference_pp": 0.0
+      }
+    ],
+    "human_adjudication": "not_performed",
+    "identity_conflicts_with_held_reservations": 0,
+    "inference": "Fixture qualification only; no model efficacy or provider spend observed.",
+    "manifest_sha256": "93186fdc782e5287def6adab98546659e8b2fdbd857cda42d38b1d6e2c7f1de8",
+    "mode": "scripted_mock",
+    "primary": {
+      "assigned_pairs": 30,
+      "complete_pairs": 30,
+      "conditional_family_interval_pp": [
+        0.0,
+        0.0
+      ],
+      "difference_pp": 0.0,
+      "discordances": {
+        "both_incorrect": 30
+      },
+      "estimand": "verifier minus masked exact numerical repair rate on initially defective cases",
+      "missing_outcome_bounds_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "reference_qualification": "passed",
+    "repetitions": 3,
+    "schema_version": 1,
+    "scorer_sha256": "6e4a25ca3b54ee1455575cbc36db79d24c80efe0689a181f39007284e956e907",
+    "secondary_paired": {
+      "clean_damage_difference_pp": 0.0,
+      "whole_task_difference_pp": 0.0
+    },
+    "study_id": "financial-feedback-pilot-v1",
+    "uncertainty": {
+      "draws": 10000,
+      "family_clusters": 10,
+      "rng": "Python standard library random.Random",
+      "scope": "Resample families retaining both types and all repetitions; ten designed families limit inference.",
+      "seed": 602001
+    }
+  },
+  "paid_usd": 0,
+  "python": "3.12.7",
+  "qualification": "independent post-run scorer on the launcher all-120 injected transport rehearsal",
+  "qualified_utc": "2026-12-02T06:30:32.411752+00:00",
+  "source_commit": null,
+  "source_sha256": {
+    "experiments/feedback-pilot-v1/gateway.py": "b0854073a98db0ec7986e684ebdbf5f6e6fa069786ddc974c817e277f7c5c4cd",
+    "scripts/run_feedback_pilot.py": "238760c57c2a03b6ffb22034696a7d35674b0ddfbfb9a70f9eb5c5c681f4eddd",
+    "scripts/score_feedback_pilot.py": "6e4a25ca3b54ee1455575cbc36db79d24c80efe0689a181f39007284e956e907",
+    "scripts/verify_feedback_references.py": "ae39bd62df3cdd7d2c89dcb9ed2a91ae41a6775816b7681d2175e958f84512b2",
+    "tests/test_feedback_scoring.py": "6479445d9376a3684c1a7006d24af0f9647f0a6c6ef95d8e0f068a4d316c02c1"
+  },
+  "tests": {
+    "passed": 15,
+    "run": 15,
+    "scope": [
+      "complete 120-slot raw Responses replay",
+      "independent Fraction financial grading",
+      "assigned defect and clean denominators",
+      "abstention semantics",
+      "missing outcomes and paired bounds",
+      "family-cluster bootstrap with seed 602001 and 10000 draws",
+      "raw response/final/usage/request/count/ledger substitutions rejected",
+      "explicit billing-tier provenance for mock and live layouts",
+      "duplicate provider response and generation x-request identities cannot settle twice",
+      "unpriced or conflicting source records retain unknown outcomes and held reservations",
+      "mock campaign/header mode binding and actual versus simulated resources"
+    ]
+  },
+  "unverified": [
+    "real provider transport, project access and live token counting",
+    "actual provider cancellation and response behavior",
+    "model effectiveness and fresh unseen financial-family generalization",
+    "provider invoice reconciliation"
+  ]
+}

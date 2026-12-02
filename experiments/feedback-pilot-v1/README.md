@@ -17,3 +17,5 @@ python3 -m unittest discover -s tests -p 'test_feedback_*.py' -v
 ~~~
 
 The full packet and references are held privately by the owner. A steward can re-audit all 20 cases with the [independent checker](../../scripts/verify_feedback_references.py) and a local private directory. The live experiment requires separate authorization bound to the manifest and a verified eligible provider configuration. The $5 proposal is a ceiling, and $0 is authorized here. The model card lists an alias without a date-specific weights revision. The archived 72-case benchmark retains its own outstanding independent human-review requirement.
+
+The [opt-in launch procedure](launch.md) qualifies request limits, the private spending ledger, an immutable request order, cancellation and restart under mocked transport. The [post-run analysis](scoring.md) reconstructs balances separately with exact rational arithmetic. It checks stored requests, responses, reservations and confirmed usage before computing paired outcomes. A score from injected transport or recorded mocks remains a test result. The live endpoint and project permissions have not been exercised for this pilot.
