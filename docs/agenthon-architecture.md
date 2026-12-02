@@ -60,11 +60,22 @@ these distinctions and never joins passes across candidates.
 **Models and cost.** House-injected access, NVIDIA service calls and Cloudflare
 runs are different deployments even if model names resemble one another. Recorded
 tokens and local provider-unit estimates do not establish billed cost. Quant Lab
-uses no model for its calculations. Its mock assistance boundary reserves call,
-token and cost limits before dispatch; live transport remains unimplemented.
+uses no model for its financial calculations. The [historical comparison audit](../research/process/agenthon-comparisons.md)
+retains a real self-debug on/off trial: both arms passed the same 2/4 tasks,
+with zero diagnostic activations and observer errors. That trial supplies no
+measured effect of diagnostic advice. The [completed two-model financial feedback
+comparison](../reports/feedback-comparison-v2/README.md) settled 240 generations
+at $0.1321047 in registered list prices, with zero unresolved reservations;
+invoice cost is unavailable. Luna repaired 28/30 versus 30/30 defective assignments
+without versus with verdicts, while Sol repaired 30/30 both ways. Every arm
+preserved 30/30 clean assignments. The task exposed only two rules, and a
+zero-model deterministic procedure repaired all ten underlying defects. The
+opt-in bounded transport is implemented; these completed model results remain
+separate from both mocked qualifications and the deterministic financial package.
 
-**Spectral research.** FITS and FAN motivate a possible compact time-series
-summary, not a trading strategy or demonstrated Agenthon gain. The NOT_RUN protocol
+**Spectral research.** FITS and FAN motivate compact time-series diagnostics,
+not a demonstrated Agenthon gain. The deterministic spectral profiler is
+implemented; neither paper's learned forecasting model has been trained here. The NOT_RUN protocol
 proposes comparing ordinary statistics, global FFT and rolling FFT under fixed chronology,
 inputs and budgets. The completed BTC experiment instead used a trailing 64-return entropy gate for momentum. Its base-case return was lower than plain momentum. [Mechanism and implementation status](../research/README.md) · [Financial findings](../reports/btc-financial-v1/README.md#costs-delay-and-the-negative-fft-result)
 

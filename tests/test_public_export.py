@@ -19,6 +19,58 @@ class PublicExportTests(unittest.TestCase):
         self.assertTrue(any(e["status"] == "incomplete" for e in a["experiments"]))
 
 
+    def test_paper_projection_retains_scoped_implementation_evidence(self):
+        view = export.projection()
+        papers = {p["id"]: p for p in view["papers"]}
+        canonical = json.loads((ROOT / "research/papers.json").read_bytes())
+        self.assertEqual(view["provenance"]["canonical_files_sha256"]["research/papers.json"],
+                         export.sha((ROOT / "research/papers.json").read_bytes()))
+        for paper in canonical["papers"]:
+            self.assertIs(papers[paper["id"]]["paper_reproduction_performed"], False)
+        for key in ("react-2022", "critic-2023", "ldb-2024"):
+            paper = papers[key]
+            self.assertEqual(paper["adaptation_status"], "implemented")
+            self.assertTrue(paper["implementation_scope"])
+            self.assertEqual(paper["implementation_verified_date"], "2026-12-03")
+            self.assertIn("workflow_lab/controller.py", paper["implementation"])
+            self.assertIn("reports/workflow-lab-v1/README.md", paper["implementation"])
+        for key in ("fits-2023", "fan-2024"):
+            paper = papers[key]
+            self.assertEqual(paper["adaptation_status"], "deferred")
+            self.assertIn("src/agenthon_quant/spectral.py", paper["implementation"])
+            self.assertIn("untrained", paper["implementation_scope"])
+        for key in ("react-2022", "critic-2023", "ldb-2024", "fits-2023", "fan-2024"):
+            for relative in papers[key]["implementation"]:
+                self.assertTrue((ROOT / relative).is_file(), relative)
+
+    def test_current_feedback_mapping_points_to_completed_model_evidence(self):
+        papers = {p["id"]: p for p in export.projection()["papers"]}
+        critic = papers["critic-2023"]
+        self.assertIn("reports/feedback-comparison-v2/README.md", critic["implementation"])
+        self.assertIn("reports/feedback-comparison-v2/public.json", critic["implementation"])
+        self.assertIn("reports/feedback-deterministic-reference-v1/README.md", critic["implementation"])
+        self.assertNotIn("experiments/feedback-pilot-v1/README.md", critic["implementation"])
+        self.assertIn("research/process/agenthon-comparisons.md", papers["react-2022"]["implementation"])
+        for key in ("react-2022", "critic-2023", "ldb-2024"):
+            self.assertNotIn("has no model outcomes", json.dumps(papers[key]))
+        self.assertIn("research/proposals/matched-financial-repair.md", papers["ldb-2024"]["implementation"])
+
+    def test_paper_projection_rejects_false_reproduction_or_empty_scope_metadata(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "research").mkdir()
+            (root / "experiments").mkdir()
+            (root / "experiments/experiments.json").write_bytes((ROOT / "experiments/experiments.json").read_bytes())
+            for field, value in [("paper_reproduction_performed", "false"),
+                                 ("implementation_scope", ""), ("implementation_verified_date", "unknown"),
+                                 ("implementation_verified_date", False)]:
+                papers = json.loads((ROOT / "research/papers.json").read_bytes())
+                paper = next(p for p in papers["papers"] if p["id"] == "react-2022")
+                paper[field] = value
+                (root / "research/papers.json").write_text(json.dumps(papers))
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    export.projection(root)
+
     def test_programme_traces_five_comparisons_to_four_frozen_runs(self):
         view = export.programme_projection()
         studies = view["studies"]
