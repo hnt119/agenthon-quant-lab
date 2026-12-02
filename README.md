@@ -1,10 +1,44 @@
 # Agenthon Quant Lab
 
-Agenthon Quant Lab is a local Python toolkit for reproducible financial research. It grew out of Agenthon 2026 Track 1, where a program could finish and still get the trade accounting wrong. The toolkit records each assumption and checks portfolio results against an independent replay.
+Agenthon Quant Lab is a local Python toolkit for checking financial programs and testing investment ideas. At Agenthon 2026 Track 1, Team 166’s coding agent could produce every requested file and still get the accounting wrong. Quant Lab makes those calculations inspectable, from the fee on one trade to the cost of five years of trading. [Portfolio walkthrough](https://hnt119.github.io/projects/quant-finance-agents/) · [Install and reproduce the BTC studies](#reproduce-the-four-btc-studies) · [Team attribution](docs/attribution.md)
 
-**Agent engineering.** Twelve synthetic financial programs completed execution. Only two passed all the accounting checks before repair. Follow one missing fee from the wrong balance through an unsuccessful correction, then inspect the independent calculation. [Research walkthrough](research/process/README.md) · [Checked report](reports/workflow-lab-v1/README.md) · [Practical paper cases](research/process/paper-cases.md) · [Download the twelve-settlement study (ZIP)](https://github.com/hnt119/agenthon-quant-lab/releases/download/workflow-lab-v1.0.0/agenthon-workflow-lab-1.0.0.zip)
+## Check the calculation
 
-**Model repair study.** Adding the numerical check verdicts raised GPT-6 Luna from 28/30 repairs to 30/30. Both gains came from repeated attempts on one dividend-entitlement case. GPT-6.2 Sol repaired all 30 with or without feedback. The two models preserved every correct control. [Four-condition comparison, receipts and public reproduction](reports/feedback-comparison-v2/README.md)
+**A program can finish and still be wrong.** Did twelve scripted settlement programs calculate every required result correctly? All **12/12** finished. Only **2/12** passed every financial check before repair. A successful run established that the code executed. Replaying the accounting showed whether to trust its output. [View evidence for the twelve programs](reports/workflow-lab-v1/README.md) · [Download the scripted study (ZIP)](https://github.com/hnt119/agenthon-quant-lab/releases/download/workflow-lab-v1.0.0/agenthon-workflow-lab-1.0.0.zip)
+
+## Test the repair
+
+**Following the cash identifies the missing fee.** Where did one purchase go wrong? The program and independent calculation both started at $1,000 and reached $598 after the purchase. The $2 fee should have taken cash to $596. The program still showed $598. That first difference locates the fault in this transaction. Other inputs still need checking. [View the aligned calculations](reports/workflow-lab-supplement-v1/README.md#follow-wf05-cash-without-mixing-units)
+
+**A simple rule solved the binary choice.** A separate study had twenty starting programs and two possible rules per program. Keeping the rule when all checks passed and choosing the alternative when a check failed repaired **10/10 defects** and preserved **10/10 correct programs** in one pass, with no model calls. [View the deterministic reference](reports/feedback-deterministic-reference-v1/README.md)
+
+**Numerical feedback helped Luna on one underlying problem.** In separate matched calls without and with feedback, GPT-6 Luna repaired **28/30** and **30/30** defective assignments. GPT-6.2 Sol repaired **30/30** in both conditions. Each total counts three responses to ten defective programs. Luna’s two extra repairs involved the same dividend-entitlement problem. Every condition preserved all correct programs. The check resolved the binary choice, so the study leaves debugging errors with several plausible causes open. The public checker reproduces aggregate results. Regrading individual responses requires the private programs and answers. [View the model comparison](reports/feedback-comparison-v2/README.md)
+
+<a id="what-survived-the-cost-of-trading"></a>
+
+## Evaluate the investment idea
+
+**Trading costs reversed the ranking.** Did daily momentum finish ahead of a simple BTC/cash allocation? Each simulated account started at $10,000 on the same previously examined 2020–2024 Bitstamp BTC/USD history. Daily momentum held BTC when the closing price exceeded its level 20 sessions earlier and held cash otherwise, with trades at the next eligible price. The passive account set its BTC allocation annually using earlier signals.
+
+| Assumption per fill | Daily momentum | Passive BTC/cash |
+|---|---:|---:|
+| Zero fees and slippage | $121,771 | $71,281 |
+| Base costs (50 bp fee, 10 bp adverse slippage) | $39,414 | $70,715 |
+
+These are ending account values using minute-candle prices as execution proxies. The intervals for the signal’s predictive effect and its net Sharpe difference versus passive both include zero. This sample leaves a repeatable advantage unproven. [View the financial study](reports/btc-financial-v1/README.md) · [Find the cost at which the ranking changed](reports/btc-cost-break-even-v1/README.md)
+
+- **Weekly decisions reduced trading costs.** Fills fell from 188 to 80. At base costs the weekly account ended at $48,686, ahead of daily momentum and behind passive. Its maximum drawdown was slightly deeper (73.34% versus 71.82%). Timing and exposure changed alongside costs. [View the weekly comparison](reports/btc-weekly-cadence-v1/README.md)
+- **Lower drawdown came with lower ending wealth.** Restoring a 50% BTC target on positive-signal Mondays produced a 45.02% maximum drawdown and $25,334.67 ending wealth. Putting half the starting capital into the weekly strategy and leaving $5,000 in cash produced a 64.45% drawdown and $29,342.96. The 19.43 percentage-point reduction has a conditional 95% interval of 0.66 to 23.82 points on this history. [View the allocation comparison](reports/btc-weekly-allocation-v1/README.md)
+- **The additional FFT filter reduced returns.** The fixed frequency-based filter lowered the base-cost net return from +294.14% to +41.83%. It also changed how often the account held BTC. Testing it against the same unfiltered rule exposed the cost of that extra restriction. [View the filter comparison](reports/btc-financial-v1/README.md)
+
+The four reports describe retrospective studies. The separate registered paper observation follows the allocation question on newly observed prices and records completed and missed decisions as they occur. [View the observation protocol and dated register](observations/README.md)
+
+<details>
+<summary>Frozen protocols for the BTC comparisons</summary>
+
+[Daily momentum and the FFT filter](experiments/btc-financial-v1/protocol.json) · [Transaction costs](experiments/btc-cost-break-even-v1/protocol.json) · [Decision frequency](experiments/btc-weekly-cadence-v1/protocol.json) · [Weekly allocation](experiments/btc-weekly-allocation-v1/protocol.json)
+
+</details>
 
 ## Reproduce the four BTC studies
 
@@ -20,17 +54,6 @@ quant-lab btc-weekly-allocation --out runs/allocation
 ```
 
 Open `runs/momentum/report.md` for the original result and `dashboard.html` in the same folder for the daily decisions. Open `README.md` in each follow-up folder for its findings and figure. [Installation and output guide](docs/user-guide.md) · [v0.5.0 qualification](docs/releases/v0.5.0.md) · [PyPI package](https://pypi.org/project/agenthon-quant-lab/0.5.0/)
-
-## What survived the cost of trading?
-
-All four analyses use the same previously examined 2020–2024 Bitstamp BTC/USD history. Each portfolio started with $10,000. The base case charges a 50 basis point fee and 10 basis points of adverse slippage per fill. Execution uses delayed minute-candle prices. Prospective observations total zero.
-
-1. **Did daily momentum beat a simple allocation?** Buying BTC after a positive 20-session return produced $39,414 after costs. Passive BTC/cash, with its allocation set annually using earlier signals, finished at $70,715. The predictive-return and net-Sharpe intervals include zero. The fixed FFT filter reduced base net return from +294.14% to +41.83%. [Report](reports/btc-financial-v1/README.md) · [Protocol](experiments/btc-financial-v1/protocol.json)
-2. **Where did costs reverse the comparison?** As fee and slippage increased together, daily momentum lost its net-Sharpe advantage over passive near 0.3071× base costs (15.35 bp fee plus 3.07 bp slippage). Terminal wealth crossed near 0.4781× (23.90 bp plus 4.78 bp). Those estimates describe this sample and cost ratio. [Report and figure](reports/btc-cost-break-even-v1/README.md) · [Protocol](experiments/btc-cost-break-even-v1/protocol.json)
-3. **What changed when momentum could trade only on Mondays?** Using the completed Sunday close cut fills from 188 to 80. Weekly momentum finished at $48,686 after base costs, ahead of daily momentum and behind passive BTC/cash. Its maximum drawdown was slightly deeper (73.34% weekly, 71.82% daily). Both paired Sharpe intervals include zero. The two schedules held different positions on 292 closes. [Report and figure](reports/btc-weekly-cadence-v1/README.md) · [Protocol](experiments/btc-weekly-cadence-v1/protocol.json)
-4. **What did restoring a 50% BTC target change?** At base costs, restoring the target on positive-signal Mondays cut maximum drawdown to 45.02%, compared with 64.45% for $5,000 in weekly momentum plus $5,000 held in cash. The reduction was 19.43 percentage points (paired conditional 95% interval +0.66 to +23.82). The target ended with $25,334.67 versus $29,342.96. Its BTC weight could drift between decisions. The interval uses resampled returns from the same historical paths. [Report and figure](reports/btc-weekly-allocation-v1/README.md) · [Protocol](experiments/btc-weekly-allocation-v1/protocol.json)
-
-The [portfolio walkthrough](https://hnt119.github.io/projects/quant-finance-agents/) follows these comparisons from the financial question to the saved evidence. The [verification architecture](docs/financial-workbench.md) explains how each cash balance and BTC position can be checked independently.
 
 ## What works today
 
@@ -78,4 +101,4 @@ quant-lab reproduce runs/first-option --out runs/repeated
 
 Check the option prices, Greeks and assumptions in `runs/first-option/report.md`. The separate Q2 2025 daily example compares SMA, buy-and-hold and cash. Each output path must be fresh. Local data and run bundles can include private inputs. [Models and supported inputs](docs/user-guide.md) · [Historical portfolio guide](docs/historical-workflow.md) · [Optional skill setup](docs/plugin-guide.md)
 
-For the evidence trail, read the [research index](research/README.md), [experiment register](experiments/README.md) and [negative results](docs/negative-results.md). For source development, start with the [developer guide](docs/development.md) and [contribution guide](CONTRIBUTING.md). Software carries the Team 166 MIT notice. The two bundled BTC data products and their derivatives have separate terms. [Data notices](DATA-NOTICES.md) · [License](LICENSE)
+For the evidence trail, explore the [research walkthrough](research/process/README.md), [practical paper cases](research/process/paper-cases.md), [research index](research/README.md), [experiment register](experiments/README.md) and [negative results](docs/negative-results.md). For source development, start with the [developer guide](docs/development.md) and [contribution guide](CONTRIBUTING.md). Software carries the Team 166 MIT notice. The two bundled BTC data products and their derivatives have separate terms. [Data notices](DATA-NOTICES.md) · [License](LICENSE)
