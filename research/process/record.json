@@ -14,7 +14,7 @@
     "feedback_comparison_registration": "f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd",
     "feedback_comparison_results": "ce19f8fad480640d4754be89ea9b8a70fe691c17",
     "comparisons": "08d471416178fd1456fe5f9d21b53bdea27cf811",
-    "method_review": "a89bd15a5eefba8168f0d2caf7cc98bf380721ef"
+    "method_review": "5671dca483326bdc3c46472693046e1148f83b84"
   },
   "stages": [
     {
@@ -662,7 +662,7 @@
     },
     "matched_repair": {
       "label": "Proposed four conditions and common resource ceilings",
-      "revision": "comparisons",
+      "revision": "method_review",
       "path": "research/proposals/matched-financial-repair.md"
     }
   },
