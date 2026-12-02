@@ -84,7 +84,7 @@
     {
       "id": "model-evaluation",
       "title": "Controlled AI agent evaluation",
-      "state": "registered",
+      "state": "completed comparison; human-adjudicated study paused",
       "question": "Does numerical feedback improve a model’s financial repairs under a matched request budget?",
       "study_ids": [
         "historical-model",
@@ -867,10 +867,10 @@
     {
       "id": "two-model-feedback",
       "title": "Can two models use numerical feedback to correct a financial rule?",
-      "state": "registered",
+      "state": "completed",
       "question": "Does numerical feedback improve repairs for each model, and what does each condition cost?",
-      "finding": "The independent rehearsal covered 240 planned assignments. A failed check identifies the only alternative rule. Model outcomes require the registered provider run.",
-      "evidence_kind": "paired model comparison, offline qualification complete",
+      "finding": "Numerical feedback raised Luna from 28/30 repairs to 30/30. Both extra repairs came from one dividend-entitlement case. Sol repaired 30/30 either way. Each condition preserved 30/30 correct controls. The 240 responses cost $0.1321047 at list prices.",
+      "evidence_kind": "live model responses, independently scored",
       "stages": [
         {
           "id": "foundations",
@@ -922,44 +922,65 @@
         },
         {
           "id": "evaluation",
-          "status": "pending",
+          "status": "completed",
           "evidence": [
             {
-              "label": "Registered two-model protocol",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/experiments/feedback-comparison-v2/protocol.md"
+              "label": "Four verified model conditions and family effects",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ce19f8fad480640d4754be89ea9b8a70fe691c17/reports/feedback-comparison-v2/public.json"
+            },
+            {
+              "label": "Reconciled list-price charges",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ce19f8fad480640d4754be89ea9b8a70fe691c17/reports/feedback-comparison-v2/billing-audit.json"
             }
           ]
         },
         {
           "id": "verification",
-          "status": "verified_offline",
+          "status": "completed",
           "evidence": [
             {
               "label": "Independent mathematical reference qualification",
               "url": "https://github.com/hnt119/agenthon-quant-lab/blob/13e7ae2c7faf0d170672cd1b7a7ef23686daf512/reports/feedback-pilot-preflight/references.json"
             },
             {
-              "label": "Full 240-assignment scripted rehearsal",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/reports/feedback-comparison-v2-qualification/offline.json"
+              "label": "Read-only scoring audit",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ce19f8fad480640d4754be89ea9b8a70fe691c17/reports/feedback-comparison-v2/independent-score-audit.json"
             },
             {
-              "label": "Independent two-model scorer",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/scripts/score_feedback_comparison.py"
+              "label": "Reconciled list-price charges",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ce19f8fad480640d4754be89ea9b8a70fe691c17/reports/feedback-comparison-v2/billing-audit.json"
+            },
+            {
+              "label": "Recalculate the public totals and family intervals",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ce19f8fad480640d4754be89ea9b8a70fe691c17/experiments/feedback-comparison-v2/reproduction.md"
             }
           ]
         },
         {
           "id": "findings",
-          "status": "pending",
-          "evidence": []
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Repairs, trade-offs and conditional intervals",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ce19f8fad480640d4754be89ea9b8a70fe691c17/reports/feedback-comparison-v2/README.md"
+            },
+            {
+              "label": "Four verified model conditions and family effects",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ce19f8fad480640d4754be89ea9b8a70fe691c17/reports/feedback-comparison-v2/public.json"
+            }
+          ]
         },
         {
           "id": "reproduction",
           "status": "restricted",
           "evidence": [
             {
-              "label": "Replay the paired comparison",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/experiments/feedback-comparison-v2/reproduction.md"
+              "label": "Recalculate the public totals and family intervals",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ce19f8fad480640d4754be89ea9b8a70fe691c17/experiments/feedback-comparison-v2/reproduction.md"
+            },
+            {
+              "label": "Independent two-model scorer",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/scripts/score_feedback_comparison.py"
             }
           ]
         }
@@ -2099,7 +2120,7 @@
     ]
   },
   "source_sha256": {
-    "research/process/record.json": "4ef16b8340c33bed7b8f011f8fc6e6daa0c473acbaf51a37a1ed9fa1b9ba85ce",
+    "research/process/record.json": "de0690c38a75c1bd6fd609d0a468e728b865c23611a4f4b70a491cc20e8a078e",
     "research/papers.json": "799321aa0f8ce7a9663044def52c2c34b4269e7d83c03d8bbfa66a6839962a11",
     "research/programme.json": "ab076141309a065e32c8f053bef6882a062ed4aa258fc4732fbaef51e468f61f",
     "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29"
