@@ -18,5 +18,6 @@
     "bounds": null
   },
   "registration_sha256": "0c0598ae482e0d9799d3e6580be45aa5b348a4e380cfb6f70ac4b4ecd82558a2",
+  "analytic_core_sha256": "8935fc38d7c0e29e58df622e383ab9676d36ad3a41c06fe017905d7ddd38f6e8",
   "privacy": "No task inputs, candidate sources, probe keys, expected values, oracle code or provider data."
 }

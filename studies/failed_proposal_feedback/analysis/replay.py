@@ -21,6 +21,7 @@ except ImportError:from summaries import MODELS,ARMS,regressions,summarize
 try:from .secondary_counts import counts as secondary_counts
 except ImportError:from secondary_counts import counts as secondary_counts
 
+ANALYTIC_CORE_SHA256='8935fc38d7c0e29e58df622e383ab9676d36ad3a41c06fe017905d7ddd38f6e8'
 ID='failed-proposal-feedback-v1'
 PHASES=('initial','masked','feedback')
 EDITABLE={'finproj/__init__.py','finproj/core.py','finproj/conventions.py','finproj/models.py'}
@@ -172,13 +173,14 @@ def pending_status(study):
         'model_generation_requests':0,'measurement_claim':False,'outcome_counts':None,'paired_outcomes':None,
         'scheduled_initials':{scope:2*sum(c['scope']==scope for c in roster) for scope in ('development','scored')},
         'registered_primary':{'status':'NOT_RUN','point':None,'bounds':None},
-        'registration_sha256':digest(reg) if reg.exists() else None,
+        'registration_sha256':digest(reg) if reg.exists() else None,'analytic_core_sha256':ANALYTIC_CORE_SHA256,
         'privacy':'No task inputs, candidate sources, probe keys, expected values, oracle code or provider data.'}
 
 
 def publicize(runtime,result):
     """Release only closed evaluated reference rows, never unused task fixtures."""
     result['public_runtime_sha256']={n:digest(runtime.original/n) for n in PUBLIC_RUNTIME_PATHS}
+    result['analytic_core_sha256']=ANALYTIC_CORE_SHA256
     reg=runtime.study/'registration.json'
     result['registration_manifest']={'files':read(reg)['files']} if reg.exists() and result['registration_verified'] else None
     result['custodial_capture_attestation']={
@@ -327,7 +329,9 @@ def capture(runtime,vault,*,allow_mock=False):
                 if out['grade'].get('eligible'):
                     feedback=packet(out['grade']);pair['public_evidence']=feedback
                     if saved and saved.get('gate')!={'public_evidence':feedback,'input_source_sha256':identity(after)}:issue('saved_gate_mismatch',pair)
-            else:out['newly_failed_checks']=regressions(pair['phases']['initial'],out)
+            else:
+                out['newly_failed_checks']=regressions(pair['phases']['initial'],out)
+                if saved and matches and matches[0].get('newly_failed_checks')!=out['newly_failed_checks']:issue('saved_regression_mismatch',pair,phase)
         if before_initial is not None:
             expected=['masked','feedback']
             if (int(pair['case_id'][-2:])+MODELS.index(pair['model']))%2:expected.reverse()
@@ -342,6 +346,8 @@ def capture(runtime,vault,*,allow_mock=False):
 
 def replay(runtime,projection):
     require(projection['schema']=='failed-proposal-public-replay/v1' and projection['image']==IMAGE,'public_schema')
+    require(digest(Path(sys.modules[summarize.__module__].__file__))==projection['analytic_core_sha256']==ANALYTIC_CORE_SHA256,'frozen_analytic_core_changed')
+    require(projection['generation_count']==sum(p.get('generation_dispatched') is True for row in projection['pairs'] for p in row['phases'].values()),'public_generation_inventory')
     require(projection['public_runtime_sha256']==runtime.public_fingerprint(),'public_runtime_changed')
     cases=projection['cases']
     require(len(cases)==14 and {(c['scope'],c['case_id']) for c in cases}=={('development','dev01'),('development','dev02')}|{('scored','p%02d'%i) for i in range(1,13)},'public_case_roster')

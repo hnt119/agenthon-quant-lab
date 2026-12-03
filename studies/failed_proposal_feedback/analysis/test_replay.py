@@ -1,5 +1,6 @@
 """Synthetic/mock fixtures only. No model, provider or host candidate execution."""
 import copy
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -31,6 +32,9 @@ def synthetic_pairs():
 
 
 class SummaryTests(unittest.TestCase):
+    def test_registered_summary_bytes_are_preserved(self):
+        self.assertEqual(hashlib.sha256(Path(__file__).with_name('summaries.py').read_bytes()).hexdigest(),'8935fc38d7c0e29e58df622e383ab9676d36ad3a41c06fe017905d7ddd38f6e8')
+
     def test_not_run_is_not_observed_zero_failures(self):
         pairs=synthetic_pairs()
         for p in pairs:p['phases']['initial']=phase(None,False)
@@ -115,6 +119,23 @@ class PrivateReadbackTests(unittest.TestCase):
             root=Path(temp);(root/'pending.json').write_text(json.dumps(result))
             self.assertEqual(main(['--study-root',str(root/'nonexistent-public-study'),'replay','--projection',str(root/'pending.json'),'--output',str(root/'receipt.json')]),0)
             self.assertTrue(json.loads((root/'receipt.json').read_text())['passed'])
+    def test_empty_sql_capture_is_not_run_without_candidate_execution(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/'gateway').mkdir()
+            shutil.copy2(Path(MOCK)/'gateway/gateway.sqlite3',root/'gateway/gateway.sqlite3')
+            connection=sqlite3.connect(root/'gateway/gateway.sqlite3')
+            connection.execute('DELETE FROM calls');connection.execute('DELETE FROM eligibility');connection.commit();connection.close()
+            closure=json.loads((Path(MOCK)/'closure.json').read_text())
+            closure['ledger'].update(calls_reserved=0,settled_nanousd=0,held_nanousd=0)
+            (root/'closure.json').write_text(json.dumps(closure))
+            old=self.runtime.assess;self.runtime.assess=lambda *_:self.fail('Empty SQL capture may not execute candidates')
+            try:result=capture(self.runtime,root,allow_mock=True)
+            finally:self.runtime.assess=old
+            self.assertEqual(result['generation_count'],0)
+            self.assertEqual(result['summary']['capture_status'],'NOT_RUN')
+            self.assertIsNone(result['summary']['scopes']['scored']['pooled']['initial_whole_correct'])
+            self.assertTrue(all(c['reference_rows'] is None and c['project_files'] is None for c in result['cases']))
+
     def test_provider_uncertain_initial_without_state_file_is_retained(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);(root/'gateway').mkdir()
