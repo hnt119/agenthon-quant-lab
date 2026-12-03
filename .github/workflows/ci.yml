@@ -87,3 +87,10 @@ jobs:
           .venv/bin/python "$checker/principal_exhibit.py" --bundle "$report" --output runs/source-corrected-exhibit.json
           cmp "$report/public.json" runs/source-corrected-exhibit.json
           .venv/bin/python -m unittest discover -s "$checker"
+      - name: Check the paired revision analysis and spending controls offline
+        run: |
+          study=studies/failed_proposal_feedback
+          AQ_FROZEN_REPO="$PWD" .venv/bin/python -m unittest studies.failed_proposal_feedback.provider.test_gateway studies.failed_proposal_feedback.provider.test_audit
+          .venv/bin/python -m unittest discover -s "$study/analysis" -p 'test_replay.py'
+          .venv/bin/python "$study/analysis/replay.py" not-run --output runs/paired-registration.json
+          cmp reports/failed-proposal-feedback-v1/at-registration.json runs/paired-registration.json

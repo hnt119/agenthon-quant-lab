@@ -24,3 +24,18 @@ python3.12 -B "$study/launch.py" check --registration-sha256 <approved-digest>
 ```
 
 The once-only live command takes `run --registration-sha256 <approved-digest> --cumulative-usd 20`. Keep the project key private. The recorder saves proposals, grades and reservations as it goes. If a campaign has already opened, inspect its receipts. Uncertain requests are never automatically retried. No inference is needed to read or verify saved results.
+
+The operator keeps the sealed evaluator inputs outside public Git. The custody copy contains only the five registered fixture and grading files. Restore them to `tasks/` in the prepared checkout if needed, then use the registered checker to verify each hash. Credentials and provider receipts belong in the original private storage.
+
+After the campaign closes, the [analysis tool](analysis/replay.py) can reconstruct the actual answers and independently grade them. Publish only the reviewed projection and receipt. The public replay requires the pinned Docker image and the disclosed closed observations. It runs without the evaluator’s private oracle. The recorded tariff comes from the provider’s [standard API pricing](https://developers.openai.com/api/docs/pricing).
+
+For custodial review after closure, choose a new writable output directory. The gateway audit separately reconciles saved provider envelopes and uncertain reservations. The public replay uses the redacted projection.
+
+```sh
+study=studies/failed_proposal_feedback
+vault="$HOME/.local/share/agenthon-quant-lab/failed-proposal-feedback-v1"
+out=$(mktemp -d)
+python3.12 -B -m studies.failed_proposal_feedback.provider.audit "$vault/gateway/gateway.sqlite3" > "$out/billing.json"
+python3.12 -B "$study/analysis/replay.py" capture --vault "$vault" --output "$out/closed.json"
+python3.12 -B "$study/analysis/replay.py" replay --projection "$out/closed.json" --output "$out/verification.json"
+```
