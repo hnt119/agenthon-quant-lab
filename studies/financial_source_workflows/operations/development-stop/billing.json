@@ -1,0 +1,77 @@
+{
+  "actual_paid_usd": null,
+  "closure": {
+    "exact_settlement_matches": true,
+    "expected_held_nanousd": 0,
+    "expected_settled_nanousd": 1115150,
+    "new_calls_authorized_by_receipt": false,
+    "status": "closed_without_retry"
+  },
+  "cost_unit": "nanodollars",
+  "database_bytes_unchanged": true,
+  "database_sha256": "6dc2cb04d6968931e7e3478ddc7bdc75ad063e6e7e6f3478f246ecea7e02de18",
+  "discrepancies": [],
+  "mode": "live",
+  "passed": true,
+  "prices_unit": "nanodollars per token",
+  "read_only": true,
+  "rows": [
+    {
+      "count_raw_sha256": "c7bb345805895e5c18858357b2ac11c7ed5156e7a24d857e61371a36c7b90787",
+      "generation_dispatched": true,
+      "held_nanousd": 0,
+      "model": "gpt-6-luna",
+      "raw_response_sha256": "c235bd0abc14294f50213f79f356f1decf21d171a965926b75b9f0cd83085e6c",
+      "recomputed_nanousd": 325175,
+      "reserved_nanousd": 1720500,
+      "settled_nanousd": 325175,
+      "slot_sha256": "c4c228cc344e089bdae5092357232922436165c8afa309391a46d915fec7680f",
+      "state": "complete",
+      "turn": 1,
+      "usage_recomputed": true
+    },
+    {
+      "count_raw_sha256": "048e91e1e24e7dd5c0b30fe2a77d792c0c91ed825c5ee8914c18b68c77e9b99b",
+      "generation_dispatched": true,
+      "held_nanousd": 0,
+      "model": "gpt-6-luna",
+      "raw_response_sha256": "91ae9e5db9bd816559804ef52e48ad75f017a959bf95bc659d0a959484b64527",
+      "recomputed_nanousd": 349675,
+      "reserved_nanousd": 1749500,
+      "settled_nanousd": 349675,
+      "slot_sha256": "5c11067a552b4dad30441747e67b17b0ede281fd0aa95751b44ee30c7b657318",
+      "state": "complete",
+      "turn": 2,
+      "usage_recomputed": true
+    },
+    {
+      "count_raw_sha256": "65acc0865134d35ece39aac9ad45373c249425d795de0c44277714da8e3f7110",
+      "generation_dispatched": true,
+      "held_nanousd": 0,
+      "model": "gpt-6-luna",
+      "raw_response_sha256": "516ad1a9dc019ce3560ed99ec3eb64419c6c12b4796353438ff985dcb1980616",
+      "recomputed_nanousd": 440300,
+      "reserved_nanousd": 1823750,
+      "settled_nanousd": 440300,
+      "slot_sha256": "fadf869166fb0d2a95272e4cbb819ed94d266ed6c817ccc74441cb10efa4dca1",
+      "state": "complete",
+      "turn": 3,
+      "usage_recomputed": true
+    }
+  ],
+  "schema": "independent-provider-billing-audit/v1",
+  "states": {
+    "complete": 3
+  },
+  "totals": {
+    "calls_reserved": 3,
+    "generation_dispatched": 3,
+    "held_nanousd": 0,
+    "new_exposure_nanousd": 1115150,
+    "prior_nanousd": 1094425625,
+    "raw_usage_recomputed": 3,
+    "settled_nanousd": 1115150,
+    "total_exposure_nanousd": 1095540775,
+    "unsent": 0
+  }
+}
