@@ -96,9 +96,10 @@
     {
       "id": "improving-workflows",
       "title": "Improving agent workflows",
-      "state": "stopped",
+      "state": "completed comparison; earlier campaign stopped",
       "question": "Which observation helps a model repair a program when several causes produce the same discrepancy?",
       "study_ids": [
+        "matched-financial-repair-v2",
         "future-workflows"
       ]
     }
@@ -1197,6 +1198,124 @@
       ]
     },
     {
+      "id": "matched-financial-repair-v2",
+      "title": "Inspecting and testing financial repairs",
+      "state": "completed",
+      "question": "Does inspecting an intermediate calculation or testing a proposed edit improve repairs on additional transactions?",
+      "finding": "Luna repaired 22/24 defects directly and 19/24 with inspection (−12.5 percentage points, paired 95% interval −33.3 to +8.3). Testing preserved 12/12 correct starts and repaired 18/24 defects. Sol repaired 24/24 and preserved 12/12 under each method. The primary benefit criterion was unmet.",
+      "evidence_kind": "completed live comparison on twelve authored financial families with independent case-level regrading",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "REACT methods and project evidence",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#react"
+            },
+            {
+              "label": "Proposed four conditions and common resource ceilings",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/proposals/matched-financial-repair.md"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen four-method design and decision rule",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1db8b006052abf1d7818175a16bad1a0cfff0238/experiments/matched-financial-repair-v2/protocol.md"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Frozen four-method design and decision rule",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1db8b006052abf1d7818175a16bad1a0cfff0238/experiments/matched-financial-repair-v2/protocol.md"
+            },
+            {
+              "label": "Registered two-model configuration and case commitments",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1db8b006052abf1d7818175a16bad1a0cfff0238/experiments/matched-financial-repair-v2/manifest.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Three-turn comparison and delivery of observations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1db8b006052abf1d7818175a16bad1a0cfff0238/matched_v2/runner.py"
+            },
+            {
+              "label": "Financial reference and checks on additional transactions",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1db8b006052abf1d7818175a16bad1a0cfff0238/matched_v2/reference.py"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Checked eight method rows and repair trace",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1b67298425e42962232d19d964c32d70134c6452/reports/matched-financial-repair-v2/public.json"
+            },
+            {
+              "label": "Sanitized evaluation cases, model choices and observations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1b67298425e42962232d19d964c32d70134c6452/reports/matched-financial-repair-v2/evaluation.json.gz"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Public numerical regrading receipt",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1b67298425e42962232d19d964c32d70134c6452/reports/matched-financial-repair-v2/verification.json"
+            },
+            {
+              "label": "Independent accounting of the original provider receipts",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1b67298425e42962232d19d964c32d70134c6452/reports/matched-financial-repair-v2/billing-audit.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Method comparison, uncertainty and worked purchase",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1b67298425e42962232d19d964c32d70134c6452/reports/matched-financial-repair-v2/README.md"
+            },
+            {
+              "label": "Checked eight method rows and repair trace",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1b67298425e42962232d19d964c32d70134c6452/reports/matched-financial-repair-v2/public.json"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Regrade both phases and regenerate the report",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1b67298425e42962232d19d964c32d70134c6452/reports/matched-financial-repair-v2/README.md#cost-limits-and-reproduction"
+            },
+            {
+              "label": "Sanitized evaluation cases, model choices and observations",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1b67298425e42962232d19d964c32d70134c6452/reports/matched-financial-repair-v2/evaluation.json.gz"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "earlier-btc",
       "title": "Earlier BTC momentum pilot and accounting audit",
       "state": "completed",
@@ -1907,7 +2026,7 @@
       "id": "react-2022",
       "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
       "area": "Workflow architecture",
-      "relation": "Bounded competition inspection; limited live evaluations",
+      "relation": "Bounded competition inspection and a controlled single-inspection comparison on twelve financial families",
       "url": "https://arxiv.org/abs/2210.03629",
       "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/process/paper-cases.md#react",
       "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#react"
@@ -2180,7 +2299,7 @@
     ]
   },
   "source_sha256": {
-    "research/process/record.json": "b326edb20d3d393bdd8faada4d43d4d7b4d40ad33076c91e12a19011598823dc",
+    "research/process/record.json": "92bee186296318cffdbdf4aa4547e8bb1a073a8a499ccd97bc3f61ec5dfda55e",
     "research/papers.json": "569826ea036b3cf34fdd9296ceab4f8efa893c8f7d501d52b75c0525317dac36",
     "research/programme.json": "ab076141309a065e32c8f053bef6882a062ed4aa258fc4732fbaef51e468f61f",
     "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29"

@@ -1,0 +1,43 @@
+{
+  "scope": "Include the earlier two-model comparison and stopped four-arm campaign once. Also withhold older, separately authorized research exposure conservatively. Amounts are integer nanodollars at recorded list rates or unresolved reservation values. Unknown invoice totals stay unknown.",
+  "records": [
+    {
+      "id": "binary-feedback-two-model",
+      "settled": 132104700,
+      "held": 0,
+      "source": "reports/feedback-comparison-v2/billing-audit.json"
+    },
+    {
+      "id": "matched-financial-repair-v1",
+      "settled": 0,
+      "held": 404750,
+      "source": "reports/matched-financial-repair-v1/public.json",
+      "note": "The independently priced 210800 nanodollars refers to this same held request."
+    },
+    {
+      "id": "gpt-4o-mini-stopped",
+      "settled": 0,
+      "held": 19507200,
+      "source": "bcac67d898ec3bb94c53a965917e5b1f72c84dde:experiments/luna-evaluation/README.md"
+    },
+    {
+      "id": "luna-q01",
+      "settled": 317800,
+      "held": 0,
+      "source": "bcac67d898ec3bb94c53a965917e5b1f72c84dde:experiments/luna-evaluation/README.md"
+    },
+    {
+      "id": "luna-eight-case",
+      "settled": 2398200,
+      "held": 0,
+      "source": "research/workflow-lab/papers-workflows.md"
+    },
+    {
+      "id": "controlled-development-smokes-1-to-3",
+      "settled": 748300,
+      "held": 758000,
+      "source": "research/workflow-lab/papers-workflows.md"
+    }
+  ],
+  "carried_nanousd": 156238950
+}

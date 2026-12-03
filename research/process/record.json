@@ -16,7 +16,9 @@
     "comparisons": "08d471416178fd1456fe5f9d21b53bdea27cf811",
     "method_review": "5671dca483326bdc3c46472693046e1148f83b84",
     "matched_registration": "24d540a7c044972e6c50f260bc3ec21758ce71cf",
-    "matched_stopped_results": "ec8d73025b3134e7ec7382ba3a1308cf1631bc54"
+    "matched_stopped_results": "ec8d73025b3134e7ec7382ba3a1308cf1631bc54",
+    "successor_registered": "1db8b006052abf1d7818175a16bad1a0cfff0238",
+    "successor_results": "1b67298425e42962232d19d964c32d70134c6452"
   },
   "stages": [
     {
@@ -114,9 +116,10 @@
     {
       "id": "improving-workflows",
       "title": "Improving agent workflows",
-      "state": "stopped",
+      "state": "completed comparison; earlier campaign stopped",
       "question": "Which observation helps a model repair a program when several causes produce the same discrepancy?",
       "study_ids": [
+        "matched-financial-repair-v2",
         "future-workflows"
       ]
     }
@@ -696,6 +699,56 @@
       "label": "Public arithmetic check and private receipt readback",
       "revision": "matched_stopped_results",
       "path": "scripts/check_matched_stopped_receipt.py"
+    },
+    "successor_protocol": {
+      "label": "Frozen four-method design and decision rule",
+      "revision": "successor_registered",
+      "path": "experiments/matched-financial-repair-v2/protocol.md"
+    },
+    "successor_manifest": {
+      "label": "Registered two-model configuration and case commitments",
+      "revision": "successor_registered",
+      "path": "experiments/matched-financial-repair-v2/manifest.json"
+    },
+    "successor_methods": {
+      "label": "Three-turn comparison and delivery of observations",
+      "revision": "successor_registered",
+      "path": "matched_v2/runner.py"
+    },
+    "successor_scorer": {
+      "label": "Financial reference and checks on additional transactions",
+      "revision": "successor_registered",
+      "path": "matched_v2/reference.py"
+    },
+    "successor_report": {
+      "label": "Method comparison, uncertainty and worked purchase",
+      "revision": "successor_results",
+      "path": "reports/matched-financial-repair-v2/README.md"
+    },
+    "successor_exhibit": {
+      "label": "Checked eight method rows and repair trace",
+      "revision": "successor_results",
+      "path": "reports/matched-financial-repair-v2/public.json"
+    },
+    "successor_replay": {
+      "label": "Sanitized evaluation cases, model choices and observations",
+      "revision": "successor_results",
+      "path": "reports/matched-financial-repair-v2/evaluation.json.gz"
+    },
+    "successor_receipt": {
+      "label": "Public numerical regrading receipt",
+      "revision": "successor_results",
+      "path": "reports/matched-financial-repair-v2/verification.json"
+    },
+    "successor_billing": {
+      "label": "Independent accounting of the original provider receipts",
+      "revision": "successor_results",
+      "path": "reports/matched-financial-repair-v2/billing-audit.json"
+    },
+    "successor_reproduce": {
+      "label": "Regrade both phases and regenerate the report",
+      "revision": "successor_results",
+      "path": "reports/matched-financial-repair-v2/README.md#cost-limits-and-reproduction"
     }
   },
   "studies": [
@@ -1275,6 +1328,63 @@
       }
     },
     {
+      "id": "matched-financial-repair-v2",
+      "title": "Inspecting and testing financial repairs",
+      "state": "completed",
+      "question": "Does inspecting an intermediate calculation or testing a proposed edit improve repairs on additional transactions?",
+      "finding": "Luna repaired 22/24 defects directly and 19/24 with inspection (−12.5 percentage points, paired 95% interval −33.3 to +8.3). Testing preserved 12/12 correct starts and repaired 18/24 defects. Sol repaired 24/24 and preserved 12/12 under each method. The primary benefit criterion was unmet.",
+      "evidence_kind": "completed live comparison on twelve authored financial families with independent case-level regrading",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "paper-react",
+            "matched_repair"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "successor_protocol"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "successor_protocol",
+            "successor_manifest"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "successor_methods",
+            "successor_scorer"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "successor_exhibit",
+            "successor_replay"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "successor_receipt",
+            "successor_billing"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "successor_report",
+            "successor_exhibit"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "successor_reproduce",
+            "successor_replay"
+          ]
+        }
+      }
+    },
+    {
       "id": "earlier-btc",
       "title": "Earlier BTC momentum pilot and accounting audit",
       "state": "completed",
@@ -1687,7 +1797,7 @@
     {
       "id": "react-2022",
       "area": "Workflow architecture",
-      "relation": "Bounded competition inspection; limited live evaluations",
+      "relation": "Bounded competition inspection and a controlled single-inspection comparison on twelve financial families",
       "case_ref": "case-react",
       "source_audit_ref": "paper-react"
     },

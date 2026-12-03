@@ -1,0 +1,30 @@
+{
+  "verified_on": "2026-12-03",
+  "expires_utc": "2026-12-09T23:59:59Z",
+  "currency": "USD",
+  "service": "Standard global, short context, text-only Responses. No hosted tools.",
+  "model_tariffs": {
+    "gpt-6-luna": {
+      "ordinary_input_nanousd_per_token": 100,
+      "cached_input_nanousd_per_token": 10,
+      "short_cache_write_nanousd_per_token": 125,
+      "long_cache_write_nanousd_per_token": 250,
+      "output_nanousd_per_token": 500,
+      "input_count_nanousd_per_request": 0
+    },
+    "gpt-6.2-sol": {
+      "ordinary_input_nanousd_per_token": 2000,
+      "cached_input_nanousd_per_token": 100,
+      "short_cache_write_nanousd_per_token": 2500,
+      "long_cache_write_nanousd_per_token": 5000,
+      "output_nanousd_per_token": 10000,
+      "input_count_nanousd_per_request": 0
+    }
+  },
+  "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "https://developers.openai.com/api/docs/pricing",
+    "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens"
+  ]
+}
