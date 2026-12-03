@@ -1,14 +1,25 @@
 # Four ways to repair a financial program
 
-Does a model make better repairs if it can inspect an intermediate calculation, test an edit, or do both? This successor compares the four methods within GPT-6 Luna and within GPT-6.2 Sol. The primary question is whether inspection improves Luna's exact repairs over direct correction. A final program must handle the displayed transaction and four additional transactions, including their intermediate accounting values.
+**Additional tool information did not establish a repair advantage. A reliable repair workflow must fix defects while preserving programs that are already correct.**
+
+Each method received the same 24 defective programs and 12 correct ones. The independent grader checked the final edit on the displayed transaction and four hidden transactions, including intermediate accounting values.
+
+| Luna method | Defects repaired /24 | Originally correct programs damaged /12 | Final programs correct /36 |
+| --- | ---: | ---: | ---: |
+| Direct repair | 22 | 4 | 30 |
+| Inspect a calculation | 19 | 6 | 25 |
+| Test a proposed repair | 18 | 0 | 30 |
+| Inspect and test | 18 | 4 | 26 |
+
+The 30/36 tie is descriptive. Direct repair fixed four more defects than testing and damaged four more correct programs. The registered primary comparison was **inspection versus direct repair on defects**. Luna repaired 19/24 with inspection and 22/24 directly, a difference of −12.5 percentage points (family-paired 95% interval −33.3 to +8.3).
+
+Sol repaired 24/24 defects and damaged 0/12 correct programs under every method. This left no observed room for improvement. Every resampled family had a paired difference of zero, so the bootstrap intervals were [0, 0]. Those intervals establish neither equivalence nor certainty about performance on unseen problems. [All eight method rows and paired estimates](../../reports/matched-financial-repair-v2/README.md)
+
+In the worked purchase, inspection showed `slippage = 0`. The contract required a charge of **+4**, and Luna selected **−4**. With both tools, Luna first tested the correct +4 edit and received a zero difference in closing wealth. It then changed its final answer to −4. [Recorded choices and financial checks](../../reports/matched-financial-repair-v2/README.md#follow-one-starting-program)
 
 The design includes spot execution, FX remittance, bond settlement, dividend withholding, short carry, futures margin, and six other financial contracts. For each family, two different defects produce the same displayed wealth discrepancy. Each method also receives a correct program it should preserve. Each session gets the original program and the same menu of typed changes. This gives direct correction enough information to succeed and lets inspection or execution add evidence. [Frozen design and decision rule](protocol.md) · [Tariffs](tariff.json) · [Cumulative exposure](prior-exposure.json)
 
-## What the readiness checks establish
-
-The stopped predecessor's exact response reported ordinary input, a short-duration cache write and output. The new transport and an independent accountant replay it from retained bytes at $0.00021080. The predecessor's ledger keeps its $0.00040475 reservation. The successor tests mixed short and long writes, cached reads, ordinary input, reasoning within output, malformed usage, concurrency, interruptions and duplicate attempts. Known-cost invalid choices retain their costs and count against the original assignments. [Earlier stopped campaign](../../reports/matched-financial-repair-v1/README.md)
-
-The offline rehearsal exercises the entire assignment schedule on separate numbers with a synthetic provider. It can qualify wiring, treatment delivery, financial scoring, cumulative costs, and the public regrading path. Model performance requires actual generation receipts. A live smoke uses two public development cases from a separate financial contract. All sixteen smoke assignments must deliver their intended observations and reach valid final answers with independently reconciled costs and scores. Financial errors on a smoke answer are allowed. A passing smoke unlocks the frozen evaluation in the same one-time invocation.
+The earlier campaign stopped on a cache-write billing check before a final repair was recorded. Its ledger and reservation remain separate. [Operational record](../../reports/matched-financial-repair-v1/README.md)
 
 ## Completed comparison
 
