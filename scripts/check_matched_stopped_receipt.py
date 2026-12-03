@@ -196,10 +196,11 @@ def capture(folder, public_path, root=ROOT):
 
 def verify_public(report, public_path, root=ROOT):
     """Check public commitments and arithmetic; private authentication is separate."""
-    _, prices, public, binding = references(public_path, Path(root))
+    manifest, prices, public, binding = references(public_path, Path(root))
     require(report["binding"] == binding and report["study_id"] == STUDY
             and report["schema_version"] == 1 and report["report_kind"] == "stopped_receipt_supplement"
-            and report["stop_cause"] == "unpriced_cache_write", "supplement_identity")
+            and report["stop_cause"] == "unpriced_cache_write"
+            and report["model"] == manifest["model"], "supplement_identity")
     require(report["counts"] == dict(metadata_requests=1,input_count_requests=1,generation_requests=1,
             final_answers=0,scored_final_answers=0,treatment_deliveries=0), "counts")
     u = report["usage"]
@@ -244,6 +245,7 @@ def main():
         command.add_argument("--private", type=Path, default=PRIVATE)
     args = parser.parse_args()
     if args.command == "capture":
+        require(not args.out.resolve().is_relative_to(args.private.resolve()), "output_in_evidence")
         result = capture(args.private, args.public)
         with args.out.open("xb") as stream:
             stream.write(canonical(result))
