@@ -1,0 +1,56 @@
+{
+  "family": "trade",
+  "api": "settle",
+  "fields": [
+    "cash",
+    "quantity",
+    "notional",
+    "fee",
+    "execution_price"
+  ],
+  "description": "Settle one immediate equity fill. Opening cash and opening quantity are measured immediately before the fill. side is +1 for purchase, -1 for sale; trade_quantity is a positive number of shares. price is the contemporaneous reference quote in cash currency per share. Slippage is adverse on either side; execution_price = price*(1+side*slippage_bps/10000). notional is positive execution_price*trade_quantity. fee is positive notional*fee_rate_bps/10000, charged on both purchases and sales. Closing quantity is opening quantity+side*trade_quantity. Closing cash includes the signed notional and always pays the fee. No interest, taxes, rounding, leverage limit or minimum commission.",
+  "domain": {
+    "cash": "finite [-1e6,1e7] currency",
+    "quantity": "finite [0,1e6] shares",
+    "trade_quantity": "finite (0,1e5] shares; sells do not exceed opening quantity",
+    "side": "integer -1 or +1",
+    "price": "finite (0,1e5] currency/share",
+    "fee_rate_bps": "finite [0,200] basis points",
+    "slippage_bps": "finite [0,200] basis points"
+  },
+  "examples": [
+    {
+      "cash": 1000,
+      "quantity": 2,
+      "trade_quantity": 3,
+      "side": 1,
+      "price": 10,
+      "fee_rate_bps": 20,
+      "slippage_bps": 10
+    }
+  ],
+  "runner": {
+    "command": [
+      "python",
+      "-m",
+      "finproj"
+    ],
+    "stdin": "One JSON object containing keyword arguments.",
+    "stdout": "One JSON object containing all specified numeric output fields.",
+    "valid_inputs_only": true,
+    "numeric_tolerance": "Economic grader uses finite numeric comparisons with abs 1e-8 + rel 1e-8. No currency rounding."
+  },
+  "public_statement_check": {
+    "inputs": {
+      "cash": 820,
+      "quantity": 9,
+      "trade_quantity": 2,
+      "side": -1,
+      "price": 37,
+      "fee_rate_bps": 40,
+      "slippage_bps": 20
+    },
+    "field": "cash",
+    "value": 893.556592
+  }
+}

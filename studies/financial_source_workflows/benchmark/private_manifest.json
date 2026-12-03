@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "purpose": "Scored orchestration metadata; NEVER copy into model workspace.",
+  "projects": [
+    {
+      "project_id": "p075caabd79b",
+      "family": "trade",
+      "starting_status": "correct",
+      "workspace": "workspaces/p075caabd79b",
+      "api": "settle",
+      "defect": null
+    },
+    {
+      "project_id": "p9725a2fc783",
+      "family": "trade",
+      "starting_status": "defective",
+      "workspace": "workspaces/p9725a2fc783",
+      "api": "settle",
+      "defect": {
+        "original": "closing_cash = cash - side * notional - fee",
+        "replacement": "closing_cash = cash - side * (notional + fee)"
+      }
+    },
+    {
+      "project_id": "pcb83539a31f",
+      "family": "portfolio",
+      "starting_status": "correct",
+      "workspace": "workspaces/pcb83539a31f",
+      "api": "value_portfolio",
+      "defect": null
+    },
+    {
+      "project_id": "pfa10c77ecb1",
+      "family": "portfolio",
+      "starting_status": "defective",
+      "workspace": "workspaces/pfa10c77ecb1",
+      "api": "value_portfolio",
+      "defect": {
+        "original": "amount * fx_rates[currency] for currency, amount",
+        "replacement": "amount / fx_rates[currency] for currency, amount"
+      }
+    },
+    {
+      "project_id": "pc43ee437453",
+      "family": "option",
+      "starting_status": "correct",
+      "workspace": "workspaces/pc43ee437453",
+      "api": "price_option",
+      "defect": null
+    },
+    {
+      "project_id": "p28277064e9a",
+      "family": "option",
+      "starting_status": "defective",
+      "workspace": "workspaces/p28277064e9a",
+      "api": "price_option",
+      "defect": {
+        "original": "put = call - underlying_pv + strike_pv",
+        "replacement": "put = call - spot + strike_pv"
+      }
+    },
+    {
+      "project_id": "p28e0544a7af",
+      "family": "bond",
+      "starting_status": "correct",
+      "workspace": "workspaces/p28e0544a7af",
+      "api": "quote_bond",
+      "defect": null
+    },
+    {
+      "project_id": "p5d9991dac98",
+      "family": "bond",
+      "starting_status": "defective",
+      "workspace": "workspaces/p5d9991dac98",
+      "api": "quote_bond",
+      "defect": {
+        "original": "coupon = 100 * annual_coupon_rate / frequency",
+        "replacement": "coupon = 100 * annual_coupon_rate"
+      }
+    },
+    {
+      "project_id": "pf865e2843c0",
+      "family": "risk",
+      "starting_status": "correct",
+      "workspace": "workspaces/pf865e2843c0",
+      "api": "expected_shortfall",
+      "defect": null
+    },
+    {
+      "project_id": "pdabe823189c",
+      "family": "risk",
+      "starting_status": "defective",
+      "workspace": "workspaces/pdabe823189c",
+      "api": "expected_shortfall",
+      "defect": {
+        "original": "es = tail_integral(ordered, mass) / mass",
+        "replacement": "es = sum(x for x in ordered if x > var) / max(1, sum(x > var for x in ordered))"
+      }
+    },
+    {
+      "project_id": "pb303553ab67",
+      "family": "fx",
+      "starting_status": "correct",
+      "workspace": "workspaces/pb303553ab67",
+      "api": "mark_forward",
+      "defect": null
+    },
+    {
+      "project_id": "p6b33c7581cc",
+      "family": "fx",
+      "starting_status": "defective",
+      "workspace": "workspaces/p6b33c7581cc",
+      "api": "mark_forward",
+      "defect": {
+        "original": "discount_factor(domestic_rate, years)",
+        "replacement": "discount_factor(foreign_rate, years)"
+      }
+    }
+  ]
+}

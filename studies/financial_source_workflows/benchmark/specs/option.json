@@ -1,0 +1,50 @@
+{
+  "family": "option",
+  "api": "price_option",
+  "fields": [
+    "call",
+    "put"
+  ],
+  "description": "Price one European call and put on the same underlying with continuous proportional dividend yield, Black-Scholes lognormal assumptions and no transaction costs. spot and strike are currency per one unit of underlying at valuation time, years is remaining maturity in years, volatility annualized standard deviation (decimal), and rate/dividend_yield are continuously compounded annual decimal rates. Return present currency value per underlying unit, no contract multiplier. Both call and put must discount the dividend-bearing underlying. No exercise, cash dividends or maturity-zero special case.",
+  "domain": {
+    "spot": "finite [1,10000] currency/unit",
+    "strike": "finite [1,10000] currency/unit",
+    "years": "finite [0.01,20] years",
+    "rate": "finite [-0.05,0.25] per year",
+    "dividend_yield": "finite [0,0.2] per year",
+    "volatility": "finite [0.02,1.5] per sqrt year"
+  },
+  "examples": [
+    {
+      "spot": 100,
+      "strike": 100,
+      "years": 1,
+      "rate": 0.05,
+      "dividend_yield": 0,
+      "volatility": 0.2
+    }
+  ],
+  "runner": {
+    "command": [
+      "python",
+      "-m",
+      "finproj"
+    ],
+    "stdin": "One JSON object containing keyword arguments.",
+    "stdout": "One JSON object containing all specified numeric output fields.",
+    "valid_inputs_only": true,
+    "numeric_tolerance": "Economic grader uses finite numeric comparisons with abs 1e-8 + rel 1e-8. No currency rounding."
+  },
+  "public_statement_check": {
+    "inputs": {
+      "spot": 94,
+      "strike": 99,
+      "years": 0.8,
+      "rate": 0.03,
+      "dividend_yield": 0.025,
+      "volatility": 0.31
+    },
+    "field": "put",
+    "value": 12.81849556533173
+  }
+}

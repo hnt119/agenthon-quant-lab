@@ -1,0 +1,37 @@
+{
+  "sweagent": {
+    "repo": "https://github.com/SWE-agent/SWE-agent",
+    "commit": "3ea751c087f32b16e039a2233dd6eefecef325d5",
+    "version": "1.1.0",
+    "license": "MIT"
+  },
+  "swerex_inspected": {
+    "repo": "https://github.com/SWE-agent/SWE-ReX",
+    "commit": "5c995c365dfb1fd5bc56fda688be5d8538f9931f",
+    "version": "1.4.0",
+    "license": "MIT"
+  },
+  "files": {
+    "official_bridge.py": "d374e55c26d90d23df40a1cf96237ebf60a8dd6133e3ea31fc4427f7681d9f74",
+    "editor_worker.py": "ec1b24310ebe3f398606d6e184e6acf43b50fe64d05961ee5c45eed076ddb221",
+    "fixed_test/config.yaml": "bfb6aeda5a83d49ea0a95008bd42fc1b189f32e359b428d5729f437cd44ae9c1",
+    "INTEGRATION.md": "41f3abba55a609798e3586dc166df1b21faa8ed9517a5fb65e3de7105536d963",
+    "requirements-resolved.txt": "0db44632db1443f862e150a2f2b09619a33ed00ce9aee339ef0097266287f15b",
+    "requirements-runtime.txt": "17e4b0e514cf91860a24c7906adfea6377695bd61b9f6b9ee14aeb5a7dd93587",
+    "qualify_isolated.py": "ffadd617a74f63ad997341bbfbefb29533074e894d28fa2b0f3cb102c5ee5a7a",
+    "isolated-receipt.json": "7fb94eb82e67dbda2053c94174e3f4d8529b3cf51782a4f848a09cff523c32a5"
+  },
+  "status": {
+    "native_control_loop_scripted": "PASS",
+    "native_call_cap_scripted": "PASS",
+    "container_editor_and_test": "PASS_SCRIPTED_REAL_EDITOR_AND_ISOLATED_EXECUTION",
+    "live_model_requests": 0,
+    "spend": 0
+  },
+  "receipts": {
+    "actual_isolated": "isolated-receipt.json",
+    "native_trajectory": "isolated-native-trajectory/1230e6.traj",
+    "initial_transport": "control-loop-receipt.json",
+    "native_cap": "call-cap-receipt.json"
+  }
+}

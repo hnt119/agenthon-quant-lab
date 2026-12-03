@@ -1,0 +1,145 @@
+{
+  "schema": "isolated-financial-corpus-qualification/v1",
+  "evidence": "authored starts and four defensive negative checks",
+  "provider_generations": 0,
+  "model_quality_observations": 0,
+  "image": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "flags": [
+    "--pull",
+    "never",
+    "--network",
+    "none",
+    "--read-only",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges=true",
+    "--pids-limit",
+    "30",
+    "--memory",
+    "128m",
+    "--memory-swap",
+    "128m",
+    "--cpus",
+    "0.5",
+    "--user",
+    "65534:65534",
+    "--tmpfs",
+    "/workspace:rw,nosuid,nodev,noexec,size=4m,mode=1777",
+    "--tmpfs",
+    "/tmp:rw,nosuid,nodev,noexec,size=12m,mode=1777",
+    "--workdir",
+    "/workspace"
+  ],
+  "protected_inputs": "Execution uses a write/grow/shrink/seal-locked Linux memfd ZIP. A separate trusted process checks statement outputs.",
+  "projects": [
+    {
+      "case": "p075caabd79b",
+      "family": "trade",
+      "clean": true,
+      "visible_pass": true,
+      "economic_checks_correct": 9,
+      "economic_checks_total": 9,
+      "all_executed": true
+    },
+    {
+      "case": "p9725a2fc783",
+      "family": "trade",
+      "clean": false,
+      "visible_pass": false,
+      "economic_checks_correct": 7,
+      "economic_checks_total": 9,
+      "all_executed": true
+    },
+    {
+      "case": "pcb83539a31f",
+      "family": "portfolio",
+      "clean": true,
+      "visible_pass": true,
+      "economic_checks_correct": 8,
+      "economic_checks_total": 8,
+      "all_executed": true
+    },
+    {
+      "case": "pfa10c77ecb1",
+      "family": "portfolio",
+      "clean": false,
+      "visible_pass": false,
+      "economic_checks_correct": 3,
+      "economic_checks_total": 8,
+      "all_executed": true
+    },
+    {
+      "case": "pc43ee437453",
+      "family": "option",
+      "clean": true,
+      "visible_pass": true,
+      "economic_checks_correct": 10,
+      "economic_checks_total": 10,
+      "all_executed": true
+    },
+    {
+      "case": "p28277064e9a",
+      "family": "option",
+      "clean": false,
+      "visible_pass": false,
+      "economic_checks_correct": 1,
+      "economic_checks_total": 10,
+      "all_executed": true
+    },
+    {
+      "case": "p28e0544a7af",
+      "family": "bond",
+      "clean": true,
+      "visible_pass": true,
+      "economic_checks_correct": 8,
+      "economic_checks_total": 8,
+      "all_executed": true
+    },
+    {
+      "case": "p5d9991dac98",
+      "family": "bond",
+      "clean": false,
+      "visible_pass": false,
+      "economic_checks_correct": 2,
+      "economic_checks_total": 8,
+      "all_executed": true
+    },
+    {
+      "case": "pf865e2843c0",
+      "family": "risk",
+      "clean": true,
+      "visible_pass": true,
+      "economic_checks_correct": 9,
+      "economic_checks_total": 9,
+      "all_executed": true
+    },
+    {
+      "case": "pdabe823189c",
+      "family": "risk",
+      "clean": false,
+      "visible_pass": false,
+      "economic_checks_correct": 1,
+      "economic_checks_total": 9,
+      "all_executed": true
+    },
+    {
+      "case": "pb303553ab67",
+      "family": "fx",
+      "clean": true,
+      "visible_pass": true,
+      "economic_checks_correct": 8,
+      "economic_checks_total": 8,
+      "all_executed": true
+    },
+    {
+      "case": "p6b33c7581cc",
+      "family": "fx",
+      "clean": false,
+      "visible_pass": false,
+      "economic_checks_correct": 3,
+      "economic_checks_total": 8,
+      "all_executed": true
+    }
+  ]
+}

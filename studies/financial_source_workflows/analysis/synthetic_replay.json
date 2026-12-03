@@ -1,0 +1,1184 @@
+{
+  "schema": "financial-repair-analysis-v1",
+  "data_kind": "synthetic_fixture",
+  "measurement_claim": false,
+  "registered_design": {
+    "cases": 12,
+    "families": 6,
+    "clean": 6,
+    "defective": 6,
+    "models": [
+      "gpt-6-luna",
+      "gpt-6.2-sol"
+    ],
+    "methods": [
+      "direct",
+      "react",
+      "self_debugging",
+      "swe_agent_official"
+    ],
+    "scheduled_assignments": 96,
+    "primary": {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "comparator": "direct",
+      "outcome": "whole_program_correctness",
+      "direction": "official minus direct"
+    }
+  },
+  "rows": [
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "newly_broken_baseline_passing_probe_count": 0,
+      "newly_broken_baseline_passing_probes": [],
+      "scheduled": 12,
+      "attempted_assignments": 12,
+      "delivered_final_assignments": 12,
+      "delivered_verified_correct": 8,
+      "reliability_denominator": 12,
+      "present": 12,
+      "missing": 0,
+      "missing_cases": [],
+      "operational_counts": {
+        "completed": 12,
+        "invalid": 0,
+        "incomplete": 0,
+        "unknown": 0
+      },
+      "stop_reasons": {
+        "completed": 12
+      },
+      "completed": 12,
+      "ungraded": 0,
+      "graded": 12,
+      "invalid_outputs": 0,
+      "correct": 8,
+      "correct_denominator_scheduled": 12,
+      "correct_denominator_graded": 12,
+      "repairs": 2,
+      "repair_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preserved": 6,
+      "preservation_denominator_scheduled": 6,
+      "preservation_denominator_graded": 6,
+      "new_errors": 0,
+      "numerical_failures": 4,
+      "regression_failures": 4,
+      "resources": {
+        "model_calls": {
+          "known_total": 12,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 12
+        },
+        "tool_calls": {
+          "known_total": 0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 0
+        },
+        "latency_seconds": {
+          "known_total": 15.0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 15.0
+        },
+        "cost_nanousd": {
+          "known_total": 11000000,
+          "known_assignments": 11,
+          "unknown_assignments": 1,
+          "complete_total": null
+        },
+        "held_nanousd": {
+          "known_total": 0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "newly_broken_baseline_passing_probe_count": 0,
+      "newly_broken_baseline_passing_probes": [],
+      "scheduled": 12,
+      "attempted_assignments": 12,
+      "delivered_final_assignments": 12,
+      "delivered_verified_correct": 9,
+      "reliability_denominator": 12,
+      "present": 12,
+      "missing": 0,
+      "missing_cases": [],
+      "operational_counts": {
+        "completed": 12,
+        "invalid": 0,
+        "incomplete": 0,
+        "unknown": 0
+      },
+      "stop_reasons": {
+        "completed": 12
+      },
+      "completed": 12,
+      "ungraded": 0,
+      "graded": 12,
+      "invalid_outputs": 0,
+      "correct": 9,
+      "correct_denominator_scheduled": 12,
+      "correct_denominator_graded": 12,
+      "repairs": 3,
+      "repair_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preserved": 6,
+      "preservation_denominator_scheduled": 6,
+      "preservation_denominator_graded": 6,
+      "new_errors": 0,
+      "numerical_failures": 3,
+      "regression_failures": 3,
+      "resources": {
+        "model_calls": {
+          "known_total": 36,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 36
+        },
+        "tool_calls": {
+          "known_total": 24,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 24
+        },
+        "latency_seconds": {
+          "known_total": 15.0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 15.0
+        },
+        "cost_nanousd": {
+          "known_total": 11000000,
+          "known_assignments": 11,
+          "unknown_assignments": 1,
+          "complete_total": null
+        },
+        "held_nanousd": {
+          "known_total": 0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "newly_broken_baseline_passing_probe_count": 0,
+      "newly_broken_baseline_passing_probes": [],
+      "scheduled": 12,
+      "attempted_assignments": 12,
+      "delivered_final_assignments": 12,
+      "delivered_verified_correct": 10,
+      "reliability_denominator": 12,
+      "present": 12,
+      "missing": 0,
+      "missing_cases": [],
+      "operational_counts": {
+        "completed": 12,
+        "invalid": 0,
+        "incomplete": 0,
+        "unknown": 0
+      },
+      "stop_reasons": {
+        "completed": 12
+      },
+      "completed": 12,
+      "ungraded": 0,
+      "graded": 12,
+      "invalid_outputs": 0,
+      "correct": 10,
+      "correct_denominator_scheduled": 12,
+      "correct_denominator_graded": 12,
+      "repairs": 4,
+      "repair_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preserved": 6,
+      "preservation_denominator_scheduled": 6,
+      "preservation_denominator_graded": 6,
+      "new_errors": 0,
+      "numerical_failures": 2,
+      "regression_failures": 2,
+      "resources": {
+        "model_calls": {
+          "known_total": 36,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 36
+        },
+        "tool_calls": {
+          "known_total": 24,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 24
+        },
+        "latency_seconds": {
+          "known_total": 15.0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 15.0
+        },
+        "cost_nanousd": {
+          "known_total": 11000000,
+          "known_assignments": 11,
+          "unknown_assignments": 1,
+          "complete_total": null
+        },
+        "held_nanousd": {
+          "known_total": 0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "newly_broken_baseline_passing_probe_count": 0,
+      "newly_broken_baseline_passing_probes": [],
+      "scheduled": 12,
+      "attempted_assignments": 12,
+      "delivered_final_assignments": 12,
+      "delivered_verified_correct": 9,
+      "reliability_denominator": 12,
+      "present": 12,
+      "missing": 0,
+      "missing_cases": [],
+      "operational_counts": {
+        "completed": 12,
+        "invalid": 0,
+        "incomplete": 0,
+        "unknown": 0
+      },
+      "stop_reasons": {
+        "completed": 12
+      },
+      "completed": 12,
+      "ungraded": 0,
+      "graded": 12,
+      "invalid_outputs": 0,
+      "correct": 9,
+      "correct_denominator_scheduled": 12,
+      "correct_denominator_graded": 12,
+      "repairs": 4,
+      "repair_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preserved": 5,
+      "preservation_denominator_scheduled": 6,
+      "preservation_denominator_graded": 6,
+      "new_errors": 1,
+      "numerical_failures": 3,
+      "regression_failures": 3,
+      "resources": {
+        "model_calls": {
+          "known_total": 36,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 36
+        },
+        "tool_calls": {
+          "known_total": 24,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 24
+        },
+        "latency_seconds": {
+          "known_total": 15.0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 15.0
+        },
+        "cost_nanousd": {
+          "known_total": 11000000,
+          "known_assignments": 11,
+          "unknown_assignments": 1,
+          "complete_total": null
+        },
+        "held_nanousd": {
+          "known_total": 0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "newly_broken_baseline_passing_probe_count": 0,
+      "newly_broken_baseline_passing_probes": [],
+      "scheduled": 12,
+      "attempted_assignments": 12,
+      "delivered_final_assignments": 12,
+      "delivered_verified_correct": 8,
+      "reliability_denominator": 12,
+      "present": 12,
+      "missing": 0,
+      "missing_cases": [],
+      "operational_counts": {
+        "completed": 12,
+        "invalid": 0,
+        "incomplete": 0,
+        "unknown": 0
+      },
+      "stop_reasons": {
+        "completed": 12
+      },
+      "completed": 12,
+      "ungraded": 0,
+      "graded": 12,
+      "invalid_outputs": 0,
+      "correct": 8,
+      "correct_denominator_scheduled": 12,
+      "correct_denominator_graded": 12,
+      "repairs": 2,
+      "repair_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preserved": 6,
+      "preservation_denominator_scheduled": 6,
+      "preservation_denominator_graded": 6,
+      "new_errors": 0,
+      "numerical_failures": 4,
+      "regression_failures": 4,
+      "resources": {
+        "model_calls": {
+          "known_total": 12,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 12
+        },
+        "tool_calls": {
+          "known_total": 0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 0
+        },
+        "latency_seconds": {
+          "known_total": 15.0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 15.0
+        },
+        "cost_nanousd": {
+          "known_total": 11000000,
+          "known_assignments": 11,
+          "unknown_assignments": 1,
+          "complete_total": null
+        },
+        "held_nanousd": {
+          "known_total": 0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "newly_broken_baseline_passing_probe_count": 0,
+      "newly_broken_baseline_passing_probes": [],
+      "scheduled": 12,
+      "attempted_assignments": 12,
+      "delivered_final_assignments": 12,
+      "delivered_verified_correct": 9,
+      "reliability_denominator": 12,
+      "present": 12,
+      "missing": 0,
+      "missing_cases": [],
+      "operational_counts": {
+        "completed": 12,
+        "invalid": 0,
+        "incomplete": 0,
+        "unknown": 0
+      },
+      "stop_reasons": {
+        "completed": 12
+      },
+      "completed": 12,
+      "ungraded": 0,
+      "graded": 12,
+      "invalid_outputs": 0,
+      "correct": 9,
+      "correct_denominator_scheduled": 12,
+      "correct_denominator_graded": 12,
+      "repairs": 3,
+      "repair_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preserved": 6,
+      "preservation_denominator_scheduled": 6,
+      "preservation_denominator_graded": 6,
+      "new_errors": 0,
+      "numerical_failures": 3,
+      "regression_failures": 3,
+      "resources": {
+        "model_calls": {
+          "known_total": 36,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 36
+        },
+        "tool_calls": {
+          "known_total": 24,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 24
+        },
+        "latency_seconds": {
+          "known_total": 15.0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 15.0
+        },
+        "cost_nanousd": {
+          "known_total": 11000000,
+          "known_assignments": 11,
+          "unknown_assignments": 1,
+          "complete_total": null
+        },
+        "held_nanousd": {
+          "known_total": 0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "newly_broken_baseline_passing_probe_count": 0,
+      "newly_broken_baseline_passing_probes": [],
+      "scheduled": 12,
+      "attempted_assignments": 12,
+      "delivered_final_assignments": 12,
+      "delivered_verified_correct": 10,
+      "reliability_denominator": 12,
+      "present": 12,
+      "missing": 0,
+      "missing_cases": [],
+      "operational_counts": {
+        "completed": 12,
+        "invalid": 0,
+        "incomplete": 0,
+        "unknown": 0
+      },
+      "stop_reasons": {
+        "completed": 12
+      },
+      "completed": 12,
+      "ungraded": 0,
+      "graded": 12,
+      "invalid_outputs": 0,
+      "correct": 10,
+      "correct_denominator_scheduled": 12,
+      "correct_denominator_graded": 12,
+      "repairs": 4,
+      "repair_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preserved": 6,
+      "preservation_denominator_scheduled": 6,
+      "preservation_denominator_graded": 6,
+      "new_errors": 0,
+      "numerical_failures": 2,
+      "regression_failures": 2,
+      "resources": {
+        "model_calls": {
+          "known_total": 36,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 36
+        },
+        "tool_calls": {
+          "known_total": 24,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 24
+        },
+        "latency_seconds": {
+          "known_total": 15.0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 15.0
+        },
+        "cost_nanousd": {
+          "known_total": 11000000,
+          "known_assignments": 11,
+          "unknown_assignments": 1,
+          "complete_total": null
+        },
+        "held_nanousd": {
+          "known_total": 0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "newly_broken_baseline_passing_probe_count": 0,
+      "newly_broken_baseline_passing_probes": [],
+      "scheduled": 12,
+      "attempted_assignments": 12,
+      "delivered_final_assignments": 12,
+      "delivered_verified_correct": 9,
+      "reliability_denominator": 12,
+      "present": 12,
+      "missing": 0,
+      "missing_cases": [],
+      "operational_counts": {
+        "completed": 12,
+        "invalid": 0,
+        "incomplete": 0,
+        "unknown": 0
+      },
+      "stop_reasons": {
+        "completed": 12
+      },
+      "completed": 12,
+      "ungraded": 0,
+      "graded": 12,
+      "invalid_outputs": 0,
+      "correct": 9,
+      "correct_denominator_scheduled": 12,
+      "correct_denominator_graded": 12,
+      "repairs": 4,
+      "repair_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preserved": 5,
+      "preservation_denominator_scheduled": 6,
+      "preservation_denominator_graded": 6,
+      "new_errors": 1,
+      "numerical_failures": 3,
+      "regression_failures": 3,
+      "resources": {
+        "model_calls": {
+          "known_total": 36,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 36
+        },
+        "tool_calls": {
+          "known_total": 24,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 24
+        },
+        "latency_seconds": {
+          "known_total": 15.0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 15.0
+        },
+        "cost_nanousd": {
+          "known_total": 11000000,
+          "known_assignments": 11,
+          "unknown_assignments": 1,
+          "complete_total": null
+        },
+        "held_nanousd": {
+          "known_total": 0,
+          "known_assignments": 12,
+          "unknown_assignments": 0,
+          "complete_total": 0
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "sharp_observed_correctness_bounds": {
+        "lower_cases": 1,
+        "upper_cases": 1,
+        "lower_percentage_points": 8.333333333333334,
+        "upper_percentage_points": 8.333333333333334,
+        "denominator": 12,
+        "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+      },
+      "model": "gpt-6-luna",
+      "method": "react",
+      "comparator": "direct",
+      "paired_graded_cases": 12,
+      "unresolved_cases": [],
+      "status": "complete",
+      "difference_percentage_points": 8.333333333333334,
+      "case_pairs": [
+        {
+          "case": "trade-clean",
+          "family": "trade",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "trade-defect",
+          "family": "trade",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "portfolio-clean",
+          "family": "portfolio",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "portfolio-defect",
+          "family": "portfolio",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "option-clean",
+          "family": "option",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "option-defect",
+          "family": "option",
+          "starting_correct": false,
+          "difference": 1
+        },
+        {
+          "case": "bond-clean",
+          "family": "bond",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "bond-defect",
+          "family": "bond",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "risk-clean",
+          "family": "risk",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "risk-defect",
+          "family": "risk",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "fx-clean",
+          "family": "fx",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "fx-defect",
+          "family": "fx",
+          "starting_correct": false,
+          "difference": 0
+        }
+      ],
+      "registered_primary": false
+    },
+    {
+      "sharp_observed_correctness_bounds": {
+        "lower_cases": 2,
+        "upper_cases": 2,
+        "lower_percentage_points": 16.666666666666668,
+        "upper_percentage_points": 16.666666666666668,
+        "denominator": 12,
+        "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+      },
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "comparator": "direct",
+      "paired_graded_cases": 12,
+      "unresolved_cases": [],
+      "status": "complete",
+      "difference_percentage_points": 16.666666666666668,
+      "case_pairs": [
+        {
+          "case": "trade-clean",
+          "family": "trade",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "trade-defect",
+          "family": "trade",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "portfolio-clean",
+          "family": "portfolio",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "portfolio-defect",
+          "family": "portfolio",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "option-clean",
+          "family": "option",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "option-defect",
+          "family": "option",
+          "starting_correct": false,
+          "difference": 1
+        },
+        {
+          "case": "bond-clean",
+          "family": "bond",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "bond-defect",
+          "family": "bond",
+          "starting_correct": false,
+          "difference": 1
+        },
+        {
+          "case": "risk-clean",
+          "family": "risk",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "risk-defect",
+          "family": "risk",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "fx-clean",
+          "family": "fx",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "fx-defect",
+          "family": "fx",
+          "starting_correct": false,
+          "difference": 0
+        }
+      ],
+      "registered_primary": false
+    },
+    {
+      "sharp_observed_correctness_bounds": {
+        "lower_cases": 1,
+        "upper_cases": 1,
+        "lower_percentage_points": 8.333333333333334,
+        "upper_percentage_points": 8.333333333333334,
+        "denominator": 12,
+        "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+      },
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "comparator": "direct",
+      "paired_graded_cases": 12,
+      "unresolved_cases": [],
+      "status": "complete",
+      "difference_percentage_points": 8.333333333333334,
+      "case_pairs": [
+        {
+          "case": "trade-clean",
+          "family": "trade",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "trade-defect",
+          "family": "trade",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "portfolio-clean",
+          "family": "portfolio",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "portfolio-defect",
+          "family": "portfolio",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "option-clean",
+          "family": "option",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "option-defect",
+          "family": "option",
+          "starting_correct": false,
+          "difference": 1
+        },
+        {
+          "case": "bond-clean",
+          "family": "bond",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "bond-defect",
+          "family": "bond",
+          "starting_correct": false,
+          "difference": 1
+        },
+        {
+          "case": "risk-clean",
+          "family": "risk",
+          "starting_correct": true,
+          "difference": -1
+        },
+        {
+          "case": "risk-defect",
+          "family": "risk",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "fx-clean",
+          "family": "fx",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "fx-defect",
+          "family": "fx",
+          "starting_correct": false,
+          "difference": 0
+        }
+      ],
+      "registered_primary": true,
+      "family_order": [
+        "bond",
+        "fx",
+        "option",
+        "portfolio",
+        "risk",
+        "trade"
+      ],
+      "conditional_enumeration": {
+        "family_differences": [
+          1,
+          0,
+          1,
+          0,
+          -1,
+          0
+        ],
+        "observed_difference_cases": 1,
+        "observed_difference_percentage_points": 8.333333333333334,
+        "enumerated_assignments": 64,
+        "one_sided_tail_fraction": 0.5,
+        "two_sided_tail_fraction": 1.0,
+        "interpretation": "Conditional label-swap reference requiring exchangeability of method labels within family; descriptive on this fixed authored corpus, not a population p-value or interval."
+      }
+    },
+    {
+      "sharp_observed_correctness_bounds": {
+        "lower_cases": 1,
+        "upper_cases": 1,
+        "lower_percentage_points": 8.333333333333334,
+        "upper_percentage_points": 8.333333333333334,
+        "denominator": 12,
+        "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+      },
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "comparator": "direct",
+      "paired_graded_cases": 12,
+      "unresolved_cases": [],
+      "status": "complete",
+      "difference_percentage_points": 8.333333333333334,
+      "case_pairs": [
+        {
+          "case": "trade-clean",
+          "family": "trade",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "trade-defect",
+          "family": "trade",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "portfolio-clean",
+          "family": "portfolio",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "portfolio-defect",
+          "family": "portfolio",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "option-clean",
+          "family": "option",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "option-defect",
+          "family": "option",
+          "starting_correct": false,
+          "difference": 1
+        },
+        {
+          "case": "bond-clean",
+          "family": "bond",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "bond-defect",
+          "family": "bond",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "risk-clean",
+          "family": "risk",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "risk-defect",
+          "family": "risk",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "fx-clean",
+          "family": "fx",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "fx-defect",
+          "family": "fx",
+          "starting_correct": false,
+          "difference": 0
+        }
+      ],
+      "registered_primary": false
+    },
+    {
+      "sharp_observed_correctness_bounds": {
+        "lower_cases": 2,
+        "upper_cases": 2,
+        "lower_percentage_points": 16.666666666666668,
+        "upper_percentage_points": 16.666666666666668,
+        "denominator": 12,
+        "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+      },
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "comparator": "direct",
+      "paired_graded_cases": 12,
+      "unresolved_cases": [],
+      "status": "complete",
+      "difference_percentage_points": 16.666666666666668,
+      "case_pairs": [
+        {
+          "case": "trade-clean",
+          "family": "trade",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "trade-defect",
+          "family": "trade",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "portfolio-clean",
+          "family": "portfolio",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "portfolio-defect",
+          "family": "portfolio",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "option-clean",
+          "family": "option",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "option-defect",
+          "family": "option",
+          "starting_correct": false,
+          "difference": 1
+        },
+        {
+          "case": "bond-clean",
+          "family": "bond",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "bond-defect",
+          "family": "bond",
+          "starting_correct": false,
+          "difference": 1
+        },
+        {
+          "case": "risk-clean",
+          "family": "risk",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "risk-defect",
+          "family": "risk",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "fx-clean",
+          "family": "fx",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "fx-defect",
+          "family": "fx",
+          "starting_correct": false,
+          "difference": 0
+        }
+      ],
+      "registered_primary": false
+    },
+    {
+      "sharp_observed_correctness_bounds": {
+        "lower_cases": 1,
+        "upper_cases": 1,
+        "lower_percentage_points": 8.333333333333334,
+        "upper_percentage_points": 8.333333333333334,
+        "denominator": 12,
+        "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+      },
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "comparator": "direct",
+      "paired_graded_cases": 12,
+      "unresolved_cases": [],
+      "status": "complete",
+      "difference_percentage_points": 8.333333333333334,
+      "case_pairs": [
+        {
+          "case": "trade-clean",
+          "family": "trade",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "trade-defect",
+          "family": "trade",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "portfolio-clean",
+          "family": "portfolio",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "portfolio-defect",
+          "family": "portfolio",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "option-clean",
+          "family": "option",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "option-defect",
+          "family": "option",
+          "starting_correct": false,
+          "difference": 1
+        },
+        {
+          "case": "bond-clean",
+          "family": "bond",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "bond-defect",
+          "family": "bond",
+          "starting_correct": false,
+          "difference": 1
+        },
+        {
+          "case": "risk-clean",
+          "family": "risk",
+          "starting_correct": true,
+          "difference": -1
+        },
+        {
+          "case": "risk-defect",
+          "family": "risk",
+          "starting_correct": false,
+          "difference": 0
+        },
+        {
+          "case": "fx-clean",
+          "family": "fx",
+          "starting_correct": true,
+          "difference": 0
+        },
+        {
+          "case": "fx-defect",
+          "family": "fx",
+          "starting_correct": false,
+          "difference": 0
+        }
+      ],
+      "registered_primary": false
+    }
+  ],
+  "limitations": [
+    "Fixed small authored corpus, no population generalization or profitability claim.",
+    "Missing/ungraded assignments remain missing; operational unknown or incomplete pairs suspend contrasts.",
+    "Numerical failure and regression failure may overlap and must not be added.",
+    "Resources are saved per-assignment totals; unknown values remain unknown. Cost is usage priced at published list prices, not an invoice or confirmed billed charge. Held amounts remain separate; invoice amount is unknown. Both are nanodollar ledgers; 1 USD = 1,000,000,000 nanodollars.",
+    "Conditional enumeration assumes family-level method-label exchangeability; no independence assumption across the two cases in a family."
+  ]
+}

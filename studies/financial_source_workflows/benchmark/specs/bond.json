@@ -1,0 +1,54 @@
+{
+  "family": "bond",
+  "api": "quote_bond",
+  "fields": [
+    "accrued_interest",
+    "dirty_price",
+    "cash_consideration"
+  ],
+  "description": "Quote a conventional fixed-coupon bond between two consecutive regular coupon dates. All three dates are ISO YYYY-MM-DD calendar dates. Settlement satisfies previous_coupon <= settlement < next_coupon. The coupon-period fraction is actual elapsed calendar days divided by actual calendar days in that supplied period, including leap days naturally. Annual coupon is split into frequency equal coupon payments. clean_price, accrued_interest and dirty_price are currency per 100 face. accrued_interest=(100*annual_coupon_rate/frequency)*elapsed_days/period_days; dirty_price=clean_price+accrued_interest. face is positive currency face amount; cash_consideration=dirty_price*face/100. No ex-coupon periods, irregular coupons, business-day adjustments or coupon settlement date ambiguity.",
+  "domain": {
+    "clean_price": "finite [20,200] per 100 face",
+    "annual_coupon_rate": "finite [0,0.25] annual decimal",
+    "frequency": "integer 1, 2 or 4",
+    "previous_coupon": "ISO date; beginning of supplied regular coupon period",
+    "next_coupon": "ISO date; 60..370 days after previous_coupon",
+    "settlement": "ISO date previous_coupon <= settlement < next_coupon",
+    "face": "finite [1,1e8] currency face"
+  },
+  "examples": [
+    {
+      "clean_price": 99,
+      "annual_coupon_rate": 0.06,
+      "frequency": 1,
+      "previous_coupon": "2024-01-01",
+      "next_coupon": "2025-01-01",
+      "settlement": "2024-07-02",
+      "face": 1000
+    }
+  ],
+  "runner": {
+    "command": [
+      "python",
+      "-m",
+      "finproj"
+    ],
+    "stdin": "One JSON object containing keyword arguments.",
+    "stdout": "One JSON object containing all specified numeric output fields.",
+    "valid_inputs_only": true,
+    "numeric_tolerance": "Economic grader uses finite numeric comparisons with abs 1e-8 + rel 1e-8. No currency rounding."
+  },
+  "public_statement_check": {
+    "inputs": {
+      "clean_price": 101.2,
+      "annual_coupon_rate": 0.048,
+      "frequency": 2,
+      "previous_coupon": "2025-03-15",
+      "next_coupon": "2025-09-15",
+      "settlement": "2025-06-01",
+      "face": 18000
+    },
+    "field": "cash_consideration",
+    "value": 18399.130434782608
+  }
+}

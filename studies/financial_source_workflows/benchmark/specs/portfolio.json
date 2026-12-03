@@ -1,0 +1,77 @@
+{
+  "family": "portfolio",
+  "api": "value_portfolio",
+  "fields": [
+    "gross_assets",
+    "liabilities",
+    "nav",
+    "unit_price"
+  ],
+  "description": "Value a fund at one simultaneous closing mark. cash maps ISO-like currency labels to signed cash balances in that local currency. positions is a list of records with asset, currency and signed quantity. prices maps each asset to its positive local-currency price per security. fx_rates maps each currency to base-currency units per one local unit. Convert every cash and position component to base currency before combining. gross_assets sums positive component values; liabilities is the absolute sum of negative component values. nav=gross_assets-liabilities. units is positive outstanding fund units; unit_price=nav/units. Do not net positive and negative components before reporting gross assets/liabilities. No transaction fees, accruals or missing marks.",
+  "domain": {
+    "cash": "dict str -> finite signed number [-1e7,1e7]",
+    "positions": "0..30 records {asset:str,currency:str,quantity:finite [-1e5,1e5]}",
+    "prices": "complete dict asset -> finite (0,1e5] local currency/security",
+    "fx_rates": "complete dict currency -> finite [0.01,200] base/local",
+    "units": "finite (0,1e7] fund units"
+  },
+  "examples": [
+    {
+      "cash": {
+        "USD": 100,
+        "EUR": 50
+      },
+      "positions": [
+        {
+          "asset": "A",
+          "currency": "EUR",
+          "quantity": 2
+        }
+      ],
+      "prices": {
+        "A": 20
+      },
+      "fx_rates": {
+        "USD": 1,
+        "EUR": 1.2
+      },
+      "units": 10
+    }
+  ],
+  "runner": {
+    "command": [
+      "python",
+      "-m",
+      "finproj"
+    ],
+    "stdin": "One JSON object containing keyword arguments.",
+    "stdout": "One JSON object containing all specified numeric output fields.",
+    "valid_inputs_only": true,
+    "numeric_tolerance": "Economic grader uses finite numeric comparisons with abs 1e-8 + rel 1e-8. No currency rounding."
+  },
+  "public_statement_check": {
+    "inputs": {
+      "cash": {
+        "USD": 35,
+        "EUR": 80
+      },
+      "positions": [
+        {
+          "asset": "A",
+          "currency": "EUR",
+          "quantity": 2
+        }
+      ],
+      "prices": {
+        "A": 11
+      },
+      "fx_rates": {
+        "USD": 1,
+        "EUR": 1.18
+      },
+      "units": 10
+    },
+    "field": "nav",
+    "value": 155.35999999999999
+  }
+}

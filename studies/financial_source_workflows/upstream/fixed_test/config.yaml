@@ -1,0 +1,5 @@
+tools:
+  run_tests:
+    signature: "run_tests"
+    docstring: "Run the fixed public financial unit-test suite. No arguments."
+    arguments: []

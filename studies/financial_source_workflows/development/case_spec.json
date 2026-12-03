@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "family": "amortizing_loan",
+  "api": "amortize",
+  "description": "Fixed-rate level-payment loan with end-of-month payments. principal is cash advanced at time zero in currency. annual_rate is the nominal annual decimal rate, divided by 12 for the monthly rate. term_months is the contractual number of monthly payments. payments_made counts payments already completed at valuation, measured immediately after the last completed end-of-month payment. With m=annual_rate/12 and n=term_months, level monthly_payment=principal*m/(1-(1+m)**(-n)) for m>0 and principal/n for m=0. Interest accrues on the opening balance for each month, then the level payment is paid at month end. remaining_balance is balance after payments_made payments; interest_paid is cumulative interest accrued over those months. No fees, rounding, early repayment or delinquency.",
+  "domain": {
+    "principal": "finite [1,10000000] currency",
+    "annual_rate": "finite [0,0.3] nominal annual decimal",
+    "term_months": "integer [1,480] months",
+    "payments_made": "integer [0,term_months] completed monthly payments"
+  },
+  "fields": [
+    "monthly_payment",
+    "remaining_balance",
+    "interest_paid"
+  ],
+  "output_units": {
+    "monthly_payment": "currency per month",
+    "remaining_balance": "currency immediately after last completed payment",
+    "interest_paid": "currency accumulated from origination through last completed payment"
+  },
+  "runner": {
+    "command": [
+      "python3",
+      "-m",
+      "finproj"
+    ],
+    "stdin": "JSON object of API keyword arguments",
+    "stdout": "JSON object of all numeric output fields"
+  },
+  "numeric_tolerance": "abs 1e-8 + rel 1e-8; no monetary rounding",
+  "examples": [
+    {
+      "principal": 1200,
+      "annual_rate": 0,
+      "term_months": 12,
+      "payments_made": 3
+    }
+  ],
+  "scope": "Development smoke only. Excluded from scored study assignments, historical tasks, scientific result counts and model or method selection."
+}
