@@ -1321,7 +1321,7 @@
       "title": "Repairing financial Python programs",
       "state": "completed",
       "question": "Which workflows deliver correct financial software when they must author edits and preserve working programs?",
-      "finding": "Luna direct solved 12/12. Constrained official SWE-agent repaired all six defects and recorded 10/12 verified deliveries. Its two missing finals give bounds of −16.7 to 0 points versus direct, narrowed to −8.3 to 0 by one verified written-rule correction. All 24 Self-Debugging first proposals passed.",
+      "finding": "Luna direct passed 12/12 and constrained official SWE-agent passed 11/12. One missing final leaves their paired difference between −8.33 and 0 percentage points. Four programs rejected by the registered Python interface passed all numerical checks in a separate offline replay. All 24 Self-Debugging initial proposals passed, leaving revision untested.",
       "evidence_kind": "Completed provider evaluation and independent isolated financial replay on twelve authored starting projects",
       "stages": [
         {
@@ -1381,8 +1381,8 @@
           "status": "completed",
           "evidence": [
             {
-              "label": "Verified repair, preservation and resource comparisons",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/public.json"
+              "label": "Corrected eight-row acceptance and diagnostic exhibit",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/634a89c327289cad9d66296df0b53636ce207525/reports/financial-source-workflows-v3/corrected-v1/public.json"
             },
             {
               "label": "Public source and normalized accounting for offline replay",
@@ -1395,12 +1395,20 @@
           "status": "completed",
           "evidence": [
             {
+              "label": "Independent check of all 96 final decisions",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/634a89c327289cad9d66296df0b53636ce207525/reports/financial-source-workflows-v3/corrected-v1/checker-receipt.json"
+            },
+            {
+              "label": "Four unchanged programs under the separately documented interface",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/634a89c327289cad9d66296df0b53636ce207525/reports/financial-source-workflows-v3/stdlib-feasibility-v1.json"
+            },
+            {
               "label": "Independent numerical and usage checks",
               "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/verification.json"
             },
             {
-              "label": "Native final eligibility and written-rule sensitivity",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/eligibility-audit.json"
+              "label": "Original runner output with two missing finals",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/634a89c327289cad9d66296df0b53636ce207525/reports/financial-source-workflows-v3/recorded-analysis-v1.md"
             },
             {
               "label": "Reconciliation of 235 original provider receipts",
@@ -1413,12 +1421,12 @@
           "status": "partial",
           "evidence": [
             {
-              "label": "Results for four financial software workflows",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/README.md"
+              "label": "Corrected study findings and interface limits",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/634a89c327289cad9d66296df0b53636ce207525/reports/financial-source-workflows-v3/README.md"
             },
             {
-              "label": "Verified repair, preservation and resource comparisons",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/public.json"
+              "label": "Corrected eight-row acceptance and diagnostic exhibit",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/634a89c327289cad9d66296df0b53636ce207525/reports/financial-source-workflows-v3/corrected-v1/public.json"
             }
           ]
         },
@@ -1427,8 +1435,8 @@
           "status": "completed",
           "evidence": [
             {
-              "label": "Reproduce the source-level grades without model access",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/README.md#reproduce-the-public-grades"
+              "label": "Reproduce the corrected public exhibit",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/634a89c327289cad9d66296df0b53636ce207525/reports/financial-source-workflows-v3/corrected-v1/README.md"
             },
             {
               "label": "Public source and normalized accounting for offline replay",
@@ -2422,7 +2430,7 @@
     ]
   },
   "source_sha256": {
-    "research/process/record.json": "ad4a0c47fc005f2c16c7b6fd9c0f8837b25d9bef4dcc72ce0662f348688cdb7a",
+    "research/process/record.json": "6011790490e80afc3ad3413658b69f78f620067a8f42cb9ad30ff98c65ff6615",
     "research/papers.json": "569826ea036b3cf34fdd9296ceab4f8efa893c8f7d501d52b75c0525317dac36",
     "research/programme.json": "ab076141309a065e32c8f053bef6882a062ed4aa258fc4732fbaef51e468f61f",
     "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29"
