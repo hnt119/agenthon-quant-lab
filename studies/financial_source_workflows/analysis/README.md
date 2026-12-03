@@ -1,3 +1,5 @@
+The current versioned written-final-rule checker is in [`corrected_v1`](corrected_v1/README.md). It reads the existing compressed capture, preserves original receipts, and keeps the four-program standard-library numerical diagnostic separate from official acceptance. The interfaces below describe the original frozen capture/replay.
+
 # Independent saved-assignment replay
 
 This folder operates only on saved JSON observations/grades. It neither executes submitted programs nor imports the economic grader, and has no provider or network dependencies. The standalone scripts use the Python standard library.

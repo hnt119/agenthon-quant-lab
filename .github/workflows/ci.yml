@@ -79,3 +79,11 @@ jobs:
           report=reports/financial-source-workflows-v3
           .venv/bin/python studies/financial_source_workflows/analysis/public_result.py "$report" --out runs/source-workflow-exhibit.json
           cmp "$report/public.json" runs/source-workflow-exhibit.json
+      - name: Verify the corrected source eligibility and separate financial diagnostic
+        run: |
+          report=reports/financial-source-workflows-v3/corrected-v1
+          checker=studies/financial_source_workflows/analysis/corrected_v1
+          .venv/bin/python "$checker/corrected_analysis.py" verify --bundle "$report" --output runs/source-correction-receipt.json
+          .venv/bin/python "$checker/principal_exhibit.py" --bundle "$report" --output runs/source-corrected-exhibit.json
+          cmp "$report/public.json" runs/source-corrected-exhibit.json
+          .venv/bin/python -m unittest discover -s "$checker"

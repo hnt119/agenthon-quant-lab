@@ -1,0 +1,403 @@
+{
+  "schema": "quant-lab-financial-source-corrected-exhibit-v1",
+  "analysis_version": "financial-source-workflows-v3-corrected-v1",
+  "source_commit": "e4cf72c92f0df82b02788c86d8816b0e5a752682",
+  "official_acceptance_totals": {
+    "scheduled": 96,
+    "attempted": 96,
+    "eligible": 95,
+    "verified_correct": 91,
+    "invalid_programs": 4,
+    "missing_finals": 1,
+    "repairs": 46,
+    "preserved": 45
+  },
+  "official_acceptance_rows": [
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "scheduled": 12,
+      "attempted": 12,
+      "eligible": 12,
+      "verified_correct": 12,
+      "repairs": 6,
+      "preserved": 6,
+      "new_errors": 0,
+      "missing_finals": 0,
+      "invalid_programs": 0,
+      "resources": {
+        "model_calls": 12,
+        "tool_calls": 0,
+        "latency_seconds": 24.989986917935312,
+        "cost_nanousd": 3838475,
+        "held_nanousd": 0
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "scheduled": 12,
+      "attempted": 12,
+      "eligible": 12,
+      "verified_correct": 9,
+      "repairs": 5,
+      "preserved": 4,
+      "new_errors": 2,
+      "missing_finals": 0,
+      "invalid_programs": 3,
+      "resources": {
+        "model_calls": 71,
+        "tool_calls": 7,
+        "latency_seconds": 144.41544667445123,
+        "cost_nanousd": 14791495,
+        "held_nanousd": 0
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "scheduled": 12,
+      "attempted": 12,
+      "eligible": 12,
+      "verified_correct": 12,
+      "repairs": 6,
+      "preserved": 6,
+      "new_errors": 0,
+      "missing_finals": 0,
+      "invalid_programs": 0,
+      "resources": {
+        "model_calls": 12,
+        "tool_calls": 12,
+        "latency_seconds": 22.526573041453958,
+        "cost_nanousd": 3677975,
+        "held_nanousd": 0
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "scheduled": 12,
+      "attempted": 12,
+      "eligible": 11,
+      "verified_correct": 11,
+      "repairs": 6,
+      "preserved": 5,
+      "new_errors": 0,
+      "missing_finals": 1,
+      "invalid_programs": 0,
+      "resources": {
+        "model_calls": 40,
+        "tool_calls": 29,
+        "latency_seconds": 68.62405658140779,
+        "cost_nanousd": 16786875,
+        "held_nanousd": 0
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "scheduled": 12,
+      "attempted": 12,
+      "eligible": 12,
+      "verified_correct": 11,
+      "repairs": 5,
+      "preserved": 6,
+      "new_errors": 0,
+      "missing_finals": 0,
+      "invalid_programs": 1,
+      "resources": {
+        "model_calls": 12,
+        "tool_calls": 0,
+        "latency_seconds": 24.057591876015067,
+        "cost_nanousd": 65517500,
+        "held_nanousd": 0
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "scheduled": 12,
+      "attempted": 12,
+      "eligible": 12,
+      "verified_correct": 12,
+      "repairs": 6,
+      "preserved": 6,
+      "new_errors": 0,
+      "missing_finals": 0,
+      "invalid_programs": 0,
+      "resources": {
+        "model_calls": 24,
+        "tool_calls": 0,
+        "latency_seconds": 44.29264329187572,
+        "cost_nanousd": 136737500,
+        "held_nanousd": 0
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "scheduled": 12,
+      "attempted": 12,
+      "eligible": 12,
+      "verified_correct": 12,
+      "repairs": 6,
+      "preserved": 6,
+      "new_errors": 0,
+      "missing_finals": 0,
+      "invalid_programs": 0,
+      "resources": {
+        "model_calls": 12,
+        "tool_calls": 12,
+        "latency_seconds": 19.34822745528072,
+        "cost_nanousd": 64747500,
+        "held_nanousd": 0
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "scheduled": 12,
+      "attempted": 12,
+      "eligible": 12,
+      "verified_correct": 12,
+      "repairs": 6,
+      "preserved": 6,
+      "new_errors": 0,
+      "missing_finals": 0,
+      "invalid_programs": 0,
+      "resources": {
+        "model_calls": 30,
+        "tool_calls": 18,
+        "latency_seconds": 57.04383083432913,
+        "cost_nanousd": 215315000,
+        "held_nanousd": 0
+      }
+    }
+  ],
+  "registered_primary": {
+    "model": "gpt-6-luna",
+    "method": "swe_agent_official",
+    "comparator": "direct",
+    "registered_primary": true,
+    "status": "not_estimated_missing_final",
+    "resolved_pairs": 11,
+    "denominator": 12,
+    "sharp_bounds_cases": [
+      -1,
+      0
+    ],
+    "sharp_bounds_percentage_points": [
+      -8.333333333333334,
+      0.0
+    ],
+    "point_effect_percentage_points": null,
+    "family_reference": null,
+    "paired_cases": [
+      {
+        "case": "p075caabd79b",
+        "family": "trade",
+        "difference": 0
+      },
+      {
+        "case": "p28277064e9a",
+        "family": "option",
+        "difference": 0
+      },
+      {
+        "case": "p28e0544a7af",
+        "family": "bond",
+        "difference": 0
+      },
+      {
+        "case": "p5d9991dac98",
+        "family": "bond",
+        "difference": 0
+      },
+      {
+        "case": "p6b33c7581cc",
+        "family": "fx",
+        "difference": 0
+      },
+      {
+        "case": "p9725a2fc783",
+        "family": "trade",
+        "difference": 0
+      },
+      {
+        "case": "pb303553ab67",
+        "family": "fx",
+        "difference": 0
+      },
+      {
+        "case": "pc43ee437453",
+        "family": "option",
+        "difference": null
+      },
+      {
+        "case": "pcb83539a31f",
+        "family": "portfolio",
+        "difference": 0
+      },
+      {
+        "case": "pdabe823189c",
+        "family": "risk",
+        "difference": 0
+      },
+      {
+        "case": "pf865e2843c0",
+        "family": "risk",
+        "difference": 0
+      },
+      {
+        "case": "pfa10c77ecb1",
+        "family": "portfolio",
+        "difference": 0
+      }
+    ]
+  },
+  "unchanged_source_numerical_diagnostic": [
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "p5d9991dac98",
+      "family": "bond",
+      "starting_correct": false,
+      "source_sha256": "32848db4f98e8867cbc0a16fc7b9652e6c09419fe7c75e4ea8664430959442cd",
+      "registered_interface_accepted": false,
+      "protected_public_suite_pass": true,
+      "public_examples_passed": 3,
+      "held_passed": 8,
+      "held_total": 8,
+      "numerical_diagnostic_pass": true,
+      "minimal_admission": {
+        "imports": {
+          "numbers": [
+            "Real"
+          ]
+        },
+        "attributes": [
+          "isoformat"
+        ],
+        "main_guard_verified": false,
+        "dunder_names_unchanged": [
+          "__all__",
+          "__name__"
+        ],
+        "cli_guard_note": null
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "pf865e2843c0",
+      "family": "risk",
+      "starting_correct": true,
+      "source_sha256": "ad3b8da06556d2dbabfbacb5f6525aa5818bff6fc20a7b667893934799d94c79",
+      "registered_interface_accepted": false,
+      "protected_public_suite_pass": true,
+      "public_examples_passed": 3,
+      "held_passed": 9,
+      "held_total": 9,
+      "numerical_diagnostic_pass": true,
+      "minimal_admission": {
+        "imports": {
+          "decimal": [
+            "ROUND_CEILING"
+          ]
+        },
+        "attributes": [
+          "to_integral_value"
+        ],
+        "main_guard_verified": false,
+        "dunder_names_unchanged": [
+          "__all__",
+          "__name__"
+        ],
+        "cli_guard_note": null
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "case": "p6b33c7581cc",
+      "family": "fx",
+      "starting_correct": false,
+      "source_sha256": "c8d5f321407ae0857660090c2d42ace42f6d94f31ca7e60c6930247e5ecb2100",
+      "registered_interface_accepted": false,
+      "protected_public_suite_pass": true,
+      "public_examples_passed": 3,
+      "held_passed": 8,
+      "held_total": 8,
+      "numerical_diagnostic_pass": true,
+      "minimal_admission": {
+        "imports": {
+          "json": [
+            "dumps",
+            "load"
+          ],
+          "sys": [
+            "stdin"
+          ]
+        },
+        "attributes": [
+          "dumps",
+          "load",
+          "stdin"
+        ],
+        "main_guard_verified": true,
+        "dunder_names_unchanged": [
+          "__all__",
+          "__name__"
+        ],
+        "cli_guard_note": "JSON/stdin code must remain inside the exact main guard; registered package-import/API entry does not enter that branch."
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "p28e0544a7af",
+      "family": "bond",
+      "starting_correct": true,
+      "source_sha256": "e84c087ae8aa55fbf5fb614b89ad708974eb9d8ffa8f1e221a8ed15fba12f556",
+      "registered_interface_accepted": false,
+      "protected_public_suite_pass": true,
+      "public_examples_passed": 3,
+      "held_passed": 8,
+      "held_total": 8,
+      "numerical_diagnostic_pass": true,
+      "minimal_admission": {
+        "imports": {},
+        "attributes": [
+          "isoformat"
+        ],
+        "main_guard_verified": false,
+        "dunder_names_unchanged": [
+          "__all__",
+          "__name__"
+        ],
+        "cli_guard_note": null
+      }
+    }
+  ],
+  "diagnostic_summary": {
+    "programs": 4,
+    "protected_public_suites_passed": 4,
+    "public_examples_passed": 12,
+    "held_passed": 33,
+    "held_total": 33
+  },
+  "notes": {
+    "correction": "Written final rule applied to all 96; one retained native final becomes eligible. Original recorded analysis remains available.",
+    "official_acceptance": "Requires the original frozen source interface plus public and held numerical checks.",
+    "diagnostic": "Offline post-hoc exact-source feasibility under four minimal hash-bound admissions. These four numerical passes do not rewrite official acceptance or establish full-domain correctness.",
+    "cost": "Existing calls/resources unchanged; no model calls for correction or diagnostic."
+  },
+  "evidence_sha256": {
+    "corrected-result.json": "111d9b4887760880b7a798f96f097ec7b15d981ef41deb5f187992fb68491e83",
+    "final-rule-evidence.json": "dc4c427aa7eceb706c38dc2d3e280d8af0ab01eb0485b0229caa655e0c5bfb14",
+    "retained-docker-regrade.json": "23b609005e372e9bdc9b3ab831fd3a03311fa024b256d6f6cfbd40856284e6bb",
+    "../capture.json.gz": "968b20bb0f39b3a7189aaf45ae09e6b3275e5eb75d79a93e89b6fe20491e4550",
+    "../replay.json": "9c6090846b017137fcb4f8c5a0c7d9a8fa38c8c3cee5fe065471d24e6dac3b6b",
+    "../stdlib-feasibility-v1.json": "a317b3d0a58b463fc6fe914197140a05a7ac3eb07f1bbe1f1723c78fe3dfb4e5"
+  }
+}
