@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts import check_feedback_access
 from scripts.run_feedback_pilot import atomic
-from workflow_lab import matched_cases as cases, matched_runner as runner, matched_score as score
-from workflow_lab import matched_audit, matched_transport as transport
+from matched_lab import matched_cases as cases, matched_runner as runner, matched_score as score
+from matched_lab import matched_audit, matched_transport as transport
 
 STUDY = "matched-financial-repair-v1"
 HERE = ROOT / "experiments" / STUDY
@@ -23,8 +23,9 @@ PRIVATE = Path.home() / ".local" / "share" / "agenthon-quant-lab" / STUDY
 MANIFEST = HERE / "manifest.json"
 CAP = 505_728_000
 FILES = (
-    "workflow_lab/matched_cases.py", "workflow_lab/matched_score.py", "workflow_lab/matched_audit.py",
-    "workflow_lab/matched_runner.py", "workflow_lab/matched_transport.py", "workflow_lab/matched_recovery.py", "scripts/matched_financial_repair.py",
+    "matched_lab/__init__.py",
+    "matched_lab/matched_cases.py", "matched_lab/matched_score.py", "matched_lab/matched_audit.py",
+    "matched_lab/matched_runner.py", "matched_lab/matched_transport.py", "matched_lab/matched_recovery.py", "scripts/matched_financial_repair.py",
     "scripts/check_feedback_access.py", "scripts/run_feedback_comparison.py", "scripts/run_feedback_pilot.py",
     "scripts/prepare_feedback_comparison.py", "scripts/score_feedback_pilot.py",
     "experiments/feedback-pilot-v1/pilot.py", "experiments/feedback-pilot-v1/gateway.py",
@@ -286,7 +287,7 @@ def main(argv=None):
         rows = [read(p) for p in paths]
         require([p.name for p in paths] == [f"{i:03}.json" for i in range(len(rows))], "record sequence")
         if len(rows) < manifest["limits"]["arm_assignments"]:
-            from workflow_lab import matched_recovery
+            from matched_lab import matched_recovery
             result = matched_recovery.recover(folder, packet, manifest)
         else:
             result = score_folder(folder, packet, manifest, rows)
@@ -295,7 +296,7 @@ def main(argv=None):
     else:
         exhibit = read(args.exhibit)
         if exhibit.get("report_kind") == "stopped_campaign":
-            from workflow_lab import matched_recovery
+            from matched_lab import matched_recovery
             matched_recovery.verify_public_recovery(exhibit)
         else:
             score.verify_public(exhibit)

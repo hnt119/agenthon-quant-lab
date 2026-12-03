@@ -5,9 +5,9 @@ import json
 import unittest
 from unittest.mock import patch
 
-from workflow_lab import matched_cases as engine
-from workflow_lab import matched_runner as runner
-from workflow_lab import matched_score as score
+from matched_lab import matched_cases as engine
+from matched_lab import matched_runner as runner
+from matched_lab import matched_score as score
 
 
 def manifest():

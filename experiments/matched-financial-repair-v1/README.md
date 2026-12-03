@@ -22,7 +22,13 @@ The second command requires a fresh output path. It makes zero network requests.
 
 ## One manual dispatch
 
-Run once in the owner's shell with `OPENAI_PROJECT_ID` and `OPENAI_API_KEY` already exported. The launcher checks project access and the offline qualification before admitting a generation. Use the exact manifest digest in the handoff. Private holdings for this study are stored under `~/.local/share/agenthon-quant-lab/matched-financial-repair-v1/`. They contain sealed cases and raw provider records. Keep them outside Git. The launcher requires a new campaign directory. Never restart a stopped campaign: score the preserved records. A separate stopped-campaign audit reconciles any interrupted tail against its opening marker and ledger. A partial assignment stays missing; settled and unresolved charges retain their distinct values. Contradictory evidence blocks publication.
+Run once in the owner's shell with `OPENAI_PROJECT_ID` and `OPENAI_API_KEY` already exported. The launcher checks project access and the offline qualification before admitting a generation. The registered command is shown below. Private holdings for this study are stored under `~/.local/share/agenthon-quant-lab/matched-financial-repair-v1/`. They contain sealed cases and raw provider records. Keep them outside Git. The launcher requires a new campaign directory. Never restart a stopped campaign: score the preserved records. A separate stopped-campaign audit reconciles any interrupted tail against its opening marker and ledger. A partial assignment stays missing; settled and unresolved charges retain their distinct values. Contradictory evidence blocks publication.
+
+In the registered source checkout:
+
+```sh
+python3 -B scripts/matched_financial_repair.py run --authorize-usd 0.505728 --manifest-sha256 572a9747553d9f42339943a8d91924d7a31692eafc840b0c07c48d0fbba34350
+```
 
 From the same registered source after the launcher returns, private scoring is read-only and makes zero provider requests:
 

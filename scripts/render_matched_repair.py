@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from workflow_lab import matched_score
+from matched_lab import matched_score
 
 LABELS = {"direct":"Direct revision", "inspection":"Inspect one stage",
           "execution":"Execute provisional", "combined":"Inspect and execute"}

@@ -9,11 +9,11 @@ import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
 
-from workflow_lab import matched_audit as audit
-from workflow_lab import matched_cases as engine
-from workflow_lab import matched_runner as runner
-from workflow_lab import matched_score as score
-from workflow_lab import matched_transport as transport
+from matched_lab import matched_audit as audit
+from matched_lab import matched_cases as engine
+from matched_lab import matched_runner as runner
+from matched_lab import matched_score as score
+from matched_lab import matched_transport as transport
 
 
 class PublicProvider:

@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from test_matched_score import packet,campaign,manifest
-from workflow_lab import matched_score as score
+from matched_lab import matched_score as score
 
 ROOT=Path(__file__).resolve().parents[1]
 SPEC=importlib.util.spec_from_file_location("matched_report_test",ROOT/"scripts/render_matched_repair.py")

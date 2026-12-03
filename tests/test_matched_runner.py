@@ -5,8 +5,8 @@ import json
 import unittest
 from unittest.mock import patch
 
-from workflow_lab import matched_cases as tasks
-from workflow_lab import matched_runner as runner
+from matched_lab import matched_cases as tasks
+from matched_lab import matched_runner as runner
 
 
 def manifest():
@@ -88,7 +88,7 @@ class MatchedRunnerTests(unittest.TestCase):
         from datetime import datetime, timedelta, timezone
         from pathlib import Path
         from tempfile import TemporaryDirectory
-        from workflow_lab import matched_transport
+        from matched_lab import matched_transport
         calls = []
         at = datetime(2026,12,3,tzinfo=timezone.utc)
         def provider(kind,body,timeout,cancelled):

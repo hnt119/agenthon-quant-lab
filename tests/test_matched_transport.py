@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from workflow_lab import matched_transport as transport
+from matched_lab import matched_transport as transport
 
 
 def request():

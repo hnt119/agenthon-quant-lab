@@ -7,10 +7,10 @@ import sqlite3
 import unittest
 
 import test_matched_audit as fixtures
-from workflow_lab import matched_audit as audit
-from workflow_lab import matched_recovery as recovery
-from workflow_lab import matched_runner as runner
-from workflow_lab import matched_score as score
+from matched_lab import matched_audit as audit
+from matched_lab import matched_recovery as recovery
+from matched_lab import matched_runner as runner
+from matched_lab import matched_score as score
 
 
 class MatchedRecoveryTests(unittest.TestCase):

@@ -5,7 +5,7 @@ from decimal import Decimal
 from hashlib import sha256
 import unittest
 
-from workflow_lab import matched_cases as engine
+from matched_lab import matched_cases as engine
 
 SEED = sha256(b"PUBLIC DEVELOPMENT FIXTURES ONLY; NEVER USE FOR EVALUATION").digest()
 
