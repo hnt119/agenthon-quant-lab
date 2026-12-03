@@ -18,7 +18,9 @@
     "matched_registration": "24d540a7c044972e6c50f260bc3ec21758ce71cf",
     "matched_stopped_results": "ec8d73025b3134e7ec7382ba3a1308cf1631bc54",
     "successor_registered": "1db8b006052abf1d7818175a16bad1a0cfff0238",
-    "successor_results": "1b67298425e42962232d19d964c32d70134c6452"
+    "successor_results": "1b67298425e42962232d19d964c32d70134c6452",
+    "source_repair_frozen": "2e3853c40449159e07491e5845bd4af1e3da998c",
+    "source_repair_results": "2a9cb11abf035d85276aa7b45e2129f5bc09a145"
   },
   "stages": [
     {
@@ -116,10 +118,11 @@
     {
       "id": "improving-workflows",
       "title": "Improving agent workflows",
-      "state": "completed comparison; earlier campaign stopped",
-      "question": "Which observation helps a model repair a program when several causes produce the same discrepancy?",
+      "state": "two completed comparisons; earlier operational stop",
+      "question": "Which workflows repair financial defects and preserve correct programs when models select edits or write the code themselves?",
       "study_ids": [
         "matched-financial-repair-v2",
+        "financial-source-workflows-v3",
         "future-workflows"
       ]
     }
@@ -749,6 +752,56 @@
       "label": "Regrade both phases and regenerate the report",
       "revision": "successor_results",
       "path": "reports/matched-financial-repair-v2/README.md#cost-limits-and-reproduction"
+    },
+    "source_protocol": {
+      "label": "Design and criteria for source-level repair",
+      "revision": "source_repair_frozen",
+      "path": "studies/financial_source_workflows/protocol.json"
+    },
+    "source_final_freeze": {
+      "label": "Final registered inputs and assignment order",
+      "revision": "source_repair_frozen",
+      "path": "studies/financial_source_workflows/final_wire/registration.json"
+    },
+    "source_native": {
+      "label": "Pinned official SWE-agent integration and method limits",
+      "revision": "source_repair_frozen",
+      "path": "studies/financial_source_workflows/upstream/INTEGRATION.md"
+    },
+    "source_report": {
+      "label": "Results for four financial software workflows",
+      "revision": "source_repair_results",
+      "path": "reports/financial-source-workflows-v3/README.md"
+    },
+    "source_exhibit": {
+      "label": "Verified repair, preservation and resource comparisons",
+      "revision": "source_repair_results",
+      "path": "reports/financial-source-workflows-v3/public.json"
+    },
+    "source_replay": {
+      "label": "Public source and normalized accounting for offline replay",
+      "revision": "source_repair_results",
+      "path": "reports/financial-source-workflows-v3/capture.json.gz"
+    },
+    "source_verification": {
+      "label": "Independent numerical and usage checks",
+      "revision": "source_repair_results",
+      "path": "reports/financial-source-workflows-v3/verification.json"
+    },
+    "source_eligibility": {
+      "label": "Native final eligibility and written-rule sensitivity",
+      "revision": "source_repair_results",
+      "path": "reports/financial-source-workflows-v3/eligibility-audit.json"
+    },
+    "source_billing": {
+      "label": "Reconciliation of 235 original provider receipts",
+      "revision": "source_repair_results",
+      "path": "reports/financial-source-workflows-v3/billing.json"
+    },
+    "source_reproduce": {
+      "label": "Reproduce the source-level grades without model access",
+      "revision": "source_repair_results",
+      "path": "reports/financial-source-workflows-v3/README.md#reproduce-the-public-grades"
     }
   },
   "studies": [
@@ -1380,6 +1433,65 @@
           "evidence": [
             "successor_reproduce",
             "successor_replay"
+          ]
+        }
+      }
+    },
+    {
+      "id": "financial-source-workflows-v3",
+      "title": "Repairing financial Python programs",
+      "state": "completed",
+      "question": "Which workflows deliver correct financial software when they must author edits and preserve working programs?",
+      "finding": "Luna direct solved 12/12. Constrained official SWE-agent repaired all six defects and recorded 10/12 verified deliveries. Its two missing finals give bounds of −16.7 to 0 points versus direct, narrowed to −8.3 to 0 by one verified written-rule correction. All 24 Self-Debugging first proposals passed.",
+      "evidence_kind": "Completed provider evaluation and independent isolated financial replay on twelve authored starting projects",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "architecture",
+            "source_native"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "source_protocol"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "source_protocol",
+            "source_final_freeze"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "source_native",
+            "source_final_freeze"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "source_exhibit",
+            "source_replay"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "source_verification",
+            "source_eligibility",
+            "source_billing"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "source_report",
+            "source_exhibit"
+          ],
+          "status": "partial"
+        },
+        "reproduction": {
+          "evidence": [
+            "source_reproduce",
+            "source_replay"
           ]
         }
       }

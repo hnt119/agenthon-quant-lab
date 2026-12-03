@@ -96,10 +96,11 @@
     {
       "id": "improving-workflows",
       "title": "Improving agent workflows",
-      "state": "completed comparison; earlier campaign stopped",
-      "question": "Which observation helps a model repair a program when several causes produce the same discrepancy?",
+      "state": "two completed comparisons; earlier operational stop",
+      "question": "Which workflows repair financial defects and preserve correct programs when models select edits or write the code themselves?",
       "study_ids": [
         "matched-financial-repair-v2",
+        "financial-source-workflows-v3",
         "future-workflows"
       ]
     }
@@ -1316,6 +1317,128 @@
       ]
     },
     {
+      "id": "financial-source-workflows-v3",
+      "title": "Repairing financial Python programs",
+      "state": "completed",
+      "question": "Which workflows deliver correct financial software when they must author edits and preserve working programs?",
+      "finding": "Luna direct solved 12/12. Constrained official SWE-agent repaired all six defects and recorded 10/12 verified deliveries. Its two missing finals give bounds of −16.7 to 0 points versus direct, narrowed to −8.3 to 0 by one verified written-rule correction. All 24 Self-Debugging first proposals passed.",
+      "evidence_kind": "Completed provider evaluation and independent isolated financial replay on twelve authored starting projects",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Team 166 architecture and measured decisions",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/docs/agenthon-architecture.md"
+            },
+            {
+              "label": "Pinned official SWE-agent integration and method limits",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2e3853c40449159e07491e5845bd4af1e3da998c/studies/financial_source_workflows/upstream/INTEGRATION.md"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Design and criteria for source-level repair",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2e3853c40449159e07491e5845bd4af1e3da998c/studies/financial_source_workflows/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Design and criteria for source-level repair",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2e3853c40449159e07491e5845bd4af1e3da998c/studies/financial_source_workflows/protocol.json"
+            },
+            {
+              "label": "Final registered inputs and assignment order",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2e3853c40449159e07491e5845bd4af1e3da998c/studies/financial_source_workflows/final_wire/registration.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Pinned official SWE-agent integration and method limits",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2e3853c40449159e07491e5845bd4af1e3da998c/studies/financial_source_workflows/upstream/INTEGRATION.md"
+            },
+            {
+              "label": "Final registered inputs and assignment order",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2e3853c40449159e07491e5845bd4af1e3da998c/studies/financial_source_workflows/final_wire/registration.json"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Verified repair, preservation and resource comparisons",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/public.json"
+            },
+            {
+              "label": "Public source and normalized accounting for offline replay",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/capture.json.gz"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Independent numerical and usage checks",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/verification.json"
+            },
+            {
+              "label": "Native final eligibility and written-rule sensitivity",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/eligibility-audit.json"
+            },
+            {
+              "label": "Reconciliation of 235 original provider receipts",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/billing.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "partial",
+          "evidence": [
+            {
+              "label": "Results for four financial software workflows",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/README.md"
+            },
+            {
+              "label": "Verified repair, preservation and resource comparisons",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/public.json"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Reproduce the source-level grades without model access",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/README.md#reproduce-the-public-grades"
+            },
+            {
+              "label": "Public source and normalized accounting for offline replay",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/capture.json.gz"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "earlier-btc",
       "title": "Earlier BTC momentum pilot and accounting audit",
       "state": "completed",
@@ -2299,7 +2422,7 @@
     ]
   },
   "source_sha256": {
-    "research/process/record.json": "92bee186296318cffdbdf4aa4547e8bb1a073a8a499ccd97bc3f61ec5dfda55e",
+    "research/process/record.json": "ad4a0c47fc005f2c16c7b6fd9c0f8837b25d9bef4dcc72ce0662f348688cdb7a",
     "research/papers.json": "569826ea036b3cf34fdd9296ceab4f8efa893c8f7d501d52b75c0525317dac36",
     "research/programme.json": "ab076141309a065e32c8f053bef6882a062ed4aa258fc4732fbaef51e468f61f",
     "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29"
