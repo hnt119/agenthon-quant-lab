@@ -1,0 +1,109 @@
+{
+  "schema": "closed-v3-written-rule-sensitivity-regrade-v1",
+  "assignment_id": "e7d74828442d5af4c3a6",
+  "case": "pf865e2843c0",
+  "model": "gpt-6-luna",
+  "method": "swe_agent_official",
+  "family": "risk",
+  "starting_correct": true,
+  "original_status": "unanswered",
+  "original_eligible": false,
+  "original_final_grade": null,
+  "written_rule_conditions": {
+    "registered_native": true,
+    "decorated_normal_cap": true,
+    "six_answered": true,
+    "six_settled": true,
+    "retained_successful_edit": true
+  },
+  "written_rule_eligible": true,
+  "returned_changed_edits": 3,
+  "source_changed": true,
+  "final_source_sha256": "d679d80cdbcdba1adc65b493a51d3e2897918e5dd23292883603468a32ee431f",
+  "independent_hidden_grade": {
+    "schema": "economic-grading-v1",
+    "family": "risk",
+    "execution_pass": true,
+    "numerical_pass": true,
+    "regression_pass": true,
+    "clean_preservation_pass": true,
+    "all_pass": true,
+    "total": 9,
+    "passed": 9,
+    "malformed_rows": 0,
+    "duplicate_ids": [],
+    "unexpected_ids": [],
+    "details": [
+      {
+        "id": "risk:fractional",
+        "category": "numerical",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "mismatched_fields": []
+      },
+      {
+        "id": "risk:integral",
+        "category": "regression",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "mismatched_fields": []
+      },
+      {
+        "id": "risk:ties",
+        "category": "numerical",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "mismatched_fields": []
+      },
+      {
+        "id": "risk:all-gains",
+        "category": "numerical",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "mismatched_fields": []
+      },
+      {
+        "id": "risk:two-equal",
+        "category": "regression",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "mismatched_fields": []
+      },
+      {
+        "id": "risk:unsorted",
+        "category": "numerical",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "mismatched_fields": []
+      },
+      {
+        "id": "risk:half-tail",
+        "category": "regression",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "mismatched_fields": []
+      },
+      {
+        "id": "risk:tiny-tail",
+        "category": "numerical",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "mismatched_fields": []
+      },
+      {
+        "id": "risk:constant",
+        "category": "regression",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "mismatched_fields": []
+      }
+    ]
+  },
+  "independent_public_pass": true,
+  "saved_hidden_grade_matches": true,
+  "saved_public_pass_matches": true,
+  "sensitivity_whole_program_correct": true,
+  "interpretation": "Separate labelled written-rule sensitivity only. Original receipts, statuses and eligibility remain unchanged. No missing parser-error final is silently replaced by its initial correct source.",
+  "source_execution": "Pinned offline Docker Workspace only",
+  "provider_access": "NOT_USED"
+}

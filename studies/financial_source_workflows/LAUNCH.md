@@ -1,6 +1,6 @@
-# Run or inspect the registered comparison
+# Inspect the closed comparison
 
-The two earlier development runs are closed. This terminal launcher selects only the final registration. It verifies the prior private ledgers, project identity, both model permissions, current tariff and local inputs before spending. A new directory records the term-deposit smoke and, if all eight assignments deliver an eligible final, the registered 96-assignment evaluation. Any uncertain dispatch stops the campaign. An existing directory prevents a second launch. [Offline qualification](final_wire/README.md) · [Earlier outcomes](operations/invoice-smoke/README.md)
+The final campaign completed all 104 assignments. Use the [public reproduction commands](../../reports/financial-source-workflows-v3/README.md#reproduce-the-public-grades) to verify the observed results with no model access. The two earlier development runs are closed. This terminal launcher selects only the final registration. It verifies the prior private ledgers, project identity, both model permissions, current tariff and local inputs before spending. A new directory records the term-deposit smoke and, if all eight assignments deliver an eligible final, the registered 96-assignment evaluation. Any uncertain dispatch stops the campaign. An existing directory prevents a second launch. [Offline qualification](final_wire/README.md) · [Earlier outcomes](operations/invoice-smoke/README.md)
 
 With the [pinned upstream environment](upstream/INTEGRATION.md) activated and the matching Docker image installed, run these commands from the repository root. The first two commands read local state.
 
@@ -9,7 +9,7 @@ python -B studies/financial_source_workflows/study.py check --registration-sha25
 python -B studies/financial_source_workflows/study.py status
 ~~~
 
-The following is the owner-operated paid launch. Use the authorized project terminal with both project variables configured. The $20 ceiling includes the previous exposure. Each model generation requires a pre-dispatch count and cost reservation. The tariff expires on December 9, 2026 at 23:59:59 UTC.
+The command below is the historical launch record. Its ledger already exists and prevents a repeat. The $20 ceiling includes the previous exposure. Each model generation requires a pre-dispatch count and cost reservation. The tariff expires on December 9, 2026 at 23:59:59 UTC.
 
 ~~~sh
 python -B studies/financial_source_workflows/study.py run --cumulative-usd 20 --registration-sha256 640967d0289a2afaa2903d6b33599277af1c22afc2853fd12c75c28f5eaab7f6

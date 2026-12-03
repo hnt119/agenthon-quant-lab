@@ -1,0 +1,16 @@
+{
+  "ledger": {
+    "actual_paid_usd": null,
+    "calls_reserved": 235,
+    "held_nanousd": 0,
+    "mode": "live",
+    "new_exposure_nanousd": 575065000,
+    "prior_nanousd": 1141977900,
+    "settled_nanousd": 575065000,
+    "total_exposure_nanousd": 1717042900
+  },
+  "reason": null,
+  "registration": "640967d0289a2afaa2903d6b33599277af1c22afc2853fd12c75c28f5eaab7f6",
+  "status": "complete",
+  "terminal_assignments": 104
+}

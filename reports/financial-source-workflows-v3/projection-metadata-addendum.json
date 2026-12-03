@@ -1,0 +1,16 @@
+{
+  "schema": "closed-v3-projection-metadata-addendum-v1",
+  "frozen_projection_sha256": "b5f62bf35a98609d4bc9754bd1d2ed1dc781ef416e4303789cf281db873eea42",
+  "scope": "Narrow metadata clarification only; frozen capture bytes, assignment eligibility, grades and accounting remain unchanged",
+  "field": "denominators.warmup",
+  "frozen_text": "Development amortizing-loan smoke assignments excluded from every scientific denominator; any captured warmup cost is separately retained.",
+  "corrected_text": "Development term-deposit-withholding-v3 smoke assignments (8 slots) are excluded from every scientific denominator; their captured list-price costs are separately retained.",
+  "evidence": {
+    "closed_development_slots": 8,
+    "registered_fixture_ids": [
+      "development-term-deposit-withholding-v3"
+    ]
+  },
+  "numerical_effect": "None",
+  "requires_provider_access": false
+}

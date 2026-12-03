@@ -74,3 +74,8 @@ jobs:
           for file in public.json verification.json README.md; do
             cmp "$study/$file" "$rebuilt/$file"
           done
+      - name: Rebuild the financial source-repair exhibit from the public receipts
+        run: |
+          report=reports/financial-source-workflows-v3
+          .venv/bin/python studies/financial_source_workflows/analysis/public_result.py "$report" --out runs/source-workflow-exhibit.json
+          cmp "$report/public.json" runs/source-workflow-exhibit.json

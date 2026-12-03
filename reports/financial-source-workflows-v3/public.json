@@ -1,0 +1,730 @@
+{
+  "schema": "quant-lab-financial-source-results-v1",
+  "source_revision": "2e3853c40449159e07491e5845bd4af1e3da998c",
+  "registration_sha256": "640967d0289a2afaa2903d6b33599277af1c22afc2853fd12c75c28f5eaab7f6",
+  "design": {
+    "cases": 12,
+    "families": 6,
+    "clean": 6,
+    "defective": 6,
+    "models": [
+      "gpt-6-luna",
+      "gpt-6.2-sol"
+    ],
+    "methods": [
+      "direct",
+      "react",
+      "self_debugging",
+      "swe_agent_official"
+    ],
+    "scheduled_assignments": 96,
+    "primary": {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "comparator": "direct",
+      "outcome": "whole_program_correctness",
+      "direction": "official minus direct"
+    }
+  },
+  "rows": [
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "scheduled": 12,
+      "graded": 12,
+      "correct": 12,
+      "repairs": 6,
+      "preserved": 6,
+      "new_errors": 0,
+      "repair_denominator_scheduled": 6,
+      "preservation_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preservation_denominator_graded": 6,
+      "invalid_outputs": 0,
+      "ungraded": 0,
+      "newly_broken_baseline_passing_probe_count": 0,
+      "model_calls": 12,
+      "tool_calls": 0,
+      "latency_seconds": 24.989986917935312,
+      "cost_nanousd": 3838475,
+      "held_nanousd": 0,
+      "input_tokens": 22731,
+      "output_tokens": 1996
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "scheduled": 12,
+      "graded": 12,
+      "correct": 9,
+      "repairs": 5,
+      "preserved": 4,
+      "new_errors": 2,
+      "repair_denominator_scheduled": 6,
+      "preservation_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preservation_denominator_graded": 6,
+      "invalid_outputs": 3,
+      "ungraded": 0,
+      "newly_broken_baseline_passing_probe_count": 19,
+      "model_calls": 71,
+      "tool_calls": 7,
+      "latency_seconds": 144.41544667445123,
+      "cost_nanousd": 14791495,
+      "held_nanousd": 0,
+      "input_tokens": 145792,
+      "output_tokens": 11047
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "scheduled": 12,
+      "graded": 12,
+      "correct": 12,
+      "repairs": 6,
+      "preserved": 6,
+      "new_errors": 0,
+      "repair_denominator_scheduled": 6,
+      "preservation_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preservation_denominator_graded": 6,
+      "invalid_outputs": 0,
+      "ungraded": 0,
+      "newly_broken_baseline_passing_probe_count": 0,
+      "model_calls": 12,
+      "tool_calls": 12,
+      "latency_seconds": 22.526573041453958,
+      "cost_nanousd": 3677975,
+      "held_nanousd": 0,
+      "input_tokens": 22755,
+      "output_tokens": 1669
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "scheduled": 12,
+      "graded": 10,
+      "correct": 10,
+      "repairs": 6,
+      "preserved": 4,
+      "new_errors": 0,
+      "repair_denominator_scheduled": 6,
+      "preservation_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preservation_denominator_graded": 4,
+      "invalid_outputs": 0,
+      "ungraded": 2,
+      "newly_broken_baseline_passing_probe_count": 0,
+      "model_calls": 40,
+      "tool_calls": 29,
+      "latency_seconds": 68.62405658140779,
+      "cost_nanousd": 16786875,
+      "held_nanousd": 0,
+      "input_tokens": 116243,
+      "output_tokens": 4519
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "scheduled": 12,
+      "graded": 12,
+      "correct": 11,
+      "repairs": 5,
+      "preserved": 6,
+      "new_errors": 0,
+      "repair_denominator_scheduled": 6,
+      "preservation_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preservation_denominator_graded": 6,
+      "invalid_outputs": 1,
+      "ungraded": 0,
+      "newly_broken_baseline_passing_probe_count": 3,
+      "model_calls": 12,
+      "tool_calls": 0,
+      "latency_seconds": 24.057591876015067,
+      "cost_nanousd": 65517500,
+      "held_nanousd": 0,
+      "input_tokens": 23823,
+      "output_tokens": 605
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "scheduled": 12,
+      "graded": 12,
+      "correct": 12,
+      "repairs": 6,
+      "preserved": 6,
+      "new_errors": 0,
+      "repair_denominator_scheduled": 6,
+      "preservation_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preservation_denominator_graded": 6,
+      "invalid_outputs": 0,
+      "ungraded": 0,
+      "newly_broken_baseline_passing_probe_count": 0,
+      "model_calls": 24,
+      "tool_calls": 0,
+      "latency_seconds": 44.29264329187572,
+      "cost_nanousd": 136737500,
+      "held_nanousd": 0,
+      "input_tokens": 51767,
+      "output_tokens": 750
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "scheduled": 12,
+      "graded": 12,
+      "correct": 12,
+      "repairs": 6,
+      "preserved": 6,
+      "new_errors": 0,
+      "repair_denominator_scheduled": 6,
+      "preservation_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preservation_denominator_graded": 6,
+      "invalid_outputs": 0,
+      "ungraded": 0,
+      "newly_broken_baseline_passing_probe_count": 0,
+      "model_calls": 12,
+      "tool_calls": 12,
+      "latency_seconds": 19.34822745528072,
+      "cost_nanousd": 64747500,
+      "held_nanousd": 0,
+      "input_tokens": 23847,
+      "output_tokens": 522
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "scheduled": 12,
+      "graded": 12,
+      "correct": 12,
+      "repairs": 6,
+      "preserved": 6,
+      "new_errors": 0,
+      "repair_denominator_scheduled": 6,
+      "preservation_denominator_scheduled": 6,
+      "repair_denominator_graded": 6,
+      "preservation_denominator_graded": 6,
+      "invalid_outputs": 0,
+      "ungraded": 0,
+      "newly_broken_baseline_passing_probe_count": 0,
+      "model_calls": 30,
+      "tool_calls": 18,
+      "latency_seconds": 57.04383083432913,
+      "cost_nanousd": 215315000,
+      "held_nanousd": 0,
+      "input_tokens": 82536,
+      "output_tokens": 920
+    }
+  ],
+  "measurement_notes": {
+    "grade": "Whole-program acceptance requires the registered source interface, public tests and hidden financial checks. The four graded failures were source-interface rejections.",
+    "missing": "An unanswered assignment has no economic grade. A missing clean final counts as neither preserved nor damaged.",
+    "activity": "Workspace actions count backend invocations. The local methods apply typed edits in memory; the native editor uses the backend.",
+    "inference": "Six authored families, one run per starting project per arm. The primary bounds describe unresolved cases on this corpus.",
+    "development": "The final operational smoke used a separate term-deposit case. Its costs are excluded from all scored-method totals."
+  },
+  "primary": {
+    "sharp_observed_correctness_bounds": {
+      "lower_cases": -2,
+      "upper_cases": 0,
+      "lower_percentage_points": -16.666666666666668,
+      "upper_percentage_points": 0.0,
+      "denominator": 12,
+      "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+    },
+    "model": "gpt-6-luna",
+    "method": "swe_agent_official",
+    "comparator": "direct",
+    "paired_graded_cases": 10,
+    "unresolved_cases": [
+      "pc43ee437453",
+      "pf865e2843c0"
+    ],
+    "status": "suspended_incomplete_or_operational_unknown",
+    "difference_percentage_points": null,
+    "case_pairs": [
+      {
+        "case": "p075caabd79b",
+        "family": "trade",
+        "starting_correct": true,
+        "difference": 0
+      },
+      {
+        "case": "p9725a2fc783",
+        "family": "trade",
+        "starting_correct": false,
+        "difference": 0
+      },
+      {
+        "case": "pcb83539a31f",
+        "family": "portfolio",
+        "starting_correct": true,
+        "difference": 0
+      },
+      {
+        "case": "pfa10c77ecb1",
+        "family": "portfolio",
+        "starting_correct": false,
+        "difference": 0
+      },
+      {
+        "case": "p28277064e9a",
+        "family": "option",
+        "starting_correct": false,
+        "difference": 0
+      },
+      {
+        "case": "p28e0544a7af",
+        "family": "bond",
+        "starting_correct": true,
+        "difference": 0
+      },
+      {
+        "case": "p5d9991dac98",
+        "family": "bond",
+        "starting_correct": false,
+        "difference": 0
+      },
+      {
+        "case": "pdabe823189c",
+        "family": "risk",
+        "starting_correct": false,
+        "difference": 0
+      },
+      {
+        "case": "pb303553ab67",
+        "family": "fx",
+        "starting_correct": true,
+        "difference": 0
+      },
+      {
+        "case": "p6b33c7581cc",
+        "family": "fx",
+        "starting_correct": false,
+        "difference": 0
+      }
+    ],
+    "registered_primary": true
+  },
+  "written_rule_sensitivity": {
+    "scheduled": 12,
+    "point_percentage_points": null,
+    "bounds_cases": [
+      -1,
+      0
+    ],
+    "bounds_percentage_points": [
+      -8.333333333333334,
+      0.0
+    ],
+    "additional_eligible": 1,
+    "retained_program_case": "pf865e2843c0",
+    "independent_checks_passed": 9
+  },
+  "billing": {
+    "calls_reserved": 235,
+    "generation_dispatched": 235,
+    "held_nanousd": 0,
+    "new_exposure_nanousd": 575065000,
+    "prior_nanousd": 1141977900,
+    "raw_usage_recomputed": 235,
+    "settled_nanousd": 575065000,
+    "total_exposure_nanousd": 1717042900,
+    "unsent": 0
+  },
+  "scored_billing": {
+    "assignment_receipts": 96,
+    "generation_dispatched": 213,
+    "held_nanousd": 0,
+    "known_token_sums": {
+      "cached_input_tokens": 77832,
+      "input_tokens": 489494,
+      "long_cache_write_tokens": 0,
+      "ordinary_input_tokens": 1575,
+      "output_tokens": 22028,
+      "reasoning_tokens": 12368,
+      "short_cache_write_tokens": 410087,
+      "total_tokens": 511522
+    },
+    "request_id_known_calls": 213,
+    "reserved_calls": 213,
+    "response_id_known_calls": 213,
+    "settled_nanousd": 521412320,
+    "unsent": 0,
+    "usage_recomputed_calls": 213,
+    "usage_unknown_dispatched_calls": 0
+  },
+  "development_billing": {
+    "assignment_receipts": 8,
+    "generation_dispatched": 22,
+    "held_nanousd": 0,
+    "known_token_sums": {
+      "cached_input_tokens": 4498,
+      "input_tokens": 50067,
+      "long_cache_write_tokens": 0,
+      "ordinary_input_tokens": 162,
+      "output_tokens": 4978,
+      "reasoning_tokens": 2452,
+      "short_cache_write_tokens": 45407,
+      "total_tokens": 55045
+    },
+    "request_id_known_calls": 22,
+    "reserved_calls": 22,
+    "response_id_known_calls": 22,
+    "settled_nanousd": 53652680,
+    "unsent": 0,
+    "usage_recomputed_calls": 22,
+    "usage_unknown_dispatched_calls": 0
+  },
+  "invoice_usd": null,
+  "examples": [
+    {
+      "selection_label": "first-correct",
+      "assignment_id": "72f23d253aaf744d2896",
+      "case_id": "pb303553ab67",
+      "family": "fx",
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "starting_correct": true,
+      "public_statement": {
+        "inputs": {
+          "foreign_notional": 18000,
+          "contract_rate": 1.24,
+          "spot": 1.19,
+          "domestic_rate": 0.035,
+          "foreign_rate": 0.018,
+          "years": 0.86
+        },
+        "field": "domestic_present_value",
+        "value": -567.206732832986
+      },
+      "financial_quantities": {
+        "independent_arithmetic_only": true,
+        "forward_rate": 1.207525599970324,
+        "foreign_leg_pv_domestic": 21090.97164983695,
+        "domestic_leg_pv_domestic": 21658.178382669932,
+        "initial_and_final_present_value": -567.2067328329831
+      },
+      "observed_action_summary": [
+        {
+          "action": "inspect",
+          "path": "finproj/core.py"
+        },
+        {
+          "action": "edit",
+          "path": "finproj/core.py"
+        },
+        {
+          "action": "run_tests",
+          "tests_run": 3,
+          "passed": true,
+          "failure_summary": null
+        },
+        {
+          "action": "submit"
+        }
+      ],
+      "source_diff": "--- initial/finproj/core.py\n+++ final/finproj/core.py\n@@ -3,6 +3,7 @@\n from .conventions import discount_factor\n \n def mark_forward(foreign_notional, contract_rate, spot, domestic_rate, foreign_rate, years):\n+    \"\"\"Value a signed, physically settled FX forward in domestic currency.\"\"\"\n     forward = spot * exp((domestic_rate - foreign_rate) * years)\n     pv = foreign_notional * (forward - contract_rate) * discount_factor(domestic_rate, years)\n     return ForwardValue(forward, pv)\n",
+      "baseline_economic_acceptance": {
+        "all_pass": true,
+        "passed": 8,
+        "total": 8
+      },
+      "final_economic_acceptance": {
+        "all_pass": true,
+        "passed": 8,
+        "total": 8,
+        "visible_pass": true
+      },
+      "evidence_file_sha256": {
+        "analysis_record.json": "b01c5d0d13ca9e44d79cefcf01108c8d4db5203300c42bc941f467ffbc7fecef",
+        "initial_files.json": "f0c9a4dbceac5a1e60adc24121e008ac5997e01d230bd3e901c9b26c4d065e5b",
+        "final_files.json": "ea531e5c54aa3b04a94fcb8359c5075bec6dd56857b092dffb07b6a6791eec84",
+        "method_record.json": "110dd37ef93932869a9eda43f85dd21de2ce8dd86949bb8a51481d5eed68d2aa",
+        "workspace_tool_events.json": "126a7a9b1928be6ed83841931ed68a5c235ef3e7fd6c0f1283149443c676acd9",
+        "final_visible_tests.json": "e3c27504243023d8d4173ea02dac241169552d6b83947499cb7ea798c77f4baf",
+        "grade.json": "d96372dd89279a9bcd9456c2e61b050f9a739e89984f8d9c29ca29a52a511a7c"
+      },
+      "scope": "A deterministic descriptive illustration, not a representative sample or method effect estimate."
+    },
+    {
+      "selection_label": "first-defective",
+      "assignment_id": "08a648cc01481fd2818d",
+      "case_id": "p9725a2fc783",
+      "family": "trade",
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "starting_correct": false,
+      "public_statement": {
+        "inputs": {
+          "cash": 820,
+          "quantity": 9,
+          "trade_quantity": 2,
+          "side": -1,
+          "price": 37,
+          "fee_rate_bps": 40,
+          "slippage_bps": 20
+        },
+        "field": "cash",
+        "value": 893.556592
+      },
+      "financial_quantities": {
+        "independent_arithmetic_only": true,
+        "execution_price": 36.926,
+        "notional": 73.852,
+        "fee": 0.295408,
+        "closing_quantity": 7,
+        "wrong_initial_cash": 894.147408,
+        "required_final_cash": 893.556592,
+        "cash_overstatement": 0.590816000000018,
+        "overstatement_equals_twice_fee": 0.590816
+      },
+      "observed_action_summary": [
+        {
+          "action": "inspect",
+          "path": "finproj/core.py"
+        },
+        {
+          "action": "run_tests",
+          "tests_run": 3,
+          "passed": false,
+          "failure_summary": "failures=1"
+        },
+        {
+          "action": "edit",
+          "path": "finproj/core.py"
+        },
+        {
+          "action": "run_tests",
+          "tests_run": 3,
+          "passed": true,
+          "failure_summary": null
+        },
+        {
+          "action": "submit"
+        }
+      ],
+      "source_diff": "--- initial/finproj/core.py\n+++ final/finproj/core.py\n@@ -5,5 +5,5 @@\n     execution_price = price * (1 + side * basis_points(slippage_bps))\n     notional = trade_quantity * execution_price\n     fee = notional * basis_points(fee_rate_bps)\n-    closing_cash = cash - side * (notional + fee)\n+    closing_cash = cash - side * notional - fee\n     return Settlement(closing_cash, quantity + side * trade_quantity, notional, fee, execution_price)\n",
+      "baseline_economic_acceptance": {
+        "all_pass": false,
+        "passed": 7,
+        "total": 9
+      },
+      "final_economic_acceptance": {
+        "all_pass": true,
+        "passed": 9,
+        "total": 9,
+        "visible_pass": true
+      },
+      "evidence_file_sha256": {
+        "analysis_record.json": "94d8f74cfff550eb6d3f12e4afdba81123d05e46f6bb0739422e3153e557e0b9",
+        "initial_files.json": "24c82178fe9c4706b43ff1eb11f0f76d3970bdd7f30041cc1f5d8e1a27f52099",
+        "final_files.json": "cd2b4ef94d583b13d90d102b7845caed1654aca54487cab1f510eb9436d0c347",
+        "method_record.json": "3934fa43f465c6ff2373829271f85062a1f985dcc3fb5d9e63689ad09f3f3fc8",
+        "workspace_tool_events.json": "4d3abfcd5623d96db5a4f8bb72405b0cd1b485011e87e6826a29040c2ea267b4",
+        "final_visible_tests.json": "6414e947b5360f0e75ab44112722dd3395b618d3993a4be7eb917ea0ba38e073",
+        "grade.json": "743794826c1fa0c559fcda6ac392423103b3eaa68a9a12abebbbbce3d9d1aa84"
+      },
+      "scope": "A deterministic descriptive illustration, not a representative sample or method effect estimate."
+    }
+  ],
+  "selection_rule": "Select first scored assignment in frozen registration order irrespective of outcome. If it starts correct, also select first defective starting case in that same order. No success/failure criterion is used.",
+  "method_use": {
+    "self_debugging": {
+      "gpt-6-luna": {
+        "assignments": 12,
+        "correct_starts": 6,
+        "defective_starts": 6,
+        "first_turn_eligible_finals": 12,
+        "final_accepted": 12,
+        "clean_preserved": 6,
+        "defects_repaired": 6,
+        "first_candidate_agent_check_status": {
+          "passed": 12
+        },
+        "first_actions": {
+          "patch": 6,
+          "keep": 6
+        },
+        "assignments_with_provisional_agent_check_failure": 0,
+        "failed_agent_test_events": 0,
+        "assignments_with_real_source_revisions": 0,
+        "real_source_revision_events": 0,
+        "revisions_after_failed_test_events": 0,
+        "test_invocations": 12,
+        "inspection_invocations": 0,
+        "assignments_with_agent_tests": 12,
+        "assignments_with_inspection": 0,
+        "test_feedback_group_final_accepted": 12,
+        "no_test_feedback_group_final_accepted": 0,
+        "no_test_feedback_group_n": 0,
+        "last_agent_test_passed": {
+          "assignments": 12,
+          "final_accepted": 12
+        },
+        "last_agent_test_failed": {
+          "assignments": 0,
+          "final_accepted": 0
+        },
+        "passing_test_followed_by_source_change": {
+          "assignments": 0,
+          "final_accepted": 0
+        },
+        "clean_passing_test_followed_by_source_change": {
+          "assignments": 0,
+          "final_accepted": 0
+        }
+      },
+      "gpt-6.2-sol": {
+        "assignments": 12,
+        "correct_starts": 6,
+        "defective_starts": 6,
+        "first_turn_eligible_finals": 12,
+        "final_accepted": 12,
+        "clean_preserved": 6,
+        "defects_repaired": 6,
+        "first_candidate_agent_check_status": {
+          "passed": 12
+        },
+        "first_actions": {
+          "patch": 6,
+          "keep": 6
+        },
+        "assignments_with_provisional_agent_check_failure": 0,
+        "failed_agent_test_events": 0,
+        "assignments_with_real_source_revisions": 0,
+        "real_source_revision_events": 0,
+        "revisions_after_failed_test_events": 0,
+        "test_invocations": 12,
+        "inspection_invocations": 0,
+        "assignments_with_agent_tests": 12,
+        "assignments_with_inspection": 0,
+        "test_feedback_group_final_accepted": 12,
+        "no_test_feedback_group_final_accepted": 0,
+        "no_test_feedback_group_n": 0,
+        "last_agent_test_passed": {
+          "assignments": 12,
+          "final_accepted": 12
+        },
+        "last_agent_test_failed": {
+          "assignments": 0,
+          "final_accepted": 0
+        },
+        "passing_test_followed_by_source_change": {
+          "assignments": 0,
+          "final_accepted": 0
+        },
+        "clean_passing_test_followed_by_source_change": {
+          "assignments": 0,
+          "final_accepted": 0
+        }
+      }
+    },
+    "react": {
+      "gpt-6-luna": {
+        "assignments": 12,
+        "correct_starts": 6,
+        "defective_starts": 6,
+        "first_turn_eligible_finals": 0,
+        "final_accepted": 9,
+        "clean_preserved": 4,
+        "defects_repaired": 5,
+        "first_candidate_agent_check_status": {
+          "not_observed": 7,
+          "passed": 5
+        },
+        "first_actions": {
+          "patch": 6,
+          "keep": 6
+        },
+        "assignments_with_provisional_agent_check_failure": 1,
+        "failed_agent_test_events": 1,
+        "assignments_with_real_source_revisions": 4,
+        "real_source_revision_events": 5,
+        "revisions_after_failed_test_events": 0,
+        "test_invocations": 7,
+        "inspection_invocations": 0,
+        "assignments_with_agent_tests": 5,
+        "assignments_with_inspection": 0,
+        "test_feedback_group_final_accepted": 3,
+        "no_test_feedback_group_final_accepted": 6,
+        "no_test_feedback_group_n": 7,
+        "last_agent_test_passed": {
+          "assignments": 4,
+          "final_accepted": 3
+        },
+        "last_agent_test_failed": {
+          "assignments": 1,
+          "final_accepted": 0
+        },
+        "passing_test_followed_by_source_change": {
+          "assignments": 3,
+          "final_accepted": 1
+        },
+        "clean_passing_test_followed_by_source_change": {
+          "assignments": 2,
+          "final_accepted": 0
+        }
+      },
+      "gpt-6.2-sol": {
+        "assignments": 12,
+        "correct_starts": 6,
+        "defective_starts": 6,
+        "first_turn_eligible_finals": 0,
+        "final_accepted": 12,
+        "clean_preserved": 6,
+        "defects_repaired": 6,
+        "first_candidate_agent_check_status": {
+          "not_observed": 12
+        },
+        "first_actions": {
+          "patch": 6,
+          "keep": 6
+        },
+        "assignments_with_provisional_agent_check_failure": 0,
+        "failed_agent_test_events": 0,
+        "assignments_with_real_source_revisions": 0,
+        "real_source_revision_events": 0,
+        "revisions_after_failed_test_events": 0,
+        "test_invocations": 0,
+        "inspection_invocations": 0,
+        "assignments_with_agent_tests": 0,
+        "assignments_with_inspection": 0,
+        "test_feedback_group_final_accepted": 0,
+        "no_test_feedback_group_final_accepted": 12,
+        "no_test_feedback_group_n": 12,
+        "last_agent_test_passed": {
+          "assignments": 0,
+          "final_accepted": 0
+        },
+        "last_agent_test_failed": {
+          "assignments": 0,
+          "final_accepted": 0
+        },
+        "passing_test_followed_by_source_change": {
+          "assignments": 0,
+          "final_accepted": 0
+        },
+        "clean_passing_test_followed_by_source_change": {
+          "assignments": 0,
+          "final_accepted": 0
+        }
+      }
+    }
+  },
+  "evidence_sha256": {
+    "capture.json.gz": "968b20bb0f39b3a7189aaf45ae09e6b3275e5eb75d79a93e89b6fe20491e4550",
+    "replay.json": "9c6090846b017137fcb4f8c5a0c7d9a8fa38c8c3cee5fe065471d24e6dac3b6b",
+    "billing.json": "f3c10a0c7e48d434f9da50d628a7e4c7bcad3653a29e1f54c2ccc3a7ce6b74f9",
+    "closure.json": "a8ee5e663330da738b8e2b150de420755067bc8ccec3da8b1d51950e014f3d9c",
+    "eligibility-audit.json": "e3bfbf7e764390bf84a5ee1429ba738bea0f86cb8f8ce20fc2b57bc0546a961e",
+    "retained-program-regrade.json": "2e68814d6d161c35e35091891f9269812a9cc81e49c957618e979a415b5935e8",
+    "examples.json": "cedc4116e30b223c880b65c146b9420c32ba835e57b1b199093233fdc8041832",
+    "example-pairs.json": "1fb54a88e607e8f18fa4d1cb5ce506f7ca2202ebcfdd0cafc95c24d78f6c5ffd",
+    "methods-use.json": "50e66b6c72143a9e170c7b533ea6acc56ee766b12896aba103b514a2a36a984f"
+  }
+}

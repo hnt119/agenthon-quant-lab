@@ -1,0 +1,159 @@
+{
+  "source_commit": "2e3853c40449159e07491e5845bd4af1e3da998c",
+  "selection_rule": "Select first scored assignment in frozen registration order irrespective of outcome. If it starts correct, also select first defective starting case in that same order. No success/failure criterion is used.",
+  "status": "CLOSURE_CONFIRMED_ILLUSTRATIONS_ONLY",
+  "no_model_code_executed": true,
+  "no_private_transcript_text_or_provider_ids": true,
+  "examples": [
+    {
+      "selection_label": "first-correct",
+      "assignment_id": "72f23d253aaf744d2896",
+      "case_id": "pb303553ab67",
+      "family": "fx",
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "starting_correct": true,
+      "public_statement": {
+        "inputs": {
+          "foreign_notional": 18000,
+          "contract_rate": 1.24,
+          "spot": 1.19,
+          "domestic_rate": 0.035,
+          "foreign_rate": 0.018,
+          "years": 0.86
+        },
+        "field": "domestic_present_value",
+        "value": -567.206732832986
+      },
+      "financial_quantities": {
+        "independent_arithmetic_only": true,
+        "forward_rate": 1.207525599970324,
+        "foreign_leg_pv_domestic": 21090.97164983695,
+        "domestic_leg_pv_domestic": 21658.178382669932,
+        "initial_and_final_present_value": -567.2067328329831
+      },
+      "observed_action_summary": [
+        {
+          "action": "inspect",
+          "path": "finproj/core.py"
+        },
+        {
+          "action": "edit",
+          "path": "finproj/core.py"
+        },
+        {
+          "action": "run_tests",
+          "tests_run": 3,
+          "passed": true,
+          "failure_summary": null
+        },
+        {
+          "action": "submit"
+        }
+      ],
+      "source_diff": "--- initial/finproj/core.py\n+++ final/finproj/core.py\n@@ -3,6 +3,7 @@\n from .conventions import discount_factor\n \n def mark_forward(foreign_notional, contract_rate, spot, domestic_rate, foreign_rate, years):\n+    \"\"\"Value a signed, physically settled FX forward in domestic currency.\"\"\"\n     forward = spot * exp((domestic_rate - foreign_rate) * years)\n     pv = foreign_notional * (forward - contract_rate) * discount_factor(domestic_rate, years)\n     return ForwardValue(forward, pv)\n",
+      "baseline_economic_acceptance": {
+        "all_pass": true,
+        "passed": 8,
+        "total": 8
+      },
+      "final_economic_acceptance": {
+        "all_pass": true,
+        "passed": 8,
+        "total": 8,
+        "visible_pass": true
+      },
+      "evidence_file_sha256": {
+        "analysis_record.json": "b01c5d0d13ca9e44d79cefcf01108c8d4db5203300c42bc941f467ffbc7fecef",
+        "initial_files.json": "f0c9a4dbceac5a1e60adc24121e008ac5997e01d230bd3e901c9b26c4d065e5b",
+        "final_files.json": "ea531e5c54aa3b04a94fcb8359c5075bec6dd56857b092dffb07b6a6791eec84",
+        "method_record.json": "110dd37ef93932869a9eda43f85dd21de2ce8dd86949bb8a51481d5eed68d2aa",
+        "workspace_tool_events.json": "126a7a9b1928be6ed83841931ed68a5c235ef3e7fd6c0f1283149443c676acd9",
+        "final_visible_tests.json": "e3c27504243023d8d4173ea02dac241169552d6b83947499cb7ea798c77f4baf",
+        "grade.json": "d96372dd89279a9bcd9456c2e61b050f9a739e89984f8d9c29ca29a52a511a7c"
+      },
+      "scope": "A deterministic descriptive illustration, not a representative sample or method effect estimate."
+    },
+    {
+      "selection_label": "first-defective",
+      "assignment_id": "08a648cc01481fd2818d",
+      "case_id": "p9725a2fc783",
+      "family": "trade",
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "starting_correct": false,
+      "public_statement": {
+        "inputs": {
+          "cash": 820,
+          "quantity": 9,
+          "trade_quantity": 2,
+          "side": -1,
+          "price": 37,
+          "fee_rate_bps": 40,
+          "slippage_bps": 20
+        },
+        "field": "cash",
+        "value": 893.556592
+      },
+      "financial_quantities": {
+        "independent_arithmetic_only": true,
+        "execution_price": 36.926,
+        "notional": 73.852,
+        "fee": 0.295408,
+        "closing_quantity": 7,
+        "wrong_initial_cash": 894.147408,
+        "required_final_cash": 893.556592,
+        "cash_overstatement": 0.590816000000018,
+        "overstatement_equals_twice_fee": 0.590816
+      },
+      "observed_action_summary": [
+        {
+          "action": "inspect",
+          "path": "finproj/core.py"
+        },
+        {
+          "action": "run_tests",
+          "tests_run": 3,
+          "passed": false,
+          "failure_summary": "failures=1"
+        },
+        {
+          "action": "edit",
+          "path": "finproj/core.py"
+        },
+        {
+          "action": "run_tests",
+          "tests_run": 3,
+          "passed": true,
+          "failure_summary": null
+        },
+        {
+          "action": "submit"
+        }
+      ],
+      "source_diff": "--- initial/finproj/core.py\n+++ final/finproj/core.py\n@@ -5,5 +5,5 @@\n     execution_price = price * (1 + side * basis_points(slippage_bps))\n     notional = trade_quantity * execution_price\n     fee = notional * basis_points(fee_rate_bps)\n-    closing_cash = cash - side * (notional + fee)\n+    closing_cash = cash - side * notional - fee\n     return Settlement(closing_cash, quantity + side * trade_quantity, notional, fee, execution_price)\n",
+      "baseline_economic_acceptance": {
+        "all_pass": false,
+        "passed": 7,
+        "total": 9
+      },
+      "final_economic_acceptance": {
+        "all_pass": true,
+        "passed": 9,
+        "total": 9,
+        "visible_pass": true
+      },
+      "evidence_file_sha256": {
+        "analysis_record.json": "94d8f74cfff550eb6d3f12e4afdba81123d05e46f6bb0739422e3153e557e0b9",
+        "initial_files.json": "24c82178fe9c4706b43ff1eb11f0f76d3970bdd7f30041cc1f5d8e1a27f52099",
+        "final_files.json": "cd2b4ef94d583b13d90d102b7845caed1654aca54487cab1f510eb9436d0c347",
+        "method_record.json": "3934fa43f465c6ff2373829271f85062a1f985dcc3fb5d9e63689ad09f3f3fc8",
+        "workspace_tool_events.json": "4d3abfcd5623d96db5a4f8bb72405b0cd1b485011e87e6826a29040c2ea267b4",
+        "final_visible_tests.json": "6414e947b5360f0e75ab44112722dd3395b618d3993a4be7eb917ea0ba38e073",
+        "grade.json": "743794826c1fa0c559fcda6ac392423103b3eaa68a9a12abebbbbce3d9d1aa84"
+      },
+      "scope": "A deterministic descriptive illustration, not a representative sample or method effect estimate."
+    }
+  ],
+  "closure_sha256": "a8ee5e663330da738b8e2b150de420755067bc8ccec3da8b1d51950e014f3d9c"
+}
