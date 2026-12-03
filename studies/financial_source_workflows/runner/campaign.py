@@ -65,10 +65,20 @@ def save(path, value):
 
 
 def build_plan(benchmark=ROOT / 'benchmark', development=ROOT / 'development', *,
-               models=MODELS, seed=20261203, amended=False):
+               models=MODELS, seed=20261203, amended=False, final=False):
     """Private plan. Starting truth is orchestration-only, never model input."""
-    if amended and Path(development) == ROOT / 'development':
-        development = ROOT / 'amendment' / 'development_discount'
+    if amended and final:
+        raise ValueError('Choose a single registered operational version')
+    project_id, family = 'development-amortizing-loan', 'amortizing_loan'
+    fixture = ROOT / 'development'
+    if amended:
+        project_id, family = 'development-merchant-discount-v2', 'merchant_discount'
+        fixture = ROOT / 'amendment' / 'development_discount'
+    if final:
+        project_id, family = 'development-term-deposit-withholding-v3', 'term_deposit_withholding'
+        fixture = ROOT / 'final_wire' / 'development_deposit'
+    if Path(development) == ROOT / 'development':
+        development = fixture
     benchmark, development = Path(benchmark), Path(development)
     manifest = json.loads((benchmark / 'private_manifest.json').read_text())
     if len(manifest['projects']) != 12 or len(set(models)) != 2:
@@ -78,8 +88,8 @@ def build_plan(benchmark=ROOT / 'benchmark', development=ROOT / 'development', *
         projects.append({'project_id': project['project_id'], 'family': project['family'],
                          'project_dir': str((benchmark / project['workspace']).resolve()),
                          'clean': project['starting_status'] == 'correct', 'scope': 'scored'})
-    projects.append({'project_id': 'development-merchant-discount-v2' if amended else 'development-amortizing-loan',
-                     'family': 'merchant_discount' if amended else 'amortizing_loan',
+    projects.append({'project_id': project_id,
+                     'family': family,
                      'project_dir': str(development.resolve()), 'clean': False, 'scope': 'development'})
     assignments = []
     for project in sorted(projects, key=lambda p: p['project_id']):
@@ -177,7 +187,7 @@ class TrackedWorkspace:
 
 
 def run_assignment(assignment, output_root, gateway, workspace_factory, image, *,
-                   budgets=None, native_bridge=None, amended=False):
+                   budgets=None, native_bridge=None, amended=False, final=False):
     """Run exactly once; caller supplies qualified isolation and dispatch.
 
     Any preexisting assignment directory is a hard no-repeat boundary. A stale
@@ -186,6 +196,8 @@ def run_assignment(assignment, output_root, gateway, workspace_factory, image, *
     native installation, or Docker launch is implemented here.
     """
     from methods import Budgets, run_method
+    if amended and final:
+        raise ValueError('Choose a single registered operational version')
     budgets = budgets or Budgets(max_calls=6)
     scope = assignment['scope']
     if scope not in ('scored', 'development') or assignment['method'] not in METHODS:
@@ -293,7 +305,7 @@ def run_assignment(assignment, output_root, gateway, workspace_factory, image, *
                 # Raw native messages/schemas are retained before serialization.
                 save(directory / 'native_inputs' / f'{native_turn:03d}.json',
                      {'messages': messages, 'tools': tools})
-                if amended:
+                if amended or final:
                     from amendment.native_contract import native_prompt as amended_native_prompt
                     from amendment.native_contract import decode_native as amended_decode_native
                     return amended_decode_native(dispatch(native_turn, amended_native_prompt(messages, tools)), turn=native_turn)
@@ -307,16 +319,22 @@ def run_assignment(assignment, output_root, gateway, workspace_factory, image, *
             # Native error auto-submission cannot count as an intentional final.
             normal_cap = info.get('exit_status') == 'exit_cost' and len(requests) == budgets.max_calls and all(r['status']=='answered' for r in requests)
             retained_edit = any(e['kind']=='edit' and e.get('changed') and e.get('outcome')=='returned' for e in tool_events)
-            final = info.get('exit_status') == 'submitted' or (normal_cap and retained_edit)
+            eligible = info.get('exit_status') == 'submitted' or (normal_cap and retained_edit)
             stop_reason = str(info.get('exit_status', 'native_no_submission'))
         else:
-            record = run_method(assignment['method'], initial,
-                lambda request: dispatch(request.turn, request.prompt), tracked, budgets, task=task)
+            method = assignment['method']
+            def request_action(request):
+                if not final:
+                    return dispatch(request.turn, request.prompt)
+                from final_wire.action_contract import prompt_for_wire, decode_text
+                raw = dispatch(request.turn, prompt_for_wire(request.prompt, method))
+                return decode_text(raw, method)
+            record = run_method(method, initial, request_action, tracked, budgets, task=task)
             files = dict(record.files)
             state['method_turns'] = len(record.attempts)
-            final = any(a.outcome in ('proposal_accepted', 'kept_current_files', 'finished') for a in record.attempts)
+            eligible = any(a.outcome in ('proposal_accepted', 'kept_current_files', 'finished') for a in record.attempts)
             stop_reason = record.stop_reason
-        finish(files, record, final, stop_reason)
+        finish(files, record, eligible, stop_reason)
     except LocalBudgetStop as exc:
         retained_edit = any(e['kind']=='edit' and e.get('changed') and e.get('outcome')=='returned' for e in tool_events)
         if assignment['method']=='swe_agent_official' and retained_edit:

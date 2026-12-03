@@ -13,9 +13,10 @@ import sys
 
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[1]
-REGISTER=HERE/'amendment/registration.json'
+REGISTER=HERE/'final_wire/registration.json'
 PREVIOUS=Path.home()/'.local/share/agenthon-quant-lab/financial-source-workflows-v1'
-VAULT=PREVIOUS.with_name('financial-source-workflows-v2')
+SECOND=PREVIOUS.with_name('financial-source-workflows-v2')
+VAULT=PREVIOUS.with_name('financial-source-workflows-v3')
 sys.path[:0]=[str(HERE),str(HERE/'upstream'),str(REPO)]
 
 
@@ -39,7 +40,7 @@ def verify(expected):
         if digest(REPO/relative)!=required:
             fail('registered source mismatch: '+relative)
     from provider.gateway import TOTAL_CAP, configs
-    from amendment.provider_changes import CARRIED_PRIOR_NANOUSD, REMAINING_NEW_CAP_NANOUSD, NATIVE_ASSIGNMENTS
+    from final_wire.provider_policy import FINAL_PRIOR_NANOUSD, FINAL_NEW_CAP_NANOUSD, REGISTERED_SLOTS, verify_current_tariffs
     from isolated_workspace import IMAGE
     from official_bridge import UPSTREAM, REPO_ROOT, get_agent_commit_hash
     if get_agent_commit_hash()!=UPSTREAM or IMAGE!=reg['image']:
@@ -47,23 +48,27 @@ def verify(expected):
     subprocess.run(['git','-C',str(REPO_ROOT),'diff','--quiet','HEAD','--','sweagent','tools'],check=True)
     financial=read(REPO/'reports/matched-financial-repair-v2/billing-audit.json')['totals']
     stopped=read(HERE/'operations/development-stop/billing.json')
-    if (not stopped['passed'] or stopped['totals']['prior_nanousd']!=financial['total_exposure_nanousd']
-        or stopped['totals']['total_exposure_nanousd']!=CARRIED_PRIOR_NANOUSD
-        or CARRIED_PRIOR_NANOUSD+REMAINING_NEW_CAP_NANOUSD>TOTAL_CAP):
+    invoice=read(HERE/'operations/invoice-smoke/billing.json')
+    if (not stopped['passed'] or not invoice['passed']
+        or stopped['totals']['prior_nanousd']!=financial['total_exposure_nanousd']
+        or stopped['totals']['total_exposure_nanousd']!=invoice['totals']['prior_nanousd']
+        or invoice['totals']['total_exposure_nanousd']!=FINAL_PRIOR_NANOUSD
+        or FINAL_PRIOR_NANOUSD+FINAL_NEW_CAP_NANOUSD>TOTAL_CAP):
         fail('spending reconciliation')
     tariffs=read(REPO/'experiments/matched-financial-repair-v2/tariff.json')
-    if any(c['prices']!=tariffs['model_tariffs'][m] for m,c in configs().items()):
-        fail('price inputs differ')
-    if datetime.now(timezone.utc)>=datetime.fromisoformat(tariffs['expires_utc']):
-        fail('tariff verification expired')
+    verify_current_tariffs(datetime.now(timezone.utc), configs())
     from runner.campaign import build_plan
-    plan=build_plan(amended=True)
-    v1=read(HERE/'registration.json')
-    if reg['order']['scored_assignments']!=v1['order']['scored_assignments']: fail('scored design changed')
-    if set(reg['order']['development_assignments']) & set(v1['order']['development_assignments']): fail('development cycle reused')
-    native={(x['model'],x['assignment_id']) for group in ('development_assignments','scored_assignments')
-            for x in plan[group] if x['method']=='swe_agent_official'}
-    if native!=set(NATIVE_ASSIGNMENTS): fail('native schema allocation mismatch')
+    plan=build_plan(final=True)
+    for old in (HERE/'registration.json', HERE/'amendment/registration.json'):
+        old_order=read(old)['order']
+        if reg['order']['scored_assignments']!=old_order['scored_assignments']:
+            fail('scored design changed')
+        if set(reg['order']['development_assignments']) & set(old_order['development_assignments']):
+            fail('development cycle reused')
+    slots={(x['model'],x['assignment_id'],x['method'])
+           for group in ('development_assignments','scored_assignments') for x in plan[group]}
+    if slots!=set(REGISTERED_SLOTS) or len(slots)!=104:
+        fail('registered response formats differ from the assignment plan')
     order={phase:[x['assignment_id'] for x in plan[phase]] for phase in ('development_assignments','scored_assignments')}
     if order!=reg['order']: fail('assignment order changed')
     subprocess.run(['docker','image','inspect','--format','{{.Id}}',IMAGE],check=True,stdout=subprocess.DEVNULL,timeout=15)
@@ -99,15 +104,22 @@ def access(tariffs):
 
 def verify_previous():
     from provider.audit import audit_gateway
-    original=read(PREVIOUS/'closure.json')
-    path=PREVIOUS/'gateway/gateway.sqlite3'
-    known=read(HERE/'operations/development-stop/billing.json')
-    if digest(path)!=known['database_sha256']:
-        fail('the original billing ledger changed')
-    replay=audit_gateway(path,original['ledger'])
-    if (not replay['passed'] or any(v!=known.get(k) for k,v in replay.items())
-        or original['status']!='stopped' or original['registration']!=digest(HERE/'registration.json')):
-        fail('original receipt or cumulative spending changed')
+    for vault, directory, registration in (
+        (PREVIOUS, 'development-stop', HERE/'registration.json'),
+        (SECOND, 'invoice-smoke', HERE/'amendment/registration.json'),
+    ):
+        closure=read(vault/'closure.json')
+        path=vault/'gateway/gateway.sqlite3'
+        known=read(HERE/'operations'/directory/'billing.json')
+        if 'database_sha256' in known and digest(path)!=known['database_sha256']:
+            fail('historical billing database changed: '+directory)
+        replay=audit_gateway(path,closure['ledger'])
+        if (not replay['passed'] or any(value!=known.get(key) for key,value in replay.items())
+            or closure['status']!='stopped' or closure['registration']!=digest(registration)
+            or any((vault/'scored').glob('*/state.json'))):
+            fail('historical receipt or cumulative spending changed: '+directory)
+    if read(SECOND/'closure.json') != read(HERE/'operations/invoice-smoke/closure.json')['closure']:
+        fail('second campaign closure changed')
 
 
 def start(plan, tariffs, expected):
@@ -119,7 +131,7 @@ def start(plan, tariffs, expected):
     if VAULT.exists():
         fail('campaign directory already exists; inspect saved receipts. Automatic replay is disabled.')
     verify_previous()
-    if read(PREVIOUS/'access.json')['project_id']!=os.getenv('OPENAI_PROJECT_ID'):
+    if any(read(vault/'access.json')['project_id']!=os.getenv('OPENAI_PROJECT_ID') for vault in (PREVIOUS,SECOND)):
         fail('the original authorized project is required')
     q=access(tariffs)
     # Only a successful metadata check can create this one campaign. Never use a
@@ -131,14 +143,14 @@ def start(plan, tariffs, expected):
                                         deadline_utc=stop.isoformat(),source='owner-authorized terminal launcher'))
     save(VAULT/'access.json',q)
     g=make_live_gateway(VAULT/'gateway',frozen=transport,frozen_sha256=read(REGISTER)['files']['matched_v2/transport.py'],
-                        qualification=q,amended=True,cancelled=lambda:datetime.now(timezone.utc)>=stop)
+                        qualification=q,final=True,cancelled=lambda:datetime.now(timezone.utc)>=stop)
     outcome='stopped'; reason='interrupted'; count=0
     try:
         for phase in ('development_assignments','scored_assignments'):
             for a in plan[phase]:
                 if datetime.now(timezone.utc)>=stop:
                     fail('whole campaign deadline')
-                state=run_assignment(a,VAULT,g,Workspace,IMAGE,budgets=Budgets(max_calls=6),amended=True)
+                state=run_assignment(a,VAULT,g,Workspace,IMAGE,budgets=Budgets(max_calls=6),final=True)
                 count+=1
                 print(phase,count,a['model'],a['method'],state['status'],flush=True)
                 if state['status'] in ('unknown','failed') or g.totals()['held_nanousd']:

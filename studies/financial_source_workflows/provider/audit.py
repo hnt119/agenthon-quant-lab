@@ -87,6 +87,7 @@ def audit_gateway(database_path, expected_campaign=None):
         versions = {
             'engineering-free-text-gateway/v2': (1_094_425_625, 18_450_432_000),
             'engineering-single-action-amendment/v1': (1_095_540_775, 18_449_316_850),
+            'engineering-final-action-schema/v1': (1_141_977_900, 18_402_879_725),
         }
         version = identity.get('schema', 'engineering-free-text-gateway/v2')
         if version not in versions:

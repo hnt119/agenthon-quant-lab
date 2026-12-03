@@ -11,6 +11,10 @@ from typing import Any
 
 from amendment.provider_changes import (response_format, identity as amendment_identity,
     verify_closure, AMENDED_SCHEMA, CARRIED_PRIOR_NANOUSD, REMAINING_NEW_CAP_NANOUSD)
+from final_wire.provider_policy import (response_format as final_response_format,
+    identity as final_identity, verify_closure as verify_final_closure,
+    verify_current_tariffs, METHOD_BY_SLOT, FINAL_SCHEMA, FINAL_PRIOR_NANOUSD,
+    FINAL_NEW_CAP_NANOUSD)
 
 MODELS = ('gpt-6-luna', 'gpt-6.2-sol')
 MAX_INPUT = 6656
@@ -76,12 +80,16 @@ class Gateway:
     No transport is created or called on import/initialization.
     """
     def __init__(self, root, *, frozen, frozen_sha256, transport, qualification,
-                 mode='offline_mock', clock=now, timeout=60, cancelled=lambda: False, amended=False):
-        require(type(amended) is bool, 'amendment_flag')
+                 mode='offline_mock', clock=now, timeout=60, cancelled=lambda: False, amended=False, final=False):
+        require(type(amended) is bool and type(final) is bool, 'policy_flag')
+        require(not (amended and final), 'conflicting_policy_versions')
+        self.final = final
         self.amended = amended
-        self.prior_nanousd = CARRIED_PRIOR_NANOUSD if amended else PRIOR
-        self.new_cap_nanousd = REMAINING_NEW_CAP_NANOUSD if amended else NEW_CAP
-        if amended:
+        self.prior_nanousd = FINAL_PRIOR_NANOUSD if final else CARRIED_PRIOR_NANOUSD if amended else PRIOR
+        self.new_cap_nanousd = FINAL_NEW_CAP_NANOUSD if final else REMAINING_NEW_CAP_NANOUSD if amended else NEW_CAP
+        if final:
+            verify_final_closure(root, mode=mode)
+        elif amended:
             verify_closure(root, mode=mode)
         require(mode in ('offline_mock', 'live'), 'mode')
         require(type(timeout) in (int, float) and 0 < timeout <= 60, 'timeout')
@@ -109,7 +117,8 @@ class Gateway:
                         'request BLOB NOT NULL, record BLOB NOT NULL,PRIMARY KEY(model,assignment,turn))')
         self.db.execute('CREATE TABLE IF NOT EXISTS ids (kind TEXT,id TEXT,slot TEXT,PRIMARY KEY(kind,id))')
         path.chmod(0o600)
-        identity = canonical(dict(schema=AMENDED_SCHEMA if amended else 'engineering-free-text-gateway/v2', mode=mode,
+        identity = canonical(dict(schema=FINAL_SCHEMA if final else AMENDED_SCHEMA if amended else 'engineering-free-text-gateway/v2', mode=mode,
+            **({'final_wire': final_identity()} if final else {}),
             **({'amendment': amendment_identity()} if amended else {}),
             gateway_sha256=digest(Path(__file__).read_bytes()),
             frozen_sha256=frozen_sha256, qualification_sha256=digest(canonical(qualification)),
@@ -142,6 +151,8 @@ class Gateway:
                     and m['metadata'].get('id') == model and m.get('access_http_status') == 200,
                     'model_availability_unknown')
             require(m.get('prices') == configs()[model]['prices'], 'qualified_tariff_mismatch')
+        if getattr(self, 'final', False):
+            verify_current_tariffs(self.clock(), configs())
         if self.mode == 'live':
             require(q.get('evidence_kind') == 'live_read_only', 'live_access_evidence_required')
 
@@ -195,6 +206,7 @@ class Gateway:
         """Return one common free-text Responses output. Never retries any slot."""
         self._qualified()
         require(model in MODELS, 'model')
+        require(not self.final or (model, assignment) in METHOD_BY_SLOT, 'unregistered_final_slot')
         require(isinstance(assignment, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}', assignment),
                 'assignment')
         require(type(turn) is int and 1 <= turn <= MAX_CALLS, 'turn')
@@ -203,7 +215,8 @@ class Gateway:
         # Native tool/action envelopes are serialized by the arm into this prompt.
         # Provider-side hosted/function tools and strict choice schemas are absent.
         request = dict(model=model, instructions='Follow the supplied financial code repair workflow.',
-            input=[{'role': 'user', 'content': prompt}], text={'format': response_format(model, assignment) if self.amended else {'type': 'text'}},
+            input=[{'role': 'user', 'content': prompt}], text={'format': final_response_format(model, assignment) if self.final else
+                response_format(model, assignment) if self.amended else {'type': 'text'}},
             reasoning={'effort': 'low'}, max_output_tokens=MAX_OUTPUT, store=False,
             stream=False, tools=[], parallel_tool_calls=False, service_tier='default')
         raw_request = canonical(request)

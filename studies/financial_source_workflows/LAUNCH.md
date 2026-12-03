@@ -1,26 +1,24 @@
 # Run or inspect the registered comparison
 
-The owner authorized one programme on the original Quant Lab project. The original development ledger on that machine is required for paid execution. Readers can run the [offline qualification](README.md#verification-and-reproduction) without that ledger or credentials.
+The two earlier development runs are closed. This terminal launcher selects only the final registration. It verifies the prior private ledgers, project identity, both model permissions, current tariff and local inputs before spending. A new directory records the term-deposit smoke and, if all eight assignments deliver an eligible final, the registered 96-assignment evaluation. Any uncertain dispatch stops the campaign. An existing directory prevents a second launch. [Offline qualification](final_wire/README.md) · [Earlier outcomes](operations/invoice-smoke/README.md)
 
-With the [pinned upstream environment](upstream/INTEGRATION.md) activated and the matching Docker image installed, run these commands from the repository root:
+With the [pinned upstream environment](upstream/INTEGRATION.md) activated and the matching Docker image installed, run these commands from the repository root. The first two commands read local state.
 
 ~~~sh
-python -B studies/financial_source_workflows/study.py check --registration-sha256 ef46a572d0fae898c16076b21d8bbad891f6bf6a476f61801cd90de0634a7a2c
+python -B studies/financial_source_workflows/study.py check --registration-sha256 640967d0289a2afaa2903d6b33599277af1c22afc2853fd12c75c28f5eaab7f6
 python -B studies/financial_source_workflows/study.py status
 ~~~
 
-The following command identifies the closed registration. Its existing ledger prevents a second launch. The scored evaluation was never reached. [Saved development outcome](operations/invoice-smoke/README.md)
+The following is the owner-operated paid launch. Use the authorized project terminal with both project variables configured. The $20 ceiling includes the previous exposure. Each model generation requires a pre-dispatch count and cost reservation. The tariff expires on December 9, 2026 at 23:59:59 UTC.
 
 ~~~sh
-python -B studies/financial_source_workflows/study.py run --cumulative-usd 20 --registration-sha256 ef46a572d0fae898c16076b21d8bbad891f6bf6a476f61801cd90de0634a7a2c
+python -B studies/financial_source_workflows/study.py run --cumulative-usd 20 --registration-sha256 640967d0289a2afaa2903d6b33599277af1c22afc2853fd12c75c28f5eaab7f6
 ~~~
-
-The command checks the original smoke's read-only ledger, obtains both model access receipts using the project variables in the terminal and writes to one new private directory. A second invocation cannot repeat an existing assignment. Keep both directories if the programme stops. The status command reads local records without requesting inference.
 
 After closure the reviewer can compare saved provider bodies and final source files with the independent references. From the study directory:
 
 ~~~sh
-capture="$HOME/.local/share/agenthon-quant-lab/financial-source-workflows-v2"
+capture="$HOME/.local/share/agenthon-quant-lab/financial-source-workflows-v3"
 python -B -m provider.audit "$capture/gateway/gateway.sqlite3"
 python -B analysis/replay.py capture --manifest benchmark/private_manifest.json --benchmark benchmark --records "$capture" --output /tmp/financial-source-results.json
 python -B analysis/replay.py replay /tmp/financial-source-results.json --output /tmp/financial-source-replay.json

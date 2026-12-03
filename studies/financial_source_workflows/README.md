@@ -10,6 +10,8 @@ Eight scripted runs exercised the methods on a separate loan project. After one 
 
 Both official SWE-agent arms delivered programs after the single-action correction. The second development smoke stopped on an extra closing brace in Luna’s direct reply. Six development finals were delivered; five passed the registered public checks. Zero of the 96 scored assignments ran. [Development findings and cost audit](operations/invoice-smoke/README.md) · [Original stop and correction](amendment/README.md)
 
+A final, separately registered response format constrains the three local methods to one typed action. All eight scripted term-deposit rehearsals passed. [Qualification and scope](final_wire/README.md)
+
 ## Four methods
 
 | Method | Available action and evidence |
@@ -35,8 +37,8 @@ The worker uses a read-only root filesystem, no network or host mounts, a non-ro
 
 ## Registered live comparison
 
-Both models receive the same twelve starts in fresh sessions. Each method has six defective starts and six controls. The primary comparison is Luna's whole-program correctness using constrained official SWE-agent versus direct repair. We report delivered programs, repairs and damage alongside costs. The six family pairs limit inference beyond these tasks. A separate eight-assignment operational smoke uses a loan project and precedes the 96 scored assignments. A failed economic edit in an otherwise valid development response does not disqualify a method.
+Both models receive the same twelve starts in fresh sessions. Each method has six defective starts and six controls. The primary comparison is Luna's whole-program correctness using constrained official SWE-agent versus direct repair. We report delivered programs, repairs and damage alongside costs. The six family pairs limit inference beyond these tasks. The final registration uses eight operational assignments on a fresh term-deposit project before the 96 scored assignments. A failed economic edit in an otherwise valid development response does not disqualify a method.
 
-The registered figures are ceilings. Prior aggregate exposure is $1.094425625, including $0.020669950 previously unresolved. At the published rates the conservative gateway reservation is $18.450432 for new work. Direct repair uses one turn, so the registered arm policies together allow at most 494 generations. At their per-request maximum that schedule would cost $14.606592. Every charge is reconciled at published list price. Invoices and outstanding holds remain distinct. [Prior audit](../../reports/matched-financial-repair-v2/billing-audit.json) · [Tariffs and official pricing links](../../experiments/matched-financial-repair-v2/tariff.json)
+Prior aggregate exposure after the two closed smoke runs is $1.141977900, including $0.020669950 previously unresolved. The gateway permits up to $18.402879725 additional exposure within the unchanged cumulative envelope. Direct repair uses one turn, so the registered schedule of 494 generations has a tighter maximum of $14.606592. Every charge is reconciled at published list price. Invoices and outstanding holds remain distinct. [Prior audit](../../reports/matched-financial-repair-v2/billing-audit.json) · [Tariffs and official pricing links](../../experiments/matched-financial-repair-v2/tariff.json)
 
 The launcher verifies the registered file hashes and image, checks project access to both model names, then uses one private campaign directory for development and evaluation. A stopped or interrupted campaign cannot be restarted with this command. The normal installation from PyPI continues to provide the four BTC studies. This research launcher runs from this Git source. [Current launch and offline replay commands](LAUNCH.md)
