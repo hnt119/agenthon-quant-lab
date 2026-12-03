@@ -1,0 +1,38 @@
+# Can intermediate calculations and execution feedback improve financial repair?
+
+This successor to the [stopped four-method campaign](../../reports/matched-financial-repair-v1/README.md) evaluates the restricted inspection and feedback mechanisms inspired by ReAct and Self-Debugging. The previous call returned a valid opening action but produced no final repair. Its data remain separate. The earlier binary-rule comparison also has a separate question, design and result.
+
+## Assignment and information
+
+The unit of economic diversity is a financial contract and its error mechanism. Twelve authored families each supply two defective starting programs with the same displayed terminal discrepancy and one correct control. Each start is assigned once to every method for each model. Numeric variants, buy/sell directions, repeated requests and additional test transactions do not increase the family count. The score requires the intermediate accounting values and terminal result to agree with independent arithmetic on four additional transactions per start. A correct displayed total alone is insufficient.
+
+One immutable packet determines all 36 evaluation starts before generation. The two public development starts use a separate packet. Only the original program, contract, displayed transaction, visible result and edit/inspection choices enter a session. Separate conversations keep hidden transactions, solutions and other methods' messages out of the prompt. Both models see the same assignments and options. The fixed schedule rotates arm order between starts and model order within arms. Alias identities are checked in metadata and response receipts; the provider does not guarantee identical model weights on other dates.
+
+| Method | First turn on the original program | Second turn | Final turn |
+| --- | --- | --- | --- |
+| Direct | Neutral action | Submit a provisional edit; receive neutral receipt | Choose final edit |
+| Inspect | Choose one intermediate value; see it on next turn | Propose edit; receive neutral receipt | Choose final edit |
+| Test | Neutral action | Propose edit; receive its execution result | Choose final edit |
+| Both | Choose one intermediate value; see it on next turn | Propose edit; receive its execution result | Choose final edit |
+
+Each answer selects from the bounded typed menu, including keeping the original. The final edit applies to the original program. The deterministic interpreter executes no generated code. All sessions receive three opportunities with the same within-model reasoning setting and token ceilings. Actual delivery to the next model turn is audited. The design measures tool information under restricted edit rights; it cannot establish performance on autonomous coding tasks.
+
+## Sequential admission
+
+1. Register protocol, tariff, source, prompt, packets and assignment order. Independently qualify the numerical references, paired discrepancies, distinguishing intermediate values, reachable corrections and clean controls. The synthetic rehearsal includes the previous response's cache-write usage, mixed cache categories and intentionally malformed usage. Public aggregate arithmetic and case-level replay are separate checks.
+2. Verify project metadata access for both models. Run one defective and one correct public development case per model and method (16 assignments). All must reach valid, timely final choices with the intended observations, correct independent grading, reconciled usage, and zero unresolved exposure. An incorrect financial choice can pass this readiness gate. If the smoke fails, preserve it and close dispatch. Do not tune prompts to its financial answers.
+3. On a verified smoke, freeze its admission receipt and open the already-registered evaluation automatically in the same ledger. Evaluation comprises 288 assignments, one repetition. Every planned assignment is counted. Invalid or incomplete answers with known pricing are scored as failures and other assignments proceed. Unknown identity, unpriced usage, ambiguous transport, held reservations, deadline or budget violations stop further dispatch. There are no automated retries or optional extensions. An interrupted session is never silently resumed or billed twice.
+
+## Analysis fixed before evaluation
+
+Primary contrast: GPT-6 Luna inspection minus direct repair on the 24 defective starts. Test each final program on every held accounting field. Both methods receive neutral provisional-execution receipts. Report the four methods within each model before comparing models. Secondary contrasts are Sol inspection minus direct and, within each model, test minus direct, both minus test and both minus inspection. Report clean preservation, actual regressions, missing/invalid/timed-out final answers and delivered treatments separately.
+
+To call the primary benefit demonstrated, require a gain of at least 10 percentage points, positive lower endpoint of the paired two-sided 95% family interval, inspection preservation of at least 95% of correct controls, damage to at most 5%, verified treatment delivery and resource compliance. With 12 correct starts, one damaged control exceeds the limit. Use a paired percentile bootstrap with 10,000 resamples of the 12 whole economic families (seed 61427; linear quantile interpolation). Keep both defect starts, the control and the paired methods together within each sampled family. Count missing and invalid assignments in their original denominators. An incomplete comparison cannot support a benefit claim. Even a completed study with scores that match cannot establish equivalence. The sample comprises authored mechanisms, with no independent human adjudication or random draw from real bugs.
+
+Report model calls, token counts by priced category, generation latency, settled list cost, held amounts, and counts separately for each model/method and phase. Cost per additional repair is meaningful only with a positive repair gain and comparable observed costs. Keep reasoning tokens within billed output. The primary interpretation concerns financial correctness on hidden transactions, not the quality of a model's reasoning narrative.
+
+## Resource bounds and release
+
+Both models use Standard global Responses, low reasoning, at most 3,584 input and 2,048 output tokens per generation, three generations per session, 120 seconds per session, a bounded network timeout and six hours for the whole campaign. Smoke and evaluation allow respectively 24 and 432 generations per model, with one input count per permitted generation. Across both phases the worst case is 456 calls per model. At the registered highest input rates this reserves $0.875520 for Luna and $17.510400 for Sol. The $0.15623895 carried exposure and both new ceilings total $18.54215895 within the owner's $20 allocation, leaving $1.45784105. A change to the applicable tariff invalidates admission. An invoice amount is unknown unless independently confirmed. [Tariff](tariff.json) · [Prior exposure counted once](prior-exposure.json)
+
+Release the synthetic evaluation packet, allowed choices, independently computed reference results, sanitized decisions/observations, scoring code and per-family results after the run closes. They can then serve as previously exposed fixtures. Keep credentials, provider identifiers, project identifiers, headers, original raw receipts and local paths private. Public arithmetic and regrading can be repeated offline; authenticating the underlying provider traffic requires the retained private receipts. Smoke performance is development evidence and does not enter the evaluation comparison.
