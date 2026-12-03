@@ -65,3 +65,12 @@ jobs:
         run: |
           .venv/bin/python scripts/successor_financial_repair.py check
           .venv/bin/python -m unittest discover -s tests -p 'test_successor_*.py'
+      - name: Regrade the released decisions and rebuild the four-method comparison
+        run: |
+          study=reports/matched-financial-repair-v2
+          rebuilt=runs/successor-report-ci
+          cmp experiments/matched-financial-repair-v2/manifest.json "$study/manifest.json"
+          .venv/bin/python scripts/report_successor_repair.py --package "$study" --out "$rebuilt" --source-revision 1db8b006052abf1d7818175a16bad1a0cfff0238
+          for file in public.json verification.json README.md; do
+            cmp "$study/$file" "$rebuilt/$file"
+          done

@@ -112,6 +112,9 @@ def worked_example(report):
                   if mapping[(model,case["id"],"inspection")]["final_correct"]
                   != mapping[(model,case["id"],"direct")]["final_correct"]]
     case = (discordant or defective)[0]
+    required = reference.expected(case, case["inputs"])
+    original = reference.actual(case, "KEEP", case["inputs"])
+    differing_stages = [stage for stage in required if original[stage] != required[stage]]
     records = {(row["model"],row["case_id"],row["arm"]):row for row in report["records"]}
     traces = []
     for name in report["configuration"]["models"]:
@@ -131,13 +134,14 @@ def worked_example(report):
             traces.append(dict(model=name,arm=arm,status=record["status"],observations=observations,
                 provisional_edit=record["provisional_edit"],final_edit=edit,
                 final_replacement=deepcopy(case["allowed_edits"][edit]) if edit else None,
+                final_visible=reference.actual(case,edit,case["inputs"]) if grade and grade["valid"] else None,
                 passed_all_held_checks=score["final_correct"],checks_passed=sum(c["passed"] for c in checks),
                 checks_total=len(checks),failed_checks=[c for c in checks if not c["passed"]]))
     return dict(selection_rule=SELECTION_RULE,case_id=case["id"],family=case["family"],
         scope="One descriptive case; chosen by a declared rule, not a representative success estimate.",
         contract=deepcopy(case["spec"]),inputs=deepcopy(case["inputs"]),
-        original_program=deepcopy(case["program"]),original_visible=reference.actual(case,"KEEP",case["inputs"]),
-        required_visible=reference.expected(case,case["inputs"]),methods=traces)
+        original_program=deepcopy(case["program"]),original_visible=original,required_visible=required,
+        first_displayed_discrepancy=differing_stages[0] if differing_stages else None,methods=traces)
 
 
 def projection(report, smoke, closure, manifest, evidence):
@@ -165,7 +169,7 @@ def projection(report, smoke, closure, manifest, evidence):
         campaign_cost=deepcopy(closure["totals"]),invoice_usd=None,worked_example=worked_example(report),
         evidence=evidence,limitations=["Twelve authored economic families, one response per starting program and method.",
             "Family bootstrap uncertainty is conditional on these authored tasks.",
-            "Both methods receive the same source and edit rights; reasoning quality is unmeasured.",
+            "All four methods receive the same source and edit rights. The study measures their financial outputs.",
             "Provider traffic authenticity requires the retained private captures; public records support full numerical regrading."])
 
 
@@ -185,15 +189,28 @@ def markdown(public):
         f"(paired 95% interval {number(lower)} to {number(upper)} points).", "",
         "The study assigned twelve financial error families to four methods within GPT-6 Luna and GPT-6.2 Sol. "
         "Every method saw the same source, written contract and typed edit menu. A repair passed only when all "
-        "intermediate identities and balances agreed with independent calculations on four hidden transactions.", "",
+        "intermediate identities and balances agreed with independent calculations on the displayed transaction and four hidden transactions.", "",
         "| Model / method | Defects repaired | Correct starts preserved | New errors | Invalid / missing | Calls | Input / output tokens | List cost | Generation seconds (timed calls) |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for row in public["rows"]:
         r = row["resources"]
         lines.append(f"| {row['model']} · {row['label']} | {row['repair']}/{row['defective_assignments']} | "
             f"{row['clean_preserved']}/{row['clean_assignments']} | {row['regression']} | {row['invalid']} / {row['missing']} | "
-            f"{r['model_calls']} | {r['input_tokens']} / {r['output_tokens']} | ${r['settled_usd']:.8f} | "
+            f"{r['model_calls']} | {r['input_tokens']} / {r['output_tokens']} | ${r['settled_usd']:.9f} | "
             f"{number(r['known_generation_seconds'],3)} ({r['timed_generation_calls']}) |")
+    by_arm = {r["arm"]: r for r in public["rows"] if r["model"] == primary["model"]}
+    direct, tested = by_arm["direct"], by_arm["execution"]
+    lines += ["", f"Inspection alone succeeded on {primary['left_only']} defects that direct repair missed. "
+        f"Direct repair alone succeeded on {primary['right_only']} that inspection missed. "
+        f"Testing an edit on {primary['model']} preserved {tested['clean_preserved']}/{tested['clean_assignments']} "
+        f"correct programs and repaired {tested['repair']}/{tested['defective_assignments']} defects. "
+        f"Direct repair preserved {direct['clean_preserved']}/{direct['clean_assignments']} and repaired "
+        f"{direct['repair']}/{direct['defective_assignments']}, respectively."]
+    for model in sorted({r["model"] for r in public["rows"]}):
+        group = [r for r in public["rows"] if r["model"] == model]
+        if all(r["final_correct"] == r["assigned"] for r in group):
+            lines += ["", f"{model} got every final program right under all four methods. Direct repair was "
+                "already at the ceiling, so this benchmark left no room to measure an improvement for that model."]
     lines += ["", "The primary decision required at least a 10-point repair gain, a positive lower interval endpoint, "
         "at least 95% clean preservation, at most 5% damage, delivered treatments and resource compliance. "
         "Missing and invalid answers remain in their assignment denominators. Equal scores alone do not establish equivalence.", "",
@@ -206,22 +223,37 @@ def markdown(public):
     example = public["worked_example"]
     lines += ["", "## Follow one starting program", "", example["selection_rule"], "",
         f"Case `{example['case_id']}` concerns **{example['contract']['family']}**. "
-        "Its full inputs, original declaration, received observations and failed checks are in [the public exhibit](public.json).", "",
-        "| Model / method | Inspected value | Tested residual | Final edit | All held checks passed |",
-        "| --- | --- | --- | --- | --- |"]
+        "Its full inputs, original declaration, received observations and failed checks are in [the public exhibit](public.json)."]
+    stage = example["first_displayed_discrepancy"]
+    if stage:
+        lines += ["", f"The original reported **{stage} = {example['original_visible'][stage]}**. "
+            f"The contract required **{example['required_visible'][stage]}**. "
+            f"That left displayed wealth at {example['original_visible']['closing_wealth']} "
+            f"against the required {example['required_visible']['closing_wealth']}."]
+    lines += ["", f"| Model / method | Inspected value | Tested wealth difference | Final {stage or 'wealth'} | Checks passed |",
+        "| --- | --- | ---: | ---: | ---: |"]
     for trace in example["methods"]:
         observation = trace["observations"]["inspection"]["data"]
         inspected = f"{observation['stage']} = {observation['value']}" if observation else trace["observations"]["inspection"]["status"]
         execution = trace["observations"]["execution"]["data"]
         residual = execution["residual"] if execution else trace["observations"]["execution"]["status"]
+        visible = trace["final_visible"]
+        final_value = visible[stage or "closing_wealth"] if visible else "missing"
         lines.append(f"| {trace['model']} · {METHODS[trace['arm']]} | {inspected} | {residual} | "
-                     f"{trace['final_edit'] or 'missing'} | {trace['passed_all_held_checks']} |")
+                     f"{final_value} | {trace['checks_passed']}/{trace['checks_total']} |")
+    for trace in example["methods"]:
+        tested_result = trace["observations"]["execution"]["data"]
+        if (tested_result and tested_result["residual"] == "0" and trace["final_edit"]
+                and trace["provisional_edit"] != trace["final_edit"] and not trace["passed_all_held_checks"]):
+            lines += ["", f"{trace['model']} ({METHODS[trace['arm']]}) received a zero wealth difference "
+                "for its provisional edit on the displayed transaction. It then chose a different final edit "
+                "that failed financial checks. The saved choices show what changed. They do not establish why."]
     cost = public["campaign_cost"]
     lines += ["", "## Cost, limits and reproduction", "",
-        f"Smoke and evaluation settled ${cost['settled_nanousd']/1e9:.8f} at recorded list prices, with "
-        f"${cost['held_nanousd']/1e9:.8f} held. The carried prior exposure was "
-        f"${cost['prior_exposure_nanousd']/1e9:.8f}; combined recorded exposure was "
-        f"${cost['total_exposure_nanousd']/1e9:.8f}. Invoice charges remain unknown. "
+        f"Smoke and evaluation settled ${cost['settled_nanousd']/1e9:.9f} at recorded list prices, with "
+        f"${cost['held_nanousd']/1e9:.9f} held. The carried prior exposure was "
+        f"${cost['prior_exposure_nanousd']/1e9:.9f} and combined recorded exposure was "
+        f"${cost['total_exposure_nanousd']/1e9:.9f}. Invoice charges remain unknown. "
         "Reasoning tokens are included in output and are charged once. The sixteen smoke assignments are excluded from evaluation rates.", "",
         "This controlled study adapts inspection and feedback mechanisms inspired by ReAct and Self-Debugging. "
         "It evaluates a restricted one-edit interface on authored financial declarations. The intervals resample whole "
@@ -232,11 +264,17 @@ def markdown(public):
         "[Registered manifest](manifest.json) · [Closure](closure.json)", "",
         (f"[Protocol]({public['evidence']['protocol']}) · [Scoring source]({public['evidence']['scoring']})"
          if 'protocol' in public['evidence'] else "The registered manifest binds the protocol and scoring source."),
-        "", "```sh",
-        "# For a compressed export, first run gzip -dc evaluation.json.gz > /tmp/evaluation-replay.json",
-        "python3.12 -B scripts/successor_financial_repair.py verify-public <evaluation.json>",
-        "python3.12 -B scripts/report_successor_repair.py --package <released-package-directory> --out <fresh-report-directory> --manifest <registered-manifest.json>",
-        "```", "", "The [small public exhibit](public.json) and this report are derived only from the checked package."]
+        "", "From the root of a checkout containing this report, use Python 3.12 and a fresh output directory. "
+        "This command regrades both phases from the public case records and rebuilds the exhibit offline.", "",
+        "```sh",
+        "python3.12 -B scripts/report_successor_repair.py \\",
+        "  --package reports/matched-financial-repair-v2 \\",
+        "  --out runs/successor-report" + (" \\" if public.get("source_revision") else ""),
+    ]
+    if public.get("source_revision"):
+        lines.append("  --source-revision " + public["source_revision"])
+    lines += ["cmp reports/matched-financial-repair-v2/public.json runs/successor-report/public.json",
+              "```", "", "The [public exhibit](public.json) and [verification receipt](verification.json) link the result to the released records."]
     return "\n".join(lines)+"\n"
 
 

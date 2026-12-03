@@ -10,9 +10,13 @@ The stopped predecessor's exact response reported ordinary input, a short-durati
 
 The offline rehearsal exercises the entire assignment schedule on separate numbers with a synthetic provider. It can qualify wiring, treatment delivery, financial scoring, cumulative costs, and the public regrading path. Model performance requires actual generation receipts. A live smoke uses two public development cases from a separate financial contract. All sixteen smoke assignments must deliver their intended observations and reach valid final answers with independently reconciled costs and scores. Financial errors on a smoke answer are allowed. A passing smoke unlocks the frozen evaluation in the same one-time invocation.
 
-## Registration status
+## Completed comparison
 
-The [manifest](manifest.json) binds the two models, roster, treatment order, implementation and spending bounds. The [independent case checks](case-qualification.json) cover all 36 evaluation starts and both [public development cases](smoke-cases.json). The [offline receipt](offline.json) records 912 simulated generations and a private-to-public replay of both phases. It contains zero measured model outcomes. The first live action is the development smoke, followed by automatic admission to the evaluation only if that smoke passes.
+All 16 live development assignments passed admission. Both models then completed all 288 evaluation assignments. Every final answer and assigned observation was accounted for. The [report and worked example](../../reports/matched-financial-repair-v2/README.md) give the paired finding and all eight method rows. The two compressed data files in that directory include the synthetic transactions, typed answers and delivered observations needed for public regrading.
+
+The [manifest](manifest.json) binds the two models, roster, treatment order, implementation and spending bounds. The [independent case checks](case-qualification.json) cover the 36 evaluation starts and both [development cases](smoke-cases.json). The earlier [offline receipt](offline.json) records a separate synthetic rehearsal. The [live closure](../../reports/matched-financial-repair-v2/closure.json) binds the measured smoke and evaluation.
+
+A second, read-only calculation priced the original provider responses and compared them with the reservation ledger. All 912 count responses and 912 generation responses matched. Smoke settled $0.044976600 and evaluation $0.893210075, with zero held on this run. Earlier campaigns carry $0.135569000 settled and $0.020669950 held, giving $1.094425625 cumulative exposure. A provider invoice was unavailable. The actual count responses were retained. Count requests can be reconstructed from the registered generation fields. [Aggregate billing audit](../../reports/matched-financial-repair-v2/billing-audit.json) · [Historical exposure](prior-exposure.json)
 
 ## Reproduce the checks
 
@@ -23,7 +27,7 @@ python3.12 -B scripts/successor_financial_repair.py check
 python3.12 -B -m unittest discover -s tests -p 'test_successor_*.py'
 ~~~
 
-The public registration binds the private case packet without disclosing it before the live evaluation. On the registering machine, use `check-private` to verify the packet and financial references. Raw provider responses and the reservation database stay local. The owner-authorized launcher requires a matching manifest and offline qualification, a fresh private campaign directory and project access for both models. It refuses to reopen a campaign. Use `inspect-stopped` offline if dispatch stops before closure.
+The public registration bound the private case packet before evaluation. The case packet is now available in the [evaluation export](../../reports/matched-financial-repair-v2/evaluation.json.gz). Researchers can use the [public reproduction commands](../../reports/matched-financial-repair-v2/README.md#cost-limits-and-reproduction) from a clean checkout with Python 3.12. Raw provider captures and the reservation database stay local.
 
 After a completed live run, the following commands replay the original private capture into a new directory and verify the sanitized public files. They make zero provider requests.
 
@@ -33,10 +37,10 @@ python3.12 -B scripts/successor_financial_repair.py verify-public runs/successor
 python3.12 -B scripts/successor_financial_repair.py verify-public runs/successor-replay/evaluation.json
 ~~~
 
-To build the concise report, eight-row exhibit and worked example after a verified live closure:
+To rebuild the concise report, eight-row exhibit and worked example from the released bytes:
 
 ~~~sh
-python3.12 -B scripts/report_successor_repair.py --package runs/successor-replay --out runs/successor-report
+python3.12 -B scripts/report_successor_repair.py --package reports/matched-financial-repair-v2 --out runs/successor-report --source-revision 1db8b006052abf1d7818175a16bad1a0cfff0238
 ~~~
 
 The releasable packet contains synthetic contracts, held transactions, typed answers, observations and reference grades. The public checker regrades cases and recalculates paired comparisons. Verifying that the original provider returned those answers requires the private receipts. The smoke remains separate from the evaluation.
