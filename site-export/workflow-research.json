@@ -97,7 +97,7 @@
       "id": "improving-workflows",
       "title": "Improving agent workflows",
       "state": "proposed",
-      "question": "Which further tool, context or selection mechanism would address an observed failure?",
+      "question": "Which observation helps a model repair a program when several causes produce the same discrepancy?",
       "study_ids": [
         "future-workflows"
       ]
@@ -108,8 +108,8 @@
       "id": "agenthon",
       "title": "Historical Team 166 agent",
       "state": "historical",
-      "question": "Could a repaired program finish and still violate the financial contract?",
-      "finding": "One recorded repair produced all five required files and passed 22 of 35 checks. Different candidates, tasks and deployments have separate records.",
+      "question": "What did inspection and repair achieve within the competition call budget?",
+      "finding": "One repair produced five files but failed 13 of 35 checks. In a separate four-task comparison with equal call ceilings, each setting passed 2/4; the optional diagnosis never activated. Observer errors affected all eight solves.",
       "evidence_kind": "archived measurements",
       "stages": [
         {
@@ -118,7 +118,7 @@
           "evidence": [
             {
               "label": "Team 166 architecture and measured decisions",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/docs/agenthon-architecture.md"
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/docs/agenthon-architecture.md"
             },
             {
               "label": "Participant attribution and material boundaries",
@@ -143,6 +143,10 @@
             {
               "label": "Historical register with run identities and denominators",
               "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+            },
+            {
+              "label": "Executed comparisons, denominators and original receipt hashes",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/08d471416178fd1456fe5f9d21b53bdea27cf811/research/process/agenthon-comparisons.md"
             }
           ]
         },
@@ -152,7 +156,11 @@
           "evidence": [
             {
               "label": "Team 166 architecture and measured decisions",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/docs/agenthon-architecture.md"
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/docs/agenthon-architecture.md"
+            },
+            {
+              "label": "Executed comparisons, denominators and original receipt hashes",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/08d471416178fd1456fe5f9d21b53bdea27cf811/research/process/agenthon-comparisons.md"
             }
           ]
         },
@@ -163,6 +171,10 @@
             {
               "label": "Historical register with run identities and denominators",
               "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+            },
+            {
+              "label": "Executed comparisons, denominators and original receipt hashes",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/08d471416178fd1456fe5f9d21b53bdea27cf811/research/process/agenthon-comparisons.md"
             }
           ]
         },
@@ -173,6 +185,10 @@
             {
               "label": "Historical register with run identities and denominators",
               "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+            },
+            {
+              "label": "Executed comparisons, denominators and original receipt hashes",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/08d471416178fd1456fe5f9d21b53bdea27cf811/research/process/agenthon-comparisons.md"
             }
           ]
         },
@@ -182,7 +198,11 @@
           "evidence": [
             {
               "label": "Team 166 architecture and measured decisions",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/docs/agenthon-architecture.md"
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/docs/agenthon-architecture.md"
+            },
+            {
+              "label": "Executed comparisons, denominators and original receipt hashes",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/08d471416178fd1456fe5f9d21b53bdea27cf811/research/process/agenthon-comparisons.md"
             }
           ]
         },
@@ -193,6 +213,10 @@
             {
               "label": "Historical register with run identities and denominators",
               "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/experiments/experiments.json"
+            },
+            {
+              "label": "Executed comparisons, denominators and original receipt hashes",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/08d471416178fd1456fe5f9d21b53bdea27cf811/research/process/agenthon-comparisons.md"
             }
           ]
         }
@@ -212,7 +236,7 @@
           "evidence": [
             {
               "label": "Team 166 architecture and measured decisions",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b102c36c067656f10fbfa9a4b1da511ca9af4fdb/docs/agenthon-architecture.md"
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/docs/agenthon-architecture.md"
             },
             {
               "label": "Testing and solution selection in the literature",
@@ -741,6 +765,10 @@
             {
               "label": "Audited historical model comparisons and limitations",
               "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused"
+            },
+            {
+              "label": "Executed comparisons, denominators and original receipt hashes",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/08d471416178fd1456fe5f9d21b53bdea27cf811/research/process/agenthon-comparisons.md"
             }
           ]
         },
@@ -1068,19 +1096,23 @@
     },
     {
       "id": "future-workflows",
-      "title": "Context, candidate selection and forecasting",
+      "title": "Direct repair, intermediate inspection and execution-guided revision",
       "state": "proposed",
-      "question": "Does a specific addition improve reliability enough to justify its cost?",
-      "finding": "Memory, structural retrieval, generated-test selection and learned spectral forecasts each require a separate experiment.",
-      "evidence_kind": "untested comparisons",
+      "question": "Which observation helps a model repair a program when several causes produce the same discrepancy?",
+      "finding": "One proposed comparison crosses a selectable checkpoint with feedback on one provisional edit. Whole-program repair on additional inputs and preservation of correct controls remain unmeasured.",
+      "evidence_kind": "proposed matched comparison",
       "stages": [
         {
           "id": "foundations",
           "status": "completed",
           "evidence": [
             {
-              "label": "Twelve papers and their project relationships",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/paper-audit.md"
+              "label": "Executed comparisons, denominators and original receipt hashes",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/08d471416178fd1456fe5f9d21b53bdea27cf811/research/process/agenthon-comparisons.md"
+            },
+            {
+              "label": "Repairs, trade-offs and conditional intervals",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ce19f8fad480640d4754be89ea9b8a70fe691c17/reports/feedback-comparison-v2/README.md"
             }
           ]
         },
@@ -1089,8 +1121,8 @@
           "status": "completed",
           "evidence": [
             {
-              "label": "Prioritized comparisons and scope",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/programme.md"
+              "label": "Proposed four conditions and common resource ceilings",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/proposals/matched-financial-repair.md"
             }
           ]
         },
@@ -1099,8 +1131,8 @@
           "status": "planned",
           "evidence": [
             {
-              "label": "Prioritized comparisons and scope",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/programme.md"
+              "label": "Proposed four conditions and common resource ceilings",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/proposals/matched-financial-repair.md"
             }
           ]
         },
@@ -1129,8 +1161,8 @@
           "status": "planned",
           "evidence": [
             {
-              "label": "Prioritized comparisons and scope",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/programme.md"
+              "label": "Proposed four conditions and common resource ceilings",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/proposals/matched-financial-repair.md"
             }
           ]
         }
@@ -1847,9 +1879,9 @@
       "id": "react-2022",
       "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
       "area": "Workflow architecture",
-      "relation": "Historical bounded inspection",
+      "relation": "Bounded competition inspection; limited live evaluations",
       "url": "https://arxiv.org/abs/2210.03629",
-      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#react",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/process/paper-cases.md#react",
       "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#react"
     },
     {
@@ -1858,7 +1890,7 @@
       "area": "Workflow architecture",
       "relation": "Historical staged engineering",
       "url": "https://arxiv.org/abs/2407.01489",
-      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#agentless",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/process/paper-cases.md#agentless",
       "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#agentless"
     },
     {
@@ -1867,25 +1899,25 @@
       "area": "Workflow architecture",
       "relation": "Historical test-guided engineering",
       "url": "https://arxiv.org/abs/2401.08500",
-      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#alphacodium",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/process/paper-cases.md#alphacodium",
       "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#alphacodium"
     },
     {
       "id": "critic-2023",
       "title": "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing",
       "area": "Verification and debugging",
-      "relation": "Scripted numerical-feedback adaptation",
+      "relation": "Numerical feedback in scripted repairs and a measured binary-rule model comparison",
       "url": "https://arxiv.org/abs/2305.11738",
-      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#critic",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/process/paper-cases.md#critic",
       "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#critic"
     },
     {
       "id": "ldb-2024",
       "title": "Debug like a Human: A Large Language Model Debugger via Verifying Runtime Execution Step by Step",
       "area": "Verification and debugging",
-      "relation": "Scripted trace-diagnosis adaptation",
+      "relation": "Intermediate-state diagnosis on the same twelve scripted settlement programs",
       "url": "https://aclanthology.org/2024.findings-acl.49/",
-      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#ldb",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/process/paper-cases.md#ldb",
       "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#ldb"
     },
     {
@@ -1894,7 +1926,7 @@
       "area": "Verification and debugging",
       "relation": "Proposed controlled comparison",
       "url": "https://arxiv.org/abs/2207.10397",
-      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#codet",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/process/paper-cases.md#codet",
       "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-workflows.md#codet"
     },
     {
@@ -1903,7 +1935,7 @@
       "area": "Context and experience",
       "relation": "Proposed controlled comparison",
       "url": "https://arxiv.org/abs/2303.11366",
-      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#reflexion",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/process/paper-cases.md#reflexion",
       "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-context-frequency.md#reflexion"
     },
     {
@@ -1912,7 +1944,7 @@
       "area": "Context and experience",
       "relation": "Proposed controlled comparison",
       "url": "https://arxiv.org/abs/2303.12570",
-      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#repocoder",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/process/paper-cases.md#repocoder",
       "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-context-frequency.md#repocoder"
     },
     {
@@ -1921,7 +1953,7 @@
       "area": "Context and experience",
       "relation": "Proposed controlled comparison",
       "url": "https://arxiv.org/abs/2410.14684",
-      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#repograph",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/process/paper-cases.md#repograph",
       "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-context-frequency.md#repograph"
     },
     {
@@ -1930,7 +1962,7 @@
       "area": "Context and experience",
       "relation": "Proposed controlled comparison",
       "url": "https://proceedings.mlr.press/v235/wu24a.html",
-      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#repoformer",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/process/paper-cases.md#repoformer",
       "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-context-frequency.md#repoformer"
     },
     {
@@ -1939,7 +1971,7 @@
       "area": "Frequency-domain analysis",
       "relation": "Spectral feature adaptation; learned forecast untested",
       "url": "https://arxiv.org/abs/2307.03756",
-      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#fits",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/process/paper-cases.md#fits",
       "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-context-frequency.md#fits"
     },
     {
@@ -1948,7 +1980,7 @@
       "area": "Frequency-domain analysis",
       "relation": "Spectral feature adaptation; learned normalization untested",
       "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/37c6d0bc4d2917dcbea693b18504bd87-Abstract-Conference.html",
-      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/71a34651c59bcd9c9220e725ebd00ffd7e027979/research/process/paper-cases.md#fan",
+      "case_url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/process/paper-cases.md#fan",
       "original_audit_url": "https://github.com/hnt119/agenthon-quant-lab/blob/b9f56bce181592c26cd3ba478213b80044540652/research/workflow-lab/papers-context-frequency.md#fan"
     }
   ],
@@ -2120,8 +2152,8 @@
     ]
   },
   "source_sha256": {
-    "research/process/record.json": "de0690c38a75c1bd6fd609d0a468e728b865c23611a4f4b70a491cc20e8a078e",
-    "research/papers.json": "799321aa0f8ce7a9663044def52c2c34b4269e7d83c03d8bbfa66a6839962a11",
+    "research/process/record.json": "1ad78a5786b2fdfb3c82dcd4bbcc6e38141b9cb6ca030598f60ed96f67cb6448",
+    "research/papers.json": "569826ea036b3cf34fdd9296ceab4f8efa893c8f7d501d52b75c0525317dac36",
     "research/programme.json": "ab076141309a065e32c8f053bef6882a062ed4aa258fc4732fbaef51e468f61f",
     "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29"
   }

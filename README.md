@@ -1,10 +1,55 @@
 # Agenthon Quant Lab
 
-Agenthon Quant Lab is a local Python toolkit for reproducible financial research. It grew out of Agenthon 2026 Track 1, where a program could finish and still get the trade accounting wrong. The toolkit records each assumption and checks portfolio results against an independent replay.
+[GitHub · hnt119/agenthon-quant-lab](https://github.com/hnt119/agenthon-quant-lab) · [Portfolio walkthrough](https://hnt119.github.io/projects/quant-finance-agents/) · [Install the toolkit](#reproduce-the-four-btc-studies)
 
-**Agent engineering.** Twelve synthetic financial programs completed execution. Only two passed all the accounting checks before repair. Follow one missing fee from the wrong balance through an unsuccessful correction, then inspect the independent calculation. [Research walkthrough](research/process/README.md) · [Checked report](reports/workflow-lab-v1/README.md) · [Practical paper cases](research/process/paper-cases.md) · [Download the twelve-settlement study (ZIP)](https://github.com/hnt119/agenthon-quant-lab/releases/download/workflow-lab-v1.0.0/agenthon-workflow-lab-1.0.0.zip)
+**Which agent workflows help produce financially correct software under a limited budget?** At Agenthon 2026 Track 1, Team 166 built an agent that could generate every requested file and still get the accounting wrong. That experience led us to test what a program did, what evidence an agent could inspect, and whether it could use that evidence to repair the calculation. [Team attribution](docs/attribution.md)
 
-**Model repair study.** Adding the numerical check verdicts raised GPT-6 Luna from 28/30 repairs to 30/30. Both gains came from repeated attempts on one dividend-entitlement case. GPT-6.2 Sol repaired all 30 with or without feedback. The two models preserved every correct control. [Four-condition comparison, receipts and public reproduction](reports/feedback-comparison-v2/README.md)
+**Once the calculations are correct, does the investment strategy remain useful after costs and comparison with a simple alternative?** A separate set of BTC studies uses verified Python accounting to ask that investment question. The debugging studies score programs. The investment studies measure financial outcomes.
+
+<a id="check-the-calculation"></a>
+
+## Agenthon development
+
+**A completed program can still contain financial errors.** In one live trial a repaired program wrote all five required files but failed 13 of 35 financial checks. Later, candidate R29 passed 1,066 of 1,167 checks yet solved only 22 of 86 whole tasks. Checking the trade accounting independently caught mistakes that successful execution missed. [Execution and accounting evidence](docs/agenthon-architecture.md#three-decisions-from-the-archive)
+
+**Did inspection and self-debugging make better use of the call budget?** The bounded ReAct agent could select an input to inspect before submitting a program. Two early ReAct trials exhausted their four-call budgets on tool-interface failures before executing generated code. These runs exposed integration problems; they did not establish whether inspection improved financial correctness. A subsequent live comparison allowed one diagnostic call before ordinary repair on four tasks. Both settings passed 2/4, but the diagnosis never activated, and an observer error affected every solve. The benefit of an activated diagnosis remains unknown. [What ran, the controls and the original receipt identities](research/process/agenthon-comparisons.md)
+
+<a id="test-the-repair"></a>
+
+## Controlled financial debugging
+
+**Can a trace explain an error that a final balance cannot?** In the same twelve scripted settlement programs, 12/12 completed, 2/12 passed all financial checks initially, and fixed repair rules without and with numerical feedback finished at 5/12 and 7/12. The policies themselves differed. Consider one purchase: from $1,000, four units at $100.50 left $598 before fees. The $2 fee should have taken cash to $596, but the program still showed $598. Tracing the intermediate calculations located 8/8 visible errors, compared with 4/8 using final balances alone. Both repair rules still missed this fee. [Twelve-program matrix](reports/workflow-lab-v1/README.md) · [Worked cash trace](reports/workflow-lab-supplement-v1/README.md#follow-wf05-cash-without-mixing-units) · [Reproducible archive (ZIP)](https://github.com/hnt119/agenthon-quant-lab/releases/download/workflow-lab-v1.0.0/agenthon-workflow-lab-1.0.0.zip)
+
+**We tested whether numerical feedback helped models choose the correct rule on a restricted set of financial programs.** Across three trials of ten defects, Luna repaired 28/30 without the verdict and 30/30 with it. Both extra repairs involved one dividend-entitlement case. Sol repaired 30/30 both ways. Every condition preserved all 30 correct assignments. A deterministic rule also repaired 10/10 and preserved 10/10 in one pass because a failed check identified the only alternative. [Live model comparison](reports/feedback-comparison-v2/README.md) · [Deterministic reference](reports/feedback-deterministic-reference-v1/README.md)
+
+**What remains open?** When the same discrepancy has several plausible causes, does an agent benefit from choosing an intermediate calculation to inspect, from testing a provisional edit, or from both? One proposed comparison holds tasks, model, edit rights and resource ceilings fixed and checks each final program on additional inputs. [Proposed matched comparison](research/proposals/matched-financial-repair.md)
+
+<a id="what-survived-the-cost-of-trading"></a>
+<a id="evaluate-the-investment-idea"></a>
+
+## Investment research
+
+**Trading costs reversed the ranking.** Did daily momentum finish ahead of a simple BTC/cash allocation? Each simulated account started at $10,000 on the same previously examined 2020–2024 Bitstamp BTC/USD history. Daily momentum held BTC when the closing price exceeded its level 20 sessions earlier and held cash otherwise, with trades at the next eligible price. The passive account set its BTC allocation annually using earlier signals.
+
+| Assumption per fill | Daily momentum | Passive BTC/cash |
+|---|---:|---:|
+| Zero fees and slippage | $121,771 | $71,281 |
+| Base costs (50 bp fee, 10 bp adverse slippage) | $39,414 | $70,715 |
+
+These are ending account values using minute-candle prices as execution proxies. The intervals for the signal’s predictive effect and its net Sharpe difference versus passive both include zero. This sample leaves a repeatable advantage unproven. [View the financial study](reports/btc-financial-v1/README.md) · [Find the cost at which the ranking changed](reports/btc-cost-break-even-v1/README.md)
+
+- **Weekly decisions reduced trading costs.** Fills fell from 188 to 80. At base costs the weekly account ended at $48,686, ahead of daily momentum and behind passive. Its maximum drawdown was slightly deeper (73.34% versus 71.82%). Timing and exposure changed alongside costs. [View the weekly comparison](reports/btc-weekly-cadence-v1/README.md)
+- **Lower drawdown came with lower ending wealth.** Restoring a 50% BTC target on positive-signal Mondays produced a 45.02% maximum drawdown and $25,334.67 ending wealth. Putting half the starting capital into the weekly strategy and leaving $5,000 in cash produced a 64.45% drawdown and $29,342.96. The 19.43 percentage-point reduction has a conditional 95% interval of 0.66 to 23.82 points on this history. [View the allocation comparison](reports/btc-weekly-allocation-v1/README.md)
+- **The additional FFT filter reduced returns.** The fixed frequency-based filter lowered the base-cost net return from +294.14% to +41.83%. Average BTC exposure fell from 57.69% to 34.26%, while maximum drawdown fell from 71.82% to 70.28%. The filter missed enough of the price gains to leave less wealth after costs. [View the filter comparison](reports/btc-financial-v1/README.md)
+
+The four reports describe retrospective studies. The separate registered paper observation follows the allocation question on newly observed prices and records completed and missed decisions as they occur. [View the observation protocol and dated register](observations/README.md)
+
+<details>
+<summary>Frozen protocols for the BTC comparisons</summary>
+
+[Daily momentum and the FFT filter](experiments/btc-financial-v1/protocol.json) · [Transaction costs](experiments/btc-cost-break-even-v1/protocol.json) · [Decision frequency](experiments/btc-weekly-cadence-v1/protocol.json) · [Weekly allocation](experiments/btc-weekly-allocation-v1/protocol.json)
+
+</details>
 
 ## Reproduce the four BTC studies
 
@@ -21,17 +66,6 @@ quant-lab btc-weekly-allocation --out runs/allocation
 
 Open `runs/momentum/report.md` for the original result and `dashboard.html` in the same folder for the daily decisions. Open `README.md` in each follow-up folder for its findings and figure. [Installation and output guide](docs/user-guide.md) · [v0.5.0 qualification](docs/releases/v0.5.0.md) · [PyPI package](https://pypi.org/project/agenthon-quant-lab/0.5.0/)
 
-## What survived the cost of trading?
-
-All four analyses use the same previously examined 2020–2024 Bitstamp BTC/USD history. Each portfolio started with $10,000. The base case charges a 50 basis point fee and 10 basis points of adverse slippage per fill. Execution uses delayed minute-candle prices. Prospective observations total zero.
-
-1. **Did daily momentum beat a simple allocation?** Buying BTC after a positive 20-session return produced $39,414 after costs. Passive BTC/cash, with its allocation set annually using earlier signals, finished at $70,715. The predictive-return and net-Sharpe intervals include zero. The fixed FFT filter reduced base net return from +294.14% to +41.83%. [Report](reports/btc-financial-v1/README.md) · [Protocol](experiments/btc-financial-v1/protocol.json)
-2. **Where did costs reverse the comparison?** As fee and slippage increased together, daily momentum lost its net-Sharpe advantage over passive near 0.3071× base costs (15.35 bp fee plus 3.07 bp slippage). Terminal wealth crossed near 0.4781× (23.90 bp plus 4.78 bp). Those estimates describe this sample and cost ratio. [Report and figure](reports/btc-cost-break-even-v1/README.md) · [Protocol](experiments/btc-cost-break-even-v1/protocol.json)
-3. **What changed when momentum could trade only on Mondays?** Using the completed Sunday close cut fills from 188 to 80. Weekly momentum finished at $48,686 after base costs, ahead of daily momentum and behind passive BTC/cash. Its maximum drawdown was slightly deeper (73.34% weekly, 71.82% daily). Both paired Sharpe intervals include zero. The two schedules held different positions on 292 closes. [Report and figure](reports/btc-weekly-cadence-v1/README.md) · [Protocol](experiments/btc-weekly-cadence-v1/protocol.json)
-4. **What did restoring a 50% BTC target change?** At base costs, restoring the target on positive-signal Mondays cut maximum drawdown to 45.02%, compared with 64.45% for $5,000 in weekly momentum plus $5,000 held in cash. The reduction was 19.43 percentage points (paired conditional 95% interval +0.66 to +23.82). The target ended with $25,334.67 versus $29,342.96. Its BTC weight could drift between decisions. The interval uses resampled returns from the same historical paths. [Report and figure](reports/btc-weekly-allocation-v1/README.md) · [Protocol](experiments/btc-weekly-allocation-v1/protocol.json)
-
-The [portfolio walkthrough](https://hnt119.github.io/projects/quant-finance-agents/) follows these comparisons from the financial question to the saved evidence. The [verification architecture](docs/financial-workbench.md) explains how each cash balance and BTC position can be checked independently.
-
 ## What works today
 
 | Workflow | Outputs | Independent checks |
@@ -44,10 +78,6 @@ The [portfolio walkthrough](https://hnt119.github.io/projects/quant-finance-agen
 ## Research programme
 
 The [six-study catalogue](research/programme.json) links five completed comparisons to four retrospective experiments. Daily momentum and the FFT gate share the original run. The cost, weekly cadence and weekly allocation studies each have their own protocol and receipt. Cross-asset validation remains proposed.
-
-## Agenthon origins
-
-Team 166’s agent inspected task inputs, generated financial programs and used a bounded repair attempt. In one diagnostic trial the repaired program produced all five required files, yet failed 13 of 35 accounting checks. The R29 evaluation passed 1,066 of 1,167 checks across the public roster and completed only 22 of 86 tasks successfully. Quant Lab independently verifies cash, holdings and equity and keeps failed outcomes in the denominator. [Three engineering cases and their evidence](docs/agenthon-architecture.md#three-decisions-from-the-archive) · [Attribution](docs/attribution.md)
 
 ## Architecture and verification
 
@@ -78,4 +108,4 @@ quant-lab reproduce runs/first-option --out runs/repeated
 
 Check the option prices, Greeks and assumptions in `runs/first-option/report.md`. The separate Q2 2025 daily example compares SMA, buy-and-hold and cash. Each output path must be fresh. Local data and run bundles can include private inputs. [Models and supported inputs](docs/user-guide.md) · [Historical portfolio guide](docs/historical-workflow.md) · [Optional skill setup](docs/plugin-guide.md)
 
-For the evidence trail, read the [research index](research/README.md), [experiment register](experiments/README.md) and [negative results](docs/negative-results.md). For source development, start with the [developer guide](docs/development.md) and [contribution guide](CONTRIBUTING.md). Software carries the Team 166 MIT notice. The two bundled BTC data products and their derivatives have separate terms. [Data notices](DATA-NOTICES.md) · [License](LICENSE)
+[References and research archive](research/README.md) · [Follow a result through verification](research/process/README.md) · [Negative results](docs/negative-results.md). For source development, start with the [developer guide](docs/development.md) and [contribution guide](CONTRIBUTING.md). Software carries the Team 166 MIT notice. The two bundled BTC data products and their derivatives have separate terms. [Data notices](DATA-NOTICES.md) · [License](LICENSE)

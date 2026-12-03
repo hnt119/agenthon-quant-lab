@@ -1578,6 +1578,7 @@
         "No controlled Agentless ablation was run in this project."
       ],
       "mechanism": "Separate localization, repair and patch validation into a constrained flow instead of an unrestricted action loop.",
+      "paper_reproduction_performed": false,
       "project_relevance": "Motivates a small inspectable pipeline. Quant Lab has deterministic calculation and validation stages; it does not reproduce the paper agent.",
       "reported_findings": "The authors report competitive SWE-bench Lite repair performance at low inference cost, and identify misleading or underspecified benchmark issues.",
       "title": "Agentless: Demystifying LLM-based Software Engineering Agents",
@@ -1611,6 +1612,7 @@
         "Generated tests can share mistakes with generated code."
       ],
       "mechanism": "Use structured problem analysis and repeated code execution against tests in a multi-stage generation flow.",
+      "paper_reproduction_performed": false,
       "project_relevance": "Supports explicit specifications, tests and inspectable failures. The local research engine uses maintained calculations rather than generating candidate code.",
       "reported_findings": "The authors report higher CodeContests pass@5 than a direct prompt in the tested GPT-4 configuration.",
       "title": "Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering",
@@ -1624,7 +1626,7 @@
       "year_basis": "first arXiv publication"
     },
     {
-      "adaptation_status": "inspiration",
+      "adaptation_status": "implemented",
       "authors": [
         "Zhibin Gou",
         "Zhihong Shao",
@@ -1634,26 +1636,35 @@
         "Nan Duan",
         "Weizhu Chen"
       ],
-      "decision": "Ground explanations in actual check outcomes; keep hidden grading material out of solver feedback.",
+      "decision": "Treat the binary-rule result as a bounded feedback comparison, not evidence of general self-debugging ability. The next single proposed study crosses intermediate inspection with execution feedback against a three-turn direct-repair baseline under matched edit rights and budgets.",
       "experiment_ids": [
         "typeerror-trial1-20260928",
         "typeerror-trial2-20260928",
         "r60-smith-20261020",
         "r61-smith-20261020"
       ],
-      "financial_workbench": "Adapted in controlled financial repair. BTC ledgers undergo independent checking without model revisions.",
+      "financial_workbench": "Implemented and evaluated in scripted settlement repair and the completed two-model financial feedback comparison. BTC studies use independent verification without model revision.",
       "id": "critic-2023",
       "implementation": [
-        "src/agenthon_quant/options.py",
-        "src/agenthon_quant/trading.py",
-        "experiments/experiments.json"
+        "workflow_lab/controller.py",
+        "workflow_lab/grading.py",
+        "reports/workflow-lab-v1/README.md",
+        "reports/feedback-comparison-v2/README.md",
+        "reports/feedback-comparison-v2/public.json",
+        "reports/feedback-deterministic-reference-v1/README.md",
+        "research/process/agenthon-comparisons.md"
       ],
+      "implementation_scope": "A local mechanism adaptation: one typed-rule revision with shown versus masked numerical verdicts, tested with GPT-6 Luna and GPT-6.2 Sol. No full CRITIC architecture or paper reproduction.",
+      "implementation_verified_date": "2026-12-03",
       "limitations": [
         "Tool feedback is only useful within its validity scope.",
-        "No causal CRITIC comparison or real-model Quant Lab run exists."
+        "The completed comparison offers just two rules per program. A failed check identifies the alternative; a deterministic procedure repaired 10/10 defects and preserved 10/10 controls without model calls.",
+        "Luna repaired 28/30 defective assignments without verdicts and 30/30 with them; both gains belong to one underlying case. Sol repaired 30/30 both ways. Each condition preserved all 30 clean assignments.",
+        "The ten designed families lack independent human adjudication. Models are undated aliases; family intervals do not establish a general model-wide effect. Recorded usage settles $0.1321047 at list prices across 240 generations; an invoice is unavailable."
       ],
       "mechanism": "Evaluate an initial answer with external tools, then revise it using the resulting evidence.",
-      "project_relevance": "Provides context for bounded diagnostics and independent verification. Historical TypeError trials test local diagnostic behavior, not CRITIC itself.",
+      "paper_reproduction_performed": false,
+      "project_relevance": "A narrow adaptation exposes independent financial check verdicts before one typed revision. The completed two-model binary-rule comparison is real-model evidence; the scripted settlement demonstration and historical repair runs remain separate.",
       "reported_findings": "The authors report improvements in question answering, mathematical program synthesis and toxicity reduction, emphasizing the role of external feedback.",
       "title": "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing",
       "topics": [
@@ -1667,29 +1678,37 @@
       "year_basis": "first arXiv publication"
     },
     {
-      "adaptation_status": "proposed",
+      "adaptation_status": "implemented",
       "authors": [
         "Li Zhong",
         "Zilong Wang",
         "Jingbo Shang"
       ],
-      "decision": "Defer general tracing; expose maintained-engine intermediate quantities when they explain a failed invariant.",
+      "decision": "Keep first-divergence localization separate from repair correctness. The proposed matched comparison must test whether inspecting intermediate values distinguishes plausible causes under equal rights and budgets.",
       "experiment_ids": [
         "typeerror-trial1-20260928",
         "typeerror-trial2-20260928"
       ],
-      "financial_workbench": "Basic-block model debugging remains a proposal outside this financial release.",
+      "financial_workbench": "Implemented bounded intermediate-state diagnosis in the scripted settlement demonstration and readback. A matched model diagnosis/repair comparison remains proposed.",
       "id": "ldb-2024",
       "implementation": [
-        "docs/research-notes.md",
-        "experiments/experiments.json"
+        "workflow_lab/controller.py",
+        "workflow_lab/grading.py",
+        "reports/workflow-lab-v1/README.md",
+        "reports/workflow-lab-supplement-v1/README.md",
+        "research/process/agenthon-comparisons.md",
+        "research/proposals/matched-financial-repair.md"
       ],
+      "implementation_scope": "Five authored settlement checkpoints with independent financial grading and a scripted diagnostic readback. No general tracer, model-driven basic-block evaluation or LDB paper reproduction.",
+      "implementation_verified_date": "2026-12-03",
       "limitations": [
-        "The recorded trials did not retain full runtime state and do not establish LDB effectiveness.",
-        "Tracing untrusted generated code requires verified isolation."
+        "The historical TypeError trials did not retain full runtime state. A later self-debug on/off pilot made zero diagnostic calls and cannot measure diagnostic effectiveness.",
+        "The current checkpoints execute authored declarative operations, not dynamically instrumented model-generated Python.",
+        "Intermediate states locate 8/8 visibly faulty traces versus 4/8 from final output in the scripted readback; this is not model debugging efficacy. The completed binary-rule model comparison exposes verdicts rather than intermediate traces."
       ],
       "mechanism": "Inspect intermediate variables at basic-block boundaries and assess execution against the task specification.",
-      "project_relevance": "Suggests semantic checkpoints such as discount factors and cash balances. Existing bounded exception diagnostics are narrower than an LDB tracer.",
+      "paper_reproduction_performed": false,
+      "project_relevance": "The public settlement demonstration exposes five maintained intermediate states and compares final-output diagnosis with first-divergence localization. This is a narrower adaptation than model-driven basic-block debugging.",
       "reported_findings": "The authors report improved debugging across HumanEval, MBPP and TransCoder using execution-level information.",
       "title": "Debug like a Human: A Large Language Model Debugger via Verifying Runtime Execution Step by Step",
       "topics": [
@@ -1701,7 +1720,7 @@
       "year_basis": "ACL Findings publication"
     },
     {
-      "adaptation_status": "deferred",
+      "adaptation_status": "implemented",
       "authors": [
         "Shunyu Yao",
         "Jeffrey Zhao",
@@ -1711,22 +1730,29 @@
         "Karthik Narasimhan",
         "Yuan Cao"
       ],
-      "decision": "Keep the historical outcome; require a fixed-budget comparison before adding a model-driven loop.",
+      "decision": "Preserve measured interface and repair failures. Compare access to an intermediate observation and to a provisional execution result under the same three-turn repair budget.",
       "experiment_ids": [
         "official-react-962738"
       ],
-      "financial_workbench": "Implemented in agent inspection. The deterministic BTC run records dated decisions without model calls.",
+      "financial_workbench": "Bounded inspection and repair have historical model evidence; current settlement plumbing is executable. The binary feedback comparison is complete but tests no sequential action-selection policy.",
       "id": "react-2022",
       "implementation": [
-        "experiments/experiments.json",
-        "docs/reuse-map.md"
+        "workflow_lab/controller.py",
+        "reports/workflow-lab-v1/README.md",
+        "research/process/agenthon-comparisons.md",
+        "research/proposals/matched-financial-repair.md",
+        "experiments/experiments.json"
       ],
+      "implementation_scope": "Historical bounded agent/tool adaptations and current scripted observations. No reproduced ReAct benchmark or matched causal estimate of tool inspection versus direct repair.",
+      "implementation_verified_date": "2026-12-03",
       "limitations": [
-        "The historical submission result is not a controlled paper reproduction.",
-        "Its aggregate score does not identify which mechanism helped or failed."
+        "The historical submission result is not a controlled paper reproduction; its aggregate score does not identify which mechanism helped or failed.",
+        "In the real historical self-debug on/off run, both arms passed the same 2/4 exposed tasks and made zero diagnostic activations. Observer errors and a stopping-rule violation further limit inference.",
+        "The eight-case inspection and repair arms differed in repair rights and independent draws. The completed twenty-program binary-rule study measures verdict exposure, not model-directed tool inspection."
       ],
       "mechanism": "Interleave reasoning with actions and observations so plans can change in response to the environment.",
-      "project_relevance": "An earlier competition release used a bounded ReAct variant. Quant Lab v0.1 intentionally has no autonomous tool loop.",
+      "paper_reproduction_performed": false,
+      "project_relevance": "Team 166 implemented bounded inspection and execution-guided repair. Historical model runs, the scripted settlement demonstration and the completed binary-rule feedback experiment answer different questions; the latter is not a ReAct action-selection comparison.",
       "reported_findings": "The authors report benefits on knowledge-intensive question answering and interactive decision tasks compared with reasoning-only or acting-only approaches.",
       "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
       "topics": [
@@ -1761,6 +1787,7 @@
         "No project experiment isolates reflective memory."
       ],
       "mechanism": "Store textual reflections on task feedback in episodic memory to guide subsequent trials without updating model weights.",
+      "paper_reproduction_performed": false,
       "project_relevance": "Suggests retaining verified lessons and failures. This archive is curated evidence, not an implemented Reflexion learning policy.",
       "reported_findings": "The authors report gains across decision-making, coding and reasoning tasks and analyze feedback and memory choices.",
       "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
@@ -1797,6 +1824,7 @@
         "No retrieval ablation is available for Agenthon or Quant Lab."
       ],
       "mechanism": "Alternate similarity-based repository retrieval with code generation to improve the context used for completion.",
+      "paper_reproduction_performed": false,
       "project_relevance": "Supports locating relevant contracts and utilities instead of loading every historical archive into a prompt.",
       "reported_findings": "The authors report improvements over in-file and ordinary retrieval baselines on line, API and function completion tasks in RepoEval.",
       "title": "RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation",
@@ -1832,6 +1860,7 @@
         "No graph was built or evaluated for this release."
       ],
       "mechanism": "Provide repository-level structural navigation through a code graph that can augment existing software-engineering agents.",
+      "paper_reproduction_performed": false,
       "project_relevance": "May help a larger library locate dependent conventions and callers. The present package is small enough for explicit file references.",
       "reported_findings": "The authors report gains when adding the module to several SWE-bench approaches and examine another repository-level completion benchmark.",
       "title": "RepoGraph: Enhancing AI Software Engineering with Repository-level Code Graph",
@@ -1865,6 +1894,7 @@
         "No local speedup or learned-policy effectiveness is claimed."
       ],
       "mechanism": "Train a code model to decide when retrieval is useful and to handle noisy retrieved context.",
+      "paper_reproduction_performed": false,
       "project_relevance": "Motivates selective reference loading in the research skill. A hand-selected index does not implement the paper trained retrieval policy.",
       "reported_findings": "The authors report improved repository-level completion and substantial serving speedups from avoiding unnecessary retrieval in their evaluated settings.",
       "title": "Repoformer: Selective Retrieval for Repository-Level Code Completion",
@@ -1899,6 +1929,7 @@
         "No generated-test candidate selection is implemented or evaluated here."
       ],
       "mechanism": "Generate tests and candidate programs, then rank solutions using execution agreement between programs and tests.",
+      "paper_reproduction_performed": false,
       "project_relevance": "Explains why generated tests may help explore disagreements, but financial assertions still need independently justified assumptions.",
       "reported_findings": "The authors report better solution selection across several code-generation benchmarks and model sizes.",
       "title": "CodeT: Code Generation with Generated Tests",
@@ -1925,13 +1956,19 @@
       "financial_workbench": "Paper architecture deferred. The separate trailing entropy diagnostic was evaluated on BTC. No complex interpolation model was trained.",
       "id": "fits-2023",
       "implementation": [
-        "docs/research-notes.md"
+        "src/agenthon_quant/spectral.py",
+        "experiments/btc-financial-v1/protocol.json",
+        "reports/btc-financial-v1/README.md",
+        "research/workflow-lab/papers-context-frequency.md"
       ],
+      "implementation_scope": "The separate deterministic 64-return spectral profiler and frozen BTC entropy-gate comparison are implemented and evaluated. The paper forecasting architecture remains deferred and untrained.",
+      "implementation_verified_date": "2026-12-03",
       "limitations": [
         "The trained FITS model differs from a deterministic FFT summary.",
         "The BTC comparison tested a trailing entropy gate. FITS forecasting and an Agenthon solver ablation remain untested."
       ],
       "mechanism": "Model time series with complex-frequency interpolation and a compact learned parameterization.",
+      "paper_reproduction_performed": false,
       "project_relevance": "Inspires lightweight spectral diagnostics, not a claim that market noise should be discarded or that FFT predicts profitable trades.",
       "reported_findings": "The authors report competitive forecasting and anomaly-detection performance with a small model after reducing selected high-frequency components.",
       "title": "FITS: Modeling Time Series with 10k Parameters",
@@ -1960,13 +1997,19 @@
       "financial_workbench": "Paper architecture deferred. BTC evaluates a fixed entropy gate and uses no learned normalization or forecasting backbone.",
       "id": "fan-2024",
       "implementation": [
-        "docs/research-notes.md"
+        "src/agenthon_quant/spectral.py",
+        "experiments/btc-financial-v1/protocol.json",
+        "reports/btc-financial-v1/README.md",
+        "research/workflow-lab/papers-context-frequency.md"
       ],
+      "implementation_scope": "The separate deterministic 64-return spectral profiler and frozen BTC entropy-gate comparison are implemented and evaluated. The paper forecasting architecture remains deferred and untrained.",
+      "implementation_verified_date": "2026-12-03",
       "limitations": [
         "Forecasting error on those datasets does not establish financial predictability or trading returns.",
         "No FAN training or local model comparison was performed."
       ],
       "mechanism": "Separate changing spectral components and predict their evolution alongside a normalized residual forecasting model.",
+      "paper_reproduction_performed": false,
       "project_relevance": "Suggests explicitly examining trend and seasonality assumptions before adding spectral evidence to a financial workflow.",
       "reported_findings": "The authors report MSE improvements when applying FAN to four forecasting backbones on eight benchmark datasets.",
       "title": "Frequency Adaptive Normalization For Non-stationary Time Series Forecasting",
@@ -1983,7 +2026,7 @@
   "provenance": {
     "canonical_files_sha256": {
       "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29",
-      "research/papers.json": "799321aa0f8ce7a9663044def52c2c34b4269e7d83c03d8bbfa66a6839962a11"
+      "research/papers.json": "569826ea036b3cf34fdd9296ceab4f8efa893c8f7d501d52b75c0525317dac36"
     },
     "generator": "scripts/export_site.py",
     "repository": "https://github.com/hnt119/agenthon-quant-lab",

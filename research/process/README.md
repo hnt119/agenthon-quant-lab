@@ -1,6 +1,10 @@
 # How Quant Lab turns a research idea into evidence
 
-Quant Lab grew out of Team 166's Agenthon work on programs that solve financial tasks. The toolkit brings two questions together. Can we check what a generated program calculated? And, once the accounting is right, does the financial idea survive comparison with a simple alternative? Each question needs its own experiment. [Team attribution](../../docs/attribution.md) · [Historical architecture](../../docs/agenthon-architecture.md) · [Financial studies](../programme.json)
+**Which agent workflows help produce financially correct software under a limited budget?** Team 166’s repaired program could finish and still fail the trade accounting. The original competition trials, the later controlled repair studies and the BTC application answer different parts of this question. [Team attribution](../../docs/attribution.md)
+
+- **Agenthon development.** Follow direct repair, bounded ReAct and the on/off diagnostic trial. The eight live solves produced no diagnostic calls. [Recovered comparisons and receipt identities](agenthon-comparisons.md)
+- **Controlled financial debugging.** The twelve settlements share one dataset across execution, repair and diagnosis. The later binary-rule comparison measures how models used decisive feedback on a different set of twenty programs. [Scripted study](../../reports/workflow-lab-v1/README.md) · [Two-model comparison](../../reports/feedback-comparison-v2/README.md) · [Next matched comparison, proposed](../proposals/matched-financial-repair.md)
+- **Investment research.** Once the calculations are correct, does the investment strategy remain useful after costs and comparison with a simple alternative? The five BTC comparisons use four retrospective experiments. [Study catalogue](../programme.json)
 
 ## Follow a finding
 
@@ -17,16 +21,7 @@ Start with the recorded purchase in which a program finished with **$598 in cash
 | Findings and lessons | What does the example establish? | A valid numerical residual can have more than one cause. The [supplement](../../reports/workflow-lab-supplement-v1/README.md) distinguishes visible diagnosis, additional inputs and reachable repairs. |
 | Reproduction | Which calculation can I actually repeat? | [Clone the pinned revision, run, replay and check](../../docs/research-artifacts/workflow-lab-1.0.0.md). The standalone research ZIP has its own qualification identity. |
 
-[Canonical evidence record](record.json) · [Generated public evidence paths](../../site-export/workflow-research.json) · [Paper cases](paper-cases.md) · [Research manuscript](manuscript.md)
-
-## Six connected chapters
-
-1. **From Agenthon to financial verification.** A historical repair completed execution and produced all five required files. Thirteen of the 35 independent checks still failed. Team 166 developed the competition system. The subsequent Quant Lab work extracts reusable financial calculations, records and independent checks. The historical record identifies the candidate and its actual comparison scope. [Archived experiment register](../../experiments/experiments.json)
-2. **Evaluating financial correctness.** All twelve synthetic programs executed. Five produced the right final output for the displayed input, and two satisfied all checks on that input and additional inputs. The finite contract covers these two-field settlement programs. [Task matrix](../../reports/workflow-lab-v1/README.md)
-3. **Feedback and repair.** The fixed repair rule without feedback finished with five correct programs and the rule with numerical feedback finished with seven. Three cases succeeded only with the latter rule and one only with the former. Policy and information both differ. [Individual responses](../../reports/workflow-lab-v1/public.json)
-4. **Step-by-step error diagnosis.** Following the calculation located all eight visible errors. Final balances located four. Both approaches recognized the four clean traces, two of which concealed defects on other inputs. A first wrong stage can be identified even when a permitted repair fails. [Supplementary results](../../reports/workflow-lab-supplement-v1/public.json)
-5. **Controlled AI agent evaluation.** With the same programs and repair opportunity, numerical feedback raised Luna from 28 to 30 repairs in 30 defective assignments. Both gains came from the same dividend-entitlement case. Sol repaired all 30 with or without feedback. Every condition preserved all 30 correct controls. The separate deterministic rule repaired ten defects and preserved ten correct programs on one pass. The 72-case study still awaits independent human reviews. [Two-model report and reproduction](../../reports/feedback-comparison-v2/README.md) · [Deterministic reference](../../reports/feedback-deterministic-reference-v1/README.md) · [Historical comparison](../workflow-lab/papers-workflows.md#historical-model-evidence-that-can-be-reused)
-6. **Improving agent workflows.** After the binary-rule pilot, prioritize a separately frozen task where two plausible financial faults produce the same balance discrepancy. Compare using the discrepancy alone with inspecting one intermediate calculation under the same repair budget. Use independent checks on additional inputs to distinguish the causes. Retrieval of conventions and selection among candidates can then be tested separately if those failure modes persist. Forecasting ideas require chronological prediction benchmarks before making economic claims. [Paper-to-practice cases](paper-cases.md)
+[Canonical evidence record](record.json) · [Generated public evidence paths](../../site-export/workflow-research.json) · [References and research archive](../README.md) · [Research manuscript](manuscript.md)
 
 ## How to read the records
 

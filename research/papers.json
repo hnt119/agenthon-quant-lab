@@ -126,12 +126,16 @@
       ],
       "mechanism": "Evaluate an initial answer with external tools, then revise it using the resulting evidence.",
       "reported_findings": "The authors report improvements in question answering, mathematical program synthesis and toxicity reduction, emphasizing the role of external feedback.",
-      "project_relevance": "Provides context for bounded diagnostics and independent verification. Historical TypeError trials test local diagnostic behavior, not CRITIC itself.",
-      "adaptation_status": "inspiration",
+      "project_relevance": "A narrow adaptation exposes independent financial check verdicts before one typed revision. The completed two-model binary-rule comparison is real-model evidence; the scripted settlement demonstration and historical repair runs remain separate.",
+      "adaptation_status": "implemented",
       "implementation": [
-        "src/agenthon_quant/options.py",
-        "src/agenthon_quant/trading.py",
-        "experiments/experiments.json"
+        "workflow_lab/controller.py",
+        "workflow_lab/grading.py",
+        "reports/workflow-lab-v1/README.md",
+        "reports/feedback-comparison-v2/README.md",
+        "reports/feedback-comparison-v2/public.json",
+        "reports/feedback-deterministic-reference-v1/README.md",
+        "research/process/agenthon-comparisons.md"
       ],
       "experiment_ids": [
         "typeerror-trial1-20260928",
@@ -141,16 +145,20 @@
       ],
       "limitations": [
         "Tool feedback is only useful within its validity scope.",
-        "No causal CRITIC comparison or real-model Quant Lab run exists."
+        "The completed comparison offers just two rules per program. A failed check identifies the alternative; a deterministic procedure repaired 10/10 defects and preserved 10/10 controls without model calls.",
+        "Luna repaired 28/30 defective assignments without verdicts and 30/30 with them; both gains belong to one underlying case. Sol repaired 30/30 both ways. Each condition preserved all 30 clean assignments.",
+        "The ten designed families lack independent human adjudication. Models are undated aliases; family intervals do not establish a general model-wide effect. Recorded usage settles $0.1321047 at list prices across 240 generations; an invoice is unavailable."
       ],
-      "decision": "Ground explanations in actual check outcomes; keep hidden grading material out of solver feedback.",
+      "decision": "Treat the binary-rule result as a bounded feedback comparison, not evidence of general self-debugging ability. The next single proposed study crosses intermediate inspection with execution feedback against a three-turn direct-repair baseline under matched edit rights and budgets.",
       "primary_source_verified_date": "2026-11-14",
       "relevance_is_inference": true,
       "paper_reproduction_performed": false,
       "year_basis": "first arXiv publication",
       "venue_year": 2024,
       "verification_scope": "Primary metadata and abstract verified; no claim of reproducing the paper results.",
-      "financial_workbench": "Adapted in controlled financial repair. BTC ledgers undergo independent checking without model revisions."
+      "financial_workbench": "Implemented and evaluated in scripted settlement repair and the completed two-model financial feedback comparison. BTC studies use independent verification without model revision.",
+      "implementation_scope": "A local mechanism adaptation: one typed-rule revision with shown versus masked numerical verdicts, tested with GPT-6 Luna and GPT-6.2 Sol. No full CRITIC architecture or paper reproduction.",
+      "implementation_verified_date": "2026-12-03"
     },
     {
       "id": "ldb-2024",
@@ -168,27 +176,34 @@
       ],
       "mechanism": "Inspect intermediate variables at basic-block boundaries and assess execution against the task specification.",
       "reported_findings": "The authors report improved debugging across HumanEval, MBPP and TransCoder using execution-level information.",
-      "project_relevance": "Suggests semantic checkpoints such as discount factors and cash balances. Existing bounded exception diagnostics are narrower than an LDB tracer.",
-      "adaptation_status": "proposed",
+      "project_relevance": "The public settlement demonstration exposes five maintained intermediate states and compares final-output diagnosis with first-divergence localization. This is a narrower adaptation than model-driven basic-block debugging.",
+      "adaptation_status": "implemented",
       "implementation": [
-        "docs/research-notes.md",
-        "experiments/experiments.json"
+        "workflow_lab/controller.py",
+        "workflow_lab/grading.py",
+        "reports/workflow-lab-v1/README.md",
+        "reports/workflow-lab-supplement-v1/README.md",
+        "research/process/agenthon-comparisons.md",
+        "research/proposals/matched-financial-repair.md"
       ],
       "experiment_ids": [
         "typeerror-trial1-20260928",
         "typeerror-trial2-20260928"
       ],
       "limitations": [
-        "The recorded trials did not retain full runtime state and do not establish LDB effectiveness.",
-        "Tracing untrusted generated code requires verified isolation."
+        "The historical TypeError trials did not retain full runtime state. A later self-debug on/off pilot made zero diagnostic calls and cannot measure diagnostic effectiveness.",
+        "The current checkpoints execute authored declarative operations, not dynamically instrumented model-generated Python.",
+        "Intermediate states locate 8/8 visibly faulty traces versus 4/8 from final output in the scripted readback; this is not model debugging efficacy. The completed binary-rule model comparison exposes verdicts rather than intermediate traces."
       ],
-      "decision": "Defer general tracing; expose maintained-engine intermediate quantities when they explain a failed invariant.",
+      "decision": "Keep first-divergence localization separate from repair correctness. The proposed matched comparison must test whether inspecting intermediate values distinguishes plausible causes under equal rights and budgets.",
       "primary_source_verified_date": "2026-11-14",
       "relevance_is_inference": true,
       "paper_reproduction_performed": false,
       "year_basis": "ACL Findings publication",
       "verification_scope": "Primary metadata and abstract verified; no claim of reproducing the paper results.",
-      "financial_workbench": "Basic-block model debugging remains a proposal outside this financial release."
+      "financial_workbench": "Implemented bounded intermediate-state diagnosis in the scripted settlement demonstration and readback. A matched model diagnosis/repair comparison remains proposed.",
+      "implementation_scope": "Five authored settlement checkpoints with independent financial grading and a scripted diagnostic readback. No general tracer, model-driven basic-block evaluation or LDB paper reproduction.",
+      "implementation_verified_date": "2026-12-03"
     },
     {
       "id": "react-2022",
@@ -210,20 +225,24 @@
       ],
       "mechanism": "Interleave reasoning with actions and observations so plans can change in response to the environment.",
       "reported_findings": "The authors report benefits on knowledge-intensive question answering and interactive decision tasks compared with reasoning-only or acting-only approaches.",
-      "project_relevance": "An earlier competition release used a bounded ReAct variant. Quant Lab v0.1 intentionally has no autonomous tool loop.",
-      "adaptation_status": "deferred",
+      "project_relevance": "Team 166 implemented bounded inspection and execution-guided repair. Historical model runs, the scripted settlement demonstration and the completed binary-rule feedback experiment answer different questions; the latter is not a ReAct action-selection comparison.",
+      "adaptation_status": "implemented",
       "implementation": [
-        "experiments/experiments.json",
-        "docs/reuse-map.md"
+        "workflow_lab/controller.py",
+        "reports/workflow-lab-v1/README.md",
+        "research/process/agenthon-comparisons.md",
+        "research/proposals/matched-financial-repair.md",
+        "experiments/experiments.json"
       ],
       "experiment_ids": [
         "official-react-962738"
       ],
       "limitations": [
-        "The historical submission result is not a controlled paper reproduction.",
-        "Its aggregate score does not identify which mechanism helped or failed."
+        "The historical submission result is not a controlled paper reproduction; its aggregate score does not identify which mechanism helped or failed.",
+        "In the real historical self-debug on/off run, both arms passed the same 2/4 exposed tasks and made zero diagnostic activations. Observer errors and a stopping-rule violation further limit inference.",
+        "The eight-case inspection and repair arms differed in repair rights and independent draws. The completed twenty-program binary-rule study measures verdict exposure, not model-directed tool inspection."
       ],
-      "decision": "Keep the historical outcome; require a fixed-budget comparison before adding a model-driven loop.",
+      "decision": "Preserve measured interface and repair failures. Compare access to an intermediate observation and to a provisional execution result under the same three-turn repair budget.",
       "primary_source_verified_date": "2026-11-14",
       "relevance_is_inference": true,
       "paper_reproduction_performed": false,
@@ -231,7 +250,9 @@
       "venue_year": 2023,
       "historical_adaptation": "Bounded competition variant; not an exact reproduction.",
       "verification_scope": "Primary metadata and abstract verified; no claim of reproducing the paper results.",
-      "financial_workbench": "Implemented in agent inspection. The deterministic BTC run records dated decisions without model calls."
+      "financial_workbench": "Bounded inspection and repair have historical model evidence; current settlement plumbing is executable. The binary feedback comparison is complete but tests no sequential action-selection policy.",
+      "implementation_scope": "Historical bounded agent/tool adaptations and current scripted observations. No reproduced ReAct benchmark or matched causal estimate of tool inspection versus direct repair.",
+      "implementation_verified_date": "2026-12-03"
     },
     {
       "id": "reflexion-2023",
@@ -446,7 +467,10 @@
       "project_relevance": "Inspires lightweight spectral diagnostics, not a claim that market noise should be discarded or that FFT predicts profitable trades.",
       "adaptation_status": "deferred",
       "implementation": [
-        "docs/research-notes.md"
+        "src/agenthon_quant/spectral.py",
+        "experiments/btc-financial-v1/protocol.json",
+        "reports/btc-financial-v1/README.md",
+        "research/workflow-lab/papers-context-frequency.md"
       ],
       "experiment_ids": [
         "proposed-spectral-triage",
@@ -462,7 +486,9 @@
       "paper_reproduction_performed": false,
       "year_basis": "first arXiv publication",
       "verification_scope": "Primary metadata and abstract verified; no claim of reproducing the paper results.",
-      "financial_workbench": "Paper architecture deferred. The separate trailing entropy diagnostic was evaluated on BTC. No complex interpolation model was trained."
+      "financial_workbench": "Paper architecture deferred. The separate trailing entropy diagnostic was evaluated on BTC. No complex interpolation model was trained.",
+      "implementation_scope": "The separate deterministic 64-return spectral profiler and frozen BTC entropy-gate comparison are implemented and evaluated. The paper forecasting architecture remains deferred and untrained.",
+      "implementation_verified_date": "2026-12-03"
     },
     {
       "id": "fan-2024",
@@ -485,7 +511,10 @@
       "project_relevance": "Suggests explicitly examining trend and seasonality assumptions before adding spectral evidence to a financial workflow.",
       "adaptation_status": "deferred",
       "implementation": [
-        "docs/research-notes.md"
+        "src/agenthon_quant/spectral.py",
+        "experiments/btc-financial-v1/protocol.json",
+        "reports/btc-financial-v1/README.md",
+        "research/workflow-lab/papers-context-frequency.md"
       ],
       "experiment_ids": [
         "proposed-spectral-triage",
@@ -501,7 +530,9 @@
       "paper_reproduction_performed": false,
       "year_basis": "NeurIPS publication",
       "verification_scope": "Primary metadata and abstract verified; no claim of reproducing the paper results.",
-      "financial_workbench": "Paper architecture deferred. BTC evaluates a fixed entropy gate and uses no learned normalization or forecasting backbone."
+      "financial_workbench": "Paper architecture deferred. BTC evaluates a fixed entropy gate and uses no learned normalization or forecasting backbone.",
+      "implementation_scope": "The separate deterministic 64-return spectral profiler and frozen BTC entropy-gate comparison are implemented and evaluated. The paper forecasting architecture remains deferred and untrained.",
+      "implementation_verified_date": "2026-12-03"
     }
   ]
 }

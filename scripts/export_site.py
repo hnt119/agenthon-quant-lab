@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from agenthon_quant.options import run as price_options
 
 PAPER_FIELDS = {"id", "title", "authors", "year", "year_basis", "venue_year", "url", "topics", "mechanism",
-                "financial_workbench", "reported_findings", "project_relevance", "adaptation_status", "implementation", "experiment_ids", "limitations", "decision"}
+                "financial_workbench", "implementation_scope", "implementation_verified_date", "paper_reproduction_performed", "reported_findings", "project_relevance", "adaptation_status", "implementation", "experiment_ids", "limitations", "decision"}
 EXPERIMENT_FIELDS = {"id", "title", "date", "evidence_category", "status", "topics", "paper_ids", "hypothesis", "baseline",
                      "code_commit", "protocol", "model", "configuration", "result", "usage", "limitations", "sources", "decision", "reproduction", "paper_relation"}
 CATEGORIES = {"retrospective_market", "official_reported", "local_live", "synthetic", "incomplete", "not_run"}
@@ -65,6 +65,14 @@ def projection(root: Path = ROOT):
             raise ValueError("Paper references an unknown experiment")
         if not paper["url"].startswith("https://"):
             raise ValueError("Paper needs a canonical HTTPS source")
+        if "paper_reproduction_performed" in paper and type(paper["paper_reproduction_performed"]) is not bool:
+            raise ValueError("Paper reproduction status must be explicit boolean evidence")
+        if "implementation_scope" in paper:
+            if not isinstance(paper["implementation_scope"], str) or not paper["implementation_scope"].strip():
+                raise ValueError("Implementation scope cannot be empty")
+            review_date = paper.get("implementation_verified_date")
+            if not isinstance(review_date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", review_date):
+                raise ValueError("Implementation scope needs a review date")
     for experiment in experiments:
         if not {"id", "title", "evidence_category", "status", "result", "usage", "sources", "limitations", "paper_ids"} <= experiment.keys():
             raise ValueError("Incomplete experiment record")
