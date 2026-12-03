@@ -10,6 +10,10 @@ The stopped predecessor's exact response reported ordinary input, a short-durati
 
 The offline rehearsal exercises the entire assignment schedule on separate numbers with a synthetic provider. It can qualify wiring, treatment delivery, financial scoring, cumulative costs, and the public regrading path. Model performance requires actual generation receipts. A live smoke uses two public development cases from a separate financial contract. All sixteen smoke assignments must deliver their intended observations and reach valid final answers with independently reconciled costs and scores. Financial errors on a smoke answer are allowed. A passing smoke unlocks the frozen evaluation in the same one-time invocation.
 
+## Registration status
+
+The [manifest](manifest.json) binds the two models, roster, treatment order, implementation and spending bounds. The [independent case checks](case-qualification.json) cover all 36 evaluation starts and both [public development cases](smoke-cases.json). The [offline receipt](offline.json) records 912 simulated generations and a private-to-public replay of both phases. It contains zero measured model outcomes. The first live action is the development smoke, followed by automatic admission to the evaluation only if that smoke passes.
+
 ## Reproduce the checks
 
 Use Python 3.12+ in the research checkout. These study commands use the standard library. The published financial package retains its own release identity.
@@ -27,6 +31,12 @@ After a completed live run, the following commands replay the original private c
 python3.12 -B scripts/successor_financial_repair.py replay --out runs/successor-replay
 python3.12 -B scripts/successor_financial_repair.py verify-public runs/successor-replay/smoke.json
 python3.12 -B scripts/successor_financial_repair.py verify-public runs/successor-replay/evaluation.json
+~~~
+
+To build the concise report, eight-row exhibit and worked example after a verified live closure:
+
+~~~sh
+python3.12 -B scripts/report_successor_repair.py --package runs/successor-replay --out runs/successor-report
 ~~~
 
 The releasable packet contains synthetic contracts, held transactions, typed answers, observations and reference grades. The public checker regrades cases and recalculates paired comparisons. Verifying that the original provider returned those answers requires the private receipts. The smoke remains separate from the evaluation.
