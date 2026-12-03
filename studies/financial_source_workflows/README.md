@@ -8,6 +8,8 @@ Each financial family has two starting repositories with identical specification
 
 Eight scripted runs exercised the methods on a separate loan project. After one payment the seeded calculation left 1,104.315268 in principal. Independent amortization gave 1,105.381454. The real editor, protected tests and isolated worker could implement and verify the correction. In the Self-Debugging rehearsal an intentionally inaccurate provisional edit failed a public test before the second edit passed. These runs qualify the integration. Model performance requires the separate provider capture. [Scripted receipts](mechanism-rehearsal.json)
 
+The first live development smoke stopped when one Luna reply supplied two tool calls to a parser that accepts one. All three provider replies settled. No scored case ran. The [versioned transport correction](amendment/README.md) retains the same evaluation and carries the spent amount forward.
+
 ## Four methods
 
 | Method | Available action and evidence |

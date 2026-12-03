@@ -84,9 +84,17 @@ def audit_gateway(database_path, expected_campaign=None):
         db.execute('PRAGMA query_only=ON')
         db.execute('BEGIN')  # coherent read snapshot across header/call rows
         identity = _json(db.execute('SELECT identity FROM header WHERE singleton=1').fetchone()[0])
-        if identity.get('prior_nanousd') != PRIOR:
+        versions = {
+            'engineering-free-text-gateway/v2': (1_094_425_625, 18_450_432_000),
+            'engineering-single-action-amendment/v1': (1_095_540_775, 18_449_316_850),
+        }
+        version = identity.get('schema', 'engineering-free-text-gateway/v2')
+        if version not in versions:
+            issue('unknown_ledger_version')
+        carried_prior, remaining_cap = versions.get(version, (PRIOR, NEW_CAP))
+        if identity.get('prior_nanousd') != carried_prior:
             issue('header_previous_exposure')
-        if identity.get('new_cap_nanousd') != NEW_CAP or identity.get('total_cap_nanousd') != TOTAL_CAP:
+        if identity.get('new_cap_nanousd') != remaining_cap or identity.get('total_cap_nanousd') != TOTAL_CAP:
             issue('header_cap')
         keys = ('ordinary_input_nanousd_per_token', 'cached_input_nanousd_per_token',
                 'short_cache_write_nanousd_per_token', 'long_cache_write_nanousd_per_token',
@@ -177,8 +185,8 @@ def audit_gateway(database_path, expected_campaign=None):
         totals = dict(calls_reserved=len(rows), generation_dispatched=dispatched,
             raw_usage_recomputed=observed, unsent=unsent, settled_nanousd=settled_sum,
             held_nanousd=held_sum, new_exposure_nanousd=settled_sum+held_sum,
-            prior_nanousd=PRIOR, total_exposure_nanousd=PRIOR+settled_sum+held_sum)
-        if totals['new_exposure_nanousd'] > NEW_CAP or totals['total_exposure_nanousd'] > TOTAL_CAP:
+            prior_nanousd=carried_prior, total_exposure_nanousd=carried_prior+settled_sum+held_sum)
+        if totals['new_exposure_nanousd'] > remaining_cap or totals['total_exposure_nanousd'] > TOTAL_CAP:
             issue('aggregate_cap')
         if expected_campaign is not None:
             for key, value in expected_campaign.items():

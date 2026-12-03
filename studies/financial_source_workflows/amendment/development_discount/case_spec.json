@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "family": "merchant_discount",
+  "api": "quote_invoice",
+  "description": "Compare the present cost of paying a merchant invoice at its full due date with taking an early-payment discount. invoice_amount is positive currency owed at due_date. discount_rate is a decimal reduction of the invoice face amount, available if paid on discount_date. valuation_date <= discount_date <= due_date. annual_rate is a continuously compounded annual decimal funding/opportunity rate. Discount each payment from its own payment date to valuation_date using ACT/365 Fixed: actual calendar days including leap days divided by 365. early_payment=invoice_amount*(1-discount_rate). present_cost_waiting=invoice_amount*exp(-annual_rate*days_due/365). present_cost_early=early_payment*exp(-annual_rate*days_early/365). npv_savings=present_cost_waiting-present_cost_early; positive favors taking the discount. Both payments are costs reported positive, not signed cash flows. No tax, default, fees, business-day adjustment, rounding or extrapolation.",
+  "domain": {
+    "invoice_amount": "finite [1,10000000] currency",
+    "discount_rate": "finite [0,0.2] decimal fraction of invoice face",
+    "annual_rate": "finite [0,0.25] continuously compounded annual decimal",
+    "valuation_date": "ISO YYYY-MM-DD calendar date",
+    "discount_date": "ISO YYYY-MM-DD, 0..365 actual days after valuation_date",
+    "due_date": "ISO YYYY-MM-DD, discount_date <= due_date, at most 365 actual days after valuation_date"
+  },
+  "fields": [
+    "early_payment",
+    "present_cost_waiting",
+    "present_cost_early",
+    "npv_savings"
+  ],
+  "output_units": {
+    "present_cost_waiting": "currency at valuation_date",
+    "present_cost_early": "currency at valuation_date",
+    "npv_savings": "currency at valuation_date",
+    "early_payment": "currency paid on discount_date before present-value discounting"
+  },
+  "runner": {
+    "command": [
+      "python3",
+      "-m",
+      "finproj"
+    ],
+    "stdin": "one JSON object of API keyword arguments",
+    "stdout": "one JSON object with exactly the four numeric output fields"
+  },
+  "numeric_tolerance": "abs 1e-8 + rel 1e-8; no monetary rounding",
+  "examples": [
+    {
+      "invoice_amount": 10000,
+      "discount_rate": 0.02,
+      "annual_rate": 0.1,
+      "valuation_date": "2028-02-01",
+      "discount_date": "2028-02-11",
+      "due_date": "2028-03-02"
+    }
+  ],
+  "scope": "Fresh operational development smoke only. Excluded from scored assignments, scored-case order, performance estimates and model/method selection."
+}

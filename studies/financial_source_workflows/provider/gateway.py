@@ -9,6 +9,9 @@ import re
 import sqlite3
 from typing import Any
 
+from amendment.provider_changes import (response_format, identity as amendment_identity,
+    verify_closure, AMENDED_SCHEMA, CARRIED_PRIOR_NANOUSD, REMAINING_NEW_CAP_NANOUSD)
+
 MODELS = ('gpt-6-luna', 'gpt-6.2-sol')
 MAX_INPUT = 6656
 MAX_OUTPUT = 2304
@@ -73,7 +76,13 @@ class Gateway:
     No transport is created or called on import/initialization.
     """
     def __init__(self, root, *, frozen, frozen_sha256, transport, qualification,
-                 mode='offline_mock', clock=now, timeout=60, cancelled=lambda: False):
+                 mode='offline_mock', clock=now, timeout=60, cancelled=lambda: False, amended=False):
+        require(type(amended) is bool, 'amendment_flag')
+        self.amended = amended
+        self.prior_nanousd = CARRIED_PRIOR_NANOUSD if amended else PRIOR
+        self.new_cap_nanousd = REMAINING_NEW_CAP_NANOUSD if amended else NEW_CAP
+        if amended:
+            verify_closure(root, mode=mode)
         require(mode in ('offline_mock', 'live'), 'mode')
         require(type(timeout) in (int, float) and 0 < timeout <= 60, 'timeout')
         require(digest(Path(frozen.__file__).read_bytes()) == frozen_sha256, 'frozen_source_digest')
@@ -100,10 +109,11 @@ class Gateway:
                         'request BLOB NOT NULL, record BLOB NOT NULL,PRIMARY KEY(model,assignment,turn))')
         self.db.execute('CREATE TABLE IF NOT EXISTS ids (kind TEXT,id TEXT,slot TEXT,PRIMARY KEY(kind,id))')
         path.chmod(0o600)
-        identity = canonical(dict(schema='engineering-free-text-gateway/v2', mode=mode,
+        identity = canonical(dict(schema=AMENDED_SCHEMA if amended else 'engineering-free-text-gateway/v2', mode=mode,
+            **({'amendment': amendment_identity()} if amended else {}),
             gateway_sha256=digest(Path(__file__).read_bytes()),
             frozen_sha256=frozen_sha256, qualification_sha256=digest(canonical(qualification)),
-            configs=configs(), new_cap_nanousd=NEW_CAP, prior_nanousd=PRIOR,
+            configs=configs(), new_cap_nanousd=self.new_cap_nanousd, prior_nanousd=self.prior_nanousd,
             total_cap_nanousd=TOTAL_CAP, max_calls_per_assignment=MAX_CALLS))
         self.db.execute('INSERT OR IGNORE INTO header VALUES (1,?)', (identity,))
         require(self.db.execute('SELECT identity FROM header').fetchone()[0] == identity,
@@ -142,8 +152,8 @@ class Gateway:
         settled, held, count = self.db.execute('SELECT COALESCE(SUM(settled),0),'
             'COALESCE(SUM(CASE WHEN settled IS NULL THEN reserved ELSE 0 END),0),COUNT(*) FROM calls').fetchone()
         return dict(settled_nanousd=settled, held_nanousd=held,
-                    new_exposure_nanousd=settled+held, prior_nanousd=PRIOR,
-                    total_exposure_nanousd=PRIOR+settled+held, calls_reserved=count,
+                    new_exposure_nanousd=settled+held, prior_nanousd=self.prior_nanousd,
+                    total_exposure_nanousd=self.prior_nanousd+settled+held, calls_reserved=count,
                     actual_paid_usd=None if self.mode == 'live' else 0, mode=self.mode)
 
     def records(self):
@@ -193,7 +203,7 @@ class Gateway:
         # Native tool/action envelopes are serialized by the arm into this prompt.
         # Provider-side hosted/function tools and strict choice schemas are absent.
         request = dict(model=model, instructions='Follow the supplied financial code repair workflow.',
-            input=[{'role': 'user', 'content': prompt}], text={'format': {'type': 'text'}},
+            input=[{'role': 'user', 'content': prompt}], text={'format': response_format(model, assignment) if self.amended else {'type': 'text'}},
             reasoning={'effort': 'low'}, max_output_tokens=MAX_OUTPUT, store=False,
             stream=False, tools=[], parallel_tool_calls=False, service_tier='default')
         raw_request = canonical(request)
@@ -219,7 +229,7 @@ class Gateway:
             require(n < MAX_CALLS, 'assignment_call_limit')
             require(turn == n+1, 'nonsequential_turn')
             exposure = self.totals()['new_exposure_nanousd']
-            require(exposure+reserve <= NEW_CAP and PRIOR+exposure+reserve <= TOTAL_CAP, 'aggregate_budget')
+            require(exposure+reserve <= self.new_cap_nanousd and self.prior_nanousd+exposure+reserve <= TOTAL_CAP, 'aggregate_budget')
             self.db.execute('INSERT INTO calls VALUES (?,?,?,?,?,NULL,NULL,?,?)',
                             (*key, 'count_intent', reserve, raw_request, canonical(record)))
             self.db.execute('COMMIT')

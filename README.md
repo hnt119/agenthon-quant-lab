@@ -24,7 +24,7 @@
 
 **Additional tool information did not establish a repair advantage.** Luna’s direct method repaired 22/24 defects and damaged 4/12 originally correct programs. Testing a proposed repair fixed 18/24 defects and damaged 0/12. Both finished with 30/36 correct, a descriptive total. In the registered primary comparison, inspection repaired 19/24 defects versus 22/24 directly, a difference of −12.5 percentage points (family-paired 95% interval −33.3 to +8.3). Sol repaired 24/24 and damaged 0/12 with each method. Its zero-width intervals reflect that ceiling on these tasks. They cannot establish equivalence on unseen problems. [Matched study and worked purchase](experiments/matched-financial-repair-v2/README.md) · [Public report and replay](reports/matched-financial-repair-v2/README.md)
 
-The [financial source-repair study](studies/financial_source_workflows/README.md) moves from supplied edits to actual Python projects. Its four workflows share the same starting code and independent economic checks. The qualification record covers the tools and grader. The live model comparison awaits its registered run.
+The [financial source-repair study](studies/financial_source_workflows/README.md) moves from supplied edits to actual Python projects. Its four workflows share the same starting code and independent economic checks. The first development smoke stopped in the tool parser before scoring. Its [operational record and correction](studies/financial_source_workflows/amendment/README.md) are separate from the completed model findings above.
 
 <a id="what-survived-the-cost-of-trading"></a>
 <a id="evaluate-the-investment-idea"></a>

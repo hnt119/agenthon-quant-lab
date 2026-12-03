@@ -65,8 +65,10 @@ def save(path, value):
 
 
 def build_plan(benchmark=ROOT / 'benchmark', development=ROOT / 'development', *,
-               models=MODELS, seed=20261203):
+               models=MODELS, seed=20261203, amended=False):
     """Private plan. Starting truth is orchestration-only, never model input."""
+    if amended and Path(development) == ROOT / 'development':
+        development = ROOT / 'amendment' / 'development_discount'
     benchmark, development = Path(benchmark), Path(development)
     manifest = json.loads((benchmark / 'private_manifest.json').read_text())
     if len(manifest['projects']) != 12 or len(set(models)) != 2:
@@ -76,7 +78,8 @@ def build_plan(benchmark=ROOT / 'benchmark', development=ROOT / 'development', *
         projects.append({'project_id': project['project_id'], 'family': project['family'],
                          'project_dir': str((benchmark / project['workspace']).resolve()),
                          'clean': project['starting_status'] == 'correct', 'scope': 'scored'})
-    projects.append({'project_id': 'development-amortizing-loan', 'family': 'amortizing_loan',
+    projects.append({'project_id': 'development-merchant-discount-v2' if amended else 'development-amortizing-loan',
+                     'family': 'merchant_discount' if amended else 'amortizing_loan',
                      'project_dir': str(development.resolve()), 'clean': False, 'scope': 'development'})
     assignments = []
     for project in sorted(projects, key=lambda p: p['project_id']):
@@ -174,7 +177,7 @@ class TrackedWorkspace:
 
 
 def run_assignment(assignment, output_root, gateway, workspace_factory, image, *,
-                   budgets=None, native_bridge=None):
+                   budgets=None, native_bridge=None, amended=False):
     """Run exactly once; caller supplies qualified isolation and dispatch.
 
     Any preexisting assignment directory is a hard no-repeat boundary. A stale
@@ -290,6 +293,10 @@ def run_assignment(assignment, output_root, gateway, workspace_factory, image, *
                 # Raw native messages/schemas are retained before serialization.
                 save(directory / 'native_inputs' / f'{native_turn:03d}.json',
                      {'messages': messages, 'tools': tools})
+                if amended:
+                    from amendment.native_contract import native_prompt as amended_native_prompt
+                    from amendment.native_contract import decode_native as amended_decode_native
+                    return amended_decode_native(dispatch(native_turn, amended_native_prompt(messages, tools)), turn=native_turn)
                 return decode_native(dispatch(native_turn, native_prompt(messages, tools)))
             record = native_bridge.run(callback, native_bridge.workspace_backend(tracked),
                 workspace.snapshot, task + '\n\nEditable initial sources:\n' + json.dumps(initial, sort_keys=True), directory / 'native', max_calls=budgets.max_calls)
