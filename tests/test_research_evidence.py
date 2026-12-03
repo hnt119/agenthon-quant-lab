@@ -21,6 +21,19 @@ class EvidenceIndexTests(unittest.TestCase):
         proposed = next(r for r in output["studies"] if r["id"] == "feedback-pilot")
         self.assertEqual(next(s["status"] for s in proposed["stages"] if s["id"] == "evaluation"), "unrun")
 
+    def test_stopped_matched_campaign_does_not_claim_a_completed_comparison(self):
+        output = exporter.build()
+        study = next(row for row in output["studies"] if row["id"] == "future-workflows")
+        chapter = next(row for row in output["chapters"] if row["id"] == "improving-workflows")
+        self.assertEqual(study["state"], "stopped")
+        self.assertEqual(chapter["state"], "stopped")
+        stages = {row["id"]: row for row in study["stages"]}
+        for stage in ("evaluation", "verification", "findings"):
+            self.assertEqual(stages[stage]["status"], "partial")
+            self.assertTrue(stages[stage]["evidence"])
+        self.assertEqual(stages["reproduction"]["status"], "restricted")
+        self.assertIn("Zero final answers", study["finding"])
+
     def test_completeness_failure_for_an_unlinked_completed_stage(self):
         source = exporter.read(exporter.RECORD)
         source["studies"][0]["stages"]["findings"] = {"status":"completed", "evidence":[]}

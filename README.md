@@ -22,7 +22,7 @@
 
 **We tested whether numerical feedback helped models choose the correct rule on a restricted set of financial programs.** Across three trials of ten defects, Luna repaired 28/30 without the verdict and 30/30 with it. Both extra repairs involved one dividend-entitlement case. Sol repaired 30/30 both ways. Every condition preserved all 30 correct assignments. A deterministic rule also repaired 10/10 and preserved 10/10 in one pass because a failed check identified the only alternative. [Live model comparison](reports/feedback-comparison-v2/README.md) · [Deterministic reference](reports/feedback-deterministic-reference-v1/README.md)
 
-**What remains open?** When the same discrepancy has several plausible causes, does an agent benefit from choosing an intermediate calculation to inspect, from testing a provisional edit, or from both? One proposed comparison holds tasks, model, edit rights and resource ceilings fixed and checks each final program on additional inputs. [Proposed matched comparison](research/proposals/matched-financial-repair.md)
+**Does inspection help when several errors could explain the same balance?** The matched comparison stopped on its first model call when the launcher encountered cache-write usage it could not settle. None of the four methods delivered a final program, so their repair performance remains unmeasured. [Stopped campaign, assigned cases and cost reconciliation](reports/matched-financial-repair-v1/README.md)
 
 <a id="what-survived-the-cost-of-trading"></a>
 <a id="evaluate-the-investment-idea"></a>

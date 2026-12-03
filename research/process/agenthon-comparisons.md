@@ -54,4 +54,4 @@ The 5 October documents and the 4 October model-comparison summary are tracked a
 
 ## Open question
 
-We have no completed matched test of direct correction, model-chosen inspection and execution-guided revision on the same ambiguous financial faults under a common budget. The [proposed comparison](../proposals/matched-financial-repair.md) defines what each participant can see and do.
+The [registered matched comparison](../../experiments/matched-financial-repair-v1/README.md) stopped during the first direct-repair turn when its settlement validator rejected nonzero cache-write usage. There were zero final answers across the four methods. The [saved-record audit](../../reports/matched-financial-repair-v1/README.md) establishes the operational outcome and cost exposure. Whether inspection or provisional execution improves repair remains unmeasured.

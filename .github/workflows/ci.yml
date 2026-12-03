@@ -53,3 +53,11 @@ jobs:
         run: |
           .venv/bin/python -m unittest discover -s tests -p 'test_comparison_*.py'
           .venv/bin/python scripts/check_feedback_exhibit.py reports/feedback-comparison-v2/public.json
+      - name: Verify matched-repair registration and offline tests
+        run: |
+          .venv/bin/python scripts/matched_financial_repair.py check-public-registration
+          .venv/bin/python -m unittest discover -s tests -p 'test_matched_*.py'
+      - name: Check the stopped campaign denominators and cache-write cost
+        run: |
+          .venv/bin/python scripts/matched_financial_repair.py verify-public reports/matched-financial-repair-v1/public.json
+          .venv/bin/python scripts/check_matched_stopped_receipt.py verify-public reports/matched-financial-repair-v1/billing-audit.json --public reports/matched-financial-repair-v1/public.json

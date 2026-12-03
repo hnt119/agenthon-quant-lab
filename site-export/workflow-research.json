@@ -96,7 +96,7 @@
     {
       "id": "improving-workflows",
       "title": "Improving agent workflows",
-      "state": "proposed",
+      "state": "stopped",
       "question": "Which observation helps a model repair a program when several causes produce the same discrepancy?",
       "study_ids": [
         "future-workflows"
@@ -1097,10 +1097,10 @@
     {
       "id": "future-workflows",
       "title": "Direct repair, intermediate inspection and execution-guided revision",
-      "state": "proposed",
+      "state": "stopped",
       "question": "Which observation helps a model repair a program when several causes produce the same discrepancy?",
-      "finding": "One proposed comparison crosses a selectable checkpoint with feedback on one provisional edit. Whole-program repair on additional inputs and preservation of correct controls remain unmeasured.",
-      "evidence_kind": "proposed matched comparison",
+      "finding": "The campaign stopped during the first direct-repair turn when settlement validation rejected nonzero cache-write usage. Zero final answers were recorded across the four methods. Inspection and execution feedback were untested; their effect on repair remains unmeasured.",
+      "evidence_kind": "stopped live model campaign with independent receipt audit",
       "stages": [
         {
           "id": "foundations",
@@ -1128,41 +1128,69 @@
         },
         {
           "id": "design",
-          "status": "planned",
+          "status": "completed",
           "evidence": [
             {
-              "label": "Proposed four conditions and common resource ceilings",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/proposals/matched-financial-repair.md"
+              "label": "Registered comparison and decision rule",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/24d540a7c044972e6c50f260bc3ec21758ce71cf/experiments/matched-financial-repair-v1/protocol.md"
             }
           ]
         },
         {
           "id": "implementation",
-          "status": "planned",
-          "evidence": []
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Registered three-turn runner and bounded accounting",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/24d540a7c044972e6c50f260bc3ec21758ce71cf/scripts/matched_financial_repair.py"
+            }
+          ]
         },
         {
           "id": "evaluation",
-          "status": "unrun",
-          "evidence": []
+          "status": "partial",
+          "evidence": [
+            {
+              "label": "Authenticated missing outcomes across all four methods",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ec8d73025b3134e7ec7382ba3a1308cf1631bc54/reports/matched-financial-repair-v1/public.json"
+            }
+          ]
         },
         {
           "id": "verification",
-          "status": "pending",
-          "evidence": []
+          "status": "partial",
+          "evidence": [
+            {
+              "label": "Independent saved-response usage and cost audit",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ec8d73025b3134e7ec7382ba3a1308cf1631bc54/reports/matched-financial-repair-v1/billing-audit.json"
+            },
+            {
+              "label": "Public arithmetic check and private receipt readback",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ec8d73025b3134e7ec7382ba3a1308cf1631bc54/scripts/check_matched_stopped_receipt.py"
+            }
+          ]
         },
         {
           "id": "findings",
-          "status": "unrun",
-          "evidence": []
+          "status": "partial",
+          "evidence": [
+            {
+              "label": "Stopped campaign, missing outcomes and cost reconciliation",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ec8d73025b3134e7ec7382ba3a1308cf1631bc54/reports/matched-financial-repair-v1/README.md"
+            }
+          ]
         },
         {
           "id": "reproduction",
-          "status": "planned",
+          "status": "restricted",
           "evidence": [
             {
-              "label": "Proposed four conditions and common resource ceilings",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/5671dca483326bdc3c46472693046e1148f83b84/research/proposals/matched-financial-repair.md"
+              "label": "Stopped campaign, missing outcomes and cost reconciliation",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ec8d73025b3134e7ec7382ba3a1308cf1631bc54/reports/matched-financial-repair-v1/README.md"
+            },
+            {
+              "label": "Public arithmetic check and private receipt readback",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ec8d73025b3134e7ec7382ba3a1308cf1631bc54/scripts/check_matched_stopped_receipt.py"
             }
           ]
         }
@@ -2152,7 +2180,7 @@
     ]
   },
   "source_sha256": {
-    "research/process/record.json": "1ad78a5786b2fdfb3c82dcd4bbcc6e38141b9cb6ca030598f60ed96f67cb6448",
+    "research/process/record.json": "b326edb20d3d393bdd8faada4d43d4d7b4d40ad33076c91e12a19011598823dc",
     "research/papers.json": "569826ea036b3cf34fdd9296ceab4f8efa893c8f7d501d52b75c0525317dac36",
     "research/programme.json": "ab076141309a065e32c8f053bef6882a062ed4aa258fc4732fbaef51e468f61f",
     "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29"

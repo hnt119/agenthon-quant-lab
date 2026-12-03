@@ -14,7 +14,9 @@
     "feedback_comparison_registration": "f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd",
     "feedback_comparison_results": "ce19f8fad480640d4754be89ea9b8a70fe691c17",
     "comparisons": "08d471416178fd1456fe5f9d21b53bdea27cf811",
-    "method_review": "5671dca483326bdc3c46472693046e1148f83b84"
+    "method_review": "5671dca483326bdc3c46472693046e1148f83b84",
+    "matched_registration": "24d540a7c044972e6c50f260bc3ec21758ce71cf",
+    "matched_stopped_results": "ec8d73025b3134e7ec7382ba3a1308cf1631bc54"
   },
   "stages": [
     {
@@ -112,7 +114,7 @@
     {
       "id": "improving-workflows",
       "title": "Improving agent workflows",
-      "state": "proposed",
+      "state": "stopped",
       "question": "Which observation helps a model repair a program when several causes produce the same discrepancy?",
       "study_ids": [
         "future-workflows"
@@ -664,6 +666,36 @@
       "label": "Proposed four conditions and common resource ceilings",
       "revision": "method_review",
       "path": "research/proposals/matched-financial-repair.md"
+    },
+    "matched_protocol": {
+      "label": "Registered comparison and decision rule",
+      "revision": "matched_registration",
+      "path": "experiments/matched-financial-repair-v1/protocol.md"
+    },
+    "matched_implementation": {
+      "label": "Registered three-turn runner and bounded accounting",
+      "revision": "matched_registration",
+      "path": "scripts/matched_financial_repair.py"
+    },
+    "matched_stopped_report": {
+      "label": "Stopped campaign, missing outcomes and cost reconciliation",
+      "revision": "matched_stopped_results",
+      "path": "reports/matched-financial-repair-v1/README.md"
+    },
+    "matched_stopped_public": {
+      "label": "Authenticated missing outcomes across all four methods",
+      "revision": "matched_stopped_results",
+      "path": "reports/matched-financial-repair-v1/public.json"
+    },
+    "matched_stopped_billing": {
+      "label": "Independent saved-response usage and cost audit",
+      "revision": "matched_stopped_results",
+      "path": "reports/matched-financial-repair-v1/billing-audit.json"
+    },
+    "matched_stopped_checker": {
+      "label": "Public arithmetic check and private receipt readback",
+      "revision": "matched_stopped_results",
+      "path": "scripts/check_matched_stopped_receipt.py"
     }
   },
   "studies": [
@@ -1188,10 +1220,10 @@
     {
       "id": "future-workflows",
       "title": "Direct repair, intermediate inspection and execution-guided revision",
-      "state": "proposed",
-      "evidence_kind": "proposed matched comparison",
+      "state": "stopped",
+      "evidence_kind": "stopped live model campaign with independent receipt audit",
       "question": "Which observation helps a model repair a program when several causes produce the same discrepancy?",
-      "finding": "One proposed comparison crosses a selectable checkpoint with feedback on one provisional edit. Whole-program repair on additional inputs and preservation of correct controls remain unmeasured.",
+      "finding": "The campaign stopped during the first direct-repair turn when settlement validation rejected nonzero cache-write usage. Zero final answers were recorded across the four methods. Inspection and execution feedback were untested; their effect on repair remains unmeasured.",
       "stages": {
         "foundations": {
           "evidence": [
@@ -1206,31 +1238,39 @@
         },
         "design": {
           "evidence": [
-            "matched_repair"
-          ],
-          "status": "planned"
+            "matched_protocol"
+          ]
         },
         "implementation": {
-          "evidence": [],
-          "status": "planned"
+          "evidence": [
+            "matched_implementation"
+          ]
         },
         "evaluation": {
-          "evidence": [],
-          "status": "unrun"
+          "evidence": [
+            "matched_stopped_public"
+          ],
+          "status": "partial"
         },
         "verification": {
-          "evidence": [],
-          "status": "pending"
+          "evidence": [
+            "matched_stopped_billing",
+            "matched_stopped_checker"
+          ],
+          "status": "partial"
         },
         "findings": {
-          "evidence": [],
-          "status": "unrun"
+          "evidence": [
+            "matched_stopped_report"
+          ],
+          "status": "partial"
         },
         "reproduction": {
           "evidence": [
-            "matched_repair"
+            "matched_stopped_report",
+            "matched_stopped_checker"
           ],
-          "status": "planned"
+          "status": "restricted"
         }
       }
     },
