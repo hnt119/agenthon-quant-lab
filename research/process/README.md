@@ -3,7 +3,7 @@
 **Which agent workflows help produce financially correct software under a limited budget?** Team 166’s repaired program could finish and still fail the trade accounting. The original competition trials, the later controlled repair studies and the BTC application answer different parts of this question. [Team attribution](../../docs/attribution.md)
 
 - **Agenthon development.** Follow direct repair, bounded ReAct and the on/off diagnostic trial. The eight live solves produced no diagnostic calls. [Recovered comparisons and receipt identities](agenthon-comparisons.md)
-- **Controlled financial debugging.** The twelve settlements share one dataset across execution, repair and diagnosis. The later binary-rule comparison measures how models used decisive feedback on a different set of twenty programs. [Scripted study](../../reports/workflow-lab-v1/README.md) · [Two-model comparison](../../reports/feedback-comparison-v2/README.md) · [Next matched comparison, proposed](../proposals/matched-financial-repair.md)
+- **Controlled financial debugging.** The twelve settlements share one dataset across execution, repair and diagnosis. The later binary-rule comparison measures how models used decisive feedback on a different set of twenty programs. [Scripted study](../../reports/workflow-lab-v1/README.md) · [Two-model comparison](../../reports/feedback-comparison-v2/README.md) · [Stopped matched comparison and receipt audit](../../reports/matched-financial-repair-v1/README.md)
 - **Investment research.** Once the calculations are correct, does the investment strategy remain useful after costs and comparison with a simple alternative? The five BTC comparisons use four retrospective experiments. [Study catalogue](../programme.json)
 
 ## Follow a finding
