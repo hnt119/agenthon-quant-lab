@@ -9,7 +9,7 @@ python -B studies/financial_source_workflows/study.py check --registration-sha25
 python -B studies/financial_source_workflows/study.py status
 ~~~
 
-The authorized owner can launch the fresh development smoke and, following its operational gate, the frozen evaluation:
+The following command identifies the closed registration. Its existing ledger prevents a second launch. The scored evaluation was never reached. [Saved development outcome](operations/invoice-smoke/README.md)
 
 ~~~sh
 python -B studies/financial_source_workflows/study.py run --cumulative-usd 20 --registration-sha256 ef46a572d0fae898c16076b21d8bbad891f6bf6a476f61801cd90de0634a7a2c

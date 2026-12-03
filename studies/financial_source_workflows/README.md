@@ -8,7 +8,7 @@ Each financial family has two starting repositories with identical specification
 
 Eight scripted runs exercised the methods on a separate loan project. After one payment the seeded calculation left 1,104.315268 in principal. Independent amortization gave 1,105.381454. The real editor, protected tests and isolated worker could implement and verify the correction. In the Self-Debugging rehearsal an intentionally inaccurate provisional edit failed a public test before the second edit passed. These runs qualify the integration. Model performance requires the separate provider capture. [Scripted receipts](mechanism-rehearsal.json)
 
-The first live development smoke stopped when one Luna reply supplied two tool calls to a parser that accepts one. All three provider replies settled. No scored case ran. The [versioned transport correction](amendment/README.md) retains the same evaluation and carries the spent amount forward.
+Both official SWE-agent arms delivered programs after the single-action correction. The second development smoke stopped on an extra closing brace in Luna’s direct reply. Six development finals were delivered; five passed the registered public checks. Zero of the 96 scored assignments ran. [Development findings and cost audit](operations/invoice-smoke/README.md) · [Original stop and correction](amendment/README.md)
 
 ## Four methods
 
