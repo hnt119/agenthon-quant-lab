@@ -1,0 +1,17 @@
+{
+  "model": "gpt-6-luna",
+  "currency": "USD",
+  "service": "standard global Responses, no hosted tools",
+  "verified_date": "2026-12-03",
+  "valid_until_utc": "2026-12-09T23:59:59Z",
+  "ordinary_input_nanousd_per_token": 100,
+  "cached_input_nanousd_per_token": 10,
+  "short_cache_write_nanousd_per_token": 125,
+  "long_cache_write_nanousd_per_token": 250,
+  "reservation_input_nanousd_per_token": 250,
+  "output_nanousd_per_token": 500,
+  "input_count_nanousd": 0,
+  "maximum_reservation_nanousd": 505728000,
+  "rule": "Stop for a changed tariff, ambiguous usage or identity, or an unrecognized paid component. The conservative reservation covers the longest standard cache-write rate.",
+  "sources": ["https://developers.openai.com/api/docs/models/gpt-6-luna","https://developers.openai.com/api/docs/pricing","https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens"]
+}
