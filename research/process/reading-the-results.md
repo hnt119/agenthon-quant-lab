@@ -36,7 +36,7 @@ Across those same years, the next executable-interval return averaged 20.7 bp hi
 
 ### Reproduce the displayed rows
 
-In a Python 3.12+ environment with the [published toolkit installed](../../README.md#quickstart), run the following once from a writable directory. Choose a new output folder each time.
+The public [v0.5.0 package](../../README.md#quickstart) includes this command. The frozen cost report retains the setup notes for its original development build. With Python 3.12 or later, run from a writable directory and choose a fresh output folder.
 
 ```sh
 quant-lab btc-cost-break-even --out runs/costs
