@@ -13,10 +13,9 @@ I’m Yixuan Huang. I contributed the Docker agent baseline with tested repair a
 
 ## Two findings to start with
 
-| Research question | What the evidence showed |
-| --- | --- |
-| Does seeing the failing output help an agent repair financial code? | On 36 short programs, a failure notice with the expected answers yielded 35 correct deliveries. Adding the actual failing outputs yielded 36. Both repairs passed on every pair where both edits could be applied. [Repair comparison](reports/authored-failure-feedback-v1/README.md) |
-| Does a checked momentum strategy justify trading BTC? | From $10,000, daily momentum finished at $39,414 after simulated costs. An annually adjusted passive BTC/cash account finished at $70,715. The predictive and risk-adjusted comparisons remained inconclusive. [Investment study](reports/btc-financial-v1/README.md) |
+**Financial software.** Does seeing the failing output help an agent make a repair? On 36 short programs, a failure notice with the expected answers yielded 35 correct deliveries. Adding the actual failing outputs yielded 36. Both repairs passed on every pair where both edits could be applied. [Repair comparison](reports/authored-failure-feedback-v1/README.md)
+
+**Investment research.** Does daily momentum justify trading BTC? From $10,000, it finished at $39,414 after simulated costs. An annually adjusted passive BTC/cash account finished at $70,715. Both the predictive and risk-adjusted comparisons remained inconclusive. [Investment study](reports/btc-financial-v1/README.md)
 
 <a id="controlled-financial-debugging"></a>
 <a id="test-the-repair"></a>
@@ -27,14 +26,14 @@ Consider a purchase of four units at $100.50 with $1,000 cash. The account shoul
 
 **Which complete workflow delivered correct Python?** Direct repair offered one edit. Our ReAct adaptation let the model choose what to inspect, edit or test. Self-Debugging automatically tested a proposal and offered a revision after failure. Constrained official SWE-agent used its upstream editor and submission loop. Each faced the same six defective and six correct starting programs, including currency valuation, coupon accrual and risk calculations. Scoring both groups catches a method that repairs a defect but breaks a working program.
 
-| Luna on the twelve starts, applying the written eligibility rule | Defects repaired / 6 | Correct starts preserved / 6 | No eligible final / 12 |
-| --- | ---: | ---: | ---: |
-| Direct repair | 6 | 6 | 0 |
-| ReAct | 5 | 4 | 0 |
-| Self-Debugging | 6 | 6 | 0 |
-| Constrained official SWE-agent | 6 | 5 | 1 |
+| Luna workflow | Repaired / 6 defects | Preserved / 6 correct |
+| --- | ---: | ---: |
+| Direct repair | 6 | 6 |
+| ReAct | 5 | 4 |
+| Self-Debugging | 6 | 6 |
+| SWE-agent | 6 | 5 |
 
-All 24 Self-Debugging first proposals across Luna and Sol passed, so its revision step never ran. The workflows had different call allowances. The report retains the original scores, the eligibility correction and a separate numerical diagnostic for four interface rejections. [Methods, original and corrected results](reports/financial-source-workflows-v3/README.md)
+SWE-agent delivered no eligible final on one of its twelve starts. All 24 Self-Debugging first proposals across Luna and Sol passed, so its revision step never ran. The workflows had different call allowances. The report retains the original scores, the eligibility correction and a separate numerical diagnostic for four interface rejections. [Methods, original and corrected results](reports/financial-source-workflows-v3/README.md)
 
 **What did execution feedback add?** When we waited for models’ own proposals to fail, 23 of 24 passed on the first try. Both revisions fixed the remaining refund error. We then gave Luna 36 *authored* failures across twelve families. Each condition received the same source, contract, public inputs, expected answers and failure notice. Only one also saw the observed outputs and mismatched fields. The notice-only merchant-fee edit asked to replace text that did not match the file, so it produced no final program. Both repairs passed on all 35 mutually evaluable pairs. Added feedback did not meet the registered criterion for a meaningful benefit. One model attempt per condition on these small, specified tasks leaves its value on unfamiliar programs open. [Refund pilot](reports/failed-proposal-feedback-v1/README.md) · [Paired study and worked currency conversion](reports/authored-failure-feedback-v1/README.md)
 
@@ -48,14 +47,21 @@ We tested whether a positive 20-session price change predicted the next tradable
 
 We used 2017–2019 for development and five chronological evaluation years, 2020–2024, on Bitstamp spot data. Accounts carried their balances across years and earned zero interest on cash. Fills used the first trade-bearing minute open at or after 00:05 UTC following the signal. Base costs were a 0.50% fee and 0.10% adverse slippage per fill. These minute prices are proxies. The archive does not establish executable size or spreads. [Data and protocol](experiments/btc-financial-v1/README.md)
 
-| Question on the same five years, $10,000 initial capital | Result and interpretation |
-| --- | --- |
-| Did momentum beat passive after costs? | Daily momentum ended at **$39,414** versus **$70,715** for passive, after 188 fills versus five. Buy-and-hold reached **$129,705** with a deeper drawdown (76.66% versus passive’s 53.52%). BTC appreciation rewarded exposure. The positive-minus-nonpositive next-return spread was 20.7 basis points, with a paired 95% interval of −9.6 to +49.5. [Returns, exposure and risk](reports/btc-financial-v1/README.md) |
-| At what costs did the ranking reverse? | Scaling both costs together, daily momentum lost its advantage over passive at **0.3071×** base costs for net Sharpe (return relative to variability) and **0.4781×** for ending wealth. Those thresholds describe this particular fee/slippage ratio and history. [Cost curves](reports/btc-cost-break-even-v1/README.md) |
-| Did weekly decisions help? | Acting only on Mondays cut fills from **188 to 80** and raised ending wealth to **$48,686**, still below passive. Timing and exposure changed too. Weekly drawdown was slightly deeper than daily’s, and both weekly Sharpe comparison intervals included zero. [Cadence comparison](reports/btc-weekly-cadence-v1/README.md) |
-| Did restoring a 50% BTC target reduce risk? | Rebalancing on positive-signal Mondays cut peak-to-trough loss from **64.45% to 45.02%** versus running the weekly strategy with half the starting capital and holding $5,000 in cash. The target also finished with less wealth, **$25,335 versus $29,343**. The reduction’s paired interval is conditional on the observed paths. [Allocation and drawdown](reports/btc-weekly-allocation-v1/README.md) |
+**Did the signal predict returns and beat a passive allocation?** After positive signals the next return averaged 20.7 basis points more than after nonpositive signals. The paired 95% interval (−9.6 to +49.5) included zero. BTC appreciated over the five years. The fully invested account earned the most and suffered the deepest decline of these three. [Returns, exposure and risk](reports/btc-financial-v1/README.md)
 
-Could filtering noisy signals avoid bad trades? The fast Fourier transform (FFT) filter kept a positive signal only when a larger share of the variation in the last 64 returns was concentrated in fewer frequencies. Its cutoff was fixed on the development years. It reduced average BTC exposure from 57.69% to 34.26% and cumulative base-cost return from +294.14% to +41.83%. All four reports reuse historical prices. A separate registered observation follows two paper accounts on newly arriving prices and dates each completed or missed decision. [FFT results](reports/btc-financial-v1/README.md#costs-delay-and-the-negative-fft-result) · [Prospective register and schedule](observations/README.md)
+| 2020–2024, base costs | Ending USD | Max. drawdown | Fills |
+| --- | ---: | ---: | ---: |
+| Daily momentum | 39,414 | 71.82% | 188 |
+| Passive BTC/cash | 70,715 | 53.52% | 5 |
+| Buy-and-hold | 129,705 | 76.66% | 1 |
+
+**Where did costs reverse the ranking?** Scaling the fee and slippage together, daily momentum lost its advantage over passive at **0.3071×** base costs for net Sharpe (return relative to variability) and **0.4781×** for ending wealth. Those thresholds depend on the fee/slippage ratio and history. [Cost curves](reports/btc-cost-break-even-v1/README.md)
+
+**Did trading less often help?** Acting only on Mondays cut fills from **188 to 80** and raised ending wealth to **$48,686**, still below passive. Timing and exposure changed too. Weekly drawdown was slightly deeper than daily’s, and both weekly Sharpe comparison intervals included zero. [Cadence comparison](reports/btc-weekly-cadence-v1/README.md)
+
+**Did a smaller allocation reduce risk?** Restoring a 50% BTC target on positive-signal Mondays cut peak-to-trough loss from **64.45% to 45.02%** versus running the weekly strategy with half the starting capital and holding $5,000 in cash. The target also finished with less wealth, **$25,335 versus $29,343**. The paired drawdown interval is conditional on the observed paths. [Allocation and drawdown](reports/btc-weekly-allocation-v1/README.md)
+
+**Could filtering noisy signals avoid bad trades?** The fast Fourier transform (FFT) filter kept a positive signal only when a larger share of the variation in the last 64 returns was concentrated in fewer frequencies. Its cutoff was fixed on the development years. It reduced average BTC exposure from 57.69% to 34.26% and cumulative base-cost return from +294.14% to +41.83%. All four reports reuse historical prices. A separate registered observation follows two paper accounts on newly arriving prices and dates each completed or missed decision. [FFT results](reports/btc-financial-v1/README.md#costs-delay-and-the-negative-fft-result) · [Prospective register and schedule](observations/README.md)
 
 <a id="reproduce-the-four-btc-studies"></a>
 
