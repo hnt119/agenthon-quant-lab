@@ -28,6 +28,8 @@
 
 Twenty-three of 24 first proposals passed. Both revisions fixed the only remaining failure. One comparison was insufficient to determine whether detailed feedback generally improves repair. [Results, worked refund and offline replay](reports/failed-proposal-feedback-v1/README.md)
 
+In a follow-up using 36 authored failures across 12 financial families, Luna delivered 35 fully correct programs with a failure notice and 36 when also shown the failing outputs. One notice-only edit could not be applied. Both methods passed every financial check on the 35 pairs with two gradable edits. [Paired difference, uncertainty and worked currency conversion](reports/authored-failure-feedback-v1/README.md)
+
 <a id="what-survived-the-cost-of-trading"></a>
 <a id="evaluate-the-investment-idea"></a>
 

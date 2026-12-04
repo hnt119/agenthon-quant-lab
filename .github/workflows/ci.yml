@@ -111,3 +111,13 @@ jobs:
             studies.authored_failure_feedback.test_pricing \
             studies.authored_failure_feedback.test_replay \
             studies.authored_failure_feedback.test_analysis
+      - name: Reproduce the closed authored-failure comparison without model access
+        run: |
+          report=reports/authored-failure-feedback-v1
+          .venv/bin/python -B scripts/check_authored_feedback.py "$report/closed.json.gz" --output runs/authored-independent.json
+          cmp "$report/independent.json" runs/authored-independent.json
+          .venv/bin/python -B -m studies.authored_failure_feedback.analysis "$report/closed.json.gz" --output runs/authored-analysis.json
+          cmp "$report/analysis.json" runs/authored-analysis.json
+          .venv/bin/python -B scripts/authored_feedback_exhibit.py "$report" --output runs/authored-exhibit.json
+          cmp "$report/public.json" runs/authored-exhibit.json
+          .venv/bin/python -B -m unittest discover -s tests -p 'test_authored_feedback_exhibit.py'
