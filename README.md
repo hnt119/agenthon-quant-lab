@@ -27,7 +27,7 @@ Consider a purchase of four units at $100.50 with $1,000 cash. The account shoul
 
 **Which complete workflow delivered correct Python?** Direct repair offered one edit. Our ReAct adaptation let the model choose what to inspect, edit or test. Self-Debugging automatically tested a proposal and offered a revision after failure. Constrained official SWE-agent used its upstream editor and submission loop. Each faced the same six defective and six correct starting programs, including currency valuation, coupon accrual and risk calculations. Scoring both groups catches a method that repairs a defect but breaks a working program.
 
-| Luna on the twelve starts, applying the written eligibility rule | Defects repaired / 6 | Correct starts preserved / 6 | No eligible final |
+| Luna on the twelve starts, applying the written eligibility rule | Defects repaired / 6 | Correct starts preserved / 6 | No eligible final / 12 |
 | --- | ---: | ---: | ---: |
 | Direct repair | 6 | 6 | 0 |
 | ReAct | 5 | 4 | 0 |
