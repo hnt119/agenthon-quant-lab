@@ -618,9 +618,9 @@
       "label": "Deterministic correction on the twenty starting programs"
     },
     "paired_protocol": {
-      "revision": "paired_feedback_freeze",
-      "path": "studies/failed_proposal_feedback/protocol.json",
-      "label": "Registered paired revision protocol"
+      "revision": "feedback_comparison_registration",
+      "label": "Registered two-model protocol",
+      "path": "experiments/feedback-comparison-v2/protocol.md"
     },
     "paired_manifest": {
       "revision": "feedback_comparison_registration",
@@ -861,6 +861,11 @@
       "revision": "paired_feedback_results",
       "path": "reports/failed-proposal-feedback-v1/README.md#reproduce-the-result-offline",
       "label": "Reproduce the paired result from the public capture"
+    },
+    "failed_proposal_protocol": {
+      "revision": "paired_feedback_freeze",
+      "path": "studies/failed_proposal_feedback/protocol.json",
+      "label": "Registered paired revision protocol"
     }
   },
   "studies": [
@@ -1573,12 +1578,12 @@
         },
         "hypothesis": {
           "evidence": [
-            "paired_protocol"
+            "failed_proposal_protocol"
           ]
         },
         "design": {
           "evidence": [
-            "paired_protocol",
+            "failed_proposal_protocol",
             "paired_freeze"
           ]
         },
