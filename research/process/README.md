@@ -10,6 +10,8 @@
 
 ## Follow a finding
 
+[Read the missed-fee calculation and the cost comparison](reading-the-results.md) for a short path from a displayed number to the saved outputs and the command that reproduces it.
+
 Start with the recorded purchase in which a program finished with **$598 in cash**. Its contract required **$596**. The chart and the arithmetic agree on the missing $2 fee. The repair rule still changed nothing because a pricing error could produce exactly the same numerical discrepancy. [Transaction, diagnosis and mathematical limit](../../reports/workflow-lab-supplement-v1/README.md)
 
 | Stage | Reviewer's question | Evidence for that purchase |
