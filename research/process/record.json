@@ -23,7 +23,8 @@
     "source_repair_results": "2a9cb11abf035d85276aa7b45e2129f5bc09a145",
     "source_rule_correction": "634a89c327289cad9d66296df0b53636ce207525",
     "paired_feedback_results": "45109c18fc0a0a858dc6da33335cba826bdd6d93",
-    "paired_feedback_freeze": "7ee082049d9babf7c75e47d1c15a3c13203fc143"
+    "paired_feedback_freeze": "7ee082049d9babf7c75e47d1c15a3c13203fc143",
+    "paired_feedback_presentation": "ccb701c600b6f37cce8df7a36c0bf7495d241d14"
   },
   "stages": [
     {
@@ -828,7 +829,7 @@
       "label": "Case roster and frozen code hashes"
     },
     "paired_study": {
-      "revision": "paired_feedback_results",
+      "revision": "paired_feedback_presentation",
       "path": "studies/failed_proposal_feedback/README.md",
       "label": "Financial grading, revision access and evidence custody"
     },
@@ -853,12 +854,12 @@
       "label": "Repriced original usage and cumulative exposure"
     },
     "paired_report": {
-      "revision": "paired_feedback_results",
+      "revision": "paired_feedback_presentation",
       "path": "reports/failed-proposal-feedback-v1/README.md",
       "label": "One eligible refund repair across 24 scored proposals"
     },
     "paired_reproduction": {
-      "revision": "paired_feedback_results",
+      "revision": "paired_feedback_presentation",
       "path": "reports/failed-proposal-feedback-v1/README.md#reproduce-the-result-offline",
       "label": "Reproduce the paired result from the public capture"
     },
@@ -1567,7 +1568,7 @@
       "title": "Revising a failed financial proposal",
       "state": "completed",
       "question": "After a numerical check fails, does showing the observed discrepancy improve the next repair?",
-      "finding": "23 of 24 scored first proposals passed. Both revisions fixed Luna’s sole eligible refund program with the same edit, a difference of 0 percentage points on one pair. Sol supplied no eligible failure.",
+      "finding": "Twenty-three of 24 first proposals passed. Both revisions fixed the only remaining failure. One comparison was insufficient to determine whether detailed feedback generally improves repair.",
       "evidence_kind": "Completed paired model revisions on a fixed synthetic roster, with independent financial arithmetic and isolated source replay",
       "stages": {
         "foundations": {

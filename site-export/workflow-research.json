@@ -1452,7 +1452,7 @@
       "title": "Revising a failed financial proposal",
       "state": "completed",
       "question": "After a numerical check fails, does showing the observed discrepancy improve the next repair?",
-      "finding": "23 of 24 scored first proposals passed. Both revisions fixed Luna’s sole eligible refund program with the same edit, a difference of 0 percentage points on one pair. Sol supplied no eligible failure.",
+      "finding": "Twenty-three of 24 first proposals passed. Both revisions fixed the only remaining failure. One comparison was insufficient to determine whether detailed feedback generally improves repair.",
       "evidence_kind": "Completed paired model revisions on a fixed synthetic roster, with independent financial arithmetic and isolated source replay",
       "stages": [
         {
@@ -1499,7 +1499,7 @@
           "evidence": [
             {
               "label": "Financial grading, revision access and evidence custody",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/45109c18fc0a0a858dc6da33335cba826bdd6d93/studies/failed_proposal_feedback/README.md"
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ccb701c600b6f37cce8df7a36c0bf7495d241d14/studies/failed_proposal_feedback/README.md"
             },
             {
               "label": "Case roster and frozen code hashes",
@@ -1541,7 +1541,7 @@
           "evidence": [
             {
               "label": "One eligible refund repair across 24 scored proposals",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/45109c18fc0a0a858dc6da33335cba826bdd6d93/reports/failed-proposal-feedback-v1/README.md"
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ccb701c600b6f37cce8df7a36c0bf7495d241d14/reports/failed-proposal-feedback-v1/README.md"
             },
             {
               "label": "First proposals, paired revisions and refund discrepancy",
@@ -1555,7 +1555,7 @@
           "evidence": [
             {
               "label": "Reproduce the paired result from the public capture",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/45109c18fc0a0a858dc6da33335cba826bdd6d93/reports/failed-proposal-feedback-v1/README.md#reproduce-the-result-offline"
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/ccb701c600b6f37cce8df7a36c0bf7495d241d14/reports/failed-proposal-feedback-v1/README.md#reproduce-the-result-offline"
             }
           ]
         }
@@ -2545,7 +2545,7 @@
     ]
   },
   "source_sha256": {
-    "research/process/record.json": "9487bdfe1fd9ce62b826f1a84593943b837d1ab14dde280ffd63b3617d10c5c6",
+    "research/process/record.json": "4415488530b8d0f5b9d179b38d37f29a3ae3071d26575ea75cf961708a2fb075",
     "research/papers.json": "569826ea036b3cf34fdd9296ceab4f8efa893c8f7d501d52b75c0525317dac36",
     "research/programme.json": "ab076141309a065e32c8f053bef6882a062ed4aa258fc4732fbaef51e468f61f",
     "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29"
