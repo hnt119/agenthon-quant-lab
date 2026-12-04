@@ -21,6 +21,48 @@ MODEL = "gpt-6-luna"
 ARMS = ("notice", "execution")
 SCORED_IDS = tuple(f"{prefix}{index:02}" for prefix in ("a", "b") for index in range(1, 19))
 DEVELOPMENT_IDS = {"dev-a", "dev-b"}
+SCORED_FAMILIES = {
+    "a01": "spot_settlement",
+    "a02": "spot_settlement",
+    "a03": "spot_settlement",
+    "a04": "corporate_actions",
+    "a05": "corporate_actions",
+    "a06": "corporate_actions",
+    "a07": "fund_flows",
+    "a08": "fund_flows",
+    "a09": "fund_flows",
+    "a10": "fixed_income",
+    "a11": "fixed_income",
+    "a12": "fixed_income",
+    "a13": "options_settlement",
+    "a14": "options_settlement",
+    "a15": "options_settlement",
+    "a16": "inventory_tax_lots",
+    "a17": "inventory_tax_lots",
+    "a18": "inventory_tax_lots",
+    "b01": "loan_servicing",
+    "b02": "loan_servicing",
+    "b03": "loan_servicing",
+    "b04": "collateral_margin",
+    "b05": "collateral_margin",
+    "b06": "collateral_margin",
+    "b07": "performance_attribution",
+    "b08": "performance_attribution",
+    "b09": "performance_attribution",
+    "b10": "insurance_reinsurance",
+    "b11": "insurance_reinsurance",
+    "b12": "insurance_reinsurance",
+    "b13": "merchant_acquiring",
+    "b14": "merchant_acquiring",
+    "b15": "merchant_acquiring",
+    "b16": "treasury_liquidity",
+    "b17": "treasury_liquidity",
+    "b18": "treasury_liquidity"
+}
+DEVELOPMENT_FAMILIES = {
+    "dev-a": "merchant_escrow",
+    "dev-b": "payroll_benefits"
+}
 BOOTSTRAP_DRAWS = 20_000
 BOOTSTRAP_SEED = 20261204
 TARGET_PP = 15.0
@@ -350,6 +392,8 @@ def analyze(results):
     require(not development or (len(development) == 2 and {case["id"] for case in development} == DEVELOPMENT_IDS),
             "Development must contain its two distinct registered programs")
     require(len(scored) + len(development) == len(case_rows), "Unknown case scope")
+    require(all(case["family"] == SCORED_FAMILIES[case["id"]] for case in scored), "Registered case-family membership changed")
+    require(all(case["family"] == DEVELOPMENT_FAMILIES[case["id"]] for case in development), "Development family changed")
     families = Counter(case["family"] for case in scored)
     require(len(families) == 12 and set(families.values()) == {3}, "Twelve scored families of three required")
     discrepancies = []

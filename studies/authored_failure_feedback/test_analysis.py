@@ -2,7 +2,7 @@
 from copy import deepcopy
 import math
 import unittest
-from studies.authored_failure_feedback.analysis import analyze, anticipated_precision, family_bootstrap, SCORED_IDS
+from studies.authored_failure_feedback.analysis import analyze, anticipated_precision, family_bootstrap, SCORED_IDS, SCORED_FAMILIES, DEVELOPMENT_FAMILIES
 
 
 def grade(correct=False, damage=False, resources=True):
@@ -27,11 +27,11 @@ def grade(correct=False, damage=False, resources=True):
 def fixture(execution_correct=(), notice_correct=()):
     cases = []
     for index, case_id in enumerate(SCORED_IDS):
-        cases.append({"id": case_id, "family": f"family_{index // 3:02}", "scope": "scored",
+        cases.append({"id": case_id, "family": SCORED_FAMILIES[case_id], "scope": "scored",
                       "baseline": grade(), "notice": grade(case_id in notice_correct),
                       "execution": grade(case_id in execution_correct)})
     for case_id in ("dev-a", "dev-b"):
-        cases.append({"id": case_id, "family": "development_" + case_id, "scope": "development",
+        cases.append({"id": case_id, "family": DEVELOPMENT_FAMILIES[case_id], "scope": "development",
                       "baseline": grade(), "notice": grade(), "execution": grade()})
     return {"study_id": "authored-failure-feedback-v1", "data_kind": "synthetic_fixture",
             "generation_count": 76, "closed_complete": True, "cases": cases}

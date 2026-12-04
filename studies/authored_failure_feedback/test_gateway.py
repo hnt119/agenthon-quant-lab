@@ -10,11 +10,11 @@ import sys
 import tempfile
 import unittest
 
-from .gateway import Gateway, GatewayStop, canonical, check_access, configs
-from .policy import *
-from .pricing import receipt_from_saved
-from .audit import audit_gateway, audit_closed
-from .test_pricing import html_fixture, JS_FIXTURE
+from studies.authored_failure_feedback.gateway import Gateway, GatewayStop, canonical, check_access, configs
+from studies.authored_failure_feedback.policy import *
+from studies.authored_failure_feedback.pricing import receipt_from_saved
+from studies.authored_failure_feedback.audit import audit_gateway, audit_closed
+from studies.authored_failure_feedback.test_pricing import html_fixture, JS_FIXTURE
 
 REPO=os.environ.get('AQ_CONTRAST_REPO')
 if REPO:

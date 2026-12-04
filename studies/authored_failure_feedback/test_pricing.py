@@ -8,8 +8,8 @@ import ssl
 from unittest.mock import patch
 import unittest
 
-from .pricing import parse_official,receipt_from_saved,validate_receipt,refresh,trust_context
-from .policy import EXPECTED_RATES
+from studies.authored_failure_feedback.pricing import parse_official,receipt_from_saved,validate_receipt,refresh,trust_context
+from studies.authored_failure_feedback.policy import EXPECTED_RATES
 
 JS_FIXTURE=b'let i=A(n[0]),a=y?w[i]??{}:{input:n[1],cachedInput:n[2],cacheWrite:n[3],output:n[4]},o=typeof a.cacheWrite==`number`&&typeof a.input==`number`?a.input*2.5:`-`,s=[n[0],a.input,a.output,a.cachedInput,a.cacheWrite,o];'
 

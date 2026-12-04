@@ -107,6 +107,7 @@ jobs:
           AQ_CONTRAST_REPO="$PWD" .venv/bin/python -B -m unittest \
             studies.authored_failure_feedback.test_experiment \
             studies.authored_failure_feedback.test_gateway \
+            studies.authored_failure_feedback.test_safety \
             studies.authored_failure_feedback.test_pricing \
             studies.authored_failure_feedback.test_replay \
             studies.authored_failure_feedback.test_analysis

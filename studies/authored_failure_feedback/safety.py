@@ -55,7 +55,7 @@ def preflight(*, repo, vault=None, fresh_tariff_receipt=None, no_key=False, cloc
         blocked.append('local_spending_or_dependency_check_failed')
     if vault != canonical_vault().resolve():
         blocked.append('canonical_new_vault_required')
-    if (vault / 'gateway/gateway.sqlite3').exists():
+    if (vault / 'gateway').exists() or (vault / 'answers').exists() or (vault / 'closure.json').exists():
         blocked.append('existing_campaign_no_resume')
     credentials = False if no_key else bool(os.environ.get('OPENAI_API_KEY') and os.environ.get('OPENAI_PROJECT_ID'))
     if not credentials:
@@ -99,7 +99,7 @@ def build_gateway(vault, registration_sha256, *, repo, transport=None,
     """
     vault = Path(vault).expanduser().resolve()
     require(vault == canonical_vault().resolve() or transport is not None, 'canonical_new_vault_required')
-    require(not (vault / 'gateway/gateway.sqlite3').exists(), 'existing_campaign_no_resume')
+    require(not any((vault / name).exists() for name in ('gateway','answers','closure.json')), 'existing_campaign_no_resume')
     repo = Path(repo).resolve(strict=True)
     registration = repo / 'studies/authored_failure_feedback/registration.json'
     require(registration.is_file() and sha256(registration.read_bytes()).hexdigest() == registration_sha256, 'registration_digest')
@@ -114,6 +114,8 @@ def build_gateway(vault, registration_sha256, *, repo, transport=None,
     live = transport is None or type(transport) is frozen.LiveTransport
     if live:
         require(vault == canonical_vault().resolve(), 'canonical_new_vault_required')
+    vault.mkdir(mode=0o700, parents=True, exist_ok=True)
+    vault.chmod(0o700)
     if fresh_tariff_receipt is None:
         require(live, 'mock_requires_supplied_offline_tariff')
         tariff, tariff_path = refresh(vault / 'preflight', clock=clock)

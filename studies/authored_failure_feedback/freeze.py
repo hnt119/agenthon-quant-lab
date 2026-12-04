@@ -42,7 +42,8 @@ def registration(corpus):
     import subprocess
     paths = [ROOT/'assignments.json', ROOT/'protocol.json', ROOT/'public-corpus.json',
              REPORT/'reference-review.json', REPORT/'collection-development.json',
-             REPORT/'collection-scored.json', REPORT/'offline-qualification.json', REPORT/'prior-exposure.json']
+             REPORT/'collection-scored.json', REPORT/'offline-qualification.json', REPORT/'prior-exposure.json',
+             REPORT/'qualification-prices.json', REPORT/'replay-rehearsal.json', REPORT/'joined-rehearsal.json']
     paths.extend(ROOT.glob('*.py'))
     # Include the *tracked* dependency trees only; local grading secrets from an
     # earlier study can exist in the custody checkout.
