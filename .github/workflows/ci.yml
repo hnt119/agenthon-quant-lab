@@ -94,3 +94,11 @@ jobs:
           .venv/bin/python -m unittest discover -s "$study/analysis" -p 'test_replay.py'
           .venv/bin/python "$study/analysis/replay.py" not-run --output runs/paired-registration.json
           cmp reports/failed-proposal-feedback-v1/at-registration.json runs/paired-registration.json
+      - name: Reproduce the closed paired revision arithmetic and article exhibit
+        run: |
+          report=reports/failed-proposal-feedback-v1
+          analysis=studies/failed_proposal_feedback/analysis
+          .venv/bin/python "$analysis/independent_financial_check.py" "$report/closed.json.gz" --output runs/paired-arithmetic.json
+          cmp "$report/arithmetic.json" runs/paired-arithmetic.json
+          .venv/bin/python "$analysis/exhibit.py" "$report" > runs/paired-exhibit.json
+          cmp "$report/public.json" runs/paired-exhibit.json

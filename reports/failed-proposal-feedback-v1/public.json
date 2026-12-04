@@ -1,0 +1,305 @@
+{
+  "schema": "failed-proposal-feedback-exhibit/v1",
+  "study_id": "failed-proposal-feedback-v1",
+  "registration_sha256": "0c0598ae482e0d9799d3e6580be45aa5b348a4e380cfb6f70ac4b4ecd82558a2",
+  "rows": [
+    {
+      "scope": "development",
+      "model": "gpt-6-luna",
+      "scheduled": 2,
+      "received": 2,
+      "initial_correct": 2,
+      "eligible": 0,
+      "arms": {
+        "masked": {
+          "answers_received": 0,
+          "evaluable_finals": 0,
+          "whole_correct": 0,
+          "repaired_without_new_failed_checks": 0,
+          "new_failed_checks": 0
+        },
+        "feedback": {
+          "answers_received": 0,
+          "evaluable_finals": 0,
+          "whole_correct": 0,
+          "repaired_without_new_failed_checks": 0,
+          "new_failed_checks": 0
+        }
+      },
+      "comparison_status": "NO_ELIGIBLE_FAILURES",
+      "difference_pp": null
+    },
+    {
+      "scope": "development",
+      "model": "gpt-6.2-sol",
+      "scheduled": 2,
+      "received": 2,
+      "initial_correct": 2,
+      "eligible": 0,
+      "arms": {
+        "masked": {
+          "answers_received": 0,
+          "evaluable_finals": 0,
+          "whole_correct": 0,
+          "repaired_without_new_failed_checks": 0,
+          "new_failed_checks": 0
+        },
+        "feedback": {
+          "answers_received": 0,
+          "evaluable_finals": 0,
+          "whole_correct": 0,
+          "repaired_without_new_failed_checks": 0,
+          "new_failed_checks": 0
+        }
+      },
+      "comparison_status": "NO_ELIGIBLE_FAILURES",
+      "difference_pp": null
+    },
+    {
+      "scope": "scored",
+      "model": "gpt-6-luna",
+      "scheduled": 12,
+      "received": 12,
+      "initial_correct": 11,
+      "eligible": 1,
+      "arms": {
+        "masked": {
+          "answers_received": 1,
+          "evaluable_finals": 1,
+          "whole_correct": 1,
+          "repaired_without_new_failed_checks": 1,
+          "new_failed_checks": 0
+        },
+        "feedback": {
+          "answers_received": 1,
+          "evaluable_finals": 1,
+          "whole_correct": 1,
+          "repaired_without_new_failed_checks": 1,
+          "new_failed_checks": 0
+        }
+      },
+      "comparison_status": "COMPLETE",
+      "difference_pp": {
+        "numerator": 0,
+        "denominator": 1,
+        "percentage_points": 0.0
+      }
+    },
+    {
+      "scope": "scored",
+      "model": "gpt-6.2-sol",
+      "scheduled": 12,
+      "received": 12,
+      "initial_correct": 12,
+      "eligible": 0,
+      "arms": {
+        "masked": {
+          "answers_received": 0,
+          "evaluable_finals": 0,
+          "whole_correct": 0,
+          "repaired_without_new_failed_checks": 0,
+          "new_failed_checks": 0
+        },
+        "feedback": {
+          "answers_received": 0,
+          "evaluable_finals": 0,
+          "whole_correct": 0,
+          "repaired_without_new_failed_checks": 0,
+          "new_failed_checks": 0
+        }
+      },
+      "comparison_status": "NO_ELIGIBLE_FAILURES",
+      "difference_pp": null
+    }
+  ],
+  "primary": {
+    "left": "feedback",
+    "right": "masked",
+    "eligible_pairs": 1,
+    "resolved_pairs": 1,
+    "missing_or_unevaluable_pairs": 0,
+    "bounds_cases": [
+      0,
+      0
+    ],
+    "bounds_percentage_points": [
+      {
+        "numerator": 0,
+        "denominator": 1,
+        "percentage_points": 0.0
+      },
+      {
+        "numerator": 0,
+        "denominator": 1,
+        "percentage_points": 0.0
+      }
+    ],
+    "discordant_left_only": 0,
+    "discordant_right_only": 0,
+    "status": "COMPLETE",
+    "point_difference_cases": 0,
+    "point_percentage_points": {
+      "numerator": 0,
+      "denominator": 1,
+      "percentage_points": 0.0
+    },
+    "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+  },
+  "first_eligible_scored_example": {
+    "case_id": "p02",
+    "model": "gpt-6-luna",
+    "feedback_packet": [
+      {
+        "probe": "p02:public:01",
+        "inputs": {
+          "cash": 1000,
+          "orders": [
+            {
+              "order_id": "A",
+              "units": 10,
+              "total_paid": 206,
+              "nonrefundable_fee": 6
+            }
+          ],
+          "refunds": [
+            {
+              "order_id": "A",
+              "units": 2
+            },
+            {
+              "order_id": "A",
+              "units": 3
+            }
+          ]
+        },
+        "field": "closing_cash",
+        "observed": 903.0,
+        "expected": 900.0
+      },
+      {
+        "probe": "p02:public:01",
+        "inputs": {
+          "cash": 1000,
+          "orders": [
+            {
+              "order_id": "A",
+              "units": 10,
+              "total_paid": 206,
+              "nonrefundable_fee": 6
+            }
+          ],
+          "refunds": [
+            {
+              "order_id": "A",
+              "units": 2
+            },
+            {
+              "order_id": "A",
+              "units": 3
+            }
+          ]
+        },
+        "field": "refund_total",
+        "observed": 97.0,
+        "expected": 100.0
+      }
+    ],
+    "initial_passing_probes": 0,
+    "revision_order": [
+      "masked",
+      "feedback"
+    ],
+    "same_edit": true,
+    "same_final_sources": true,
+    "outcomes": {
+      "initial": {
+        "action": {
+          "action": "patch",
+          "edits": [
+            {
+              "new": "    return (order['total_paid'] - fee) * fraction, fee * fraction",
+              "old": "    return order['total_paid'] * fraction, fee",
+              "path": "finproj/conventions.py"
+            }
+          ]
+        },
+        "correct": false,
+        "protected_examples_passed": false,
+        "public_passes": 0,
+        "public_checks": 2,
+        "hidden_passes": 0,
+        "hidden_checks": 4
+      },
+      "masked": {
+        "action": {
+          "action": "patch",
+          "edits": [
+            {
+              "new": "        refunded += gross\n",
+              "old": "        refunded += gross - fee\n",
+              "path": "finproj/core.py"
+            }
+          ]
+        },
+        "correct": true,
+        "protected_examples_passed": true,
+        "public_passes": 2,
+        "public_checks": 2,
+        "hidden_passes": 4,
+        "hidden_checks": 4
+      },
+      "feedback": {
+        "action": {
+          "action": "patch",
+          "edits": [
+            {
+              "new": "        refunded += gross\n",
+              "old": "        refunded += gross - fee\n",
+              "path": "finproj/core.py"
+            }
+          ]
+        },
+        "correct": true,
+        "protected_examples_passed": true,
+        "public_passes": 2,
+        "public_checks": 2,
+        "hidden_passes": 4,
+        "hidden_checks": 4
+      }
+    }
+  },
+  "resources": {
+    "generation_requests": 30,
+    "free_input_counts": 30,
+    "tokens": {
+      "cached_input_tokens": 0,
+      "input_tokens": 70153,
+      "long_cache_write_tokens": 0,
+      "ordinary_input_tokens": 258,
+      "output_tokens": 4043,
+      "reasoning_tokens": 1001,
+      "short_cache_write_tokens": 69895,
+      "total_tokens": 74196
+    },
+    "ledger": {
+      "calls_reserved": 30,
+      "cumulative_known_hold_nanousd": 20669950,
+      "generation_dispatched": 30,
+      "held_nanousd": 0,
+      "new_exposure_nanousd": 105539550,
+      "prior_historical_hold_nanousd": 20669950,
+      "prior_nanousd": 1717042900,
+      "raw_usage_recomputed": 30,
+      "settled_nanousd": 105539550,
+      "total_exposure_nanousd": 1822582450,
+      "unsent": 0
+    },
+    "generation_seconds": 64.47206204291433,
+    "invoice_usd": null
+  },
+  "evidence_sha256": {
+    "closed.json.gz": "3ae8e6b061c764200c0d77d3f665d68d10f0f41a2334a36905d0dab06aad98c6",
+    "verification.json": "e36741b789450727d9ddd5e3d6809453865acb0941c024c05c4a8c57ca2836ea",
+    "costs.json": "d499d6177de643cb76ac704fbd3f97db5fa73e5b88e755829a0af5fd79679e34"
+  }
+}

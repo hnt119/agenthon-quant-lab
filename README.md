@@ -26,7 +26,7 @@
 
 **When the models authored Python, a simple first edit often sufficed.** Luna direct solved 12/12 projects. Applying the written final rule gives constrained official SWE-agent 11/12, with all six defects repaired, five controls preserved and one absent final; the primary bounds are −8.3 to 0 percentage points. Across both models, all 24 Self-Debugging assignments passed on the first proposal. Four other finals were rejected by the frozen source interface. A separate exact-source diagnostic found that their unchanged numerical implementations pass the public checks and 33/33 additional probes, without changing those official scores. [Corrected eight-row results, original record and numerical diagnostics](reports/financial-source-workflows-v3/README.md) · [Four methods and frozen design](studies/financial_source_workflows/README.md)
 
-The registered follow-up asks whether the actual inputs and numerical discrepancies help a model revise a failed first proposal. Both branches get the same source and one edit. [Question, protocol and qualification](studies/failed_proposal_feedback/README.md)
+In the paired follow-up, 23 of 24 first proposals passed. Only one refund program qualified for revision. With or without the two observed numerical discrepancies, Luna removed the same duplicate fee deduction. This single pair leaves the broader value of feedback open. [Results, worked refund and offline replay](reports/failed-proposal-feedback-v1/README.md)
 
 <a id="what-survived-the-cost-of-trading"></a>
 <a id="evaluate-the-investment-idea"></a>

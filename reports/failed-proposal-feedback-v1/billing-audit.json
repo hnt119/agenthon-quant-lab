@@ -1,0 +1,169 @@
+{
+  "actual_paid_usd": null,
+  "by_scope_model_phase": [
+    {
+      "generation_dispatched": 2,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 4598,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 6,
+        "output_tokens": 616,
+        "reasoning_tokens": 412,
+        "short_cache_write_tokens": 4592,
+        "total_tokens": 5214
+      },
+      "model": "gpt-6-luna",
+      "phase": "initial",
+      "reserved_calls": 2,
+      "scope": "development",
+      "settled_nanousd": 882600,
+      "usage_recomputed_calls": 2
+    },
+    {
+      "generation_dispatched": 2,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 4780,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 30,
+        "output_tokens": 377,
+        "reasoning_tokens": 0,
+        "short_cache_write_tokens": 4750,
+        "total_tokens": 5157
+      },
+      "model": "gpt-6.2-sol",
+      "phase": "initial",
+      "reserved_calls": 2,
+      "scope": "development",
+      "settled_nanousd": 15705000,
+      "usage_recomputed_calls": 2
+    },
+    {
+      "generation_dispatched": 1,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 2565,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 3,
+        "output_tokens": 110,
+        "reasoning_tokens": 58,
+        "short_cache_write_tokens": 2562,
+        "total_tokens": 2675
+      },
+      "model": "gpt-6-luna",
+      "phase": "feedback",
+      "reserved_calls": 1,
+      "scope": "scored",
+      "settled_nanousd": 375550,
+      "usage_recomputed_calls": 1
+    },
+    {
+      "generation_dispatched": 12,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 27363,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 36,
+        "output_tokens": 1518,
+        "reasoning_tokens": 460,
+        "short_cache_write_tokens": 27327,
+        "total_tokens": 28881
+      },
+      "model": "gpt-6-luna",
+      "phase": "initial",
+      "reserved_calls": 12,
+      "scope": "scored",
+      "settled_nanousd": 4178475,
+      "usage_recomputed_calls": 12
+    },
+    {
+      "generation_dispatched": 1,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 2392,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 3,
+        "output_tokens": 123,
+        "reasoning_tokens": 71,
+        "short_cache_write_tokens": 2389,
+        "total_tokens": 2515
+      },
+      "model": "gpt-6-luna",
+      "phase": "masked",
+      "reserved_calls": 1,
+      "scope": "scored",
+      "settled_nanousd": 360425,
+      "usage_recomputed_calls": 1
+    },
+    {
+      "generation_dispatched": 12,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 28455,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 180,
+        "output_tokens": 1299,
+        "reasoning_tokens": 0,
+        "short_cache_write_tokens": 28275,
+        "total_tokens": 29754
+      },
+      "model": "gpt-6.2-sol",
+      "phase": "initial",
+      "reserved_calls": 12,
+      "scope": "scored",
+      "settled_nanousd": 84037500,
+      "usage_recomputed_calls": 12
+    }
+  ],
+  "cost_unit": "nanodollars",
+  "discrepancies": [],
+  "lifecycle": "complete",
+  "mode": "live",
+  "passed": true,
+  "post_close_validation": {
+    "closure_sha256": "12152f992cde4713116c5b05ace3a3edc860bf8cf5fc926b833ee43bcd2e3cde",
+    "count_matches_groups": true,
+    "count_matches_original_raw_usage": true,
+    "count_matches_rows": true,
+    "expected_closure_supplied": false,
+    "receipt_bytes_unchanged": true,
+    "registration_sha256": "0c0598ae482e0d9799d3e6580be45aa5b348a4e380cfb6f70ac4b4ecd82558a2"
+  },
+  "prices_unit": "nanodollars per token",
+  "read_only": true,
+  "schema": "independent-failed-proposal-billing/v1",
+  "serialization_addendum": {
+    "cause": "Frozen complete-run membership check shadows the temporary raw-usage counter.",
+    "corrected_public_value": 30,
+    "count_recovery_applied": true,
+    "field": "totals.raw_usage_recomputed",
+    "private_map_exported": false,
+    "registered_value_type": "dict",
+    "scope": "Public count serialization only; original source, receipts, usage and costs remain unchanged.",
+    "source": "studies/failed_proposal_feedback/provider/audit.py:224,236",
+    "source_sha256": "786e7edde0556324a492dcdaa60816670dcf22e1476bc9301cfb8b746f72a4a0"
+  },
+  "states": {
+    "complete": 30
+  },
+  "totals": {
+    "calls_reserved": 30,
+    "cumulative_known_hold_nanousd": 20669950,
+    "generation_dispatched": 30,
+    "held_nanousd": 0,
+    "new_exposure_nanousd": 105539550,
+    "prior_historical_hold_nanousd": 20669950,
+    "prior_nanousd": 1717042900,
+    "raw_usage_recomputed": 30,
+    "settled_nanousd": 105539550,
+    "total_exposure_nanousd": 1822582450,
+    "unsent": 0
+  }
+}

@@ -1,0 +1,771 @@
+{
+  "schema": "failed-proposal-independent-public-replay/v1",
+  "passed": true,
+  "data_kind": "saved_measurements",
+  "candidate_evaluations": 30,
+  "model_generation_requests": 30,
+  "provider_access": "NOT_USED",
+  "private_ledger_access": "NOT_USED",
+  "mismatches": [],
+  "summary": {
+    "capture_status": "SAVED_CAPTURE",
+    "model_generation_requests": 30,
+    "measurement_claim": true,
+    "scopes": {
+      "development": {
+        "models": {
+          "gpt-6-luna": {
+            "scheduled_initials": 2,
+            "observed_initial_answers": 2,
+            "initial_roster_complete": true,
+            "initial_statuses": {
+              "patch": 2
+            },
+            "eligible_failed_initials": 0,
+            "arms": {
+              "masked": {
+                "eligible_denominator": 0,
+                "answers_received": 0,
+                "evaluable_finals": 0,
+                "whole_correct": 0,
+                "success_bounds_cases": null,
+                "regression_evaluable": 0,
+                "programs_with_new_failed_checks": 0,
+                "new_failed_checks": 0,
+                "repaired_without_new_failed_checks": 0,
+                "statuses": {}
+              },
+              "feedback": {
+                "eligible_denominator": 0,
+                "answers_received": 0,
+                "evaluable_finals": 0,
+                "whole_correct": 0,
+                "success_bounds_cases": null,
+                "regression_evaluable": 0,
+                "programs_with_new_failed_checks": 0,
+                "new_failed_checks": 0,
+                "repaired_without_new_failed_checks": 0,
+                "statuses": {}
+              }
+            },
+            "comparisons": [
+              {
+                "left": "feedback",
+                "right": "masked",
+                "eligible_pairs": 0,
+                "resolved_pairs": 0,
+                "missing_or_unevaluable_pairs": 0,
+                "bounds_cases": null,
+                "bounds_percentage_points": null,
+                "discordant_left_only": null,
+                "discordant_right_only": null,
+                "status": "NO_ELIGIBLE_FAILURES",
+                "point_difference_cases": null,
+                "point_percentage_points": null,
+                "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+              },
+              {
+                "left": "feedback",
+                "right": "initial",
+                "eligible_pairs": 0,
+                "resolved_pairs": 0,
+                "missing_or_unevaluable_pairs": 0,
+                "bounds_cases": null,
+                "bounds_percentage_points": null,
+                "discordant_left_only": null,
+                "discordant_right_only": null,
+                "status": "NO_ELIGIBLE_FAILURES",
+                "point_difference_cases": null,
+                "point_percentage_points": null,
+                "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+              },
+              {
+                "left": "masked",
+                "right": "initial",
+                "eligible_pairs": 0,
+                "resolved_pairs": 0,
+                "missing_or_unevaluable_pairs": 0,
+                "bounds_cases": null,
+                "bounds_percentage_points": null,
+                "discordant_left_only": null,
+                "discordant_right_only": null,
+                "status": "NO_ELIGIBLE_FAILURES",
+                "point_difference_cases": null,
+                "point_percentage_points": null,
+                "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+              }
+            ],
+            "initial_whole_correct": 2,
+            "initial_whole_unevaluable": 0,
+            "initial_correctness_bounds": [
+              2,
+              2
+            ]
+          },
+          "gpt-6.2-sol": {
+            "scheduled_initials": 2,
+            "observed_initial_answers": 2,
+            "initial_roster_complete": true,
+            "initial_statuses": {
+              "patch": 1,
+              "replace": 1
+            },
+            "eligible_failed_initials": 0,
+            "arms": {
+              "masked": {
+                "eligible_denominator": 0,
+                "answers_received": 0,
+                "evaluable_finals": 0,
+                "whole_correct": 0,
+                "success_bounds_cases": null,
+                "regression_evaluable": 0,
+                "programs_with_new_failed_checks": 0,
+                "new_failed_checks": 0,
+                "repaired_without_new_failed_checks": 0,
+                "statuses": {}
+              },
+              "feedback": {
+                "eligible_denominator": 0,
+                "answers_received": 0,
+                "evaluable_finals": 0,
+                "whole_correct": 0,
+                "success_bounds_cases": null,
+                "regression_evaluable": 0,
+                "programs_with_new_failed_checks": 0,
+                "new_failed_checks": 0,
+                "repaired_without_new_failed_checks": 0,
+                "statuses": {}
+              }
+            },
+            "comparisons": [
+              {
+                "left": "feedback",
+                "right": "masked",
+                "eligible_pairs": 0,
+                "resolved_pairs": 0,
+                "missing_or_unevaluable_pairs": 0,
+                "bounds_cases": null,
+                "bounds_percentage_points": null,
+                "discordant_left_only": null,
+                "discordant_right_only": null,
+                "status": "NO_ELIGIBLE_FAILURES",
+                "point_difference_cases": null,
+                "point_percentage_points": null,
+                "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+              },
+              {
+                "left": "feedback",
+                "right": "initial",
+                "eligible_pairs": 0,
+                "resolved_pairs": 0,
+                "missing_or_unevaluable_pairs": 0,
+                "bounds_cases": null,
+                "bounds_percentage_points": null,
+                "discordant_left_only": null,
+                "discordant_right_only": null,
+                "status": "NO_ELIGIBLE_FAILURES",
+                "point_difference_cases": null,
+                "point_percentage_points": null,
+                "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+              },
+              {
+                "left": "masked",
+                "right": "initial",
+                "eligible_pairs": 0,
+                "resolved_pairs": 0,
+                "missing_or_unevaluable_pairs": 0,
+                "bounds_cases": null,
+                "bounds_percentage_points": null,
+                "discordant_left_only": null,
+                "discordant_right_only": null,
+                "status": "NO_ELIGIBLE_FAILURES",
+                "point_difference_cases": null,
+                "point_percentage_points": null,
+                "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+              }
+            ],
+            "initial_whole_correct": 2,
+            "initial_whole_unevaluable": 0,
+            "initial_correctness_bounds": [
+              2,
+              2
+            ]
+          }
+        },
+        "pooled": {
+          "scheduled_initials": 4,
+          "observed_initial_answers": 4,
+          "initial_roster_complete": true,
+          "initial_statuses": {
+            "patch": 3,
+            "replace": 1
+          },
+          "eligible_failed_initials": 0,
+          "arms": {
+            "masked": {
+              "eligible_denominator": 0,
+              "answers_received": 0,
+              "evaluable_finals": 0,
+              "whole_correct": 0,
+              "success_bounds_cases": null,
+              "regression_evaluable": 0,
+              "programs_with_new_failed_checks": 0,
+              "new_failed_checks": 0,
+              "repaired_without_new_failed_checks": 0,
+              "statuses": {}
+            },
+            "feedback": {
+              "eligible_denominator": 0,
+              "answers_received": 0,
+              "evaluable_finals": 0,
+              "whole_correct": 0,
+              "success_bounds_cases": null,
+              "regression_evaluable": 0,
+              "programs_with_new_failed_checks": 0,
+              "new_failed_checks": 0,
+              "repaired_without_new_failed_checks": 0,
+              "statuses": {}
+            }
+          },
+          "comparisons": [
+            {
+              "left": "feedback",
+              "right": "masked",
+              "eligible_pairs": 0,
+              "resolved_pairs": 0,
+              "missing_or_unevaluable_pairs": 0,
+              "bounds_cases": null,
+              "bounds_percentage_points": null,
+              "discordant_left_only": null,
+              "discordant_right_only": null,
+              "status": "NO_ELIGIBLE_FAILURES",
+              "point_difference_cases": null,
+              "point_percentage_points": null,
+              "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+            },
+            {
+              "left": "feedback",
+              "right": "initial",
+              "eligible_pairs": 0,
+              "resolved_pairs": 0,
+              "missing_or_unevaluable_pairs": 0,
+              "bounds_cases": null,
+              "bounds_percentage_points": null,
+              "discordant_left_only": null,
+              "discordant_right_only": null,
+              "status": "NO_ELIGIBLE_FAILURES",
+              "point_difference_cases": null,
+              "point_percentage_points": null,
+              "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+            },
+            {
+              "left": "masked",
+              "right": "initial",
+              "eligible_pairs": 0,
+              "resolved_pairs": 0,
+              "missing_or_unevaluable_pairs": 0,
+              "bounds_cases": null,
+              "bounds_percentage_points": null,
+              "discordant_left_only": null,
+              "discordant_right_only": null,
+              "status": "NO_ELIGIBLE_FAILURES",
+              "point_difference_cases": null,
+              "point_percentage_points": null,
+              "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+            }
+          ],
+          "initial_whole_correct": 4,
+          "initial_whole_unevaluable": 0,
+          "initial_correctness_bounds": [
+            4,
+            4
+          ]
+        }
+      },
+      "scored": {
+        "models": {
+          "gpt-6-luna": {
+            "scheduled_initials": 12,
+            "observed_initial_answers": 12,
+            "initial_roster_complete": true,
+            "initial_statuses": {
+              "patch": 12
+            },
+            "eligible_failed_initials": 1,
+            "arms": {
+              "masked": {
+                "eligible_denominator": 1,
+                "answers_received": 1,
+                "evaluable_finals": 1,
+                "whole_correct": 1,
+                "success_bounds_cases": [
+                  1,
+                  1
+                ],
+                "regression_evaluable": 1,
+                "programs_with_new_failed_checks": 0,
+                "new_failed_checks": 0,
+                "repaired_without_new_failed_checks": 1,
+                "statuses": {
+                  "patch": 1
+                }
+              },
+              "feedback": {
+                "eligible_denominator": 1,
+                "answers_received": 1,
+                "evaluable_finals": 1,
+                "whole_correct": 1,
+                "success_bounds_cases": [
+                  1,
+                  1
+                ],
+                "regression_evaluable": 1,
+                "programs_with_new_failed_checks": 0,
+                "new_failed_checks": 0,
+                "repaired_without_new_failed_checks": 1,
+                "statuses": {
+                  "patch": 1
+                }
+              }
+            },
+            "comparisons": [
+              {
+                "left": "feedback",
+                "right": "masked",
+                "eligible_pairs": 1,
+                "resolved_pairs": 1,
+                "missing_or_unevaluable_pairs": 0,
+                "bounds_cases": [
+                  0,
+                  0
+                ],
+                "bounds_percentage_points": [
+                  {
+                    "numerator": 0,
+                    "denominator": 1,
+                    "percentage_points": 0.0
+                  },
+                  {
+                    "numerator": 0,
+                    "denominator": 1,
+                    "percentage_points": 0.0
+                  }
+                ],
+                "discordant_left_only": 0,
+                "discordant_right_only": 0,
+                "status": "COMPLETE",
+                "point_difference_cases": 0,
+                "point_percentage_points": {
+                  "numerator": 0,
+                  "denominator": 1,
+                  "percentage_points": 0.0
+                },
+                "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+              },
+              {
+                "left": "feedback",
+                "right": "initial",
+                "eligible_pairs": 1,
+                "resolved_pairs": 1,
+                "missing_or_unevaluable_pairs": 0,
+                "bounds_cases": [
+                  1,
+                  1
+                ],
+                "bounds_percentage_points": [
+                  {
+                    "numerator": 100,
+                    "denominator": 1,
+                    "percentage_points": 100.0
+                  },
+                  {
+                    "numerator": 100,
+                    "denominator": 1,
+                    "percentage_points": 100.0
+                  }
+                ],
+                "discordant_left_only": 1,
+                "discordant_right_only": 0,
+                "status": "COMPLETE",
+                "point_difference_cases": 1,
+                "point_percentage_points": {
+                  "numerator": 100,
+                  "denominator": 1,
+                  "percentage_points": 100.0
+                },
+                "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+              },
+              {
+                "left": "masked",
+                "right": "initial",
+                "eligible_pairs": 1,
+                "resolved_pairs": 1,
+                "missing_or_unevaluable_pairs": 0,
+                "bounds_cases": [
+                  1,
+                  1
+                ],
+                "bounds_percentage_points": [
+                  {
+                    "numerator": 100,
+                    "denominator": 1,
+                    "percentage_points": 100.0
+                  },
+                  {
+                    "numerator": 100,
+                    "denominator": 1,
+                    "percentage_points": 100.0
+                  }
+                ],
+                "discordant_left_only": 1,
+                "discordant_right_only": 0,
+                "status": "COMPLETE",
+                "point_difference_cases": 1,
+                "point_percentage_points": {
+                  "numerator": 100,
+                  "denominator": 1,
+                  "percentage_points": 100.0
+                },
+                "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+              }
+            ],
+            "initial_whole_correct": 11,
+            "initial_whole_unevaluable": 0,
+            "initial_correctness_bounds": [
+              11,
+              11
+            ]
+          },
+          "gpt-6.2-sol": {
+            "scheduled_initials": 12,
+            "observed_initial_answers": 12,
+            "initial_roster_complete": true,
+            "initial_statuses": {
+              "patch": 12
+            },
+            "eligible_failed_initials": 0,
+            "arms": {
+              "masked": {
+                "eligible_denominator": 0,
+                "answers_received": 0,
+                "evaluable_finals": 0,
+                "whole_correct": 0,
+                "success_bounds_cases": null,
+                "regression_evaluable": 0,
+                "programs_with_new_failed_checks": 0,
+                "new_failed_checks": 0,
+                "repaired_without_new_failed_checks": 0,
+                "statuses": {}
+              },
+              "feedback": {
+                "eligible_denominator": 0,
+                "answers_received": 0,
+                "evaluable_finals": 0,
+                "whole_correct": 0,
+                "success_bounds_cases": null,
+                "regression_evaluable": 0,
+                "programs_with_new_failed_checks": 0,
+                "new_failed_checks": 0,
+                "repaired_without_new_failed_checks": 0,
+                "statuses": {}
+              }
+            },
+            "comparisons": [
+              {
+                "left": "feedback",
+                "right": "masked",
+                "eligible_pairs": 0,
+                "resolved_pairs": 0,
+                "missing_or_unevaluable_pairs": 0,
+                "bounds_cases": null,
+                "bounds_percentage_points": null,
+                "discordant_left_only": null,
+                "discordant_right_only": null,
+                "status": "NO_ELIGIBLE_FAILURES",
+                "point_difference_cases": null,
+                "point_percentage_points": null,
+                "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+              },
+              {
+                "left": "feedback",
+                "right": "initial",
+                "eligible_pairs": 0,
+                "resolved_pairs": 0,
+                "missing_or_unevaluable_pairs": 0,
+                "bounds_cases": null,
+                "bounds_percentage_points": null,
+                "discordant_left_only": null,
+                "discordant_right_only": null,
+                "status": "NO_ELIGIBLE_FAILURES",
+                "point_difference_cases": null,
+                "point_percentage_points": null,
+                "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+              },
+              {
+                "left": "masked",
+                "right": "initial",
+                "eligible_pairs": 0,
+                "resolved_pairs": 0,
+                "missing_or_unevaluable_pairs": 0,
+                "bounds_cases": null,
+                "bounds_percentage_points": null,
+                "discordant_left_only": null,
+                "discordant_right_only": null,
+                "status": "NO_ELIGIBLE_FAILURES",
+                "point_difference_cases": null,
+                "point_percentage_points": null,
+                "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+              }
+            ],
+            "initial_whole_correct": 12,
+            "initial_whole_unevaluable": 0,
+            "initial_correctness_bounds": [
+              12,
+              12
+            ]
+          }
+        },
+        "pooled": {
+          "scheduled_initials": 24,
+          "observed_initial_answers": 24,
+          "initial_roster_complete": true,
+          "initial_statuses": {
+            "patch": 24
+          },
+          "eligible_failed_initials": 1,
+          "arms": {
+            "masked": {
+              "eligible_denominator": 1,
+              "answers_received": 1,
+              "evaluable_finals": 1,
+              "whole_correct": 1,
+              "success_bounds_cases": [
+                1,
+                1
+              ],
+              "regression_evaluable": 1,
+              "programs_with_new_failed_checks": 0,
+              "new_failed_checks": 0,
+              "repaired_without_new_failed_checks": 1,
+              "statuses": {
+                "patch": 1
+              }
+            },
+            "feedback": {
+              "eligible_denominator": 1,
+              "answers_received": 1,
+              "evaluable_finals": 1,
+              "whole_correct": 1,
+              "success_bounds_cases": [
+                1,
+                1
+              ],
+              "regression_evaluable": 1,
+              "programs_with_new_failed_checks": 0,
+              "new_failed_checks": 0,
+              "repaired_without_new_failed_checks": 1,
+              "statuses": {
+                "patch": 1
+              }
+            }
+          },
+          "comparisons": [
+            {
+              "left": "feedback",
+              "right": "masked",
+              "eligible_pairs": 1,
+              "resolved_pairs": 1,
+              "missing_or_unevaluable_pairs": 0,
+              "bounds_cases": [
+                0,
+                0
+              ],
+              "bounds_percentage_points": [
+                {
+                  "numerator": 0,
+                  "denominator": 1,
+                  "percentage_points": 0.0
+                },
+                {
+                  "numerator": 0,
+                  "denominator": 1,
+                  "percentage_points": 0.0
+                }
+              ],
+              "discordant_left_only": 0,
+              "discordant_right_only": 0,
+              "status": "COMPLETE",
+              "point_difference_cases": 0,
+              "point_percentage_points": {
+                "numerator": 0,
+                "denominator": 1,
+                "percentage_points": 0.0
+              },
+              "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+            },
+            {
+              "left": "feedback",
+              "right": "initial",
+              "eligible_pairs": 1,
+              "resolved_pairs": 1,
+              "missing_or_unevaluable_pairs": 0,
+              "bounds_cases": [
+                1,
+                1
+              ],
+              "bounds_percentage_points": [
+                {
+                  "numerator": 100,
+                  "denominator": 1,
+                  "percentage_points": 100.0
+                },
+                {
+                  "numerator": 100,
+                  "denominator": 1,
+                  "percentage_points": 100.0
+                }
+              ],
+              "discordant_left_only": 1,
+              "discordant_right_only": 0,
+              "status": "COMPLETE",
+              "point_difference_cases": 1,
+              "point_percentage_points": {
+                "numerator": 100,
+                "denominator": 1,
+                "percentage_points": 100.0
+              },
+              "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+            },
+            {
+              "left": "masked",
+              "right": "initial",
+              "eligible_pairs": 1,
+              "resolved_pairs": 1,
+              "missing_or_unevaluable_pairs": 0,
+              "bounds_cases": [
+                1,
+                1
+              ],
+              "bounds_percentage_points": [
+                {
+                  "numerator": 100,
+                  "denominator": 1,
+                  "percentage_points": 100.0
+                },
+                {
+                  "numerator": 100,
+                  "denominator": 1,
+                  "percentage_points": 100.0
+                }
+              ],
+              "discordant_left_only": 1,
+              "discordant_right_only": 0,
+              "status": "COMPLETE",
+              "point_difference_cases": 1,
+              "point_percentage_points": {
+                "numerator": 100,
+                "denominator": 1,
+                "percentage_points": 100.0
+              },
+              "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+            }
+          ],
+          "initial_whole_correct": 23,
+          "initial_whole_unevaluable": 0,
+          "initial_correctness_bounds": [
+            23,
+            23
+          ]
+        }
+      }
+    },
+    "registered_primary": {
+      "left": "feedback",
+      "right": "masked",
+      "eligible_pairs": 1,
+      "resolved_pairs": 1,
+      "missing_or_unevaluable_pairs": 0,
+      "bounds_cases": [
+        0,
+        0
+      ],
+      "bounds_percentage_points": [
+        {
+          "numerator": 0,
+          "denominator": 1,
+          "percentage_points": 0.0
+        },
+        {
+          "numerator": 0,
+          "denominator": 1,
+          "percentage_points": 0.0
+        }
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 0,
+      "status": "COMPLETE",
+      "point_difference_cases": 0,
+      "point_percentage_points": {
+        "numerator": 0,
+        "denominator": 1,
+        "percentage_points": 0.0
+      },
+      "interpretation": "Equal weight per observed eligible case-model pair. Partial-initial bounds describe only known eligible pairs, not a completed experiment. No population inference."
+    },
+    "limits": [
+      "Whole-correct counts require evaluable protected, public and held-out outcomes.",
+      "Scored scheduled initial coverage is 12 per model; development is separate. Revisions have a strict observed-eligible denominator.",
+      "Missing/unevaluable paired outcomes receive binary-completion bounds; a partial initial roster cannot yield a completed-experiment point.",
+      "No eligible pairs is undefined, distinct from NOT_RUN. No population significance test or interval is manufactured."
+    ]
+  },
+  "secondary_counts": {
+    "development": {
+      "gpt-6-luna": {
+        "initial_generation_requests": 2,
+        "initial_interface_rejections": 0,
+        "initial_invalid_actions": 0,
+        "initial_nonnumeric_public_failures": 0,
+        "initial_hidden_only_failures": 0
+      },
+      "gpt-6.2-sol": {
+        "initial_generation_requests": 2,
+        "initial_interface_rejections": 0,
+        "initial_invalid_actions": 0,
+        "initial_nonnumeric_public_failures": 0,
+        "initial_hidden_only_failures": 0
+      },
+      "pooled": {
+        "initial_generation_requests": 4,
+        "initial_interface_rejections": 0,
+        "initial_invalid_actions": 0,
+        "initial_nonnumeric_public_failures": 0,
+        "initial_hidden_only_failures": 0
+      }
+    },
+    "scored": {
+      "gpt-6-luna": {
+        "initial_generation_requests": 12,
+        "initial_interface_rejections": 0,
+        "initial_invalid_actions": 0,
+        "initial_nonnumeric_public_failures": 0,
+        "initial_hidden_only_failures": 0
+      },
+      "gpt-6.2-sol": {
+        "initial_generation_requests": 12,
+        "initial_interface_rejections": 0,
+        "initial_invalid_actions": 0,
+        "initial_nonnumeric_public_failures": 0,
+        "initial_hidden_only_failures": 0
+      },
+      "pooled": {
+        "initial_generation_requests": 24,
+        "initial_interface_rejections": 0,
+        "initial_invalid_actions": 0,
+        "initial_nonnumeric_public_failures": 0,
+        "initial_hidden_only_failures": 0
+      }
+    }
+  },
+  "limit": "Private prompt/raw-syntax checks and frozen oracle derivation are attested by custodial capture against registered hashes. Public replay reruns sanitized source against disclosed closed reference rows; it does not independently derive embargoed oracle formulas."
+}
