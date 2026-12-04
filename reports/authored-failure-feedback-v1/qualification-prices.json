@@ -1,0 +1,34 @@
+{
+  "component_url": "https://developers.openai.com/_astro/pricing.DhzhvF2A.js?dpl=dpl_BNDfTyUsRrspy1Yvnuz3Shkp4Lrz",
+  "context": "short",
+  "count_price_basis": "Frozen free input-count endpoint; not a generation-token tariff.",
+  "currency": "USD",
+  "expires_at": "2026-12-04T06:12:11.950873+00:00",
+  "independently_verified": true,
+  "model": "gpt-6-luna",
+  "rates": {
+    "cached_input_nanousd_per_token": 10,
+    "input_count_nanousd_per_request": 0,
+    "long_cache_write_nanousd_per_token": 250,
+    "ordinary_input_nanousd_per_token": 100,
+    "output_nanousd_per_token": 500,
+    "short_cache_write_nanousd_per_token": 125
+  },
+  "schema": "authored-feedback-fresh-tariff/v1",
+  "service_tier": "default",
+  "source_sha256": "108548e46707fce16eb5d3fc3ae4c8f0d09d7e4a70ea58d84827620c2c80aecc",
+  "source_url": "https://developers.openai.com/api/docs/pricing",
+  "sources": [
+    {
+      "sha256": "108548e46707fce16eb5d3fc3ae4c8f0d09d7e4a70ea58d84827620c2c80aecc",
+      "url": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "sha256": "913996abdef76bf99ef9a1f6d519bcfb2bac5a576ca083f3955de6d0f87d204b",
+      "url": "https://developers.openai.com/_astro/pricing.DhzhvF2A.js?dpl=dpl_BNDfTyUsRrspy1Yvnuz3Shkp4Lrz"
+    }
+  ],
+  "tier": "standard",
+  "unknown_premiums": [],
+  "verified_at": "2026-12-04T02:12:11.950873+00:00"
+}

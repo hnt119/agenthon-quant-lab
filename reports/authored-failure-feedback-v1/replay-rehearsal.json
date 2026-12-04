@@ -1,0 +1,21 @@
+{
+  "schema": "authored-failure-replay-qualification/v1",
+  "data_kind": "synthetic_fixture",
+  "provider_calls": 0,
+  "model_measurement": false,
+  "transport": "scripted original Responses envelopes in read-only SQLite snapshot",
+  "candidate_execution": "frozen core.evaluate through pinned offline Docker only",
+  "image": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "core_sha256": "1bc58726a4766bbd16633187d2b9bac6883779b9aa57591662fc806c78c04053",
+  "replay_sha256": "e3d0add87fe47d259bdf676c4fca1288b82c3d30e9308cd5c3329ae22cbe3039",
+  "registered_corpus_sha256": "69f4ae67d76a7e66c5b05acb362a525cd476499d438e7825c520ae0b8d02bdbc",
+  "assigned_cases": 38,
+  "scripted_answers": 2,
+  "notice_whole_correct": false,
+  "execution_whole_correct": true,
+  "raw_ledger_audit_passed": true,
+  "public_replay_passed": true,
+  "untouched_cases_redacted": 37,
+  "private_fixture_retained": false,
+  "limitations": "Offline deterministic scripts; not model evidence. Real frozen grader invoked; no real Gateway transport or provider invocation. Unseen references omitted."
+}

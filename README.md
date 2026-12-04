@@ -2,6 +2,8 @@
 
 [GitHub · hnt119/agenthon-quant-lab](https://github.com/hnt119/agenthon-quant-lab) · [Portfolio walkthrough](https://hnt119.github.io/projects/quant-finance-agents/) · [Install the toolkit](#reproduce-the-four-btc-studies)
 
+**Execution results did not establish a meaningful repair advantage on these short financial programs.** GPT-6 Luna delivered 35/36 correct programs with a failure notice and 36/36 with a failure notice plus execution results. The difference was one edit that could not be applied. Both repairs passed on all 35 mutually evaluable pairs. The registered meaningful-benefit criterion was not met. [Financial repair case study and offline reproduction](reports/authored-failure-feedback-v1/README.md)
+
 **Which agent workflows help produce financially correct software under a limited budget?** At Agenthon 2026 Track 1, Team 166 built an agent that could generate every requested file and still get the accounting wrong. That experience led us to test what a program did, what evidence an agent could inspect, and whether it could use that evidence to repair the calculation. [Team attribution](docs/attribution.md)
 
 **Once the calculations are correct, does the investment strategy remain useful after costs and comparison with a simple alternative?** A separate set of BTC studies uses verified Python accounting to ask that investment question. The debugging studies score programs. The investment studies measure financial outcomes.
@@ -18,15 +20,22 @@
 
 ## Controlled financial debugging
 
+**Complete workflows.** Can inspection, testing and iterative editing improve financial code? We compared direct repair, ReAct, Self-Debugging and constrained official SWE-agent on twelve starting projects. Under the written final rule, Luna direct delivered 12/12 correct programs and constrained official SWE-agent 11/12, with one absent final. The methods differed in tools and call budgets. The original scores, corrected eligibility and separate standard-library diagnostic are preserved in the [workflow report](reports/financial-source-workflows-v3/README.md).
+
+**Revision after an actual failure.** Twenty-three of 24 first proposals passed. For the remaining refund calculation, both revisions saw the failed source, contract, public examples, expected answers and a failure notice. Only one also saw the actual discrepancies. Both fixed the error. One pair could not establish a general advantage. [Failed-proposal pilot](reports/failed-proposal-feedback-v1/README.md)
+
+**Execution feedback on known failures.** We held the model and revision opportunity fixed across 36 authored failures in twelve financial families. Giving the model the actual failing public outputs added one correct delivery. The notice-only edit on that task could not be applied, so there was no numerical verdict for it. This comparison isolates the added feedback within a single revision. [Comparison table, worked currency conversion and limitations](reports/authored-failure-feedback-v1/README.md)
+
+<details>
+<summary>Earlier controlled studies of financial traces, binary choices and matched tools</summary>
+
 **Can a trace explain an error that a final balance cannot?** In the same twelve scripted settlement programs, 12/12 completed, 2/12 passed all financial checks initially, and fixed repair rules without and with numerical feedback finished at 5/12 and 7/12. The policies themselves differed. Consider one purchase: from $1,000, four units at $100.50 left $598 before fees. The $2 fee should have taken cash to $596, but the program still showed $598. Tracing the intermediate calculations located 8/8 visible errors, compared with 4/8 using final balances alone. Both repair rules still missed this fee. [Twelve-program matrix](reports/workflow-lab-v1/README.md) · [Worked cash trace](reports/workflow-lab-supplement-v1/README.md#follow-wf05-cash-without-mixing-units) · [Reproducible archive (ZIP)](https://github.com/hnt119/agenthon-quant-lab/releases/download/workflow-lab-v1.0.0/agenthon-workflow-lab-1.0.0.zip)
 
 **We tested whether numerical feedback helped models choose the correct rule on a restricted set of financial programs.** Across three trials of ten defects, Luna repaired 28/30 without the verdict and 30/30 with it. Both extra repairs involved one dividend-entitlement case. Sol repaired 30/30 both ways. Every condition preserved all 30 correct assignments. A deterministic rule also repaired 10/10 and preserved 10/10 in one pass because a failed check identified the only alternative. [Live model comparison](reports/feedback-comparison-v2/README.md) · [Deterministic reference](reports/feedback-deterministic-reference-v1/README.md)
 
 **Additional tool information did not establish a repair advantage.** Luna’s direct method repaired 22/24 defects and damaged 4/12 originally correct programs. Testing a proposed repair fixed 18/24 defects and damaged 0/12. Both finished with 30/36 correct, a descriptive total. In the registered primary comparison, inspection repaired 19/24 defects versus 22/24 directly, a difference of −12.5 percentage points (family-paired 95% interval −33.3 to +8.3). Sol repaired 24/24 and damaged 0/12 with each method. Its zero-width intervals reflect that ceiling on these tasks. They cannot establish equivalence on unseen problems. [Matched study and worked purchase](experiments/matched-financial-repair-v2/README.md) · [Public report and replay](reports/matched-financial-repair-v2/README.md)
 
-**When the models authored Python, a simple first edit often sufficed.** Luna direct solved 12/12 projects. Applying the written final rule gives constrained official SWE-agent 11/12, with all six defects repaired, five controls preserved and one absent final; the primary bounds are −8.3 to 0 percentage points. Across both models, all 24 Self-Debugging assignments passed on the first proposal. Four other finals were rejected by the frozen source interface. A separate exact-source diagnostic found that their unchanged numerical implementations pass the public checks and 33/33 additional probes, without changing those official scores. [Corrected eight-row results, original record and numerical diagnostics](reports/financial-source-workflows-v3/README.md) · [Four methods and frozen design](studies/financial_source_workflows/README.md)
-
-Twenty-three of 24 first proposals passed. Both revisions fixed the only remaining failure. One comparison was insufficient to determine whether detailed feedback generally improves repair. [Results, worked refund and offline replay](reports/failed-proposal-feedback-v1/README.md)
+</details>
 
 <a id="what-survived-the-cost-of-trading"></a>
 <a id="evaluate-the-investment-idea"></a>

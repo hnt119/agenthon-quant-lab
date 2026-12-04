@@ -1,0 +1,136 @@
+{
+  "actual_paid_usd": null,
+  "by_scope_model_phase": [
+    {
+      "generation_dispatched": 2,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 2940,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 6,
+        "output_tokens": 405,
+        "reasoning_tokens": 56,
+        "short_cache_write_tokens": 2934,
+        "total_tokens": 3345
+      },
+      "model": "gpt-6-luna",
+      "phase": "execution",
+      "reserved_calls": 2,
+      "scope": "development",
+      "settled_nanousd": 569850,
+      "usage_recomputed_calls": 2
+    },
+    {
+      "generation_dispatched": 2,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 2831,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 6,
+        "output_tokens": 360,
+        "reasoning_tokens": 25,
+        "short_cache_write_tokens": 2825,
+        "total_tokens": 3191
+      },
+      "model": "gpt-6-luna",
+      "phase": "notice",
+      "reserved_calls": 2,
+      "scope": "development",
+      "settled_nanousd": 533725,
+      "usage_recomputed_calls": 2
+    },
+    {
+      "generation_dispatched": 36,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 53411,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 108,
+        "output_tokens": 5266,
+        "reasoning_tokens": 1692,
+        "short_cache_write_tokens": 53303,
+        "total_tokens": 58677
+      },
+      "model": "gpt-6-luna",
+      "phase": "execution",
+      "reserved_calls": 36,
+      "scope": "scored",
+      "settled_nanousd": 9306675,
+      "usage_recomputed_calls": 36
+    },
+    {
+      "generation_dispatched": 36,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 51487,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 108,
+        "output_tokens": 5000,
+        "reasoning_tokens": 1709,
+        "short_cache_write_tokens": 51379,
+        "total_tokens": 56487
+      },
+      "model": "gpt-6-luna",
+      "phase": "notice",
+      "reserved_calls": 36,
+      "scope": "scored",
+      "settled_nanousd": 8933175,
+      "usage_recomputed_calls": 36
+    }
+  ],
+  "closure_status": "complete",
+  "cost_unit": "nanodollars",
+  "discrepancies": [],
+  "lifecycle": "complete",
+  "limitations": [
+    "Tariff/list cost, not provider invoice confirmation.",
+    "Unknown reservations remain held; no operation is replayed or redispatched.",
+    "Timing is recorded client-transport time, separate from local grading."
+  ],
+  "mode": "live",
+  "original_receipts_unchanged": true,
+  "passed": true,
+  "price_expires_at": "2026-12-04T07:45:48.824613+00:00",
+  "price_verified_at": "2026-12-04T03:45:48.824613+00:00",
+  "prices_unit": "nanodollars per token",
+  "pricing_sources": [
+    {
+      "sha256": "108548e46707fce16eb5d3fc3ae4c8f0d09d7e4a70ea58d84827620c2c80aecc",
+      "url": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "sha256": "913996abdef76bf99ef9a1f6d519bcfb2bac5a576ca083f3955de6d0f87d204b",
+      "url": "https://developers.openai.com/_astro/pricing.DhzhvF2A.js?dpl=dpl_BNDfTyUsRrspy1Yvnuz3Shkp4Lrz"
+    }
+  ],
+  "read_only": true,
+  "registration_sha256": "c5c0dccf2c486f358280824a56b7a4f9c618f59c5d817cfa4098d6ba5ca42c66",
+  "schema": "independent-authored-failure-billing/v1",
+  "states": {
+    "complete": 76
+  },
+  "timing": {
+    "free_count_seconds": 25.708999037742615,
+    "free_count_timing_observations": 76,
+    "generation_dispatched": 76,
+    "generation_observations": 76,
+    "generation_seconds": 131.61182733345777
+  },
+  "totals": {
+    "calls_reserved": 76,
+    "cumulative_known_hold_nanousd": 20669950,
+    "generation_dispatched": 76,
+    "held_nanousd": 0,
+    "new_exposure_nanousd": 19343425,
+    "prior_historical_hold_nanousd": 20669950,
+    "prior_nanousd": 1822582450,
+    "raw_usage_recomputed": 76,
+    "settled_nanousd": 19343425,
+    "total_exposure_nanousd": 1841925875,
+    "unsent": 0
+  }
+}

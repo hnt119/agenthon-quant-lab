@@ -1,0 +1,12 @@
+{
+  "step": {
+    "action": "patch",
+    "edits": [
+      {
+        "new": "    processing = len(x['transactions']) * x['per_transaction_fee'] + x['batch_fee']\n    return {'gross': gross, 'discount_fee': discount, 'processing_fee': processing, 'net_settlement': gross - discount - processing}\n",
+        "old": "    processing = 0.0\n    for amount in x['transactions']:\n        gross += amount\n        discount += amount * x['merchant_rate']\n        processing += x['per_transaction_fee'] + x['batch_fee']\n    return {'gross': gross, 'discount_fee': discount, 'processing_fee': processing, 'net_settlement': gross - discount - processing}\n",
+        "path": "finproj/core.py"
+      }
+    ]
+  }
+}

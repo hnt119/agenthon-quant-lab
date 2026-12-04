@@ -1,0 +1,1686 @@
+[
+  {
+    "contract": "Sell a foreign-currency amount for base currency at one spot quote. x has foreign_amount (foreign units, 0<amount<=1e6), commission_rate (decimal fraction 0..0.10), rate (positive quote .01..200), and quote, exactly 'base_per_foreign' or 'foreign_per_base'. Commission is withheld in FOREIGN currency before the remainder is converted. rate means base units per foreign for the first convention, foreign units per base for the second. Return fee_foreign and net_foreign in foreign units and base_received in base units. There is no fixed charge, spread, financing or other cashflow. Settlement is immediate. Use full precision; no currency rounding.",
+    "entrypoint": "calculate",
+    "family": "spot_settlement",
+    "id": "a01",
+    "public": [
+      {
+        "expected": {
+          "base_received": 784.0,
+          "fee_foreign": 24.0,
+          "net_foreign": 1176.0
+        },
+        "input": {
+          "commission_rate": 0.02,
+          "foreign_amount": 1200,
+          "quote": "foreign_per_base",
+          "rate": 1.5
+        }
+      },
+      {
+        "expected": {
+          "base_received": 591.0,
+          "fee_foreign": 7.5,
+          "net_foreign": 492.5
+        },
+        "input": {
+          "commission_rate": 0.015,
+          "foreign_amount": 500,
+          "quote": "base_per_foreign",
+          "rate": 1.2
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    fee = x['foreign_amount'] * x['commission_rate']\n    net = x['foreign_amount'] - fee\n    if x['quote'] == 'base_per_foreign':\n        received = net * x['rate']\n    else:\n        received = x['foreign_amount'] / x['rate'] - fee\n    return {'fee_foreign': fee, 'net_foreign': net, 'base_received': received}\n",
+    "title": "Foreign-denominated conversion commission"
+  },
+  {
+    "contract": "x contains cash (base currency, -1e6..1e7), obligations (1..12 records {currency: string, amount: signed foreign/local currency units, -1e6..1e6}), complete rates mapping each currency to positive BASE units per currency unit (.01..200), and fee_per_outgoing_currency (0..100 base units). Positive obligations are receivables; negative are payables. First net obligations separately WITHIN each currency, without cross-currency netting. Convert each signed net balance at its rate. Charge the fixed fee once per currency only if that currency's NET obligation is outgoing (<0), not merely because it contains a gross payable. Zero net currency is not settled and incurs no fee. Return net_base_principal, fees_paid, closing_cash (base currency) and numeric settled_currencies (nonzero currency nets). Immediate settlement, no spread, tax or rounding.",
+    "entrypoint": "calculate",
+    "family": "spot_settlement",
+    "id": "a02",
+    "public": [
+      {
+        "expected": {
+          "closing_cash": 1037.0,
+          "fees_paid": 3,
+          "net_base_principal": 40.0,
+          "settled_currencies": 2
+        },
+        "input": {
+          "cash": 1000,
+          "fee_per_outgoing_currency": 3,
+          "obligations": [
+            {
+              "amount": -100,
+              "currency": "EUR"
+            },
+            {
+              "amount": 150,
+              "currency": "EUR"
+            },
+            {
+              "amount": -2000,
+              "currency": "JPY"
+            }
+          ],
+          "rates": {
+            "EUR": 1.2,
+            "JPY": 0.01
+          }
+        }
+      },
+      {
+        "expected": {
+          "closing_cash": 536.0,
+          "fees_paid": 2,
+          "net_base_principal": -62.0,
+          "settled_currencies": 2
+        },
+        "input": {
+          "cash": 600,
+          "fee_per_outgoing_currency": 2,
+          "obligations": [
+            {
+              "amount": -80,
+              "currency": "A"
+            },
+            {
+              "amount": 20,
+              "currency": "A"
+            },
+            {
+              "amount": 35,
+              "currency": "B"
+            }
+          ],
+          "rates": {
+            "A": 1.5,
+            "B": 0.8
+          }
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    net = {}\n    outgoing = {}\n    for item in x['obligations']:\n        c = item['currency']\n        net[c] = net.get(c, 0) + item['amount']\n        if item['amount'] < 0:\n            outgoing[c] = 1\n    principal = sum(amount * x['rates'][c] for c, amount in net.items())\n    fees = sum(x['fee_per_outgoing_currency'] for c in net if outgoing.get(c, 0))\n    settled = sum(1 for amount in net.values() if amount != 0)\n    return {'net_base_principal': principal, 'fees_paid': fees, 'closing_cash': x['cash'] + principal - fees, 'settled_currencies': settled}\n",
+    "title": "Currency-by-currency payment netting"
+  },
+  {
+    "contract": "x has cash (initial base cash 0..1e7), deals (1..8 unique id records {id,foreign_units:0..1e5 strictly positive,rate:.01..200 BASE/foreign,fee_base:0..100}), cancellations (0..8 {id,foreign_units:positive}, cumulative cancellations per deal no greater than purchased units), and current_spot (.01..200 BASE/foreign). Initially settle all foreign purchases, paying their booked principals and fees. Then cancel specified quantities under an agreed reversal clause that refunds ORIGINAL booked principal at THAT deal's rate, never today's spot; original fees remain nonrefundable. Return base closing_cash and principal_refunded, aggregate foreign_inventory, and fees_paid. No interest, mark-to-market, fee refund or currency rounding. current_spot is a contemporaneous mark, not the reversal price.",
+    "entrypoint": "calculate",
+    "family": "spot_settlement",
+    "id": "a03",
+    "public": [
+      {
+        "expected": {
+          "closing_cash": 1425.0,
+          "fees_paid": 5,
+          "foreign_inventory": 450,
+          "principal_refunded": 190.0
+        },
+        "input": {
+          "cancellations": [
+            {
+              "foreign_units": 100,
+              "id": "A"
+            },
+            {
+              "foreign_units": 50,
+              "id": "B"
+            }
+          ],
+          "cash": 2000,
+          "current_spot": 1.3,
+          "deals": [
+            {
+              "fee_base": 3,
+              "foreign_units": 400,
+              "id": "A",
+              "rate": 1.2
+            },
+            {
+              "fee_base": 2,
+              "foreign_units": 200,
+              "id": "B",
+              "rate": 1.4
+            }
+          ]
+        }
+      },
+      {
+        "expected": {
+          "closing_cash": 1336.0,
+          "fees_paid": 2,
+          "foreign_inventory": 180,
+          "principal_refunded": 108.0
+        },
+        "input": {
+          "cancellations": [
+            {
+              "foreign_units": 120,
+              "id": "C"
+            }
+          ],
+          "cash": 1500,
+          "current_spot": 0.9,
+          "deals": [
+            {
+              "fee_base": 2,
+              "foreign_units": 300,
+              "id": "C",
+              "rate": 0.9
+            }
+          ]
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    lookup = {d['id']: d for d in x['deals']}\n    paid = sum(d['foreign_units'] * d['rate'] + d['fee_base'] for d in x['deals'])\n    quantity = sum(d['foreign_units'] for d in x['deals'])\n    refund = 0.0\n    for item in x['cancellations']:\n        refund += item['foreign_units'] * x['current_spot']\n        quantity -= item['foreign_units']\n    return {'closing_cash': x['cash'] - paid + refund, 'foreign_inventory': quantity, 'fees_paid': sum(d['fee_base'] for d in x['deals']), 'principal_refunded': refund}\n",
+    "title": "Partial cancellation of booked FX purchases"
+  },
+  {
+    "contract": "x has shares (integer 0..1e6), ratio (new shares per old share, positive .1..10), post_split_price (positive currency per NEW share <=1e5) and cash (0..1e7 currency). Entitlement is shares*ratio. Keep only floor(entitlement) whole new shares and cash-settle the remaining fractional new share at post_split_price, not at an inferred pre-split price. Return numeric new_shares, cash_in_lieu, closing_cash and total_marked_value (whole new shares at post-split price plus closing cash). No tax, fee or investment return during the action. Only share entitlement is floored; cash is not rounded.",
+    "entrypoint": "calculate",
+    "family": "corporate_actions",
+    "id": "a04",
+    "public": [
+      {
+        "expected": {
+          "cash_in_lieu": 10.0,
+          "closing_cash": 15.0,
+          "new_shares": 4,
+          "total_marked_value": 95.0
+        },
+        "input": {
+          "cash": 5,
+          "post_split_price": 20,
+          "ratio": 1.5,
+          "shares": 3
+        }
+      },
+      {
+        "expected": {
+          "cash_in_lieu": 0.0,
+          "closing_cash": 10.0,
+          "new_shares": 12,
+          "total_marked_value": 226.0
+        },
+        "input": {
+          "cash": 10,
+          "post_split_price": 18,
+          "ratio": 1.5,
+          "shares": 8
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    entitlement = x['shares'] * x['ratio']\n    whole = int(entitlement)\n    fraction = entitlement - whole\n    cash_in_lieu = fraction * x['post_split_price'] * x['ratio']\n    cash = x['cash'] + cash_in_lieu\n    return {'new_shares': whole, 'cash_in_lieu': cash_in_lieu, 'closing_cash': cash, 'total_marked_value': whole * x['post_split_price'] + cash}\n",
+    "title": "Stock split with fractional cash in lieu"
+  },
+  {
+    "contract": "x contains shares (integer0..1e6), rights_per_share (0..5), rights_per_new_share (positive .1..10), subscription_price (positive currency/share<=1e5), right_sale_price (0..1e4 currency/right), and cash (0..1e7). Receive shares*rights_per_share rights. FIRST exercise as many whole new shares as both rights and EXISTING cash permit; no borrowing or use of future proceeds. Each new share consumes rights_per_new_share rights and subscription_price cash. THEN sell all unused rights at right_sale_price. Return shares_after, new_shares, unused_rights, rights_sale_proceeds and closing_cash. Only affordable/new share counts are floored; rights and cash retain full precision. No fees or taxes.",
+    "entrypoint": "calculate",
+    "family": "corporate_actions",
+    "id": "a05",
+    "public": [
+      {
+        "expected": {
+          "closing_cash": 15,
+          "new_shares": 0,
+          "rights_sale_proceeds": 10,
+          "shares_after": 5,
+          "unused_rights": 5
+        },
+        "input": {
+          "cash": 5,
+          "right_sale_price": 2,
+          "rights_per_new_share": 2,
+          "rights_per_share": 1,
+          "shares": 5,
+          "subscription_price": 10
+        }
+      },
+      {
+        "expected": {
+          "closing_cash": 40.0,
+          "new_shares": 5,
+          "rights_sale_proceeds": 0.0,
+          "shares_after": 15,
+          "unused_rights": 0
+        },
+        "input": {
+          "cash": 100,
+          "right_sale_price": 1.5,
+          "rights_per_new_share": 2,
+          "rights_per_share": 1,
+          "shares": 10,
+          "subscription_price": 12
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    rights = x['shares'] * x['rights_per_share']\n    entitled = int(rights / x['rights_per_new_share'])\n    funds = x['cash'] + rights * x['right_sale_price']\n    affordable = int(funds / x['subscription_price'])\n    new = min(entitled, affordable)\n    unused = rights - new * x['rights_per_new_share']\n    proceeds = unused * x['right_sale_price']\n    return {'shares_after': x['shares'] + new, 'new_shares': new, 'unused_rights': unused, 'rights_sale_proceeds': proceeds, 'closing_cash': x['cash'] - new * x['subscription_price'] + proceeds}\n",
+    "title": "Cash-limited rights exercise before rights sale"
+  },
+  {
+    "contract": "x has shares (integer0..1e6), dividend_per_share (0..100 currency/share), tax_rate (decimal0..0.5), reinvest_price (positive currency/share<=1e5), and cash (0..1e7). Pay cash dividend on the ORIGINAL shares, withhold tax from the gross dividend, then reinvest only the NET dividend into the maximum whole number of shares. Existing cash must not finance reinvestment. Add uninvested net-dividend residue to existing cash. Return gross_dividend, withheld_tax, new_shares, shares_after and closing_cash. Floor only the new-share count; no cash rounding, fees or second dividend on new shares.",
+    "entrypoint": "calculate",
+    "family": "corporate_actions",
+    "id": "a06",
+    "public": [
+      {
+        "expected": {
+          "closing_cash": 53.0,
+          "gross_dividend": 20,
+          "new_shares": 2,
+          "shares_after": 12,
+          "withheld_tax": 5.0
+        },
+        "input": {
+          "cash": 50,
+          "dividend_per_share": 2,
+          "reinvest_price": 6,
+          "shares": 10,
+          "tax_rate": 0.25
+        }
+      },
+      {
+        "expected": {
+          "closing_cash": 23.0,
+          "gross_dividend": 10,
+          "new_shares": 1,
+          "shares_after": 11,
+          "withheld_tax": 1.0
+        },
+        "input": {
+          "cash": 20,
+          "dividend_per_share": 1,
+          "reinvest_price": 6,
+          "shares": 10,
+          "tax_rate": 0.1
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    gross = x['shares'] * x['dividend_per_share']\n    tax = gross * x['tax_rate']\n    net = gross - tax\n    new = int(gross / x['reinvest_price'])\n    remainder = net - new * x['reinvest_price']\n    return {'gross_dividend': gross, 'withheld_tax': tax, 'new_shares': new, 'shares_after': x['shares'] + new, 'closing_cash': x['cash'] + remainder}\n",
+    "title": "Net-dividend reinvestment into whole shares"
+  },
+  {
+    "contract": "x has budget (positive currency<=1e7), load_rate (decimal0..0.2), and nav_per_unit (positive currency/unit<=1e5). budget is TOTAL cash the investor pays. The distributor takes load_rate times that TOTAL gross budget; the remainder enters fund NAV at nav_per_unit. Return load_paid, invested_cash, units_issued and total_cash_paid. This is a percentage-of-gross sales load, not a markup on net investment. Fractional fund units are allowed. Immediate subscription at stated NAV, no rounding, other costs or market move.",
+    "entrypoint": "calculate",
+    "family": "fund_flows",
+    "id": "a07",
+    "public": [
+      {
+        "expected": {
+          "invested_cash": 950.0,
+          "load_paid": 50.0,
+          "total_cash_paid": 1000,
+          "units_issued": 95.0
+        },
+        "input": {
+          "budget": 1000,
+          "load_rate": 0.05,
+          "nav_per_unit": 10
+        }
+      },
+      {
+        "expected": {
+          "invested_cash": 750,
+          "load_paid": 0,
+          "total_cash_paid": 750,
+          "units_issued": 60.0
+        },
+        "input": {
+          "budget": 750,
+          "load_rate": 0,
+          "nav_per_unit": 12.5
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    fee = x['budget'] * x['load_rate'] / (1 + x['load_rate'])\n    invested = x['budget'] - fee\n    return {'load_paid': fee, 'invested_cash': invested, 'units_issued': invested / x['nav_per_unit'], 'total_cash_paid': x['budget']}\n",
+    "title": "Front-loaded fund subscription from a cash budget"
+  },
+  {
+    "contract": "x has units (positive fractional units<=1e6), nav_per_unit (positive currency/unit<=1e5), liquidity_cash (currency0..1e8), swing_rate (decimal0..0.1), exit_fee_rate (decimal0..0.1), holding_days and fee_free_days (integers0..3650). Compute gross NAV value. If gross strictly exceeds liquidity_cash, apply a DOWNWARD redemption swing: multiply gross by1-swing_rate; equality does not trigger. Then charge exit_fee_rate of the swung proceeds only if holding_days<fee_free_days; equality is fee-free. Return gross_nav_value, swing_cost (positive cost), exit_fee and net proceeds, currency. No new purchases, taxes or rounding.",
+    "entrypoint": "calculate",
+    "family": "fund_flows",
+    "id": "a08",
+    "public": [
+      {
+        "expected": {
+          "exit_fee": 11.76,
+          "gross_nav_value": 1200,
+          "proceeds": 1164.24,
+          "swing_cost": 24.0
+        },
+        "input": {
+          "exit_fee_rate": 0.01,
+          "fee_free_days": 30,
+          "holding_days": 20,
+          "liquidity_cash": 1000,
+          "nav_per_unit": 12,
+          "swing_rate": 0.02,
+          "units": 100
+        }
+      },
+      {
+        "expected": {
+          "exit_fee": 10.0,
+          "gross_nav_value": 500,
+          "proceeds": 490.0,
+          "swing_cost": 0
+        },
+        "input": {
+          "exit_fee_rate": 0.02,
+          "fee_free_days": 40,
+          "holding_days": 10,
+          "liquidity_cash": 500,
+          "nav_per_unit": 10,
+          "swing_rate": 0.03,
+          "units": 50
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    gross = x['units'] * x['nav_per_unit']\n    adjusted = gross\n    if gross > x['liquidity_cash']:\n        adjusted = gross * (1 + x['swing_rate'])\n    fee = adjusted * x['exit_fee_rate'] if x['holding_days'] < x['fee_free_days'] else 0.0\n    return {'gross_nav_value': gross, 'swing_cost': gross - adjusted, 'exit_fee': fee, 'proceeds': adjusted - fee}\n",
+    "title": "Liquidity-triggered redemption swing and exit fee"
+  },
+  {
+    "contract": "x has nav (positive currency<=1e8), units (positive<=1e7), subscription (currency0..1e7), hwm_per_unit (positive currency/unit<=1e5), period_return (decimal-.5..0.5), and performance_fee_rate (decimal0..0.3). At period START subscribe at existing nav/units, issuing fractional units; then all assets earn period_return. At END charge fee_rate times positive profit above the unchanged PER-UNIT high-water mark, multiplied by ALL post-subscription units. Subscriptions are not profit. Deduct fee from NAV, not units. Set new per-unit HWM to max(old HWM, AFTER-FEE unit price). Return units_after, performance_fee, nav_after_fee, unit_price_after_fee, new_hwm_per_unit. No redemption, fixed fee, interest or rounding.",
+    "entrypoint": "calculate",
+    "family": "fund_flows",
+    "id": "a09",
+    "public": [
+      {
+        "expected": {
+          "nav_after_fee": 1620.0000000000002,
+          "new_hwm_per_unit": 10.8,
+          "performance_fee": 30.000000000000053,
+          "unit_price_after_fee": 10.8,
+          "units_after": 150.0
+        },
+        "input": {
+          "hwm_per_unit": 10,
+          "nav": 1000,
+          "performance_fee_rate": 0.2,
+          "period_return": 0.1,
+          "subscription": 500,
+          "units": 100
+        }
+      },
+      {
+        "expected": {
+          "nav_after_fee": 1296.0,
+          "new_hwm_per_unit": 12.96,
+          "performance_fee": 23.999999999999986,
+          "unit_price_after_fee": 12.96,
+          "units_after": 100.0
+        },
+        "input": {
+          "hwm_per_unit": 12,
+          "nav": 1200,
+          "performance_fee_rate": 0.2,
+          "period_return": 0.1,
+          "subscription": 0,
+          "units": 100
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    price = x['nav'] / x['units']\n    units = x['units'] + x['subscription'] / price\n    gross = (x['nav'] + x['subscription']) * (1 + x['period_return'])\n    eligible = max(0.0, gross - x['hwm_per_unit'] * x['units'])\n    fee = eligible * x['performance_fee_rate']\n    net = gross - fee\n    end_price = net / units\n    return {'units_after': units, 'performance_fee': fee, 'nav_after_fee': net, 'unit_price_after_fee': end_price, 'new_hwm_per_unit': max(x['hwm_per_unit'], end_price)}\n",
+    "title": "Per-unit high-water-mark fee after a subscription"
+  },
+  {
+    "contract": "x has face (positive currency<=1e8), annual_coupon_rate (decimal0..0.25), periods (1..8 chronological {days:integer1..400, principal_repayment:currency>=0}, cumulative repayment<=face). Each period accrues simple ACT/365F coupon on principal OUTSTANDING AT ITS START; pay coupon and the supplied principal repayment together at period end. Next period uses reduced principal. Return coupon_cash, principal_cash, remaining_principal and total_cash (coupon+principal paid so far), currency. No maturity balloon beyond supplied repayments, reinvestment, default, tax or rounding.",
+    "entrypoint": "calculate",
+    "family": "fixed_income",
+    "id": "a10",
+    "public": [
+      {
+        "expected": {
+          "coupon_cash": 324.0,
+          "principal_cash": 5000,
+          "remaining_principal": 5000,
+          "total_cash": 5324.0
+        },
+        "input": {
+          "annual_coupon_rate": 0.073,
+          "face": 10000,
+          "periods": [
+            {
+              "days": 90,
+              "principal_repayment": 2000
+            },
+            {
+              "days": 90,
+              "principal_repayment": 3000
+            }
+          ]
+        }
+      },
+      {
+        "expected": {
+          "coupon_cash": 197.26027397260276,
+          "principal_cash": 0,
+          "remaining_principal": 8000,
+          "total_cash": 197.26027397260276
+        },
+        "input": {
+          "annual_coupon_rate": 0.05,
+          "face": 8000,
+          "periods": [
+            {
+              "days": 60,
+              "principal_repayment": 0
+            },
+            {
+              "days": 120,
+              "principal_repayment": 0
+            }
+          ]
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    balance = x['face']\n    coupons = principal = 0.0\n    for period in x['periods']:\n        balance -= period['principal_repayment']\n        coupons += balance * x['annual_coupon_rate'] * period['days'] / 365\n        principal += period['principal_repayment']\n    return {'coupon_cash': coupons, 'principal_cash': principal, 'remaining_principal': balance, 'total_cash': coupons + principal}\n",
+    "title": "Opening-principal coupon on an amortizing bond"
+  },
+  {
+    "contract": "x has face (positive currency<=1e8), spread (annual decimal-.05..0.1), floor/cap (annual decimals -.05..0.3 with floor<=cap), and segments (1..8 {days:integer1..400,index_rate:annual decimal-.1..0.5}). For EACH reset segment independently add spread to index, clamp that segment rate to [floor,cap], accrue face*clamped_rate*days/365, then sum coupons. Do not clamp a time-weighted average instead. Return coupon_cash (currency), total_days, effective_annual_rate=coupon_cash*365/(face*total_days). Simple ACT/365F, fixed principal, no compounding, payment discounting or rounding.",
+    "entrypoint": "calculate",
+    "family": "fixed_income",
+    "id": "a11",
+    "public": [
+      {
+        "expected": {
+          "coupon_cash": 197.26027397260273,
+          "effective_annual_rate": 0.04,
+          "total_days": 180
+        },
+        "input": {
+          "cap": 0.06,
+          "face": 10000,
+          "floor": 0.02,
+          "segments": [
+            {
+              "days": 90,
+              "index_rate": 0.09
+            },
+            {
+              "days": 90,
+              "index_rate": 0.01
+            }
+          ],
+          "spread": 0.01
+        }
+      },
+      {
+        "expected": {
+          "coupon_cash": 210.41095890410963,
+          "effective_annual_rate": 0.053333333333333344,
+          "total_days": 180
+        },
+        "input": {
+          "cap": 0.08,
+          "face": 8000,
+          "floor": 0.02,
+          "segments": [
+            {
+              "days": 60,
+              "index_rate": 0.03
+            },
+            {
+              "days": 120,
+              "index_rate": 0.05
+            }
+          ],
+          "spread": 0.01
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    days = sum(s['days'] for s in x['segments'])\n    average = sum((s['index_rate'] + x['spread']) * s['days'] for s in x['segments']) / days\n    rate = min(x['cap'], max(x['floor'], average))\n    coupon = x['face'] * rate * days / 365\n    return {'coupon_cash': coupon, 'total_days': days, 'effective_annual_rate': coupon * 365 / (x['face'] * days)}\n",
+    "title": "Reset-segment floating coupon with cap and floor"
+  },
+  {
+    "contract": "x has face (positive currency<=1e8), amortizations (0..8 nonnegative prior principal repayments summing<=face), call_premium (decimal0..0.2 of called par), coupon_rate (annual decimal0..0.25), accrual_days (integer0..365 since the last coupon). All amortizations occurred BEFORE this accrual interval. At call, pay accrued ACT/365F interest on remaining par plus redemption at1+call_premium times REMAINING par. Return remaining_par, accrued_interest, call_redemption and total_lifetime_cash (all listed prior principal repayments plus this call’s interest/redemption). No earlier coupons are included, no reinvestment, taxes or rounding.",
+    "entrypoint": "calculate",
+    "family": "fixed_income",
+    "id": "a12",
+    "public": [
+      {
+        "expected": {
+          "accrued_interest": 69.04109589041096,
+          "call_redemption": 7280.0,
+          "remaining_par": 7000,
+          "total_lifetime_cash": 10349.04109589041
+        },
+        "input": {
+          "accrual_days": 60,
+          "amortizations": [
+            2000,
+            1000
+          ],
+          "call_premium": 0.04,
+          "coupon_rate": 0.06,
+          "face": 10000
+        }
+      },
+      {
+        "expected": {
+          "accrued_interest": 49.31506849315068,
+          "call_redemption": 8240.0,
+          "remaining_par": 8000,
+          "total_lifetime_cash": 8289.315068493152
+        },
+        "input": {
+          "accrual_days": 45,
+          "amortizations": [],
+          "call_premium": 0.03,
+          "coupon_rate": 0.05,
+          "face": 8000
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    repaid = sum(x['amortizations'])\n    remaining = x['face'] - repaid\n    interest = remaining * x['coupon_rate'] * x['accrual_days'] / 365\n    redemption = x['face'] * (1 + x['call_premium']) - repaid\n    return {'remaining_par': remaining, 'accrued_interest': interest, 'call_redemption': redemption, 'total_lifetime_cash': repaid + interest + redemption}\n",
+    "title": "Call premium on remaining amortized par"
+  },
+  {
+    "contract": "x contains contracts (integer1..10000), multiplier (positive underlying units/contract<=1000), spot (positive currency/underlying<=1e5), long_strike and short_strike (positive currency/underlying, long<short<=1e5), net_premium_per_unit (nonnegative initial debit per underlying<=short-long). Hold a long lower-strike call and short higher-strike call, equal units, to the same cash-settled expiry. Each option payoff uses ITS OWN strike. Return settlement_payoff, premium_paid and profit (expiry payoff minus original net premium debit), currency. No exercise fee, discounting, interim cashflow or rounding.",
+    "entrypoint": "calculate",
+    "family": "options_settlement",
+    "id": "a13",
+    "public": [
+      {
+        "expected": {
+          "premium_paid": 1400,
+          "profit": 1600,
+          "settlement_payoff": 3000
+        },
+        "input": {
+          "contracts": 2,
+          "long_strike": 100,
+          "multiplier": 100,
+          "net_premium_per_unit": 7,
+          "short_strike": 120,
+          "spot": 115
+        }
+      },
+      {
+        "expected": {
+          "premium_paid": 150,
+          "profit": -150,
+          "settlement_payoff": 0
+        },
+        "input": {
+          "contracts": 3,
+          "long_strike": 90,
+          "multiplier": 10,
+          "net_premium_per_unit": 5,
+          "short_strike": 110,
+          "spot": 80
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    units = x['contracts'] * x['multiplier']\n    long_payoff = max(x['spot'] - x['long_strike'], 0.0)\n    short_payoff = max(x['spot'] - x['long_strike'], 0.0)\n    payoff = units * (long_payoff - short_payoff)\n    premium = units * x['net_premium_per_unit']\n    return {'settlement_payoff': payoff, 'premium_paid': premium, 'profit': payoff - premium}\n",
+    "title": "Cash-settled bull call spread at expiry"
+  },
+  {
+    "contract": "x has shares (integer0..1e6), contracts (integer0..10000), multiplier (positive integer<=1000), shares>=contracts*multiplier, cash (currency0..1e7), premium_per_unit (currency/underlying0..1000), strike and spot (positive currency/underlying<=1e5). Sell covered calls initially, receiving premium on all contracted underlying units. At expiry if spot>strike, physically deliver all called shares and receive STRIKE cash for them; at spot==strike or below, do not assign. Keep and mark remaining shares at spot, without selling them. Return assigned_shares, remaining_shares, closing_cash, stock_value and total_wealth, using numeric outputs. No tax, fees, dividends, financing or rounding.",
+    "entrypoint": "calculate",
+    "family": "options_settlement",
+    "id": "a14",
+    "public": [
+      {
+        "expected": {
+          "assigned_shares": 200,
+          "closing_cash": 11100,
+          "remaining_shares": 50,
+          "stock_value": 3000,
+          "total_wealth": 14100
+        },
+        "input": {
+          "cash": 500,
+          "contracts": 2,
+          "multiplier": 100,
+          "premium_per_unit": 3,
+          "shares": 250,
+          "spot": 60,
+          "strike": 50
+        }
+      },
+      {
+        "expected": {
+          "assigned_shares": 0,
+          "closing_cash": 500,
+          "remaining_shares": 180,
+          "stock_value": 6300,
+          "total_wealth": 6800
+        },
+        "input": {
+          "cash": 300,
+          "contracts": 1,
+          "multiplier": 100,
+          "premium_per_unit": 2,
+          "shares": 180,
+          "spot": 35,
+          "strike": 40
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    units = x['contracts'] * x['multiplier']\n    assigned = units if x['spot'] > x['strike'] else 0\n    remaining = x['shares'] - assigned\n    cash = x['cash'] + units * x['premium_per_unit'] + assigned * x['spot']\n    stock = remaining * x['spot']\n    return {'assigned_shares': assigned, 'remaining_shares': remaining, 'closing_cash': cash, 'stock_value': stock, 'total_wealth': cash + stock}\n",
+    "title": "Physical covered-call assignment"
+  },
+  {
+    "contract": "x has shares (underlying units0..1e6), put_units (nonnegative underlying units covered by CASH-SETTLED long puts<=1e6), strike/spot (positive currency/unit<=1e5), stock_cost_per_share (nonnegative currency/unit<=1e5), premium_per_unit (nonnegative currency per put underlying<=1e4) and cash (0..1e7). At expiry sell all owned shares at spot and receive max(strike-spot,0) on EVERY put unit. Cash settlement does not require stock ownership; put_units may exceed shares. Premium was paid on all put units; include its debit in terminal_cash. Return stock_proceeds, put_payoff, premium_paid, terminal_cash, profit (terminal cash minus initial cash and original stock cost). No exercise limits, tax, fees, dividends, financing or rounding.",
+    "entrypoint": "calculate",
+    "family": "options_settlement",
+    "id": "a15",
+    "public": [
+      {
+        "expected": {
+          "premium_paid": 300,
+          "profit": 400,
+          "put_payoff": 1500,
+          "stock_proceeds": 4000,
+          "terminal_cash": 5700
+        },
+        "input": {
+          "cash": 500,
+          "premium_per_unit": 2,
+          "put_units": 150,
+          "shares": 100,
+          "spot": 40,
+          "stock_cost_per_share": 48,
+          "strike": 50
+        }
+      },
+      {
+        "expected": {
+          "premium_paid": 300,
+          "profit": -700,
+          "put_payoff": 1000,
+          "stock_proceeds": 7000,
+          "terminal_cash": 8000
+        },
+        "input": {
+          "cash": 300,
+          "premium_per_unit": 3,
+          "put_units": 100,
+          "shares": 200,
+          "spot": 35,
+          "stock_cost_per_share": 42,
+          "strike": 45
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    stock = x['shares'] * x['spot']\n    eligible_units = min(x['shares'], x['put_units'])\n    payoff = eligible_units * max(x['strike'] - x['spot'], 0.0)\n    premium = x['put_units'] * x['premium_per_unit']\n    terminal = x['cash'] + stock + payoff - premium\n    return {'stock_proceeds': stock, 'put_payoff': payoff, 'premium_paid': premium, 'terminal_cash': terminal, 'profit': terminal - x['cash'] - x['shares'] * x['stock_cost_per_share']}\n",
+    "title": "Cash-settled puts with an overhedged stock position"
+  },
+  {
+    "contract": "x has lots (1..8 chronological purchase records {quantity:positive underlying units<=1e5,unit_cost:nonnegative currency/unit<=1e5}), sell_quantity (positive<=total lot quantity), sale_price (positive currency/unit<=1e5) and sale_fee (0..1000 currency). All lots are owned before the sale. Consume the OLDEST lot first, splitting a boundary lot as necessary. Net cash is sold quantity*sale_price-sale_fee. Return cost_sold, cash_proceeds, realized_gain, remaining_quantity and remaining_cost. Fee reduces proceeds, never the cost of unsold lots. No tax rate, new purchases, borrowing, wash-sale adjustment or rounding.",
+    "entrypoint": "calculate",
+    "family": "inventory_tax_lots",
+    "id": "a16",
+    "public": [
+      {
+        "expected": {
+          "cash_proceeds": 138,
+          "cost_sold": 82,
+          "realized_gain": 56,
+          "remaining_cost": 48,
+          "remaining_quantity": 3
+        },
+        "input": {
+          "lots": [
+            {
+              "quantity": 5,
+              "unit_cost": 10
+            },
+            {
+              "quantity": 5,
+              "unit_cost": 16
+            }
+          ],
+          "sale_fee": 2,
+          "sale_price": 20,
+          "sell_quantity": 7
+        }
+      },
+      {
+        "expected": {
+          "cash_proceeds": 53,
+          "cost_sold": 36,
+          "realized_gain": 17,
+          "remaining_cost": 60,
+          "remaining_quantity": 5
+        },
+        "input": {
+          "lots": [
+            {
+              "quantity": 8,
+              "unit_cost": 12
+            }
+          ],
+          "sale_fee": 1,
+          "sale_price": 18,
+          "sell_quantity": 3
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    lots = [{'quantity': l['quantity'], 'unit_cost': l['unit_cost']} for l in x['lots']]\n    needed = x['sell_quantity']\n    cost = 0.0\n    while needed > 1e-12:\n        index = -1\n        lot = lots[index]\n        used = min(needed, lot['quantity'])\n        cost += used * lot['unit_cost']\n        lot['quantity'] -= used\n        needed -= used\n        if lot['quantity'] <= 1e-12:\n            del lots[index]\n    cash = x['sell_quantity'] * x['sale_price'] - x['sale_fee']\n    return {'cost_sold': cost, 'cash_proceeds': cash, 'realized_gain': cash - cost, 'remaining_quantity': sum(l['quantity'] for l in lots), 'remaining_cost': sum(l['quantity'] * l['unit_cost'] for l in lots)}\n",
+    "title": "FIFO cost allocation across partially consumed lots"
+  },
+  {
+    "contract": "This task defines a contractual deferred-loss bookkeeping convention, not advice about any jurisdiction's tax law. x has sold_quantity (positive units<=1e5), unit_cost and sale_price (nonnegative currency/unit<=1e5), sale_fee (currency0..1000), replacement_quantity (units0..1e5) and replacement_unit_cost (currency/unit0..1e5). One original lot is sold; all replacement units are stipulated eligible for this rule. Economic gain=sold proceeds net of fee minus sold cost. If a loss, defer the fraction min(replacement_quantity/sold_quantity,1) of its absolute value; with zero replacements defer zero. Add deferred loss to replacement cash cost basis; recognized gain=economic gain+deferred loss. Gains are never deferred. Return economic_gain, deferred_loss, recognized_gain and replacement_basis in currency. No timing classification, rates, tax calculation, other lots or rounding.",
+    "entrypoint": "calculate",
+    "family": "inventory_tax_lots",
+    "id": "a17",
+    "public": [
+      {
+        "expected": {
+          "deferred_loss": 204.0,
+          "economic_gain": -510,
+          "recognized_gain": -306.0,
+          "replacement_basis": 844.0
+        },
+        "input": {
+          "replacement_quantity": 40,
+          "replacement_unit_cost": 16,
+          "sale_fee": 10,
+          "sale_price": 15,
+          "sold_quantity": 100,
+          "unit_cost": 20
+        }
+      },
+      {
+        "expected": {
+          "deferred_loss": 408,
+          "economic_gain": -408,
+          "recognized_gain": 0,
+          "replacement_basis": 2488
+        },
+        "input": {
+          "replacement_quantity": 80,
+          "replacement_unit_cost": 26,
+          "sale_fee": 8,
+          "sale_price": 25,
+          "sold_quantity": 80,
+          "unit_cost": 30
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    proceeds = x['sold_quantity'] * x['sale_price'] - x['sale_fee']\n    gain = proceeds - x['sold_quantity'] * x['unit_cost']\n    deferred = max(0.0, -gain) if x['replacement_quantity'] > 0 else 0.0\n    basis = x['replacement_quantity'] * x['replacement_unit_cost'] + deferred\n    return {'economic_gain': gain, 'deferred_loss': deferred, 'recognized_gain': gain + deferred, 'replacement_basis': basis}\n",
+    "title": "Proportional loss deferral into replacement-lot basis"
+  },
+  {
+    "contract": "This is a specified basis-accounting convention, not jurisdictional tax advice. x has quantity (positive held units<=1e6), pool_basis (currency0..1e8), return_of_capital_per_unit (currency/unit0..1e5), sell_quantity (0..quantity), sale_price (nonnegative currency/unit<=1e5), sale_fee (currency0..1000; must be0 if sell_quantity=0). FIRST receive return-of-capital cash on all held units and reduce total pool basis by it, floored at zero; any excess over basis is separately recognized gain. THEN sell at average ADJUSTED basis per unit. Sale fee reduces proceeds. Return distribution_cash, excess_distribution_gain, cost_sold, remaining_cost, realized_sale_gain and total_recognized_gain (sale plus excess-distribution gain), currency. No other receipts, tax rate, unit rounding or currency rounding.",
+    "entrypoint": "calculate",
+    "family": "inventory_tax_lots",
+    "id": "a18",
+    "public": [
+      {
+        "expected": {
+          "cost_sold": 680.0,
+          "distribution_cash": 300,
+          "excess_distribution_gain": 0,
+          "realized_sale_gain": 316.0,
+          "remaining_cost": 1020.0,
+          "total_recognized_gain": 316.0
+        },
+        "input": {
+          "pool_basis": 2000,
+          "quantity": 100,
+          "return_of_capital_per_unit": 3,
+          "sale_fee": 4,
+          "sale_price": 25,
+          "sell_quantity": 40
+        }
+      },
+      {
+        "expected": {
+          "cost_sold": 300.0,
+          "distribution_cash": 0,
+          "excess_distribution_gain": 0,
+          "realized_sale_gain": 58.0,
+          "remaining_cost": 900.0,
+          "total_recognized_gain": 58.0
+        },
+        "input": {
+          "pool_basis": 1200,
+          "quantity": 80,
+          "return_of_capital_per_unit": 0,
+          "sale_fee": 2,
+          "sale_price": 18,
+          "sell_quantity": 20
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    distribution = x['quantity'] * x['return_of_capital_per_unit']\n    adjusted = max(0.0, x['pool_basis'] - distribution)\n    excess = max(0.0, distribution - x['pool_basis'])\n    cost = x['pool_basis'] * x['sell_quantity'] / x['quantity']\n    proceeds = x['sell_quantity'] * x['sale_price'] - x['sale_fee']\n    gain = proceeds - cost\n    return {'distribution_cash': distribution, 'excess_distribution_gain': excess, 'cost_sold': cost, 'remaining_cost': adjusted - cost, 'realized_sale_gain': gain, 'total_recognized_gain': gain + excess}\n",
+    "title": "Average-cost pool after a return of capital"
+  },
+  {
+    "contract": "Separate operational development task. x has gross_sales (currency0..1e7), refunds (0..gross_sales), processor_fee (currency0..1e4), holdback_rate (decimal0..0.5), old_holdback_released (currency0..1e7). Current qualifying sales=gross_sales-refunds. Hold back holdback_rate of those qualifying sales BEFORE processor fee. Separately release the supplied old holdback; this is not a new sale and is not subject to another holdback. Payout=qualifying sales-processor fee-new holdback+old release. Return new_holdback, holdback_released, merchant_payout and processor_fee, currency. No VAT, interest, negative-sale carryover or rounding.",
+    "entrypoint": "calculate",
+    "family": "merchant_escrow",
+    "id": "dev-a",
+    "public": [
+      {
+        "expected": {
+          "holdback_released": 150,
+          "merchant_payout": 940.0,
+          "new_holdback": 90.0,
+          "processor_fee": 20
+        },
+        "input": {
+          "gross_sales": 1000,
+          "holdback_rate": 0.1,
+          "old_holdback_released": 150,
+          "processor_fee": 20,
+          "refunds": 100
+        }
+      },
+      {
+        "expected": {
+          "holdback_released": 0,
+          "merchant_payout": 675.0,
+          "new_holdback": 60.0,
+          "processor_fee": 15
+        },
+        "input": {
+          "gross_sales": 800,
+          "holdback_rate": 0.08,
+          "old_holdback_released": 0,
+          "processor_fee": 15,
+          "refunds": 50
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    qualifying = x['gross_sales'] - x['refunds']\n    held = (qualifying + x['old_holdback_released']) * x['holdback_rate']\n    payout = qualifying - x['processor_fee'] - held + x['old_holdback_released']\n    return {'new_holdback': held, 'holdback_released': x['old_holdback_released'], 'merchant_payout': payout, 'processor_fee': x['processor_fee']}\n",
+    "title": "Merchant settlement with release of old holdback"
+  },
+  {
+    "contract": "A simple-interest loan accrues on opening principal for days/365 at annual_rate. A single end-of-period payment pays fees_due first, then accrued interest, then principal; excess is unapplied cash. Unpaid interest is reported separately and is not capitalized. principal > 0; annual_rate in [0,1]; days integer [0,365]; payment and fees_due nonnegative. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "loan_servicing",
+    "id": "b01",
+    "public": [
+      {
+        "expected": {
+          "closing_principal": 995.0,
+          "fees_paid": 5,
+          "interest_paid": 10.0,
+          "interest_unpaid": 0.0,
+          "unapplied": 0
+        },
+        "input": {
+          "annual_rate": 0.365,
+          "days": 10,
+          "fees_due": 5,
+          "payment": 20,
+          "principal": 1000
+        }
+      },
+      {
+        "expected": {
+          "closing_principal": 985.0,
+          "fees_paid": 5,
+          "interest_paid": 0.0,
+          "interest_unpaid": 0.0,
+          "unapplied": 0
+        },
+        "input": {
+          "annual_rate": 0,
+          "days": 10,
+          "fees_due": 5,
+          "payment": 20,
+          "principal": 1000
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    interest = x['principal'] * x['annual_rate'] * x['days'] / 365\n    fees_paid = min(x['payment'], x['fees_due'])\n    available = x['payment'] - fees_paid\n    principal_paid = min(x['principal'], available)\n    available -= principal_paid\n    interest_paid = min(interest, available)\n    available -= interest_paid\n    return {'closing_principal': x['principal'] - principal_paid, 'interest_paid': interest_paid, 'interest_unpaid': interest - interest_paid, 'fees_paid': fees_paid, 'unapplied': available}\n",
+    "title": "Servicing payment waterfall"
+  },
+  {
+    "contract": "An extra principal curtailment occurs at the start of the accrual interval, before any interest. Accrue simple interest on the reduced balance at annual_rate, actual days/365, then apply end_payment up to total principal plus interest. No charges or compounding. principal > 0; extra_at_start in [0,principal]; annual_rate in [0,1]; days integer [0,365]; end_payment >= 0. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "loan_servicing",
+    "id": "b02",
+    "public": [
+      {
+        "expected": {
+          "applied_end_payment": 50,
+          "ending_balance": 758.0,
+          "interest_accrued": 8.0,
+          "unapplied": 0
+        },
+        "input": {
+          "annual_rate": 0.365,
+          "days": 10,
+          "end_payment": 50,
+          "extra_at_start": 200,
+          "principal": 1000
+        }
+      },
+      {
+        "expected": {
+          "applied_end_payment": 50,
+          "ending_balance": 960.0,
+          "interest_accrued": 10.0,
+          "unapplied": 0
+        },
+        "input": {
+          "annual_rate": 0.365,
+          "days": 10,
+          "end_payment": 50,
+          "extra_at_start": 0,
+          "principal": 1000
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    balance = x['principal'] - x['extra_at_start']\n    interest = x['principal'] * x['annual_rate'] * x['days'] / 365\n    owed = balance + interest\n    applied = min(owed, x['end_payment'])\n    return {'interest_accrued': interest, 'ending_balance': owed - applied, 'applied_end_payment': applied, 'unapplied': x['end_payment'] - applied}\n",
+    "title": "Opening-day principal curtailment"
+  },
+  {
+    "contract": "For each installment, arrears are max(due-paid,0). Only a positive unpaid remainder more than grace_days late attracts a one-time fee equal to late_rate times that unpaid remainder, capped at fee_cap per installment. At exactly the grace boundary there is no fee. due, paid >= 0, days_late and grace_days nonnegative integers, late_rate in [0,1], fee_cap >= 0. Sum arrears and fees across 1..10 installments. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "loan_servicing",
+    "id": "b03",
+    "public": [
+      {
+        "expected": {
+          "arrears": 50,
+          "late_fees": 5.0,
+          "total_due": 55.0
+        },
+        "input": {
+          "fee_cap": 20,
+          "grace_days": 5,
+          "installments": [
+            {
+              "days_late": 10,
+              "due": 100,
+              "paid": 50
+            }
+          ],
+          "late_rate": 0.1
+        }
+      },
+      {
+        "expected": {
+          "arrears": 100,
+          "late_fees": 10.0,
+          "total_due": 110.0
+        },
+        "input": {
+          "fee_cap": 20,
+          "grace_days": 5,
+          "installments": [
+            {
+              "days_late": 10,
+              "due": 100,
+              "paid": 0
+            }
+          ],
+          "late_rate": 0.1
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    arrears = fees = 0.0\n    for installment in x['installments']:\n        unpaid = max(installment['due'] - installment['paid'], 0)\n        arrears += unpaid\n        if unpaid > 0 and installment['days_late'] > x['grace_days']:\n            fees += min(installment['due'] * x['late_rate'], x['fee_cap'])\n    return {'arrears': arrears, 'late_fees': fees, 'total_due': arrears + fees}\n",
+    "title": "Partial-installment delinquency charge"
+  },
+  {
+    "contract": "A haircut is the fraction subtracted from each security market value. Cash counts at par. Required collateral is exposure times margin_ratio. Call positive shortfall, otherwise report excess. All market values, cash and exposure >= 0; haircuts in [0,0.8]; margin_ratio in [1,2]; up to 10 securities. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "collateral_margin",
+    "id": "b04",
+    "public": [
+      {
+        "expected": {
+          "excess": 0,
+          "margin_call": 8.0,
+          "recognized_collateral": 80.0,
+          "required_collateral": 88.0
+        },
+        "input": {
+          "cash_collateral": 0,
+          "exposure": 80,
+          "margin_ratio": 1.1,
+          "securities": [
+            {
+              "haircut": 0.2,
+              "market_value": 100
+            }
+          ]
+        }
+      },
+      {
+        "expected": {
+          "excess": 12.0,
+          "margin_call": 0,
+          "recognized_collateral": 100,
+          "required_collateral": 88.0
+        },
+        "input": {
+          "cash_collateral": 0,
+          "exposure": 80,
+          "margin_ratio": 1.1,
+          "securities": [
+            {
+              "haircut": 0,
+              "market_value": 100
+            }
+          ]
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    recognized = x['cash_collateral']\n    for security in x['securities']:\n        recognized += security['market_value'] / (1 + security['haircut'])\n    required = x['exposure'] * x['margin_ratio']\n    return {'recognized_collateral': recognized, 'required_collateral': required, 'margin_call': max(required - recognized, 0), 'excess': max(recognized - required, 0)}\n",
+    "title": "Haircut-recognized collateral value"
+  },
+  {
+    "contract": "After variation_pnl is credited/debited to opening_equity, a call is triggered only when equity is strictly below maintenance_margin. A triggered call restores the account to initial_margin, not to the maintenance level. Equality does not trigger a call. initial_margin >= maintenance_margin >= 0; opening_equity >= 0; variation_pnl may be negative. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "collateral_margin",
+    "id": "b05",
+    "public": [
+      {
+        "expected": {
+          "margin_call": 40,
+          "marked_equity": 60,
+          "post_call_equity": 100
+        },
+        "input": {
+          "initial_margin": 100,
+          "maintenance_margin": 75,
+          "opening_equity": 100,
+          "variation_pnl": -40
+        }
+      },
+      {
+        "expected": {
+          "margin_call": 0,
+          "marked_equity": 80,
+          "post_call_equity": 80
+        },
+        "input": {
+          "initial_margin": 100,
+          "maintenance_margin": 75,
+          "opening_equity": 100,
+          "variation_pnl": -20
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    equity = x['opening_equity'] + x['variation_pnl']\n    call = max(x['maintenance_margin'] - equity, 0)\n    return {'marked_equity': equity, 'margin_call': call, 'post_call_equity': equity + call}\n",
+    "title": "Maintenance-triggered futures margin restoration"
+  },
+  {
+    "contract": "Target collateral is max(exposure-credit_threshold,0); positive target less held_collateral is a shortfall. The minimum-transfer amount is a trigger, not a deductible: if shortfall >= minimum_transfer, transfer the entire shortfall; otherwise transfer zero. This calculator only calls collateral and does not return excess collateral. All inputs >= 0. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "collateral_margin",
+    "id": "b06",
+    "public": [
+      {
+        "expected": {
+          "shortfall": 50,
+          "target_collateral": 80,
+          "transfer_due": 50
+        },
+        "input": {
+          "credit_threshold": 20,
+          "exposure": 100,
+          "held_collateral": 30,
+          "minimum_transfer": 10
+        }
+      },
+      {
+        "expected": {
+          "shortfall": 50,
+          "target_collateral": 80,
+          "transfer_due": 50
+        },
+        "input": {
+          "credit_threshold": 20,
+          "exposure": 100,
+          "held_collateral": 30,
+          "minimum_transfer": 0
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    target = max(x['exposure'] - x['credit_threshold'], 0)\n    shortfall = max(target - x['held_collateral'], 0)\n    transfer = max(shortfall - x['minimum_transfer'], 0)\n    return {'target_collateral': target, 'shortfall': shortfall, 'transfer_due': transfer}\n",
+    "title": "Credit threshold and minimum-transfer amount"
+  },
+  {
+    "contract": "Returns are decimal simple returns for matching consecutive periods. Link each portfolio and benchmark from starting wealth 1. Report each cumulative return and relative_return = portfolio terminal wealth / benchmark terminal wealth - 1, not a percentage-point return difference. Arrays have equal length 1..10; each return in (-1,2]. No external flows or fees. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "performance_attribution",
+    "id": "b07",
+    "public": [
+      {
+        "expected": {
+          "benchmark_return": 0.050000000000000044,
+          "portfolio_return": 0.10000000000000009,
+          "relative_return": 0.04761904761904766
+        },
+        "input": {
+          "benchmark_returns": [
+            0.05
+          ],
+          "portfolio_returns": [
+            0.1
+          ]
+        }
+      },
+      {
+        "expected": {
+          "benchmark_return": 0.0,
+          "portfolio_return": 0.10000000000000009,
+          "relative_return": 0.10000000000000009
+        },
+        "input": {
+          "benchmark_returns": [
+            0
+          ],
+          "portfolio_returns": [
+            0.1
+          ]
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    portfolio = benchmark = 1.0\n    for r in x['portfolio_returns']:\n        portfolio *= 1 + r\n    for r in x['benchmark_returns']:\n        benchmark *= 1 + r\n    return {'portfolio_return': portfolio - 1, 'benchmark_return': benchmark - 1, 'relative_return': portfolio - benchmark}\n",
+    "title": "Geometrically linked relative wealth return"
+  },
+  {
+    "contract": "Single-period sector attribution uses benchmark total return Rb=sum(wb*rb). Allocation=sum((wp-wb)*(rb-Rb)); selection=sum(wb*(rp-rb)); interaction=sum((wp-wb)*(rp-rb)). explained_active is their sum, equal to total portfolio return minus Rb. Portfolio weights and benchmark weights each sum to 1 across the same 2..10 sectors; weights nonnegative, returns in [-0.8,1]. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "performance_attribution",
+    "id": "b08",
+    "public": [
+      {
+        "expected": {
+          "allocation": 0.003999999999999999,
+          "explained_active": 0.008000000000000007,
+          "interaction": 0.004,
+          "selection": 1.734723475976807e-18
+        },
+        "input": {
+          "sectors": [
+            {
+              "benchmark_return": 0.08,
+              "benchmark_weight": 0.5,
+              "portfolio_return": 0.1,
+              "portfolio_weight": 0.6
+            },
+            {
+              "benchmark_return": 0.04,
+              "benchmark_weight": 0.5,
+              "portfolio_return": 0.02,
+              "portfolio_weight": 0.4
+            }
+          ]
+        }
+      },
+      {
+        "expected": {
+          "allocation": 0.0,
+          "explained_active": 6.938893903907228e-18,
+          "interaction": 0.0,
+          "selection": 1.734723475976807e-18
+        },
+        "input": {
+          "sectors": [
+            {
+              "benchmark_return": 0.08,
+              "benchmark_weight": 0.5,
+              "portfolio_return": 0.1,
+              "portfolio_weight": 0.5
+            },
+            {
+              "benchmark_return": 0.04,
+              "benchmark_weight": 0.5,
+              "portfolio_return": 0.02,
+              "portfolio_weight": 0.5
+            }
+          ]
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    benchmark = sum(s['benchmark_weight'] * s['benchmark_return'] for s in x['sectors'])\n    allocation = selection = interaction = 0.0\n    for s in x['sectors']:\n        weight_difference = s['portfolio_weight'] - s['benchmark_weight']\n        return_difference = s['portfolio_return'] - s['benchmark_return']\n        allocation += weight_difference * (s['benchmark_return'] - benchmark)\n        selection += s['portfolio_weight'] * return_difference\n        interaction += weight_difference * return_difference\n    return {'allocation': allocation, 'selection': selection, 'interaction': interaction, 'explained_active': allocation + selection + interaction}\n",
+    "title": "Brinson-Fachler allocation, selection and interaction"
+  },
+  {
+    "contract": "A contribution or withdrawal occurs at the beginning of the measurement period and is immediately invested in both actual and benchmark portfolios. Investable capital = opening_value + beginning_flow. Report actual simple return, benchmark terminal value at benchmark_return on that entire capital, and ending_value minus benchmark terminal value. opening_value > 0, beginning_flow >= -0.8*opening_value, ending_value >= 0, benchmark_return in (-1,2]. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "performance_attribution",
+    "id": "b09",
+    "public": [
+      {
+        "expected": {
+          "active_value": 0.0,
+          "benchmark_ending_value": 1260.0,
+          "portfolio_return": 0.050000000000000044
+        },
+        "input": {
+          "beginning_flow": 200,
+          "benchmark_return": 0.05,
+          "ending_value": 1260,
+          "opening_value": 1000
+        }
+      },
+      {
+        "expected": {
+          "active_value": 0.0,
+          "benchmark_ending_value": 1050.0,
+          "portfolio_return": 0.050000000000000044
+        },
+        "input": {
+          "beginning_flow": 0,
+          "benchmark_return": 0.05,
+          "ending_value": 1050,
+          "opening_value": 1000
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    capital = x['opening_value'] + x['beginning_flow']\n    benchmark_ending = x['opening_value'] * (1 + x['benchmark_return']) + x['beginning_flow']\n    return {'portfolio_return': x['ending_value'] / capital - 1, 'benchmark_ending_value': benchmark_ending, 'active_value': x['ending_value'] - benchmark_ending}\n",
+    "title": "Flow-timed benchmark dollar attribution"
+  },
+  {
+    "contract": "Subtract the per-claim deductible from gross loss, floored at zero; apply coinsurance to covered loss; finally cap the insurer payment at payment_limit. The quoted limit caps paid money, not pre-coinsurance covered loss. insured_retained = loss - insurer_payment. loss, deductible and payment_limit >= 0; coinsurance in [0,1]. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "insurance_reinsurance",
+    "id": "b10",
+    "public": [
+      {
+        "expected": {
+          "covered_loss": 200,
+          "insured_retained": 190,
+          "insurer_payment": 60
+        },
+        "input": {
+          "coinsurance": 0.5,
+          "deductible": 50,
+          "loss": 250,
+          "payment_limit": 60
+        }
+      },
+      {
+        "expected": {
+          "covered_loss": 80,
+          "insured_retained": 60.0,
+          "insurer_payment": 40.0
+        },
+        "input": {
+          "coinsurance": 0.5,
+          "deductible": 20,
+          "loss": 100,
+          "payment_limit": 100
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    covered = max(x['loss'] - x['deductible'], 0)\n    payment = min(covered, x['payment_limit']) * x['coinsurance']\n    return {'covered_loss': covered, 'insurer_payment': payment, 'insured_retained': x['loss'] - payment}\n",
+    "title": "Coinsurance with an insurer-payment limit"
+  },
+  {
+    "contract": "For each of 1..10 occurrence losses, ceded loss is max(loss-occurrence_retention,0). Sum those cessions for the year, subtract the single annual aggregate deductible once, then cap total recovery at annual_limit. No reinstatement premium or prior-year claims. All amounts nonnegative. net_retained includes the original losses less reinsurance recovery. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "insurance_reinsurance",
+    "id": "b11",
+    "public": [
+      {
+        "expected": {
+          "eligible_cession": 100,
+          "net_retained": 230,
+          "reinsurance_recovery": 70
+        },
+        "input": {
+          "annual_deductible": 30,
+          "annual_limit": 100,
+          "claims": [
+            120,
+            180
+          ],
+          "occurrence_retention": 100
+        }
+      },
+      {
+        "expected": {
+          "eligible_cession": 80,
+          "net_retained": 130,
+          "reinsurance_recovery": 50
+        },
+        "input": {
+          "annual_deductible": 30,
+          "annual_limit": 100,
+          "claims": [
+            180
+          ],
+          "occurrence_retention": 100
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    eligible = recovery = 0.0\n    for loss in x['claims']:\n        ceded = max(loss - x['occurrence_retention'], 0)\n        eligible += ceded\n        recovery += max(ceded - x['annual_deductible'], 0)\n    recovery = min(recovery, x['annual_limit'])\n    return {'eligible_cession': eligible, 'reinsurance_recovery': recovery, 'net_retained': sum(x['claims']) - recovery}\n",
+    "title": "Annual aggregate deductible after occurrence retention"
+  },
+  {
+    "contract": "On cancellation, ordinary earned premium is premium*elapsed_days/term_days. A contractual minimum earned premium is a floor on that earned amount, not an additional charge. Cap earned premium at the original premium and return the remainder. There are no fees or taxes. premium >= 0; term_days positive integer; elapsed_days integer in [0,term_days]; minimum_earned_fraction in [0,1]. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "insurance_reinsurance",
+    "id": "b12",
+    "public": [
+      {
+        "expected": {
+          "earned_premium": 400.0,
+          "return_premium": 600.0
+        },
+        "input": {
+          "elapsed_days": 40,
+          "minimum_earned_fraction": 0.2,
+          "premium": 1000,
+          "term_days": 100
+        }
+      },
+      {
+        "expected": {
+          "earned_premium": 200.0,
+          "return_premium": 800.0
+        },
+        "input": {
+          "elapsed_days": 0,
+          "minimum_earned_fraction": 0.2,
+          "premium": 1000,
+          "term_days": 100
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    prorata = x['premium'] * x['elapsed_days'] / x['term_days']\n    minimum = x['premium'] * x['minimum_earned_fraction']\n    earned = min(x['premium'], prorata + minimum)\n    return {'earned_premium': earned, 'return_premium': x['premium'] - earned}\n",
+    "title": "Cancellation with a minimum earned premium"
+  },
+  {
+    "contract": "One settlement batch has 1..10 nonnegative sale amounts. Percentage merchant discount applies to gross sales. A fixed per_transaction_fee applies to every sale, while batch_fee applies exactly once to the whole batch. Net settlement may be negative for very small batches. merchant_rate in [0,1]; both fixed fees >= 0. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "merchant_acquiring",
+    "id": "b13",
+    "public": [
+      {
+        "expected": {
+          "discount_fee": 3.0,
+          "gross": 150,
+          "net_settlement": 140.0,
+          "processing_fee": 7
+        },
+        "input": {
+          "batch_fee": 5,
+          "merchant_rate": 0.02,
+          "per_transaction_fee": 1,
+          "transactions": [
+            100,
+            50
+          ]
+        }
+      },
+      {
+        "expected": {
+          "discount_fee": 2.0,
+          "gross": 100,
+          "net_settlement": 92.0,
+          "processing_fee": 6
+        },
+        "input": {
+          "batch_fee": 5,
+          "merchant_rate": 0.02,
+          "per_transaction_fee": 1,
+          "transactions": [
+            100
+          ]
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    gross = discount = processing = 0.0\n    for amount in x['transactions']:\n        gross += amount\n        discount += amount * x['merchant_rate']\n        processing += x['per_transaction_fee'] + x['batch_fee']\n    return {'gross': gross, 'discount_fee': discount, 'processing_fee': processing, 'net_settlement': gross - discount - processing}\n",
+    "title": "Transaction fees versus batch settlement charge"
+  },
+  {
+    "contract": "The processor withholds reserve_rate times current gross sales before deducting current processing fees. Release_due is a matured part of opening_reserve returned in cash today. cash_settled = gross-fees-withheld+released; closing_reserve = opening_reserve-released+withheld. gross >= fees >= 0; reserve_rate in [0,1]; opening_reserve >= release_due >= 0. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "merchant_acquiring",
+    "id": "b14",
+    "public": [
+      {
+        "expected": {
+          "cash_settled": 100.0,
+          "closing_reserve": 40.0,
+          "released": 20,
+          "withheld": 10.0
+        },
+        "input": {
+          "fees": 10,
+          "gross": 100,
+          "opening_reserve": 50,
+          "release_due": 20,
+          "reserve_rate": 0.1
+        }
+      },
+      {
+        "expected": {
+          "cash_settled": 110.0,
+          "closing_reserve": 40.0,
+          "released": 20,
+          "withheld": 10.0
+        },
+        "input": {
+          "fees": 0,
+          "gross": 100,
+          "opening_reserve": 50,
+          "release_due": 20,
+          "reserve_rate": 0.1
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    withheld = (x['gross'] - x['fees']) * x['reserve_rate']\n    released = x['release_due']\n    return {'withheld': withheld, 'released': released, 'cash_settled': x['gross'] - x['fees'] - withheld + released, 'closing_reserve': x['opening_reserve'] - released + withheld}\n",
+    "title": "Gross-basis rolling reserve withholding and release"
+  },
+  {
+    "contract": "For every chargeback the processor debits the disputed amount plus fee. If won is 1, representment later credits only the disputed amount; the chargeback fee is never returned. won is integer 0 or 1; amounts and fees >= 0; 1..10 chargebacks; opening_balance may be any finite amount. No duplicate notices or currency conversion. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "merchant_acquiring",
+    "id": "b15",
+    "public": [
+      {
+        "expected": {
+          "closing_balance": 935,
+          "initial_debits": 165,
+          "net_debit": 65,
+          "representment_credits": 100
+        },
+        "input": {
+          "chargebacks": [
+            {
+              "amount": 100,
+              "fee": 10,
+              "won": 1
+            },
+            {
+              "amount": 50,
+              "fee": 5,
+              "won": 0
+            }
+          ],
+          "opening_balance": 1000
+        }
+      },
+      {
+        "expected": {
+          "closing_balance": 890,
+          "initial_debits": 110,
+          "net_debit": 110,
+          "representment_credits": 0
+        },
+        "input": {
+          "chargebacks": [
+            {
+              "amount": 100,
+              "fee": 10,
+              "won": 0
+            }
+          ],
+          "opening_balance": 1000
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    debits = credits = 0.0\n    for c in x['chargebacks']:\n        debits += c['amount'] + c['fee']\n        if c['won']:\n            credits += c['amount'] + c['fee']\n    return {'initial_debits': debits, 'representment_credits': credits, 'net_debit': debits - credits, 'closing_balance': x['opening_balance'] - debits + credits}\n",
+    "title": "Successful representment with a nonrefundable chargeback fee"
+  },
+  {
+    "contract": "A zero-coupon bill redeems at face after days. discount_rate is a bank-discount yield on redemption face using a 360-day year: price = face*(1-discount_rate*days/360). Report redemption gain, gain/price holding return, and holding_return*365/days annualized simple investment yield. face > 0; days integer [1,365]; discount_rate in [0,0.5]; quoted discount fraction must be < 1. No taxes, fees or compounding. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "treasury_liquidity",
+    "id": "b16",
+    "public": [
+      {
+        "expected": {
+          "annual_yield": 0.1067251461988304,
+          "holding_return": 0.05263157894736842,
+          "purchase_price": 950.0,
+          "redemption_gain": 50.0
+        },
+        "input": {
+          "days": 180,
+          "discount_rate": 0.1,
+          "face": 1000
+        }
+      },
+      {
+        "expected": {
+          "annual_yield": 0.0,
+          "holding_return": 0.0,
+          "purchase_price": 1000.0,
+          "redemption_gain": 0.0
+        },
+        "input": {
+          "days": 180,
+          "discount_rate": 0,
+          "face": 1000
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    price = x['face'] / (1 + x['discount_rate'] * x['days'] / 360)\n    gain = x['face'] - price\n    holding = gain / price\n    return {'purchase_price': price, 'redemption_gain': gain, 'holding_return': holding, 'annual_yield': holding * 365 / x['days']}\n",
+    "title": "Treasury bill bank-discount pricing"
+  },
+  {
+    "contract": "Accrue simple interest on principal for actual days_held/365. Early withdrawal forfeits up to penalty_days of interest at the same rate, but forfeiture is capped at accrued interest and cannot reduce principal. withdrawal_amount = principal + retained interest. No taxes or fees. principal > 0; annual_rate in [0,1]; days_held and penalty_days integers [0,365]. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "treasury_liquidity",
+    "id": "b17",
+    "public": [
+      {
+        "expected": {
+          "accrued_interest": 10.0,
+          "forfeited_interest": 10.0,
+          "withdrawal_amount": 1000.0
+        },
+        "input": {
+          "annual_rate": 0.365,
+          "days_held": 10,
+          "penalty_days": 20,
+          "principal": 1000
+        }
+      },
+      {
+        "expected": {
+          "accrued_interest": 30.0,
+          "forfeited_interest": 20.0,
+          "withdrawal_amount": 1010.0
+        },
+        "input": {
+          "annual_rate": 0.365,
+          "days_held": 30,
+          "penalty_days": 20,
+          "principal": 1000
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    accrued = x['principal'] * x['annual_rate'] * x['days_held'] / 365\n    forfeited = x['principal'] * x['annual_rate'] * x['penalty_days'] / 365\n    return {'accrued_interest': accrued, 'forfeited_interest': forfeited, 'withdrawal_amount': x['principal'] + accrued - forfeited}\n",
+    "title": "Notice deposit interest-only early-withdrawal penalty"
+  },
+  {
+    "contract": "At maturity principal is fully protected. Underlying simple return is final_level/initial_level-1; negative returns earn zero interest. Multiply positive underlying return by participation, then cap the resulting investor credited return at cap_return. Pay principal*(1+credited_return). The cap is an investor-return cap, not an index-return cap. principal > 0; initial_level > 0; final_level >= 0; participation in [0,3]; cap_return in [0,1]. No fees or interim coupons. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "treasury_liquidity",
+    "id": "b18",
+    "public": [
+      {
+        "expected": {
+          "credited_return": 0.2,
+          "interest_paid": 200.0,
+          "redemption": 1200.0,
+          "underlying_return": 0.3
+        },
+        "input": {
+          "cap_return": 0.2,
+          "final_level": 130,
+          "initial_level": 100,
+          "participation": 2,
+          "principal": 1000
+        }
+      },
+      {
+        "expected": {
+          "credited_return": 0.1,
+          "interest_paid": 100.0,
+          "redemption": 1100.0,
+          "underlying_return": 0.05
+        },
+        "input": {
+          "cap_return": 0.2,
+          "final_level": 105,
+          "initial_level": 100,
+          "participation": 2,
+          "principal": 1000
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    change = x['final_level'] / x['initial_level'] - 1\n    credited = x['participation'] * min(max(change, 0), x['cap_return'])\n    interest = x['principal'] * credited\n    return {'underlying_return': change, 'credited_return': credited, 'interest_paid': interest, 'redemption': x['principal'] + interest}\n",
+    "title": "Capital-protected savings participation and payout cap"
+  },
+  {
+    "contract": "For each employee separately, eligible contribution is min(employee contribution, salary*cap_fraction). Employer match is match_rate times the sum of those eligible contributions. Unused matching capacity of one employee cannot cover another employee. excess_contributions are employee contributions above per-employee eligibility caps, before applying the match rate. Salaries and contributions nonnegative; cap_fraction and match_rate in [0,1]; 1..10 employees. All amounts and rates are finite. Do not round intermediate or final amounts; output numeric fields only. Inputs satisfy the stated domain.",
+    "entrypoint": "calculate",
+    "family": "payroll_benefits",
+    "id": "dev-b",
+    "public": [
+      {
+        "expected": {
+          "employee_contributions": 100,
+          "employer_match": 25.0,
+          "excess_contributions": 50.0,
+          "salary_total": 2000
+        },
+        "input": {
+          "cap_fraction": 0.05,
+          "employees": [
+            {
+              "contribution": 100,
+              "salary": 1000
+            },
+            {
+              "contribution": 0,
+              "salary": 1000
+            }
+          ],
+          "match_rate": 0.5
+        }
+      },
+      {
+        "expected": {
+          "employee_contributions": 30,
+          "employer_match": 15.0,
+          "excess_contributions": 0,
+          "salary_total": 1000
+        },
+        "input": {
+          "cap_fraction": 0.05,
+          "employees": [
+            {
+              "contribution": 30,
+              "salary": 1000
+            }
+          ],
+          "match_rate": 0.5
+        }
+      }
+    ],
+    "source": "def calculate(x):\n    salaries = sum(e['salary'] for e in x['employees'])\n    contributions = sum(e['contribution'] for e in x['employees'])\n    eligible = min(contributions, salaries * x['cap_fraction'])\n    return {'salary_total': salaries, 'employee_contributions': contributions, 'employer_match': eligible * x['match_rate'], 'excess_contributions': contributions - eligible}\n",
+    "title": "Per-employee employer pension matching cap"
+  }
+]

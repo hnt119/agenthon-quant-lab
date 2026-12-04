@@ -1,0 +1,352 @@
+{
+  "schema": "authored-failure-independent-arithmetic/v1",
+  "passed": true,
+  "baseline_observation_rows_rechecked": 228,
+  "final_observation_rows_rechecked": 450,
+  "successfully_reapplied_source_actions": 75,
+  "invalid_unapplied_actions": 1,
+  "arms": {
+    "notice": {
+      "assigned": 36,
+      "fully_correct": 35,
+      "invalid": 1,
+      "missing": 0,
+      "graded_evaluable": 35,
+      "observed_financial_failures": 0,
+      "conservative_damaged_programs": 1,
+      "conservative_program_denominator": 36,
+      "conservative_withheld_input_losses": 2,
+      "baseline_passing_withheld_input_opportunities": 73,
+      "observed_numerically_damaged_programs": 0,
+      "observed_program_denominator": 35,
+      "unknown_numerical_program_damage": 1,
+      "observed_numerical_withheld_input_regressions": 0,
+      "observed_withheld_input_denominator": 71,
+      "unknown_withheld_input_damage": 2
+    },
+    "execution": {
+      "assigned": 36,
+      "fully_correct": 36,
+      "invalid": 0,
+      "missing": 0,
+      "graded_evaluable": 36,
+      "observed_financial_failures": 0,
+      "conservative_damaged_programs": 0,
+      "conservative_program_denominator": 36,
+      "conservative_withheld_input_losses": 0,
+      "baseline_passing_withheld_input_opportunities": 73,
+      "observed_numerically_damaged_programs": 0,
+      "observed_program_denominator": 36,
+      "unknown_numerical_program_damage": 0,
+      "observed_numerical_withheld_input_regressions": 0,
+      "observed_withheld_input_denominator": 73,
+      "unknown_withheld_input_damage": 0
+    }
+  },
+  "primary": {
+    "assigned": 36,
+    "delivered_difference_cases": 1,
+    "delivered_difference_pp": 2.7777777777777777,
+    "discordances": {
+      "1-0": 1,
+      "0-1": 0,
+      "1-1": 35,
+      "0-0": 0
+    },
+    "evaluable_pairs": 35,
+    "evaluable_pair_difference_cases": 0,
+    "evaluable_pair_difference_pp": 0.0,
+    "sharp_missing_completion_bounds_cases": [
+      1,
+      1
+    ],
+    "sharp_missing_completion_bounds_pp": [
+      2.7777777777777777,
+      2.7777777777777777
+    ]
+  },
+  "paired_family_bootstrap": {
+    "draws": 20000,
+    "seed": 20261204,
+    "clusters": 12,
+    "cases_per_cluster": 3,
+    "percentile95_pp": [
+      0.0,
+      8.333333333333332
+    ],
+    "percentile_method": "inclusive empirical quantiles, type7",
+    "zero_effect_draw_fraction": 0.35875,
+    "family_breakdown": [
+      {
+        "family": "collateral_margin",
+        "cases": [
+          "b04",
+          "b05",
+          "b06"
+        ],
+        "difference_cases": 0,
+        "notice_correct": 3,
+        "execution_correct": 3
+      },
+      {
+        "family": "corporate_actions",
+        "cases": [
+          "a04",
+          "a05",
+          "a06"
+        ],
+        "difference_cases": 0,
+        "notice_correct": 3,
+        "execution_correct": 3
+      },
+      {
+        "family": "fixed_income",
+        "cases": [
+          "a10",
+          "a11",
+          "a12"
+        ],
+        "difference_cases": 0,
+        "notice_correct": 3,
+        "execution_correct": 3
+      },
+      {
+        "family": "fund_flows",
+        "cases": [
+          "a07",
+          "a08",
+          "a09"
+        ],
+        "difference_cases": 0,
+        "notice_correct": 3,
+        "execution_correct": 3
+      },
+      {
+        "family": "insurance_reinsurance",
+        "cases": [
+          "b10",
+          "b11",
+          "b12"
+        ],
+        "difference_cases": 0,
+        "notice_correct": 3,
+        "execution_correct": 3
+      },
+      {
+        "family": "inventory_tax_lots",
+        "cases": [
+          "a16",
+          "a17",
+          "a18"
+        ],
+        "difference_cases": 0,
+        "notice_correct": 3,
+        "execution_correct": 3
+      },
+      {
+        "family": "loan_servicing",
+        "cases": [
+          "b01",
+          "b02",
+          "b03"
+        ],
+        "difference_cases": 0,
+        "notice_correct": 3,
+        "execution_correct": 3
+      },
+      {
+        "family": "merchant_acquiring",
+        "cases": [
+          "b13",
+          "b14",
+          "b15"
+        ],
+        "difference_cases": 1,
+        "notice_correct": 2,
+        "execution_correct": 3
+      },
+      {
+        "family": "options_settlement",
+        "cases": [
+          "a13",
+          "a14",
+          "a15"
+        ],
+        "difference_cases": 0,
+        "notice_correct": 3,
+        "execution_correct": 3
+      },
+      {
+        "family": "performance_attribution",
+        "cases": [
+          "b07",
+          "b08",
+          "b09"
+        ],
+        "difference_cases": 0,
+        "notice_correct": 3,
+        "execution_correct": 3
+      },
+      {
+        "family": "spot_settlement",
+        "cases": [
+          "a01",
+          "a02",
+          "a03"
+        ],
+        "difference_cases": 0,
+        "notice_correct": 3,
+        "execution_correct": 3
+      },
+      {
+        "family": "treasury_liquidity",
+        "cases": [
+          "b16",
+          "b17",
+          "b18"
+        ],
+        "difference_cases": 0,
+        "notice_correct": 3,
+        "execution_correct": 3
+      }
+    ],
+    "leave_one_family_out": [
+      {
+        "omitted_family": "collateral_margin",
+        "assigned": 33,
+        "difference_cases": 1,
+        "difference_pp": 3.0303030303030303
+      },
+      {
+        "omitted_family": "corporate_actions",
+        "assigned": 33,
+        "difference_cases": 1,
+        "difference_pp": 3.0303030303030303
+      },
+      {
+        "omitted_family": "fixed_income",
+        "assigned": 33,
+        "difference_cases": 1,
+        "difference_pp": 3.0303030303030303
+      },
+      {
+        "omitted_family": "fund_flows",
+        "assigned": 33,
+        "difference_cases": 1,
+        "difference_pp": 3.0303030303030303
+      },
+      {
+        "omitted_family": "insurance_reinsurance",
+        "assigned": 33,
+        "difference_cases": 1,
+        "difference_pp": 3.0303030303030303
+      },
+      {
+        "omitted_family": "inventory_tax_lots",
+        "assigned": 33,
+        "difference_cases": 1,
+        "difference_pp": 3.0303030303030303
+      },
+      {
+        "omitted_family": "loan_servicing",
+        "assigned": 33,
+        "difference_cases": 1,
+        "difference_pp": 3.0303030303030303
+      },
+      {
+        "omitted_family": "merchant_acquiring",
+        "assigned": 33,
+        "difference_cases": 0,
+        "difference_pp": 0.0
+      },
+      {
+        "omitted_family": "options_settlement",
+        "assigned": 33,
+        "difference_cases": 1,
+        "difference_pp": 3.0303030303030303
+      },
+      {
+        "omitted_family": "performance_attribution",
+        "assigned": 33,
+        "difference_cases": 1,
+        "difference_pp": 3.0303030303030303
+      },
+      {
+        "omitted_family": "spot_settlement",
+        "assigned": 33,
+        "difference_cases": 1,
+        "difference_pp": 3.0303030303030303
+      },
+      {
+        "omitted_family": "treasury_liquidity",
+        "assigned": 33,
+        "difference_cases": 1,
+        "difference_pp": 3.0303030303030303
+      }
+    ],
+    "limits": "Approximate descriptive uncertainty on12 purposive families. Not a population confidence guarantee."
+  },
+  "decision": {
+    "criteria": {
+      "target_at_least15pp": false,
+      "strictly_positive_bootstrap_lower": false,
+      "no_increase_conservative_damaged_program_count": true
+    },
+    "meaningful_benefit_criteria_met": false
+  },
+  "development": {
+    "notice": {
+      "assigned": 2,
+      "fully_correct": 2,
+      "invalid": 0,
+      "missing": 0,
+      "graded_evaluable": 2,
+      "observed_financial_failures": 0,
+      "conservative_damaged_programs": 0,
+      "conservative_program_denominator": 2,
+      "conservative_withheld_input_losses": 0,
+      "baseline_passing_withheld_input_opportunities": 4,
+      "observed_numerically_damaged_programs": 0,
+      "observed_program_denominator": 2,
+      "unknown_numerical_program_damage": 0,
+      "observed_numerical_withheld_input_regressions": 0,
+      "observed_withheld_input_denominator": 4,
+      "unknown_withheld_input_damage": 0
+    },
+    "execution": {
+      "assigned": 2,
+      "fully_correct": 2,
+      "invalid": 0,
+      "missing": 0,
+      "graded_evaluable": 2,
+      "observed_financial_failures": 0,
+      "conservative_damaged_programs": 0,
+      "conservative_program_denominator": 2,
+      "conservative_withheld_input_losses": 0,
+      "baseline_passing_withheld_input_opportunities": 4,
+      "observed_numerically_damaged_programs": 0,
+      "observed_program_denominator": 2,
+      "unknown_numerical_program_damage": 0,
+      "observed_numerical_withheld_input_regressions": 0,
+      "observed_withheld_input_denominator": 4,
+      "unknown_withheld_input_damage": 0
+    }
+  },
+  "example_selection": {
+    "first_delivery_discordance": "b13",
+    "first_fully_numerically_evaluable_discordance": null,
+    "fallback_first_both_evaluable": "a01",
+    "note": "Delivery success is known for invalid answers; invalid is not an observed financial miscalculation."
+  },
+  "costs": "Not present in numerical capture; use separate saved-usage audit. Unknown is not zero.",
+  "limits": [
+    "Financial formulas independently rejudge saved observations; they do not execute final Python.",
+    "All36 fixed assignments retained; invalid remains unsuccessful, missing outcomes separately bounded.",
+    "Among fully numerically evaluable pairs the effect can differ from the registered delivery endpoint.",
+    "One model run, small authored corpus and12 families; no unrestricted-agent or population claim."
+  ],
+  "candidate_source_execution": "NOT_USED",
+  "provider_network_calls": 0,
+  "source_capture_sha256": "37247adeb0f399ee86038af71f82ef8645de8a7003c9a6509f76fda49871d2fe",
+  "checker_sha256": "dd8d76658c035a6166314853fb6a7e911307bd3fc5473eb021c05fb92c7c59dc"
+}

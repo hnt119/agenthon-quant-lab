@@ -24,7 +24,10 @@
     "source_rule_correction": "634a89c327289cad9d66296df0b53636ce207525",
     "paired_feedback_results": "45109c18fc0a0a858dc6da33335cba826bdd6d93",
     "paired_feedback_freeze": "7ee082049d9babf7c75e47d1c15a3c13203fc143",
-    "paired_feedback_presentation": "ccb701c600b6f37cce8df7a36c0bf7495d241d14"
+    "paired_feedback_presentation": "ccb701c600b6f37cce8df7a36c0bf7495d241d14",
+    "authored_feedback_registration": "7a2a2af49bb4e388fffa32394ea4fa8b5da92806",
+    "authored_feedback_results": "1888bbf36496f018203ab1624859d4dc60f6e349",
+    "authored_feedback_case_study": "6d195a50d0c2a5c5205a62731cccc9f6b2e46be1"
   },
   "stages": [
     {
@@ -122,12 +125,13 @@
     {
       "id": "improving-workflows",
       "title": "Improving agent workflows",
-      "state": "three completed comparisons; earlier operational stop",
+      "state": "four completed comparisons; earlier operational stop",
       "question": "Which workflows repair financial defects and preserve correct programs when models select edits or write the code themselves?",
       "study_ids": [
         "matched-financial-repair-v2",
         "financial-source-workflows-v3",
         "failed-proposal-feedback-v1",
+        "authored-failure-feedback-v1",
         "future-workflows"
       ]
     }
@@ -867,6 +871,61 @@
       "revision": "paired_feedback_freeze",
       "path": "studies/failed_proposal_feedback/protocol.json",
       "label": "Registered paired revision protocol"
+    },
+    "authored_design": {
+      "label": "Frozen question, eligibility and meaningful benefit",
+      "path": "studies/authored_failure_feedback/protocol.json",
+      "revision": "authored_feedback_registration"
+    },
+    "authored_collection": {
+      "label": "All 36 eligible authored failures",
+      "path": "reports/authored-failure-feedback-v1/collection-scored.json",
+      "revision": "authored_feedback_registration"
+    },
+    "authored_assignments": {
+      "label": "Two registered revisions per program",
+      "path": "studies/authored_failure_feedback/assignments.json",
+      "revision": "authored_feedback_registration"
+    },
+    "authored_runtime": {
+      "label": "One-turn paired revision workflow",
+      "path": "studies/authored_failure_feedback/launch.py",
+      "revision": "authored_feedback_registration"
+    },
+    "authored_outcome": {
+      "label": "Paired results, worked conversion and edit delivery",
+      "path": "reports/authored-failure-feedback-v1/public.json",
+      "revision": "authored_feedback_results"
+    },
+    "authored_independent": {
+      "label": "Independent scoring and preservation",
+      "path": "reports/authored-failure-feedback-v1/independent.json",
+      "revision": "authored_feedback_results"
+    },
+    "authored_replay": {
+      "label": "Offline program replay",
+      "path": "reports/authored-failure-feedback-v1/replay.json",
+      "revision": "authored_feedback_results"
+    },
+    "authored_settlement": {
+      "label": "Reconciled usage and exposure",
+      "path": "reports/authored-failure-feedback-v1/billing.json",
+      "revision": "authored_feedback_results"
+    },
+    "authored_report": {
+      "label": "What changed when the failing numeric outputs were supplied?",
+      "path": "reports/authored-failure-feedback-v1/README.md",
+      "revision": "authored_feedback_case_study"
+    },
+    "authored_reproduce": {
+      "label": "Reproduce the closed comparison",
+      "path": "reports/authored-failure-feedback-v1/README.md#evidence-and-offline-reproduction",
+      "revision": "authored_feedback_case_study"
+    },
+    "authored_capture": {
+      "label": "Sanitized closed programs and observed outputs",
+      "path": "reports/authored-failure-feedback-v1/closed.json.gz",
+      "revision": "authored_feedback_results"
     }
   },
   "studies": [
@@ -1615,6 +1674,64 @@
         "reproduction": {
           "evidence": [
             "paired_reproduction"
+          ]
+        }
+      }
+    },
+    {
+      "id": "authored-failure-feedback-v1",
+      "title": "Execution results in financial program repair",
+      "state": "completed",
+      "question": "For an authored financial program that failed a public check, did showing its actual failing outputs improve the next repair?",
+      "finding": "Execution results did not establish a meaningful repair advantage on these short financial programs. Luna delivered 35/36 correct programs with a failure notice and 36/36 with execution results. One notice-only edit could not be applied. Both repairs passed on all 35 mutually evaluable pairs.",
+      "evidence_kind": "Paired live model revisions on 36 authored failures across 12 financial families, with independent financial checks and public source replay",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "paired_report",
+            "authored_collection"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "authored_design"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "authored_design",
+            "authored_assignments"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "authored_runtime",
+            "authored_assignments"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "authored_outcome",
+            "authored_capture"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "authored_independent",
+            "authored_replay",
+            "authored_settlement"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "authored_report",
+            "authored_outcome"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "authored_reproduce",
+            "authored_capture"
           ]
         }
       }

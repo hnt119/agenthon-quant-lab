@@ -1,0 +1,61 @@
+{
+  "billing": {
+    "held_nanousd": 0,
+    "settled_nanousd": 40000
+  },
+  "data_kind": "synthetic_fixture",
+  "development": {
+    "execution_whole_correct": true,
+    "notice_whole_correct": false
+  },
+  "fixture_registration_sha256": "49d49fc2e93ff3ef5937caee382cce466b2323d005b823d5da9dabfc6220513e",
+  "image": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "limitations": [
+    "Deterministic authored answers and mocked token/usage/latency values; no model quality evidence.",
+    "Fresh price/access/base-risk inputs are synthetic constructor fixtures, not live verification.",
+    "Disposable fixture registration binds exact copied dependencies; not the campaign registration.",
+    "Injected cancellation stops before a third count or generation; no resumption or retry."
+  ],
+  "live_provider_requests": 0,
+  "no_candidate_execution_on_host": true,
+  "original_roster_scored": 36,
+  "partial_bounds_pp": [
+    -100.0,
+    100.0
+  ],
+  "partial_registered_point": null,
+  "passed": true,
+  "private_corpus_sha256": "69f4ae67d76a7e66c5b05acb362a525cd476499d438e7825c520ae0b8d02bdbc",
+  "provider_calls": 0,
+  "real_billing_audit": true,
+  "real_gateway": true,
+  "real_isolated_grader": true,
+  "real_raw_ledger_replay": true,
+  "real_run_roster": true,
+  "schema": "authored-failure-joined-integration/v1",
+  "scripted_generation_envelopes": 2,
+  "source_sha256": {
+    "matched_v2/transport.py": "387b805acf508b57318900200417c91694791305dd3170b76b84fd449dd7d8d0",
+    "studies/authored_failure_feedback/analysis.py": "3214dd2ae68ff3f1badc2fdf41454d8b79eaf7909954b9c84fd6e32ce7d9edc7",
+    "studies/authored_failure_feedback/assignments.json": "347f8c05ce409baa0463398655f81e906f25af162d859e1ea995df7013d2e2e3",
+    "studies/authored_failure_feedback/audit.py": "a064766a9fa396913ea0661ccc5f0ff2931ea3b044cbfa17f2a956480316fe9b",
+    "studies/authored_failure_feedback/core.py": "1bc58726a4766bbd16633187d2b9bac6883779b9aa57591662fc806c78c04053",
+    "studies/authored_failure_feedback/gateway.py": "7e54b7d07edf219ed655341bc137287406b13a7cf99b183d7bdf2bcb0801d9b7",
+    "studies/authored_failure_feedback/launch.py": "84090c10eb23137e293b4f71270add57c67272bcbcdbc92495eb8bb16b1fd509",
+    "studies/authored_failure_feedback/policy.py": "856da903b412a8b71a2ed34110860fba4a2dbc1f30796578142dbf16b336ec9f",
+    "studies/authored_failure_feedback/replay.py": "e3d0add87fe47d259bdf676c4fca1288b82c3d30e9308cd5c3329ae22cbe3039",
+    "studies/financial_source_workflows/docker_worker.py": "8d07e2ea42894cb4035e337bace07c950ff7e26691f767eabf8612fc29a786d8",
+    "studies/financial_source_workflows/final_wire/action_contract.py": "db11d54dedc57160d41cb7da9c777e7749001d6ed94e14ef24a88b164d0599bc",
+    "studies/financial_source_workflows/isolated_workspace.py": "d1f91f380543c9d256ac5fd8f6127da5ae5a716d69e0d0000f70fbbf9ecba119"
+  },
+  "stop_reason": "scripted_cancel_after_two_development_answers",
+  "temporary_private_fixture_destroyed": true,
+  "terminal_answers": 2,
+  "transport_operations": [
+    "count",
+    "generate",
+    "count",
+    "generate"
+  ],
+  "untouched_cases_redacted": 37
+}

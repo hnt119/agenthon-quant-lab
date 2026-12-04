@@ -1,0 +1,362 @@
+{
+  "actual_invoice_paid_usd": null,
+  "by_arm": {
+    "execution": {
+      "calls": 38,
+      "count_timing_observations": 38,
+      "generation_seconds": 68.29199983272702,
+      "generation_timing_observations": 38,
+      "held_nanousd": 0,
+      "input_count_seconds": 12.212627249769866,
+      "input_counts": 38,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 56351,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 114,
+        "output_tokens": 5671,
+        "reasoning_tokens": 1748,
+        "short_cache_write_tokens": 56237,
+        "total_tokens": 62022
+      },
+      "settled_nanousd": 9876525
+    },
+    "notice": {
+      "calls": 38,
+      "count_timing_observations": 38,
+      "generation_seconds": 63.31982750073075,
+      "generation_timing_observations": 38,
+      "held_nanousd": 0,
+      "input_count_seconds": 13.496371787972748,
+      "input_counts": 38,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 54318,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 114,
+        "output_tokens": 5360,
+        "reasoning_tokens": 1734,
+        "short_cache_write_tokens": 54204,
+        "total_tokens": 59678
+      },
+      "settled_nanousd": 9466900
+    }
+  },
+  "by_scope": {
+    "development": {
+      "calls": 4,
+      "count_timing_observations": 4,
+      "generation_seconds": 7.912294250912964,
+      "generation_timing_observations": 4,
+      "held_nanousd": 0,
+      "input_count_seconds": 2.6131305834278464,
+      "input_counts": 4,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 5771,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 12,
+        "output_tokens": 765,
+        "reasoning_tokens": 81,
+        "short_cache_write_tokens": 5759,
+        "total_tokens": 6536
+      },
+      "settled_nanousd": 1103575
+    },
+    "scored": {
+      "calls": 72,
+      "count_timing_observations": 72,
+      "generation_seconds": 123.6995330825448,
+      "generation_timing_observations": 72,
+      "held_nanousd": 0,
+      "input_count_seconds": 23.09586845431477,
+      "input_counts": 72,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 104898,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 216,
+        "output_tokens": 10266,
+        "reasoning_tokens": 3401,
+        "short_cache_write_tokens": 104682,
+        "total_tokens": 115164
+      },
+      "settled_nanousd": 18239850
+    }
+  },
+  "by_scored_wave": {
+    "A": {
+      "calls": 36,
+      "count_timing_observations": 36,
+      "generation_seconds": 62.21148925088346,
+      "generation_timing_observations": 36,
+      "held_nanousd": 0,
+      "input_count_seconds": 11.667293827980757,
+      "input_counts": 36,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 54463,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 108,
+        "output_tokens": 5033,
+        "reasoning_tokens": 1808,
+        "short_cache_write_tokens": 54355,
+        "total_tokens": 59496
+      },
+      "settled_nanousd": 9321675
+    },
+    "B": {
+      "calls": 36,
+      "count_timing_observations": 36,
+      "generation_seconds": 61.488043831661344,
+      "generation_timing_observations": 36,
+      "held_nanousd": 0,
+      "input_count_seconds": 11.428574626334012,
+      "input_counts": 36,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 50435,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 108,
+        "output_tokens": 5233,
+        "reasoning_tokens": 1593,
+        "short_cache_write_tokens": 50327,
+        "total_tokens": 55668
+      },
+      "settled_nanousd": 8918175
+    }
+  },
+  "checks": {
+    "all_contexts_independent_single_input": true,
+    "all_dispatches_within_price_metadata_and_campaign_deadlines": true,
+    "all_free_counts_verified": true,
+    "all_known_limits_respected": true,
+    "all_normalized_and_closed_totals_match": true,
+    "all_original_raw_usage_repriced": true,
+    "all_saved_answer_hashes_match": true,
+    "all_timing_copies_valid": true,
+    "current_and_previous_receipt_bytes_unchanged": true,
+    "exact_registered_slots_and_prompt_hashes": true,
+    "metadata_model_and_original_project_verified": true,
+    "no_duplicate_provider_identities": true,
+    "prior_inventory_matches_prelaunch_snapshot": true
+  },
+  "cumulative": {
+    "current_held_nanousd": 0,
+    "current_settled_nanousd": 19343425,
+    "historical_held_nanousd": 20669950,
+    "prior_exposure_nanousd": 1822582450,
+    "total_exposure_nanousd": 1841925875,
+    "total_known_settled_nanousd": 1821255925
+  },
+  "discrepancies": [],
+  "limitations": [
+    "These are recorded tariff/list costs and held reservations, not verified provider invoice/payment.",
+    "Generation and count seconds are recorded client-transport observations, separate from grading/local orchestration.",
+    "Observed request span ends at the last recorded generation return; it is not total end-to-end completion time.",
+    "Reasoning tokens are a subset of output tokens and are charged once.",
+    "Undated API aliases do not prove a fixed model-weight revision.",
+    "Financial outcomes were not re-executed or regraded; no model output was executed.",
+    "Only the canonical local spending inventory and frozen carried risk are observed; unrelated remote/unlogged spending is not visible.",
+    "No API, web, network, provider request, retry, or replay was made by this audit."
+  ],
+  "limits": {
+    "counted_input_maximum": 6656,
+    "cumulative_cap_nanousd": 20000000000,
+    "observed_maximum_input_tokens": 1654,
+    "observed_maximum_output_tokens": 388,
+    "output_maximum": 2304,
+    "request_inventory": 76,
+    "study_cap_nanousd": 214016000
+  },
+  "model": "gpt-6-luna",
+  "observed_request_span_seconds": 357.6563904285431,
+  "passed": true,
+  "pricing": {
+    "cached_input": 10,
+    "currency": "USD",
+    "current_source_bytes_verified": true,
+    "input_count_request": 0,
+    "long_cache_write": 250,
+    "official_sources": [
+      "https://developers.openai.com/api/docs/pricing",
+      "https://developers.openai.com/_astro/pricing.DhzhvF2A.js?dpl=dpl_BNDfTyUsRrspy1Yvnuz3Shkp4Lrz"
+    ],
+    "ordinary_input": 100,
+    "output": 500,
+    "short_cache_write": 125,
+    "unit": "nanodollars per token"
+  },
+  "read_only": true,
+  "registered_source_files_verified": 458,
+  "saved_answers": 76,
+  "schema": "independent-authored-failure-live-billing/v1",
+  "scope_wave_arm_rows": [
+    {
+      "arm": "execution",
+      "calls": 2,
+      "count_timing_observations": 2,
+      "generation_seconds": 3.8893990013748407,
+      "generation_timing_observations": 2,
+      "held_nanousd": 0,
+      "input_count_seconds": 0.6459542494267225,
+      "input_counts": 2,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 2940,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 6,
+        "output_tokens": 405,
+        "reasoning_tokens": 56,
+        "short_cache_write_tokens": 2934,
+        "total_tokens": 3345
+      },
+      "model": "gpt-6-luna",
+      "scope": "development",
+      "settled_nanousd": 569850,
+      "wave": "development"
+    },
+    {
+      "arm": "notice",
+      "calls": 2,
+      "count_timing_observations": 2,
+      "generation_seconds": 4.022895249538124,
+      "generation_timing_observations": 2,
+      "held_nanousd": 0,
+      "input_count_seconds": 1.967176334001124,
+      "input_counts": 2,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 2831,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 6,
+        "output_tokens": 360,
+        "reasoning_tokens": 25,
+        "short_cache_write_tokens": 2825,
+        "total_tokens": 3191
+      },
+      "model": "gpt-6-luna",
+      "scope": "development",
+      "settled_nanousd": 533725,
+      "wave": "development"
+    },
+    {
+      "arm": "execution",
+      "calls": 18,
+      "count_timing_observations": 18,
+      "generation_seconds": 31.910986833274364,
+      "generation_timing_observations": 18,
+      "held_nanousd": 0,
+      "input_count_seconds": 5.759672083891928,
+      "input_counts": 18,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 27714,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 54,
+        "output_tokens": 2456,
+        "reasoning_tokens": 867,
+        "short_cache_write_tokens": 27660,
+        "total_tokens": 30170
+      },
+      "model": "gpt-6-luna",
+      "scope": "scored",
+      "settled_nanousd": 4690900,
+      "wave": "A"
+    },
+    {
+      "arm": "notice",
+      "calls": 18,
+      "count_timing_observations": 18,
+      "generation_seconds": 30.300502417609096,
+      "generation_timing_observations": 18,
+      "held_nanousd": 0,
+      "input_count_seconds": 5.907621744088829,
+      "input_counts": 18,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 26749,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 54,
+        "output_tokens": 2577,
+        "reasoning_tokens": 941,
+        "short_cache_write_tokens": 26695,
+        "total_tokens": 29326
+      },
+      "model": "gpt-6-luna",
+      "scope": "scored",
+      "settled_nanousd": 4630775,
+      "wave": "A"
+    },
+    {
+      "arm": "execution",
+      "calls": 18,
+      "count_timing_observations": 18,
+      "generation_seconds": 32.49161399807781,
+      "generation_timing_observations": 18,
+      "held_nanousd": 0,
+      "input_count_seconds": 5.807000916451216,
+      "input_counts": 18,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 25697,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 54,
+        "output_tokens": 2810,
+        "reasoning_tokens": 825,
+        "short_cache_write_tokens": 25643,
+        "total_tokens": 28507
+      },
+      "model": "gpt-6-luna",
+      "scope": "scored",
+      "settled_nanousd": 4615775,
+      "wave": "B"
+    },
+    {
+      "arm": "notice",
+      "calls": 18,
+      "count_timing_observations": 18,
+      "generation_seconds": 28.996429833583534,
+      "generation_timing_observations": 18,
+      "held_nanousd": 0,
+      "input_count_seconds": 5.621573709882796,
+      "input_counts": 18,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 24738,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 54,
+        "output_tokens": 2423,
+        "reasoning_tokens": 768,
+        "short_cache_write_tokens": 24684,
+        "total_tokens": 27161
+      },
+      "model": "gpt-6-luna",
+      "scope": "scored",
+      "settled_nanousd": 4302400,
+      "wave": "B"
+    }
+  ],
+  "source_revision": "5faa945f8df3f47f9e6210d095a77969860739f6",
+  "status": "complete",
+  "totals": {
+    "calls": 76,
+    "count_timing_observations": 76,
+    "generation_seconds": 131.61182733345777,
+    "generation_timing_observations": 76,
+    "held_nanousd": 0,
+    "input_count_seconds": 25.708999037742615,
+    "input_counts": 76,
+    "known_token_sums": {
+      "cached_input_tokens": 0,
+      "input_tokens": 110669,
+      "long_cache_write_tokens": 0,
+      "ordinary_input_tokens": 228,
+      "output_tokens": 11031,
+      "reasoning_tokens": 3482,
+      "short_cache_write_tokens": 110441,
+      "total_tokens": 121700
+    },
+    "settled_nanousd": 19343425
+  }
+}
