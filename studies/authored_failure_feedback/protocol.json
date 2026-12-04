@@ -1,0 +1,34 @@
+{
+  "id": "authored-failure-feedback-v1",
+  "question": "Given a financial program that has already failed a numerical check, does explicit execution feedback improve the next repair?",
+  "unit": "One distinct authored financial program. GPT-6 Luna gets one revision per condition in independent stateless contexts. Authorship changes the question from the incidence of a model's own failures to repair conditional on a known failure.",
+  "collection": {
+    "attempts": "Two separate development programs and 36 authored first proposals, a01–a18 and b01–b18. Three distinct contracts per family, 12 financial families. Retain every attempt and its frozen source, including ineligible programs. No replacements or paid first-proposal generation.",
+    "eligibility": "Finite numeric dictionaries on every example, at least one failing and one passing public input, and at least one passing and one failing withheld input. Independent reference arithmetic and a corrected witness must pass. Reject ambiguity, undisclosed restrictions, diagnosis leakage and duplicates before assignment.",
+    "gate": "Qualify development separately using normal-path and conditional examples and check the dependencies and wording before locking the scored roster. All 36 must meet the independent financial and eligibility checks. Otherwise retain the collection and stop before scored assignment. Do not change scored tasks using model responses.",
+    "calibration": "Run both treatments on each of two out-of-roster development cases. Record all four deliveries and scores separately; require four evaluable financial programs before scored dispatch. Two cases cannot estimate an effect size. Correct or wrong financial answers do not trigger adaptation."
+  },
+  "design": {
+    "arms": {"notice":"Failure notice","execution":"Failure notice + execution results"},
+    "shared": "Identical failed source, contract, public example inputs with expected answers, Python interface, response schema and a failure notice. One edit, same model, token ceiling and resources, fresh context without interactive tools.",
+    "difference": "Execution alone receives up to two observed failing fields with expected values and public example ID. Select one mismatch per failing public input in frozen order before taking another from the same input. Sort field names within each input. No hidden inputs, intermediate trace, diagnosis or correct patch.",
+    "order": "Freeze and hash the full eligible collection first. Assign both arms to every frozen case. Run development then a01..a18, b01..b18. Alternate which arm runs first, starting with notice separately in development and evaluation. Both receive the identical starting files.",
+    "grading": "A fully correct delivered program passes all public and withheld inputs. Require exactly the contractual fields, finite numbers, and math.isclose(rel_tol=1e-8, abs_tol=1e-8). Use a fresh interpreter per input in the pinned offline Docker worker. Only inputs enter the worker. No scores shared across arms."
+  },
+  "analysis": {
+    "primary": "Percentage-point difference in delivered fully correct repairs, execution minus notice, over all 36 assignments. Invalid or missing answers cannot deliver a success; report them separately from observed incorrect financial answers. Report discordances, evaluable-pair differences and sharp missing-data bounds.",
+    "meaningful_benefit": "Require at least +15 percentage points, a strictly positive paired family-bootstrap lower endpoint, and no increase in assigned programs losing confirmed preservation on previously passing withheld inputs. Report each condition.",
+    "preservation": "Compare previously passing withheld whole inputs and programs with any such loss. Report actual observed damage with opportunity counts and conservative loss of confirmed preservation including missing or invalid answers.",
+    "uncertainty": "20,000 percentile bootstrap replicates, seed 20261204. Resample 12 whole financial families with replacement, preserving all three paired outcomes within each. Report 2.5th and 97.5th percentiles plus each family's result. Descriptive uncertainty for this purposive corpus and model run.",
+    "precision": "At 25% discordance and assumed within-family correlation 0.15, design effect 1+2x0.15=1.30, effective n approximately 27.7. Estimated 95% half-width near zero is 1.96 sqrt(0.25/27.7) = 18.6 percentage points, meeting the exploratory 20-point precision target. A 15-point benefit can remain unresolved. At full discordance the half-width is approximately 37 points. Repeated model draws do not add independent problems.",
+    "example": "First scored evaluable discordant pair in roster order, otherwise first pair with both programs evaluable. Show what each saw and submitted, regardless of which passed."
+  },
+  "resources": {
+    "paid_collection_calls": 0, "max_development_generations": 4, "max_scored_generations": 72,
+    "max_total_generations": 76, "max_input_tokens_per_call": 6656, "max_output_tokens_per_call": 2304,
+    "per_request_max_usd": "0.002816", "new_max_usd": "0.214016",
+    "prior_exposure_usd": "1.822582450", "included_prior_unresolved_usd": "0.020669950",
+    "max_cumulative_after_study_usd": "2.036598450", "cumulative_ceiling_usd": "20",
+    "stop": "One campaign, no automatic retries. Verify project identity, current prices, prior spend, registration, private input hashes and grader image before generation. Stop on uncertain delivery or charge, infrastructure failure, expiry or whole-campaign deadline. Keep all assigned slots, including missing finals and held costs. No extension or retuning."
+  }
+}
