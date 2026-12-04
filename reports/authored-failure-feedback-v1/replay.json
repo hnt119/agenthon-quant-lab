@@ -1,0 +1,9 @@
+{
+  "schema": "authored-failure-replay-check/v1",
+  "passed": true,
+  "cases": 38,
+  "generation_count": 76,
+  "data_kind": "saved_measurements",
+  "provider_calls": 0,
+  "candidate_execution": "pinned_offline_container"
+}
