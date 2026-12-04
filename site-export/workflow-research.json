@@ -1567,7 +1567,7 @@
       "title": "Execution results in financial program repair",
       "state": "completed",
       "question": "For an authored financial program that failed a public check, did showing its actual failing outputs improve the next repair?",
-      "finding": "Luna delivered 35/36 correct programs with a failure notice and 36/36 with execution results. The extra delivery was an edit-application difference. All 35 evaluable pairs passed both ways. The paired difference of +2.78 percentage points (95% family-bootstrap interval 0.00 to +8.33) fell below the registered +15-point threshold.",
+      "finding": "Execution results did not establish a meaningful repair advantage on these short financial programs. Luna delivered 35/36 correct programs with a failure notice and 36/36 with execution results. One notice-only edit could not be applied. Both repairs passed on all 35 mutually evaluable pairs.",
       "evidence_kind": "Paired live model revisions on 36 authored failures across 12 financial families, with independent financial checks and public source replay",
       "stages": [
         {
@@ -1660,7 +1660,7 @@
           "evidence": [
             {
               "label": "What changed when the failing numeric outputs were supplied?",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1888bbf36496f018203ab1624859d4dc60f6e349/reports/authored-failure-feedback-v1/README.md"
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/6d195a50d0c2a5c5205a62731cccc9f6b2e46be1/reports/authored-failure-feedback-v1/README.md"
             },
             {
               "label": "Paired results, worked conversion and edit delivery",
@@ -1674,7 +1674,7 @@
           "evidence": [
             {
               "label": "Reproduce the closed comparison",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/1888bbf36496f018203ab1624859d4dc60f6e349/reports/authored-failure-feedback-v1/README.md#evidence-and-offline-reproduction"
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/6d195a50d0c2a5c5205a62731cccc9f6b2e46be1/reports/authored-failure-feedback-v1/README.md#evidence-and-offline-reproduction"
             },
             {
               "label": "Sanitized closed programs and observed outputs",
@@ -2668,7 +2668,7 @@
     ]
   },
   "source_sha256": {
-    "research/process/record.json": "07fa42166e723c5f20296a8307a5c6eb315a454ba82a635dbc366c5280d075e8",
+    "research/process/record.json": "4b6d32743c9f3897726dd124b54b54d0915b40b5b3bce6ae85768090810462b4",
     "research/papers.json": "569826ea036b3cf34fdd9296ceab4f8efa893c8f7d501d52b75c0525317dac36",
     "research/programme.json": "ab076141309a065e32c8f053bef6882a062ed4aa258fc4732fbaef51e468f61f",
     "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29"

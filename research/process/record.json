@@ -26,7 +26,8 @@
     "paired_feedback_freeze": "7ee082049d9babf7c75e47d1c15a3c13203fc143",
     "paired_feedback_presentation": "ccb701c600b6f37cce8df7a36c0bf7495d241d14",
     "authored_feedback_registration": "7a2a2af49bb4e388fffa32394ea4fa8b5da92806",
-    "authored_feedback_results": "1888bbf36496f018203ab1624859d4dc60f6e349"
+    "authored_feedback_results": "1888bbf36496f018203ab1624859d4dc60f6e349",
+    "authored_feedback_case_study": "6d195a50d0c2a5c5205a62731cccc9f6b2e46be1"
   },
   "stages": [
     {
@@ -914,12 +915,12 @@
     "authored_report": {
       "label": "What changed when the failing numeric outputs were supplied?",
       "path": "reports/authored-failure-feedback-v1/README.md",
-      "revision": "authored_feedback_results"
+      "revision": "authored_feedback_case_study"
     },
     "authored_reproduce": {
       "label": "Reproduce the closed comparison",
       "path": "reports/authored-failure-feedback-v1/README.md#evidence-and-offline-reproduction",
-      "revision": "authored_feedback_results"
+      "revision": "authored_feedback_case_study"
     },
     "authored_capture": {
       "label": "Sanitized closed programs and observed outputs",
@@ -1682,7 +1683,7 @@
       "title": "Execution results in financial program repair",
       "state": "completed",
       "question": "For an authored financial program that failed a public check, did showing its actual failing outputs improve the next repair?",
-      "finding": "Luna delivered 35/36 correct programs with a failure notice and 36/36 with execution results. The extra delivery was an edit-application difference. All 35 evaluable pairs passed both ways. The paired difference of +2.78 percentage points (95% family-bootstrap interval 0.00 to +8.33) fell below the registered +15-point threshold.",
+      "finding": "Execution results did not establish a meaningful repair advantage on these short financial programs. Luna delivered 35/36 correct programs with a failure notice and 36/36 with execution results. One notice-only edit could not be applied. Both repairs passed on all 35 mutually evaluable pairs.",
       "evidence_kind": "Paired live model revisions on 36 authored failures across 12 financial families, with independent financial checks and public source replay",
       "stages": {
         "foundations": {
