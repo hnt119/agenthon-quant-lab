@@ -1,70 +1,61 @@
 # Agenthon Quant Lab
 
-**How can we trust AI-generated financial software and the investment decisions derived from it?**
-
-[GitHub repository](https://github.com/hnt119/agenthon-quant-lab) · [Interactive portfolio walkthrough](https://hnt119.github.io/projects/quant-finance-agents/) · [Install the Python toolkit](#quickstart)
+I built Quant Lab to answer two questions that grew out of Agenthon 2026. When a financial program produces an answer, how can we check the calculation? When the calculation is sound, does the investment idea still work after trading costs? [GitHub repository](https://github.com/hnt119/agenthon-quant-lab) · [Interactive research article](https://hnt119.github.io/projects/quant-finance-agents/) · [Install the toolkit](#quickstart)
 
 <a id="agenthon-development"></a>
+
+**Four Sigma (Team 166) — Top 5 final score (distinct scores) · Top 10 development score (team-reported).**
+
+Our team built an agent that wrote financial programs. I’m Yixuan Huang. I contributed the Docker baseline with tested repair and output isolation, plus diagnostics for model responses. One repaired program produced all five required files but failed 13 of 35 financial checks. I developed Quant Lab independently after the competition. [Attribution and standings](docs/attribution.md) · [Archived trial](docs/agenthon-architecture.md#three-decisions-from-the-archive)
+
+[Can we trust the calculation?](#check-the-calculation) · [Does the investment idea survive implementation?](#investment-research)
+
+<a id="two-findings-to-start-with"></a>
+<a id="financial-software-locate-the-accounting-error-then-test-the-repair"></a>
 <a id="check-the-calculation"></a>
 
-**Agenthon 2026 · Four Sigma (Team 166)**<br>
-Top 5 final score (distinct scores) · Top 10 development score (team-reported)
+## The cash ledger showed where the $2 went missing
 
-Our team built a coding agent for quantitative finance. In one local trial its repaired program produced all five requested files, yet failed 13 of 35 financial checks on trade accounting.
+One scripted program bought four units at $100.50 from $1,000 cash. The purchase left **$598**. The program reported that balance as final, even though a **$2 fee** was due. The correct final cash was **$596**.
 
-I’m Yixuan Huang. I contributed the Docker agent baseline with tested repair and output isolation, and diagnostics for model responses. After the competition I built Quant Lab to reconstruct the accounting independently, compare repair methods on the same programs, and test investment rules with the cost of implementing them included. [Competition scores and individual contributions](docs/attribution.md) · [Competition evidence](docs/agenthon-architecture.md#three-decisions-from-the-archive)
+    Purchase    $1,000 − (4 × $100.50) = $598
+    After fee     $598 − $2            = $596
 
-## Two findings to start with
-
-**Financial software.** Does seeing the failing output help an agent make a repair? On 36 short programs, a failure notice with the expected answers yielded 35 correct deliveries. Adding the actual failing outputs yielded 36. Both repairs passed on every pair where both edits could be applied. [Repair comparison](reports/authored-failure-feedback-v1/README.md)
-
-**Investment research.** Does daily momentum justify trading BTC? From $10,000, it finished at $39,414 after simulated costs. An annually adjusted passive BTC/cash account finished at $70,715. Both the predictive and risk-adjusted comparisons remained inconclusive. [Investment study](reports/btc-financial-v1/README.md)
+Across eight transactions with a visible error, checking successive balances identified the first wrong step in **8/8**, versus **4/8** from final balances alone. Neither scripted repair fixed this purchase. [Inspect the transaction and independent calculation](reports/workflow-lab-supplement-v1/README.md#follow-wf05-cash-without-mixing-units)
 
 <a id="controlled-financial-debugging"></a>
 <a id="test-the-repair"></a>
 
-## Financial software: locate the accounting error, then test the repair
+### What counted as a usable repair?
 
-Consider a purchase of four units at $100.50 with $1,000 cash. The account should have $598 after buying the units and $596 after paying the $2 fee. The program finished at $598. Inspecting intermediate balances located the missing deduction. Across eight visibly faulty scripted transactions, intermediate states identified the first wrong step in eight, versus four from final balances alone. Locating the step still left the repair to be made. [Worked transaction and independent arithmetic](reports/workflow-lab-supplement-v1/README.md#follow-wf05-cash-without-mixing-units)
+In a separate model experiment, **direct repair** offered one edit. **ReAct** let the model choose what to inspect, change or test. **Self-Debugging** tested its first proposal and offered another try on failure. **SWE-agent** used its upstream editing and submission loop with restricted tools. Each workflow faced the same six defective and six correct starting programs per model. Luna’s direct method repaired all six defects and preserved all six correct programs. All 24 Self-Debugging first proposals across both models passed, leaving the revision step unmeasured. [Workflow comparison and corrected scores](reports/financial-source-workflows-v3/README.md)
 
-**Which complete workflow delivered correct Python?** Direct repair offered one edit. Our ReAct adaptation let the model choose what to inspect, edit or test. Self-Debugging automatically tested a proposal and offered a revision after failure. Constrained official SWE-agent used its upstream editor and submission loop. Each faced the same six defective and six correct starting programs, including currency valuation, coupon accrual and risk calculations. Scoring both groups catches a method that repairs a defect but breaks a working program.
-
-| Luna workflow | Repaired / 6 defects | Preserved / 6 correct |
-| --- | ---: | ---: |
-| Direct repair | 6 | 6 |
-| ReAct | 5 | 4 |
-| Self-Debugging | 6 | 6 |
-| SWE-agent | 6 | 5 |
-
-SWE-agent delivered no eligible final on one of its twelve starts. All 24 Self-Debugging first proposals across Luna and Sol passed, so its revision step never ran. The workflows had different call allowances. The report retains the original scores, the eligibility correction and a separate numerical diagnostic for four interface rejections. [Methods, original and corrected results](reports/financial-source-workflows-v3/README.md)
-
-**What did execution feedback add?** When we waited for models’ own proposals to fail, 23 of 24 passed on the first try. Both revisions fixed the remaining refund error. We then gave Luna 36 *authored* failures across twelve families. Each condition received the same source, contract, public inputs, expected answers and failure notice. Only one also saw the observed outputs and mismatched fields. The notice-only merchant-fee edit asked to replace text that did not match the file, so it produced no final program. Both repairs passed on all 35 mutually evaluable pairs. Added feedback did not meet the registered criterion for a meaningful benefit. One model attempt per condition on these small, specified tasks leaves its value on unfamiliar programs open. [Refund pilot](reports/failed-proposal-feedback-v1/README.md) · [Paired study and worked currency conversion](reports/authored-failure-feedback-v1/README.md)
+When 23 of 24 model proposals passed on the first try, just one failure qualified for a paired revision. Both revisions fixed it. A follow-up gave Luna 36 authored failures across twelve families. Both conditions received the source, contract, public inputs, expected answers and a failure notice. Adding the actual failing outputs yielded **36/36 correct deliveries versus 35/36**. One edit could not be applied. All 35 pairs with two runnable edits passed in both conditions. The study did not establish a meaningful advantage on these short programs. [Actual failed proposal](reports/failed-proposal-feedback-v1/README.md) · [Paired results and editing failure](reports/authored-failure-feedback-v1/README.md)
 
 <a id="investment-research"></a>
+<a id="investment-research-how-much-of-the-return-survived-trading"></a>
 <a id="what-survived-the-cost-of-trading"></a>
 <a id="evaluate-the-investment-idea"></a>
 
-## Investment research: how much of the return survived trading?
+## Trading costs reversed momentum’s lead
 
-We tested whether a positive 20-session price change predicted the next tradable BTC/USD return. The signal, `close[t] / close[t−20] − 1`, needs 21 completed UTC closes. The daily rule held BTC on a positive signal and cash otherwise. At each year’s start, the passive comparator allocated to BTC using the fraction of earlier signals that had been positive, then let its weight drift. Buy-and-hold provided the full BTC exposure comparison.
+On 2020–2024 Bitstamp BTC/USD history, daily momentum held BTC after a positive 20-session price change and cash otherwise. The passive account set its BTC weight once a year from the fraction of earlier signals that were positive, then let it drift. Each started with $10,000.
 
-We used 2017–2019 for development and five chronological evaluation years, 2020–2024, on Bitstamp spot data. Accounts carried their balances across years and earned zero interest on cash. Fills used the first trade-bearing minute open at or after 00:05 UTC following the signal. Base costs were a 0.50% fee and 0.10% adverse slippage per fill. These minute prices are proxies. The archive does not establish executable size or spreads. [Data and protocol](experiments/btc-financial-v1/README.md)
-
-**Did the signal predict returns and beat a passive allocation?** After positive signals the next return averaged 20.7 basis points more than after nonpositive signals. The paired 95% interval (−9.6 to +49.5) included zero. At base costs, daily momentum traded 188 times, passive BTC/cash five times and the buy-and-hold account once. BTC appreciated over the five years. The fully invested account earned the most and suffered the deepest decline of these three. [Returns, exposure and risk](reports/btc-financial-v1/README.md)
-
-| Portfolio at base costs | Ending USD | Max. drawdown |
+| Ending wealth | Daily momentum | Passive BTC/cash |
 | --- | ---: | ---: |
-| Daily momentum | 39,414 | 71.82% |
-| Passive BTC/cash | 70,715 | 53.52% |
-| Buy-and-hold | 129,705 | 76.66% |
+| Before fees and slippage | $121,771 | $71,281 |
+| With a 0.50% fee and 0.10% adverse slippage per fill | $39,414 | $70,715 |
 
-**Where did costs reverse the ranking?** Scaling the fee and slippage together, daily momentum lost its advantage over passive at **0.3071×** base costs for net Sharpe (return relative to variability) and **0.4781×** for ending wealth. Those thresholds depend on the fee/slippage ratio and history. [Cost curves](reports/btc-cost-break-even-v1/README.md)
+Momentum made **188 trades** and passive made **five**. Costs changed the cash available for the next trade and compounded over time. Buy-and-hold, which maintained full BTC exposure, finished at $129,705 after one entry. The daily signal’s estimated predictive effect and its base-cost risk-adjusted advantage over passive both had intervals that included zero. All four studies reuse this history and simulated minute-candle fills. [Original study, benchmarks and uncertainty](reports/btc-financial-v1/README.md)
 
-**Did trading less often help?** Acting only on Mondays cut fills from **188 to 80** and raised ending wealth to **$48,686**, still below passive. Timing and exposure changed too. Weekly drawdown was slightly deeper than daily’s, and both weekly Sharpe comparison intervals included zero. [Cadence comparison](reports/btc-weekly-cadence-v1/README.md)
+| Question | Finding on this history |
+| --- | --- |
+| How much friction changed the ranking? | Momentum lost its risk-adjusted lead near 0.3071× base costs and its dollar lead near 0.4781×. [Read the two crossings](research/process/reading-the-results.md#one-cost-setting-two-rankings) |
+| Did acting only on Mondays help? | Fills fell to 80 and wealth rose to $48,686, still below passive. Drawdown was slightly deeper than for daily momentum. [Weekly decisions](reports/btc-weekly-cadence-v1/README.md) |
+| What did rebalancing add beyond half-sizing? | Restoring a 50% BTC target on positive Mondays reduced drawdown to 45.02% versus 64.45% with a fixed cash reserve, but ended with less wealth. [Allocation and drawdown](reports/btc-weekly-allocation-v1/README.md) |
+| Did a frequency filter improve the signal? | Requiring a positive signal to pass a filter on the preceding 64 returns reduced BTC exposure and the base-cost return, from +294.14% to +41.83%. [FFT comparison](reports/btc-financial-v1/README.md#costs-delay-and-the-negative-fft-result) |
 
-**Did a smaller allocation reduce risk?** Restoring a 50% BTC target on positive-signal Mondays cut peak-to-trough loss from **64.45% to 45.02%** versus running the weekly strategy with half the starting capital and holding $5,000 in cash. The target also finished with less wealth, **$25,335 versus $29,343**. The paired drawdown interval is conditional on the observed paths. [Allocation and drawdown](reports/btc-weekly-allocation-v1/README.md)
-
-**Could filtering noisy signals avoid bad trades?** The fast Fourier transform (FFT) filter kept a positive signal only when a larger share of the variation in the last 64 returns was concentrated in fewer frequencies. Its cutoff was fixed on the development years. It reduced average BTC exposure from 57.69% to 34.26% and cumulative base-cost return from +294.14% to +41.83%. All four reports reuse historical prices. A separate registered observation follows two paper accounts on newly arriving prices and dates each completed or missed decision. [FFT results](reports/btc-financial-v1/README.md#costs-delay-and-the-negative-fft-result) · [Prospective register and schedule](observations/README.md)
+[Read the methods and check a number](research/process/reading-the-results.md) · [Separate prospective observation register](observations/README.md)
 
 <a id="reproduce-the-four-btc-studies"></a>
 
