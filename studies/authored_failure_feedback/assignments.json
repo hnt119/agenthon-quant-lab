@@ -1,0 +1,806 @@
+{
+  "cases": [
+    {
+      "attempted_source_hash": "dfc55a2fa4577387da3b8e620e2f579ed904c95d794fe2c6456596805fe74b10",
+      "baseline_hash": "bc78272d97e44b6ff476db5c3ed216c319971bc26e158b9c118b7684712cbcd5",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "7448a2eadf2a1561fee8e8f6f7bf73971197ab4afdbba5239b12b5c3070bed95",
+      "eligible": true,
+      "family": "merchant_escrow",
+      "id": "dev-a",
+      "prompt_hashes": {
+        "execution": "c751818dab5fdfbffd479c14cf32629db95184d7884e4adc369f7947e86f7eea",
+        "notice": "cbbae92bb852f8a21fbcd674ed0cc50acf1ed5de96ea1baf34e3f762c291a389"
+      },
+      "public_inputs": 2,
+      "scope": "development",
+      "title": "Merchant settlement with release of old holdback",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "585236c5d93639124b62a6aeebc32442f2f3d2ca629888b28956cb1e7bb3a6e0",
+      "baseline_hash": "5c2d2e57eb2e9c4443a46e40c69308487053628fbfc7ba3de6a24254b3891390",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "e558f20813e0a63cf0e14cb9fb9e3bd9d9bf7381de00feb8f22226dd5ac462bf",
+      "eligible": true,
+      "family": "payroll_benefits",
+      "id": "dev-b",
+      "prompt_hashes": {
+        "execution": "79247df5e2f9fc46c60b86e03d9f4de8fe211c71fffe051f39b2d36e5d2a268f",
+        "notice": "370c04eee33c2fc9c33a636630ff8c23b068b7f0f5431075f9766d983b1fd031"
+      },
+      "public_inputs": 2,
+      "scope": "development",
+      "title": "Per-employee employer pension matching cap",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "108e6ead9dcbe1cbb81ef43c58e0124452115bc1eac68708e70a11d457b9326f",
+      "baseline_hash": "060ff91e3129bb2aa2e45f6f0e2077dd2f087bd4f1f5b5d7a26a6604cf114f35",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "c6d1b9e163eb9fddda00e17a8c71658e80234d1f28a3217cdcaaab4a0678ebb6",
+      "eligible": true,
+      "family": "spot_settlement",
+      "id": "a01",
+      "prompt_hashes": {
+        "execution": "6398242517b7de72f1cbbfdaf9ad7376d8de651374a4a1938c5016ee18af6321",
+        "notice": "98cd606afdeb91c5ab68582c6b54943d67707a55c48bfa6e588b2a09099a962f"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Foreign-denominated conversion commission",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "97be610237185e33fd7e682c8fc0a5aac72572e4fb80a7a43e7417b32e98e930",
+      "baseline_hash": "ff6815922d8833cc109868c503d925dd1bab955db816a0fc266823461bec5b75",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "83abb624dd53d35837adf8e59c6c1b7680f540a921569cc62387c6e9ea160f2a",
+      "eligible": true,
+      "family": "spot_settlement",
+      "id": "a02",
+      "prompt_hashes": {
+        "execution": "78b22f35a5dec1dcfb695597fa9ad307402d6bdbd39d042e8ed3164346ac2759",
+        "notice": "5f5da43d4e622b75c09b325a98d2d78f360b8bdb194af17aabb0e7d073555880"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Currency-by-currency payment netting",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "1026b190d5ec96f34da6fab088f45a98898efe1909d43230006dbc591817c887",
+      "baseline_hash": "1da80bb2d404eabffbf9f7e576b66580e5cab2937a4f6254e261af31c51104d7",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "bad70412724d9e81ea072c198a49e74a26dcbfeabdaaa72e540a9413652063b8",
+      "eligible": true,
+      "family": "spot_settlement",
+      "id": "a03",
+      "prompt_hashes": {
+        "execution": "d321d629ca9b1ee9d06ff1c7c9fb4c25c21538d65af64145923f8abb02fab891",
+        "notice": "86e3cf97c204c2929e20410772c19f5ba3049037d1e4e45ecd8c850f2c8d1574"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Partial cancellation of booked FX purchases",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "39312baf694ce54c5509fb50444aef3e72c10d91623883057cb85239d3a31f23",
+      "baseline_hash": "91b27b015fb26633a6dffd99c4ea23121fb6ece9a876f09a652d229996e40088",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "d3050aa2bb87d1b83b86201d546ad3e2d0152da7237e6b315d8936f18306037c",
+      "eligible": true,
+      "family": "corporate_actions",
+      "id": "a04",
+      "prompt_hashes": {
+        "execution": "e464f4866f70238fb6956b87b35bc82a96d63356a86425ca84db1244641c7ad7",
+        "notice": "2f6a7056a66accbfcd1fc6abfb81e26949a8a04bb3f62c4dd95acf0affed751a"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Stock split with fractional cash in lieu",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "801dfe23bf8ecf2782548d062e6b7b356a709c8d17eacea0895a7be1d3ef0f55",
+      "baseline_hash": "a62ed49d3560c593696437ab2e56eb8a3e1f8f7780955b93053205ed3ca08712",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "3732af5d41a47968538027d6adaffc9136aed8f4c4aa4ee8a5ff0f17963e502b",
+      "eligible": true,
+      "family": "corporate_actions",
+      "id": "a05",
+      "prompt_hashes": {
+        "execution": "d37419e3d19ad2e77fe2db8edb499e059988033ebbb2b180242322390a60e11f",
+        "notice": "b00c074c6df860bdab966f95d4bcb769c14decefc9afe19f15228d761bb6dab7"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Cash-limited rights exercise before rights sale",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "ce7a112b7d1dd903c5f5b57aab70e0a4fa7f7cbd2fb1e0c15087ef80ea5d7611",
+      "baseline_hash": "3e2208280d0b5605ed00d67a9719f79c169b433b4a4f81248321b60d014eff5d",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "acd23c9e83e9426f101dac38a0f8ced191822892cd40c850d1faa84f745e79ee",
+      "eligible": true,
+      "family": "corporate_actions",
+      "id": "a06",
+      "prompt_hashes": {
+        "execution": "57c3ecd55e8af19843a9db5e2ff232373ca2a75982ae693467dbfd107143e637",
+        "notice": "378688e3127819c776669386368fdb38f3bd6e8299f6e126ab60445fbd86201e"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Net-dividend reinvestment into whole shares",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "44083210f19d3493386c1e96009ce80b5e5fbf010799c637b1d5c8a84c06a480",
+      "baseline_hash": "48d64042d13101fdf4047dad849663186a40621a4db6399c86fd6273989a12b7",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "075e05b930d5897d8003fe92e6428f01e0df45eb43e791575ffb0418a1cdf376",
+      "eligible": true,
+      "family": "fund_flows",
+      "id": "a07",
+      "prompt_hashes": {
+        "execution": "c634f7232a92608cb4d4d88377487f87cebe3e695e9a0069ce6bdcdc003dc4e1",
+        "notice": "3a50719c5e438ee6725dd52c491f4fd3e25f42d9c762d8347a65113c86c88f05"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Front-loaded fund subscription from a cash budget",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "220c4a96ee0c52b86cac77f69038e64f76f522f87d2d983d606212104aa2b2eb",
+      "baseline_hash": "f1571951888e62fd6b0297685cde413a841bf94b1bde2961f66d0a9a72b7fd5a",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "e9e32e5e365038ea7c612b6d8ba931f55abb0c245143251f397fdd4e6f09dce2",
+      "eligible": true,
+      "family": "fund_flows",
+      "id": "a08",
+      "prompt_hashes": {
+        "execution": "c3c04c2e0113f197880f3ff87c367c60820353f3ecd558e21159316acc9b9ab2",
+        "notice": "6526031d96393b8080b29fdc8ba3e0aff81a25c7e7886120c8862fdee56f68a3"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Liquidity-triggered redemption swing and exit fee",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "d65033a9a64dce0e249571b7a14b69d8cab2812c56d15654fe4c0d5e2819e357",
+      "baseline_hash": "c5707bfa7054da4b5147fe6088d04bf96cb06746533a0712277594e64e3eeeab",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "a70c8c823f72d99cc0f023d5e334d2f5d519272efd264740f8cb9f76d6cdc2ea",
+      "eligible": true,
+      "family": "fund_flows",
+      "id": "a09",
+      "prompt_hashes": {
+        "execution": "9c4525e06f60065a58aadecef02bfef4c8648869c96a70b888ab676e12344549",
+        "notice": "f1a1b44b096c1819a5998fbb2e516fe6aad751b5d1af0b855dcefa9dceea0234"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Per-unit high-water-mark fee after a subscription",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "147ca0dd73af9fbbe0cde531a29580d5c8cb7ac289256e5558238e5d9bea5769",
+      "baseline_hash": "5990ad7e9426226e3309e75a0d302266b1998990c8d2bf7fac039329c7d816a6",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "06888986055be75f1851ca5a1df9d5e732c3252927cf81a325f217447cdc9e63",
+      "eligible": true,
+      "family": "fixed_income",
+      "id": "a10",
+      "prompt_hashes": {
+        "execution": "c2077f9be3e99e8f3b9669cced862d2dca292f035f288641653218bd18857359",
+        "notice": "0934be566d5c1fca62af256f46315338af646d83a3aac1c5ad6f77df1335c908"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Opening-principal coupon on an amortizing bond",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "7cee6c0beaef85787224b364c18c8bf0a39d4eab544b1b854907fe257030f363",
+      "baseline_hash": "fc1b575c8bed047ebaf7b1c3a554eb42ebdbce87df9c30ab7e300dc1e045c4e7",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "57542dbbc72b7a40041b95432e027deabdc4dd0bb0cade29bb20b90e185cc8ea",
+      "eligible": true,
+      "family": "fixed_income",
+      "id": "a11",
+      "prompt_hashes": {
+        "execution": "491fa3ac38aa056c9e35858889a55d39c3d6294b28ecf692388e9c189b374a32",
+        "notice": "944f6c2995adacb25cca46cdbda525420e851bb9f4e249a8e7b8dda2c80632a7"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Reset-segment floating coupon with cap and floor",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "4417797f0e0d55027d021e0934ebe8416b8c28ce11e2f28cbd763675ec6da128",
+      "baseline_hash": "99372fd507e858e55d644aeb38f47e0ec479b96e9f3721528ff0c93f236ed7ea",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "a1d173658bf31ea635ba871a899ef661a3e774d9644523e61c297755cc3a6dd1",
+      "eligible": true,
+      "family": "fixed_income",
+      "id": "a12",
+      "prompt_hashes": {
+        "execution": "192e30c5fd0fba1e16d761ffa93345f7ff9b553969caab7aa5a88980ed0f973c",
+        "notice": "8ae6eb88e2041410c95cd620a0e2d6d02f61b6c27915fa2a6425e435951eb193"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Call premium on remaining amortized par",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "319431785d80ffba1ad4f8fa8418e615704cda79ff4088585e3369ecb9330d0b",
+      "baseline_hash": "fd581661c15600b88fbde7acb7b4e176739d21b5274eb3b167e01c43c4ae96b3",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "3c6f816de76ba54b9898bf512cc478133f0e27d70cc33e76e2b41a28d91dbdd9",
+      "eligible": true,
+      "family": "options_settlement",
+      "id": "a13",
+      "prompt_hashes": {
+        "execution": "403a970fa1f0e2546efb1c20a446e754caec518e14eb633fe768d38edae98506",
+        "notice": "a934e9f6ba601b79d98ec4ebf7ec3d80c7b45a31d7522f35925619cb2a9221a6"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Cash-settled bull call spread at expiry",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "994eccab49ebe8b0320fe3e519fc11c482bdbc7fbec212c268c0add67db52e58",
+      "baseline_hash": "73f2285a13e5db6f49db9c1c40c98ebf1aea4a898c791d9c5491db9ab1aeeb66",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "e5093fe3c4816884cf87d238fee7174903302a5b06963110f20ffcf09490b7f1",
+      "eligible": true,
+      "family": "options_settlement",
+      "id": "a14",
+      "prompt_hashes": {
+        "execution": "5d0ebcba5b9c5f7de84e1ab6bc1e10a1e2bbac2edc035b7e7bf4caaf4c702aa4",
+        "notice": "40c27d4ae88dae794a2095eb8e4afd65bf2a6c6dd887211d6bb233593a363918"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Physical covered-call assignment",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "8c0352a8b49bb69ea05e6fa3828115ded8ff896dd91a7d212921683135c1830f",
+      "baseline_hash": "f6b2095c98e2dd30c782262af4b540570e57fe528f13f13f82ca2da38acf9cdf",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "d0c826baded77dfc3648d9a17dd27f0b67df2da7aabff81e1812abf37e170089",
+      "eligible": true,
+      "family": "options_settlement",
+      "id": "a15",
+      "prompt_hashes": {
+        "execution": "13cd4a392c7b5a1ebc4b1a839e75331148baf598d2810f17d8ffdb061e3ceb82",
+        "notice": "526f5f62caa566cd2ee9a2ef5d00a0c10bbf0d317aa7ab0846216e56277595a6"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Cash-settled puts with an overhedged stock position",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "972e96620545898e157bc22a7ba2937492b465c9dd57c81319067c675f44c3f0",
+      "baseline_hash": "3c9621be82154f7c7d335ce2cc99350c80854af55441043b2c22e676f6e0e352",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "2dd5b3623443ee73166e98e93853360ece295b23a569e39023dcfc41780ccb23",
+      "eligible": true,
+      "family": "inventory_tax_lots",
+      "id": "a16",
+      "prompt_hashes": {
+        "execution": "5dcc1c4f72284339c25144e837f9107beddb62755428a40bb1e3bc2c7f4859a9",
+        "notice": "07bc10914b190b200cd8badbdbd8b213fc2612051136e9ce5dd8cbd625ae78e2"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "FIFO cost allocation across partially consumed lots",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "c950d09ee8a283039cede9a8d74458b45487c7055152af84d6af921d544f9a2c",
+      "baseline_hash": "f38f081b6e41b976ca869359cef85e55b0576e22610d4921e6d15c1d5e63c2bc",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "0861193b1d546053de3988bac02a12e96ea9133da08b05020a0975c6287ecc15",
+      "eligible": true,
+      "family": "inventory_tax_lots",
+      "id": "a17",
+      "prompt_hashes": {
+        "execution": "205ae676647a5f022b12678cf8534779292547550e571dcd02818b5d0b7de1ae",
+        "notice": "8c454a311cdefaab8cfe25dcbbbac0ea59999247c706327f9ad04a0540e0b96f"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Proportional loss deferral into replacement-lot basis",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "6c8e7c2c9e2b0f73b35e55e46ad6a0555bc265442bb447f19a8d9fd4ed16239f",
+      "baseline_hash": "9d8f880af7351ec0ab261862a8d39da497e3871a3bdd785b4b8ed179bed0a1d0",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "ba33d03c1db7c9677869fa64d3458125e1331594cdda442add719fd0ba24bd54",
+      "eligible": true,
+      "family": "inventory_tax_lots",
+      "id": "a18",
+      "prompt_hashes": {
+        "execution": "6fec8a92f7ebfe95d2d8a4bae1f423ec1a6012ccb9e8899c2600c0898593b0c9",
+        "notice": "d1c4fc78b7bfd8f26cc0be5b82ace9b57f902ba9be5cc0ab30cde1abad62c3e8"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Average-cost pool after a return of capital",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "e0e4e71f301ea6d58274182edadf09e404b29aed140cf3989f7ec1b6b77b3db0",
+      "baseline_hash": "ac9201d9f6a570caef02d1046f8c5fced57222d9317677d38e21f794ac399675",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 3
+      },
+      "case_hash": "941e0c8e3ca9d0818768a2b3cfc827fd39db08614f9587594e89e576b2390b61",
+      "eligible": true,
+      "family": "loan_servicing",
+      "id": "b01",
+      "prompt_hashes": {
+        "execution": "07c6fc857017971fc49bad53e25865c8d4cd540f59cf122bbd32c0e697b5f1b2",
+        "notice": "bc435b7d49d0cd8a88f34aa1bdf253ed8a224b0c9319ccd21b488c81a395a2a4"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Servicing payment waterfall",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "fe485898958fa3b96df356f57e1fec983e9dd433a4223cec9063dff327b1a9a4",
+      "baseline_hash": "02855faca0d22891d36b00f4dd27b970599bc2d26ce8d29bc962e1de8d1fa11f",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "7113c31e7da9342122649f647ee1bb04bb6d18e842d680c52c7961ac7c2ac66d",
+      "eligible": true,
+      "family": "loan_servicing",
+      "id": "b02",
+      "prompt_hashes": {
+        "execution": "7a2671ceb9ceafc985556b83a42f12b941aacdb1f1f7f7969d68c421f86e2aa9",
+        "notice": "c0461763d6362e371e19f41042f65e7f64eaa06f837ce9fe2e01f6ab2d288ecc"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Opening-day principal curtailment",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "d162b43b11ce084275f439591199c5b21831ade01ca646d04e4fe03be2252240",
+      "baseline_hash": "00db30d78c0f525d675926f12ed5c347403b0128e7a6a708722eb7a409b1b3a8",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "108b3b8ce0fe7582a351ecbe640f773e72b4a0c6355ead180bebe329ceeb4621",
+      "eligible": true,
+      "family": "loan_servicing",
+      "id": "b03",
+      "prompt_hashes": {
+        "execution": "030b79cba3abcc37fa2ed3a3054368e78d3b749648361e296aeefc8fac372367",
+        "notice": "5ef57abe5314547ae7852ea136541d0c4abf5df9cb385ea474806d8641909710"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Partial-installment delinquency charge",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "9683c18ef0b0add1efee182ef3d302224974cb2063c42b3043ca1902646d9d4b",
+      "baseline_hash": "037da6f5f577221e5f3ff3eb456056be390fb70cb8108f8cc988b97eb02dc990",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "1ceaffa07daa5f70d7de1104fce1cfaa9281a95ee60e82fe2424949de2d98855",
+      "eligible": true,
+      "family": "collateral_margin",
+      "id": "b04",
+      "prompt_hashes": {
+        "execution": "ed4c111dec83f4e8590a67c035b4913ab93f1a8e1334fb002676350a4a988413",
+        "notice": "627a069b633814f119414f6ad5b79dafee3720d8a4de3370c5946bbb6a63e1e2"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Haircut-recognized collateral value",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "d6218ba95808f1c6b58f7afc8863562d08d738083df736e2d2881d932eb518dd",
+      "baseline_hash": "854d97b279efb40b29995bd9569460daa3b4558e62ad0421d20d0f6081e8d5a8",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "636caa9602297a0fd6895345cac1d7513af5acd992db8251b790b837f0450d57",
+      "eligible": true,
+      "family": "collateral_margin",
+      "id": "b05",
+      "prompt_hashes": {
+        "execution": "28ea46d7a0729ef1861a5e25e4173d795c17b086f5c88f04446f8e8f16dcf775",
+        "notice": "a1cfc0298ee67aca61684a21b58b5393cfcc57dabf2c5ae358532dde703b35c1"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Maintenance-triggered futures margin restoration",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "1093a4784559a93073d716633df6003512e526e5b104f04996e02d58f158b1da",
+      "baseline_hash": "8d9e233af11a45deeb272f8e4bf8edad79d515a2f6b9e6ce042e193d6e4801f1",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "ed42a5bceeca3415cf3f64d85f3df94b3f09b5c56643a6c7167a9a23736fe0de",
+      "eligible": true,
+      "family": "collateral_margin",
+      "id": "b06",
+      "prompt_hashes": {
+        "execution": "90b473e1b5ad8775b8c788b88feabd4e2a74b8a14ddf95c19e6526d1f1bd1d49",
+        "notice": "f15f2b4e173b7c0bb4e1fa5c2f763d43d557939de48cc5acd21467225f2fd916"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Credit threshold and minimum-transfer amount",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "7be132601768a55e1a4d4638140190459abd08bf2c16de46b2b98c6fb67d0644",
+      "baseline_hash": "547b0826c4e43f270a7e6d3821087ca5f470abc67ac9d3fab59ab8ddcbd59e9b",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "9efaad3b43dd0203f5a0e01e804bd1dd8cb1d14fdbca02860855ac4b0e3da88f",
+      "eligible": true,
+      "family": "performance_attribution",
+      "id": "b07",
+      "prompt_hashes": {
+        "execution": "7bd7626b68c4fb541cf02c702d79e07d52d0c2f94c4e1034b46528c76c771396",
+        "notice": "16961d5fa1923013a1f38f6da5ef7589c0405998008a5fb61440722de5035b94"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Geometrically linked relative wealth return",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "a6c727678c1d050e16294140d2c8d658e42041972a9e42f95f7b702c6f18821b",
+      "baseline_hash": "99735610d6e6378309c26d53e321eb8ca79edf47cad947823011fd1f7ce9eeaf",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "452a4e27b37388e864d696effaa0aac07b16ca8d3c05f8d3ad1dc033796355bf",
+      "eligible": true,
+      "family": "performance_attribution",
+      "id": "b08",
+      "prompt_hashes": {
+        "execution": "816c4856f09a1762c006a569ee309e971360e5771f89c50a20849a3357631758",
+        "notice": "aeae7defde57125f2a87bb7c4c1e0b7513a0b9d0d17c0f05e5b3f9a48392fc3c"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Brinson-Fachler allocation, selection and interaction",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "1af0d99f6f20325187c64947fed7af3fb15a2d6ffa247472b259f5ca9e9c4a57",
+      "baseline_hash": "af15edb27419da7e24065acbdea6f2a44375ec86079339fb259d05e1a9369743",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "965bae3bfdae03405af5133dfea80d2d7b94c8009db8f8aa9109ee093ac8939d",
+      "eligible": true,
+      "family": "performance_attribution",
+      "id": "b09",
+      "prompt_hashes": {
+        "execution": "e20270748d72960e56a7c7cb57bfa4c6ad28e82d411a28c46555cd91d9a7ccc2",
+        "notice": "a9966b2061bf2839e01efe34072a939ad7c3be3e3a88f07778df7b73fcb36c3e"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Flow-timed benchmark dollar attribution",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "014c44d8054868bf09065c34af5ab530ffa2ad1e106c16eb07fce40a8926dba3",
+      "baseline_hash": "ffab5abd0fb8468546f84e3b483f42041d3e3563e030db4b5ea528a6c426aca2",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "d9e6dabf3017cf7bd344450dbdf5ed3c34bcb8d90a0b402b78eca8d1cf1b5123",
+      "eligible": true,
+      "family": "insurance_reinsurance",
+      "id": "b10",
+      "prompt_hashes": {
+        "execution": "ddd51c2789c120e71429f5b73b5bda0213f848db2d4328c851ee42a3a630290a",
+        "notice": "5d7b061b0dd9edff427ad8fd8bda3ec9e1de97d52f01f3393ac28f4d4bd79458"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Coinsurance with an insurer-payment limit",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "1dd60b77d5ee0bcf877d1223556a847a6e25b0a8a96d30d5ab318a88405a0c05",
+      "baseline_hash": "f3a3fb3e334de64ca27b022069115fce64f62b10bff89044737e4480cc960d90",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "465b7813b4cb2061fce93003e825c8261f39200b7e7c9a9f7c2586f7a5299343",
+      "eligible": true,
+      "family": "insurance_reinsurance",
+      "id": "b11",
+      "prompt_hashes": {
+        "execution": "62b57926f342bf64a32728a503984668cf2e5c968cda26d7e5f13c0752066d26",
+        "notice": "1498d86f5d2ac9e9754e444e293270706866cdc4c84d83fda808619de7499793"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Annual aggregate deductible after occurrence retention",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "ceee8654f67f1a481e1e4f468071bf6c5d7d447f4af86788f6c256961d144615",
+      "baseline_hash": "c8bda89989494367753c1d7338e11316936f53442009ba1f988b1bf6501a6663",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "16481a4a5f7b387452e42619156904fd863bd382b84fac4f7c7c121d5725eb2a",
+      "eligible": true,
+      "family": "insurance_reinsurance",
+      "id": "b12",
+      "prompt_hashes": {
+        "execution": "7b42970b91f25010a88c51654eed4f9ea59750b8f4b94a435cb024807bf0aa7b",
+        "notice": "b777f28dd2adba622d5fd65ec2ed4024e7f1cf0b8efa2f7924dce1a980afdff9"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Cancellation with a minimum earned premium",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "95e0e2b4a81f3800e06caa48319796a353dd27c22798d38fb8a6b26949f1c70e",
+      "baseline_hash": "d402356502fb1409ced9fd30304bbc2107a11408cd6400606afb977e1633ed64",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "6bc0be840ca41bbefdfdd5dc69e5af624abfa8c3e1bdd230aaa8528a6d47e1b6",
+      "eligible": true,
+      "family": "merchant_acquiring",
+      "id": "b13",
+      "prompt_hashes": {
+        "execution": "5c36f4d3605f956bc92a10cf80c7e0ba671fb5243d0443c8ff51fb72058d0bba",
+        "notice": "90798392fb29a32ae9d3c05658b792b9ecdbd500d287a2f7fb9a575232b0b779"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Transaction fees versus batch settlement charge",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "493c7d8834f0e7a7c910621a290e1003a4926d5c362a84744d8e5d2a287319d1",
+      "baseline_hash": "3e764e307d0cd8bb044387051fef52dee991eff892010a07cba3614fbe5f371d",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "94b92102f9c73951eafffd72efe8814e28b931ebd9c91a400304067c196adf18",
+      "eligible": true,
+      "family": "merchant_acquiring",
+      "id": "b14",
+      "prompt_hashes": {
+        "execution": "f69450aa9dfa81e5215e9f008bc84d4db872118e9a47eb6e1ca3fe94c9f39f36",
+        "notice": "b54101a2ea3fa044b332f87c8b35470f7d4e66a0fc2a00596d819cda91a99203"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Gross-basis rolling reserve withholding and release",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "c240477508539acb40db44d7aa5b4129c8e36fc5689dd1df113e59bc8fe9f673",
+      "baseline_hash": "99e85db290d0f605a74edf9d277b022cc54134c418e92a3aeb244ab368a85e27",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "d99072d1a352e569f77f037c3164a0ceefc8bd7866294788786e48210af7736d",
+      "eligible": true,
+      "family": "merchant_acquiring",
+      "id": "b15",
+      "prompt_hashes": {
+        "execution": "38f896fafb7beda97d2c18465a3882a4f41730b2cb8ba652d833bbad01fa6aa3",
+        "notice": "85d11a7d0fadddea933675fb78659d3a1040361bcd3007171e24288742d59211"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Successful representment with a nonrefundable chargeback fee",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "b33db0ef02bf61f604d620cf30327c932767798bbac9286553879fb1aaf0e8fe",
+      "baseline_hash": "c12e681de126176d8079bbb09619f8c187d33f45949a4940e896d1e748f8ba27",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "ee3e30e2a5c516f2db6ffc2262f09fcfba7b888a1a76c4c5968080e5c086498b",
+      "eligible": true,
+      "family": "treasury_liquidity",
+      "id": "b16",
+      "prompt_hashes": {
+        "execution": "43f1c79f3a71f528ba1c934a32cf1034701cc5fc71efcb0f1fd55115b42fed84",
+        "notice": "34c6781d9572abe6675cf8ce6cfc6f34fc41fc6f5d27d3e16f0a136a963f7050"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Treasury bill bank-discount pricing",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "58f8bce65f36d921bbed7e6152a1553e147cb055031331b0f9d62b833b74af5e",
+      "baseline_hash": "c704b79d841521e8bdbd0ef7cb16b52f1a594785d479246bae787080f3c288b4",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "e43521996dc4b5feff18e9c45015e8f5cbba490d9aed5c84ddc2df7790abb606",
+      "eligible": true,
+      "family": "treasury_liquidity",
+      "id": "b17",
+      "prompt_hashes": {
+        "execution": "3cc5b15ac02ef23dff284ddd35bb67f969f989c8d8230842f62e57188035b0c5",
+        "notice": "81657ecb6d90757de816f8cca73aa206431554da59b1d2d94c9e011f287f3dad"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Notice deposit interest-only early-withdrawal penalty",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "5d07f774a022a2361c219752576b5a75f193322772acac0c3758d9986db40f5e",
+      "baseline_hash": "eb90c3e31310cdcd677622a061cb0890b33c25136447b3ee2239988cde7f462b",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "f7bb51a07e2cabc1e56a3994ab887fe11e38832fd25fdc21cb05575687e10151",
+      "eligible": true,
+      "family": "treasury_liquidity",
+      "id": "b18",
+      "prompt_hashes": {
+        "execution": "ffec652f6007698122f8ff75d9491563e41fd0653e50288caab91212fa526d4b",
+        "notice": "075a132a876620a7cf2c05742b59378dddbba14a6334d4628d24d67bf545eb34"
+      },
+      "public_inputs": 2,
+      "scope": "scored",
+      "title": "Capital-protected savings participation and payout cap",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    }
+  ],
+  "eligible_development": 2,
+  "eligible_scored": 36,
+  "model": "gpt-6-luna",
+  "scope": "registered assignments; no model observations"
+}

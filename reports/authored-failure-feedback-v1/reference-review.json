@@ -1,0 +1,32 @@
+{
+  "all_reference_rows_matched": true,
+  "candidate_visible_leak_flags": [],
+  "contract_notes": [
+    "No material ambiguity found in the declared cash-flow conventions.",
+    "a17/a18 define bespoke basis-accounting conventions, not jurisdictional tax law.",
+    "No source was executed; actual defective/fixed behavior and probe-pass patterns require lead isolated qualification."
+  ],
+  "corpus_file_sha256": {
+    "cases.json:aq-contrast-A": "4194859d2fe92cfd860f51d5d086d8f14edd8faefb063e75004e2e2429d3738f",
+    "cases.json:aq-contrast-B": "b60933f5a39fab703d665d1dd2af854235f8157a9536f5a1091e3ed4d29db792"
+  },
+  "detailed_private_receipt_sha256": "a6529ef401e866d07ca659d6c1eba43b330d9f199537832e89624790b5709b15",
+  "development_programs": 2,
+  "discrepancies": [],
+  "distinct_scored_families": 12,
+  "independent_checker_sha256": "ce5bb948650965a5ee0c646ad2281fb799fe89681d1014e2a4d44eabd682ea0a",
+  "independently_recalculated_vectors": 228,
+  "leakage_boundary": "Full author pack is NOT candidate-safe. Candidate projection may expose contract, source and public inputs/expected values only; execution arm adds designated observed mismatches. Never project trusted-only fields.",
+  "passed": true,
+  "programs": 38,
+  "provider_network_access": "NOT_USED",
+  "schema": "authored-failure-independent-reference-check/v1",
+  "scored_programs": 36,
+  "scored_vectors": 216,
+  "source_execution": "NOT_USED: AST parsing only",
+  "trusted_only_fields": [
+    "withheld",
+    "fixed_source",
+    "mechanism"
+  ]
+}

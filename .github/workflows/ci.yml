@@ -102,3 +102,11 @@ jobs:
           cmp "$report/arithmetic.json" runs/paired-arithmetic.json
           .venv/bin/python "$analysis/exhibit.py" "$report" > runs/paired-exhibit.json
           cmp "$report/public.json" runs/paired-exhibit.json
+      - name: Check the authored financial failure design and offline runner
+        run: |
+          AQ_CONTRAST_REPO="$PWD" .venv/bin/python -B -m unittest \
+            studies.authored_failure_feedback.test_experiment \
+            studies.authored_failure_feedback.test_gateway \
+            studies.authored_failure_feedback.test_pricing \
+            studies.authored_failure_feedback.test_replay \
+            studies.authored_failure_feedback.test_analysis
