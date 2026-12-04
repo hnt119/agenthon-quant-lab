@@ -96,11 +96,12 @@
     {
       "id": "improving-workflows",
       "title": "Improving agent workflows",
-      "state": "two completed comparisons; earlier operational stop",
+      "state": "three completed comparisons; earlier operational stop",
       "question": "Which workflows repair financial defects and preserve correct programs when models select edits or write the code themselves?",
       "study_ids": [
         "matched-financial-repair-v2",
         "financial-source-workflows-v3",
+        "failed-proposal-feedback-v1",
         "future-workflows"
       ]
     }
@@ -921,8 +922,8 @@
           "status": "completed",
           "evidence": [
             {
-              "label": "Registered two-model protocol",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/experiments/feedback-comparison-v2/protocol.md"
+              "label": "Registered paired revision protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/7ee082049d9babf7c75e47d1c15a3c13203fc143/studies/failed_proposal_feedback/protocol.json"
             }
           ]
         },
@@ -931,8 +932,8 @@
           "status": "completed",
           "evidence": [
             {
-              "label": "Registered two-model protocol",
-              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/f560c4ff6b0d3ab8813eaad1f8d1ce8e6cd529fd/experiments/feedback-comparison-v2/protocol.md"
+              "label": "Registered paired revision protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/7ee082049d9babf7c75e47d1c15a3c13203fc143/studies/failed_proposal_feedback/protocol.json"
             },
             {
               "label": "Frozen two-model manifest",
@@ -1441,6 +1442,120 @@
             {
               "label": "Public source and normalized accounting for offline replay",
               "url": "https://github.com/hnt119/agenthon-quant-lab/blob/2a9cb11abf035d85276aa7b45e2129f5bc09a145/reports/financial-source-workflows-v3/capture.json.gz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "failed-proposal-feedback-v1",
+      "title": "Revising a failed financial proposal",
+      "state": "completed",
+      "question": "After a numerical check fails, does showing the observed discrepancy improve the next repair?",
+      "finding": "23 of 24 scored first proposals passed. Both revisions fixed Luna’s sole eligible refund program with the same edit, a difference of 0 percentage points on one pair. Sol supplied no eligible failure.",
+      "evidence_kind": "Completed paired model revisions on a fixed synthetic roster, with independent financial arithmetic and isolated source replay",
+      "stages": [
+        {
+          "id": "foundations",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Original runner output with two missing finals",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/634a89c327289cad9d66296df0b53636ce207525/reports/financial-source-workflows-v3/recorded-analysis-v1.md"
+            },
+            {
+              "label": "Corrected study findings and interface limits",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/634a89c327289cad9d66296df0b53636ce207525/reports/financial-source-workflows-v3/README.md"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Registered paired revision protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/7ee082049d9babf7c75e47d1c15a3c13203fc143/studies/failed_proposal_feedback/protocol.json"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Registered paired revision protocol",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/7ee082049d9babf7c75e47d1c15a3c13203fc143/studies/failed_proposal_feedback/protocol.json"
+            },
+            {
+              "label": "Case roster and frozen code hashes",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/7ee082049d9babf7c75e47d1c15a3c13203fc143/studies/failed_proposal_feedback/registration.json"
+            }
+          ]
+        },
+        {
+          "id": "implementation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Financial grading, revision access and evidence custody",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/45109c18fc0a0a858dc6da33335cba826bdd6d93/studies/failed_proposal_feedback/README.md"
+            },
+            {
+              "label": "Case roster and frozen code hashes",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/7ee082049d9babf7c75e47d1c15a3c13203fc143/studies/failed_proposal_feedback/registration.json"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "First proposals, paired revisions and refund discrepancy",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/45109c18fc0a0a858dc6da33335cba826bdd6d93/reports/failed-proposal-feedback-v1/public.json"
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Offline source replay of all 30 answers",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/45109c18fc0a0a858dc6da33335cba826bdd6d93/reports/failed-proposal-feedback-v1/verification.json"
+            },
+            {
+              "label": "Independent financial checks of 180 recorded probe outcomes",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/45109c18fc0a0a858dc6da33335cba826bdd6d93/reports/failed-proposal-feedback-v1/arithmetic.json"
+            },
+            {
+              "label": "Repriced original usage and cumulative exposure",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/45109c18fc0a0a858dc6da33335cba826bdd6d93/reports/failed-proposal-feedback-v1/billing-audit.json"
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "One eligible refund repair across 24 scored proposals",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/45109c18fc0a0a858dc6da33335cba826bdd6d93/reports/failed-proposal-feedback-v1/README.md"
+            },
+            {
+              "label": "First proposals, paired revisions and refund discrepancy",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/45109c18fc0a0a858dc6da33335cba826bdd6d93/reports/failed-proposal-feedback-v1/public.json"
+            }
+          ]
+        },
+        {
+          "id": "reproduction",
+          "status": "completed",
+          "evidence": [
+            {
+              "label": "Reproduce the paired result from the public capture",
+              "url": "https://github.com/hnt119/agenthon-quant-lab/blob/45109c18fc0a0a858dc6da33335cba826bdd6d93/reports/failed-proposal-feedback-v1/README.md#reproduce-the-result-offline"
             }
           ]
         }
@@ -2430,7 +2545,7 @@
     ]
   },
   "source_sha256": {
-    "research/process/record.json": "6011790490e80afc3ad3413658b69f78f620067a8f42cb9ad30ff98c65ff6615",
+    "research/process/record.json": "b4856f4462389e9446d2f4cc534bc4c354f90057cdd2530cefc839839b080a25",
     "research/papers.json": "569826ea036b3cf34fdd9296ceab4f8efa893c8f7d501d52b75c0525317dac36",
     "research/programme.json": "ab076141309a065e32c8f053bef6882a062ed4aa258fc4732fbaef51e468f61f",
     "experiments/experiments.json": "a87f674057f2891a1526937352e496b822853445e0ab54ed8f4d234c89aa5f29"

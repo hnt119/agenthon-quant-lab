@@ -5,7 +5,7 @@ records, provider/model access, dispatch code or network libraries are used.
 Saved isolated protected-suite verdicts are checked for grade consistency, not
 rerun. The separate Docker replay is the source-execution evidence.
 """
-from collections import Counter, defaultdict
+from collections import defaultdict
 from datetime import date
 from decimal import Decimal
 import argparse
