@@ -1,12 +1,12 @@
 # Does seeing a financial discrepancy help a model repair its own failed proposal?
 
-**Only one of 24 scored first proposals needed a revision. Both revisions fixed it with the same edit.** For that pair, supplying the observed and expected numbers changed the whole-program repair rate by **0 percentage points**. One pair gives little evidence about how often those numbers would help on other failures. [Frozen protocol](../../studies/failed_proposal_feedback/protocol.json) · [Checked results](public.json)
+**Twenty-three of 24 first proposals passed. Both revisions fixed the only remaining failure. One comparison was insufficient to determine whether detailed feedback generally improves repair.** [Frozen protocol](../../studies/failed_proposal_feedback/protocol.json) · [Checked results](public.json)
 
 ## How many failures could we compare?
 
-Each model saw the same twelve synthetic financial projects once. Both revision branches received the exact failed source, financial contract, public example tests and the fact that a numerical check had failed. Each had one edit. Only the detailed-feedback branch received the inputs and up to two observed-versus-expected discrepancies. The grader required the protected examples and all public and hidden numerical checks to pass.
+Each model saw the same twelve synthetic financial projects once. Both branches received the financial contract, failed source, public example inputs and expected answers, and a failure notice. Each had one edit. The **Failure notice + execution results** branch also saw actual failing outputs and the fields that mismatched their expected values (up to two discrepancies). The grader required the protected examples and all public and hidden numerical checks to pass.
 
-| Scored proposals | Correct first proposals | Eligible failures | Repaired with failure notice alone | Repaired with detailed feedback | Paired difference |
+| Scored proposals | Correct first proposals | Eligible failures | Failure notice | Failure notice + execution results | Paired difference |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | GPT-6 Luna | 11/12 | 1 | 1/1 | 1/1 | 0 pp |
 | GPT-6.2 Sol | 12/12 | 0 | — | — | Undefined |
@@ -18,7 +18,7 @@ All 24 first answers were evaluable. None failed only on hidden checks. All four
 
 A customer paid $206 for ten units, including a $6 nonrefundable fee, and returned five units. The refundable amount was ($206 − $6) × 5/10 = **$100**, leaving **$900** in an account that started at $1,000. Luna's first edit correctly prorated the refundable goods and the $3 share of the fee. The caller then deducted that $3 again, recording a **$97 refund** and **$903 closing cash**.
 
-Those were the two discrepancies shown to the detailed-feedback branch. Both branches removed the second fee deduction and produced identical final files. Each passed the protected examples, both public probes and all four hidden probes. Zero previously passing checks broke. The first proposal had already failed the protected suite and every whole probe, so there were zero previously passing checks at that level to damage. As a separate field-level observation, both revisions preserved the twelve individual field values the first proposal already got right. [Exact feedback and edits](public.json) · [Independent financial arithmetic](arithmetic.json)
+Those were the two discrepancies shown to the detailed-feedback branch. Both branches removed the second fee deduction and produced identical final files. Each passed the protected examples, both public probes and all four hidden probes. The first proposal had failed every whole probe, leaving no passing whole probes on which to measure damage. [Exact feedback and edits](public.json) · [Independent financial arithmetic](arithmetic.json)
 
 ## Cost and verification
 
