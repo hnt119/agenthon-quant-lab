@@ -1,5 +1,13 @@
 # Start here
 
+For a five-minute introduction to both research tracks, visit the [project walkthrough](https://hnt119.github.io/projects/quant-finance-agents/) or [read the findings on GitHub](../README.md). Choose the reproduction route for the result you want to check.
+
+## Financial software reliability
+
+From a Python 3.12 source checkout, [recompute the complete-workflow comparison](../reports/financial-source-workflows-v3/README.md#reproduce-the-corrected-result), [check the revision of a model’s own failed proposal](../reports/failed-proposal-feedback-v1/README.md#reproduce-the-result-offline), or [rebuild the comparison on 36 authored failures](../reports/authored-failure-feedback-v1/README.md#evidence-and-offline-reproduction). The public checkers recalculate from saved observations. Re-executing submitted programs also requires the registered Docker image. None of these steps calls a model.
+
+## Quantitative investment research
+
 1. [Install the published toolkit](user-guide.md) and reproduce the four BTC studies from a writable folder.
 2. Follow the findings from [daily momentum](../reports/btc-financial-v1/README.md) through [cost thresholds](../reports/btc-cost-break-even-v1/README.md) to [weekly decisions](../reports/btc-weekly-cadence-v1/README.md) and [weekly allocation](../reports/btc-weekly-allocation-v1/README.md). The [six-study programme](../research/programme.json) links each completed comparison to its protocol and source.
 3. [Use the optional Codex skill](plugin-guide.md) from its own source checkout.

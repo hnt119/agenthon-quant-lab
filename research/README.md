@@ -2,7 +2,7 @@
 
 [Follow an idea from its original paper to a checked result and reproducible artifact](process/README.md).
 
-The Agent Workflow Lab connects each of the twelve primary papers to an implementation, measured evidence or a specific open requirement. Its first executable studies cover financial correctness, bounded repair and intermediate diagnosis. [Paper audit](workflow-lab/paper-audit.md) · [Study report](../reports/workflow-lab-v1/README.md) · [Next controlled comparison](workflow-lab/programme.md)
+The Agent Workflow Lab connects each of the twelve primary papers to an implementation, measured evidence or a specific open requirement. Its first executable studies cover financial correctness, bounded repair and intermediate diagnosis. [Paper audit](workflow-lab/paper-audit.md) · [Study report](../reports/workflow-lab-v1/README.md) · [Original programme and proposals](workflow-lab/programme.md) · [Completed financial source-repair comparison](../reports/financial-source-workflows-v3/README.md) · [Isolated execution-feedback study](../reports/authored-failure-feedback-v1/README.md)
 
 [Start with the five-year BTC research example](../examples/btc-study/README.md).
 
@@ -23,7 +23,7 @@ Use `experiment_ids` to follow a mechanism into the experiment registry. FITS st
 
 ## Repository-level repair
 
-Team 166 used its own bounded tools. Quant Lab’s later source-repair comparison ran the upstream SWE-agent 1.1.0 control loop, history, editor and submission within a restricted financial workspace. It compared that system with direct repair and local ReAct and Self-Debugging adaptations. Luna’s native workflow repaired all six defects. Two correct starts lacked eligible finals in the original record; the report also evaluates a missed normal-limit submission under the written rule. SWE-bench is a separate issue-resolution benchmark. Quant Lab’s twelve financial projects are independently authored. [Study and replay](../reports/financial-source-workflows-v3/README.md) · [Pinned integration](../studies/financial_source_workflows/upstream/INTEGRATION.md) · [SWE-agent paper](https://arxiv.org/abs/2405.15793) · [SWE-bench paper](https://arxiv.org/abs/2310.06770)
+Team 166 used its own bounded tools. Quant Lab’s later source-repair comparison ran the upstream SWE-agent 1.1.0 control loop, history, editor and submission within a restricted financial workspace. It compared that system with direct repair and local ReAct and Self-Debugging adaptations. Luna’s native workflow repaired all six defects. The original analysis counted two missing finals. Applying the written rule recognized one retained correct program, leaving one absent final. The separate standard-library diagnostic leaves those scores unchanged. SWE-bench is a separate issue-resolution benchmark. Quant Lab’s twelve financial projects are independently authored. [Study and replay](../reports/financial-source-workflows-v3/README.md) · [Pinned integration](../studies/financial_source_workflows/upstream/INTEGRATION.md) · [SWE-agent paper](https://arxiv.org/abs/2405.15793) · [SWE-bench paper](https://arxiv.org/abs/2310.06770)
 
 ## Follow a historical decision into the current workflow
 
