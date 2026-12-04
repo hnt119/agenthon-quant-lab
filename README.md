@@ -7,9 +7,12 @@
 <a id="agenthon-development"></a>
 <a id="check-the-calculation"></a>
 
-At Agenthon 2026, Four Sigma (Team 166) built a coding agent for quantitative finance. In one local trial its repaired program produced all five requested files, yet failed 13 of 35 financial checks on trade accounting. Four Sigma shared the fifth distinct final score (0.0357) and placed 47th of 61 under the upload-time tiebreak. [Organizer’s standings](https://www.agenthon.net/#lb-t1-p2)
+**Agenthon 2026 · Four Sigma (Team 166)**<br>
+Top 5 final score (distinct scores) · Top 10 development score (team-reported)
 
-I’m Yixuan Huang. I contributed the Docker agent baseline with tested repair and output isolation, and diagnostics for model responses. After the competition I built Quant Lab to reconstruct the accounting independently, compare repair methods on the same programs, and test investment rules with the cost of implementing them included. [Team and individual contributions](docs/attribution.md) · [Competition evidence](docs/agenthon-architecture.md#three-decisions-from-the-archive)
+Our team built a coding agent for quantitative finance. In one local trial its repaired program produced all five requested files, yet failed 13 of 35 financial checks on trade accounting.
+
+I’m Yixuan Huang. I contributed the Docker agent baseline with tested repair and output isolation, and diagnostics for model responses. After the competition I built Quant Lab to reconstruct the accounting independently, compare repair methods on the same programs, and test investment rules with the cost of implementing them included. [Competition scores and individual contributions](docs/attribution.md) · [Competition evidence](docs/agenthon-architecture.md#three-decisions-from-the-archive)
 
 ## Two findings to start with
 
