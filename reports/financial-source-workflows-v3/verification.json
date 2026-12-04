@@ -1,0 +1,163 @@
+{
+  "schema": "closed-v3-independent-numerical-readback-v1",
+  "gates": {
+    "frozen_capture_saved_grade_and_usage_agreement": "PASS",
+    "independent_public_docker_replay": "PASS",
+    "projection_privacy_scan": "PASS",
+    "source_runtime_unchanged": "PASS",
+    "original_receipts_and_source_preserved": "PASS",
+    "written_rule_sensitivity_regrade": "PASS",
+    "registered_primary_single_effect": "NOT_ESTIMATED_INCOMPLETE",
+    "warmup_fixture_metadata": "CLARIFIED_BY_ADDITIVE_ERRATUM"
+  },
+  "scored_assignments": 96,
+  "development_assignments": 8,
+  "scored_original_statuses": {
+    "completed": 94,
+    "unanswered": 2
+  },
+  "graded": 94,
+  "verified_correct": 90,
+  "invalid_programs": 4,
+  "ungraded": 2,
+  "primary": {
+    "sharp_observed_correctness_bounds": {
+      "lower_cases": -2,
+      "upper_cases": 0,
+      "lower_percentage_points": -16.666666666666668,
+      "upper_percentage_points": 0.0,
+      "denominator": 12,
+      "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+    },
+    "model": "gpt-6-luna",
+    "method": "swe_agent_official",
+    "comparator": "direct",
+    "paired_graded_cases": 10,
+    "unresolved_cases": [
+      "pc43ee437453",
+      "pf865e2843c0"
+    ],
+    "status": "suspended_incomplete_or_operational_unknown",
+    "difference_percentage_points": null,
+    "case_pairs": [
+      {
+        "case": "p075caabd79b",
+        "family": "trade",
+        "starting_correct": true,
+        "difference": 0
+      },
+      {
+        "case": "p9725a2fc783",
+        "family": "trade",
+        "starting_correct": false,
+        "difference": 0
+      },
+      {
+        "case": "pcb83539a31f",
+        "family": "portfolio",
+        "starting_correct": true,
+        "difference": 0
+      },
+      {
+        "case": "pfa10c77ecb1",
+        "family": "portfolio",
+        "starting_correct": false,
+        "difference": 0
+      },
+      {
+        "case": "p28277064e9a",
+        "family": "option",
+        "starting_correct": false,
+        "difference": 0
+      },
+      {
+        "case": "p28e0544a7af",
+        "family": "bond",
+        "starting_correct": true,
+        "difference": 0
+      },
+      {
+        "case": "p5d9991dac98",
+        "family": "bond",
+        "starting_correct": false,
+        "difference": 0
+      },
+      {
+        "case": "pdabe823189c",
+        "family": "risk",
+        "starting_correct": false,
+        "difference": 0
+      },
+      {
+        "case": "pb303553ab67",
+        "family": "fx",
+        "starting_correct": true,
+        "difference": 0
+      },
+      {
+        "case": "p6b33c7581cc",
+        "family": "fx",
+        "starting_correct": false,
+        "difference": 0
+      }
+    ],
+    "registered_primary": true
+  },
+  "scope": "Original frozen result retained separately from labelled written-rule sensitivity. No numerical/population inference beyond fixed benchmark.",
+  "accounting": {
+    "scored_list_cost_nanousd": 521412320,
+    "development_list_cost_nanousd": 53652680,
+    "total_list_cost_nanousd": 575065000,
+    "held_nanousd": 0,
+    "scored_generation_calls": 213,
+    "development_generation_calls": 22,
+    "invoice_amount": null
+  },
+  "source_or_state_drift": {
+    "frozen_source_files": [],
+    "private_states": [],
+    "private_sources": []
+  },
+  "frozen_capture_mismatches": [],
+  "public_replay_mismatches": [],
+  "sensitivity": {
+    "adjusted_assignments": 1,
+    "luna_native_verified_correct": 11,
+    "primary_status": "suspended_incomplete_or_operational_unknown",
+    "primary_bounds": {
+      "lower_cases": -1,
+      "upper_cases": 0,
+      "lower_percentage_points": -8.333333333333334,
+      "upper_percentage_points": 0.0,
+      "denominator": 12,
+      "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+    },
+    "point_effect": null
+  },
+  "discrepancies": [
+    {
+      "kind": "runner_eligibility_rule_mismatch",
+      "scope": "One Luna native originally-correct risk case",
+      "resolution": "Original null final preserved; independently graded retained code 9/9 plus public pass supports separately labelled written-rule sensitivity only."
+    },
+    {
+      "kind": "stale_projection_warmup_name",
+      "scope": "denominators.warmup",
+      "resolution": "Frozen metadata says amortizing loan; additive erratum identifies actual 8-slot v3 term-deposit-withholding smoke. No numeric effect."
+    }
+  ],
+  "artifacts_sha256": {
+    "frozen-public-capture.json": "b5f62bf35a98609d4bc9754bd1d2ed1dc781ef416e4303789cf281db873eea42",
+    "frozen-public-capture.json.md": "af8b5d7c8d9288f5e7ed592dd7794d43c7fcb4b3838689df034110e3571e09a6",
+    "frozen-public-replay-receipt.json": "9c6090846b017137fcb4f8c5a0c7d9a8fa38c8c3cee5fe065471d24e6dac3b6b",
+    "frozen-public-replay-receipt.json.md": "af8b5d7c8d9288f5e7ed592dd7794d43c7fcb4b3838689df034110e3571e09a6",
+    "written-rule-sensitivity-regrade.json": "2e68814d6d161c35e35091891f9269812a9cc81e49c957618e979a415b5935e8",
+    "written-rule-sensitivity-summary.json": "ba943fc38309d73a459cb6b9b7ca191e85adc55ab6a6d45d1867be8b3df1bf15",
+    "projection-metadata-addendum.json": "b7448c93d765304daa488db93fd51f4a7b30be07a9dcfcdc0b4cd2641a072236",
+    "privacy-check.json": "bcf811eacfd41f8e8e89176dcd5f3dd07db0f97e9b371bd5978b55c0f116f55e",
+    "closed-inventory.json": "9f8f72fc0d3d0ee5a14508c78952a76a40632c77013319a862c0e6f9d2759b3d"
+  },
+  "model_access": "NOT_USED_BY_VERIFIER",
+  "candidate_execution": "Pinned offline Docker Workspace only; no model source imported/executed on host",
+  "publication": "Staged for owner review; not published"
+}

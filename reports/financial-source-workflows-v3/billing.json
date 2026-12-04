@@ -1,0 +1,953 @@
+{
+  "actual_invoice_paid_usd": null,
+  "all_operational_development_including_previous": {
+    "assignment_receipts": 16,
+    "generation_dispatched": 43,
+    "held_nanousd": 0,
+    "known_token_sums": {
+      "cached_input_tokens": 10319,
+      "input_tokens": 98801,
+      "long_cache_write_tokens": 0,
+      "ordinary_input_tokens": 321,
+      "output_tokens": 8692,
+      "reasoning_tokens": 3560,
+      "short_cache_write_tokens": 88161,
+      "total_tokens": 107493
+    },
+    "request_id_known_calls": 43,
+    "reserved_calls": 43,
+    "response_id_known_calls": 43,
+    "settled_nanousd": 101204955,
+    "unsent": 0,
+    "usage_recomputed_calls": 43,
+    "usage_unknown_dispatched_calls": 0
+  },
+  "all_three_campaigns_by_model": {
+    "gpt-6-luna": {
+      "assignment_receipts": 56,
+      "generation_dispatched": 162,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 86470,
+        "input_tokens": 371319,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 486,
+        "output_tokens": 27236,
+        "reasoning_tokens": 15928,
+        "short_cache_write_tokens": 284363,
+        "total_tokens": 398555
+      },
+      "request_id_known_calls": 162,
+      "reserved_calls": 162,
+      "response_id_known_calls": 162,
+      "settled_nanousd": 50076675,
+      "unsent": 0,
+      "usage_recomputed_calls": 162,
+      "usage_unknown_dispatched_calls": 0
+    },
+    "gpt-6.2-sol": {
+      "assignment_receipts": 56,
+      "generation_dispatched": 94,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 1681,
+        "input_tokens": 216976,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 1410,
+        "output_tokens": 3484,
+        "reasoning_tokens": 0,
+        "short_cache_write_tokens": 213885,
+        "total_tokens": 220460
+      },
+      "request_id_known_calls": 94,
+      "reserved_calls": 94,
+      "response_id_known_calls": 94,
+      "settled_nanousd": 572540600,
+      "unsent": 0,
+      "usage_recomputed_calls": 94,
+      "usage_unknown_dispatched_calls": 0
+    }
+  },
+  "by_model": {
+    "gpt-6-luna": {
+      "assignment_receipts": 52,
+      "generation_dispatched": 149,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 82330,
+        "input_tokens": 339829,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 447,
+        "output_tokens": 23861,
+        "reasoning_tokens": 14820,
+        "short_cache_write_tokens": 257052,
+        "total_tokens": 363690
+      },
+      "request_id_known_calls": 149,
+      "reserved_calls": 149,
+      "response_id_known_calls": 149,
+      "settled_nanousd": 44930000,
+      "unsent": 0,
+      "usage_recomputed_calls": 149,
+      "usage_unknown_dispatched_calls": 0
+    },
+    "gpt-6.2-sol": {
+      "assignment_receipts": 52,
+      "generation_dispatched": 86,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 199732,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 1290,
+        "output_tokens": 3145,
+        "reasoning_tokens": 0,
+        "short_cache_write_tokens": 198442,
+        "total_tokens": 202877
+      },
+      "request_id_known_calls": 86,
+      "reserved_calls": 86,
+      "response_id_known_calls": 86,
+      "settled_nanousd": 530135000,
+      "unsent": 0,
+      "usage_recomputed_calls": 86,
+      "usage_unknown_dispatched_calls": 0
+    }
+  },
+  "by_scope": {
+    "development": {
+      "assignment_receipts": 8,
+      "generation_dispatched": 22,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 4498,
+        "input_tokens": 50067,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 162,
+        "output_tokens": 4978,
+        "reasoning_tokens": 2452,
+        "short_cache_write_tokens": 45407,
+        "total_tokens": 55045
+      },
+      "request_id_known_calls": 22,
+      "reserved_calls": 22,
+      "response_id_known_calls": 22,
+      "settled_nanousd": 53652680,
+      "unsent": 0,
+      "usage_recomputed_calls": 22,
+      "usage_unknown_dispatched_calls": 0
+    },
+    "scored": {
+      "assignment_receipts": 96,
+      "generation_dispatched": 213,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 77832,
+        "input_tokens": 489494,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 1575,
+        "output_tokens": 22028,
+        "reasoning_tokens": 12368,
+        "short_cache_write_tokens": 410087,
+        "total_tokens": 511522
+      },
+      "request_id_known_calls": 213,
+      "reserved_calls": 213,
+      "response_id_known_calls": 213,
+      "settled_nanousd": 521412320,
+      "unsent": 0,
+      "usage_recomputed_calls": 213,
+      "usage_unknown_dispatched_calls": 0
+    }
+  },
+  "campaign_status": "complete",
+  "cost_unit": "nanodollars",
+  "database_bytes_unchanged": {
+    "v1": true,
+    "v2": true,
+    "v3": true
+  },
+  "duplicate_request_ids": 0,
+  "duplicate_response_ids": 0,
+  "full_raw_usage_reconciliation": true,
+  "ledger": {
+    "calls_reserved": 235,
+    "generation_dispatched": 235,
+    "held_nanousd": 0,
+    "new_exposure_nanousd": 575065000,
+    "prior_nanousd": 1141977900,
+    "raw_usage_recomputed": 235,
+    "settled_nanousd": 575065000,
+    "total_exposure_nanousd": 1717042900,
+    "unsent": 0
+  },
+  "limitations": [
+    "Tariff/list-cost reconciliation, not provider invoice or payment confirmation.",
+    "Per-model token totals cover source-workflow V1/V2/V3 only; earlier research exposure is carried as a validated prior, without reassigning its tokens here.",
+    "Undated model aliases do not establish a fixed weight revision.",
+    "Provider receipt completion does not prove software correctness or financial validity.",
+    "No new provider request, replay, retry or financial computation was run for this audit."
+  ],
+  "matched_call_policy": {
+    "calls_per_assignment_ceiling": 6,
+    "common_instruction_verified": true,
+    "hosted_tools": [],
+    "maximum_observed_generation_calls_per_assignment": 6,
+    "provider_counted_input_ceiling": 6656,
+    "reasoning_effort": "low",
+    "requested_output_ceiling": 2304,
+    "schemas_match_registered_method": true,
+    "service_tier": "default",
+    "verified": true
+  },
+  "older_research_prior_nanousd": 1094425625,
+  "passed": true,
+  "previous_closed_campaigns": {
+    "v1": {
+      "calls_reserved": 3,
+      "generation_dispatched": 3,
+      "held_nanousd": 0,
+      "new_exposure_nanousd": 1115150,
+      "prior_nanousd": 1094425625,
+      "raw_usage_recomputed": 3,
+      "settled_nanousd": 1115150,
+      "total_exposure_nanousd": 1095540775,
+      "unsent": 0
+    },
+    "v2": {
+      "calls_reserved": 18,
+      "generation_dispatched": 18,
+      "held_nanousd": 0,
+      "new_exposure_nanousd": 46437125,
+      "prior_nanousd": 1095540775,
+      "raw_usage_recomputed": 18,
+      "settled_nanousd": 46437125,
+      "total_exposure_nanousd": 1141977900,
+      "unsent": 0
+    }
+  },
+  "previous_stopped_development": {
+    "v1": {
+      "by_model": {
+        "gpt-6-luna": {
+          "assignment_receipts": 1,
+          "generation_dispatched": 3,
+          "held_nanousd": 0,
+          "known_token_sums": {
+            "cached_input_tokens": 0,
+            "input_tokens": 7351,
+            "long_cache_write_tokens": 0,
+            "ordinary_input_tokens": 9,
+            "output_tokens": 393,
+            "reasoning_tokens": 108,
+            "short_cache_write_tokens": 7342,
+            "total_tokens": 7744
+          },
+          "request_id_known_calls": 3,
+          "reserved_calls": 3,
+          "response_id_known_calls": 3,
+          "settled_nanousd": 1115150,
+          "unsent": 0,
+          "usage_recomputed_calls": 3,
+          "usage_unknown_dispatched_calls": 0
+        },
+        "gpt-6.2-sol": {
+          "assignment_receipts": 0,
+          "generation_dispatched": 0,
+          "held_nanousd": 0,
+          "known_token_sums": {
+            "cached_input_tokens": 0,
+            "input_tokens": 0,
+            "long_cache_write_tokens": 0,
+            "ordinary_input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_tokens": 0,
+            "short_cache_write_tokens": 0,
+            "total_tokens": 0
+          },
+          "request_id_known_calls": 0,
+          "reserved_calls": 0,
+          "response_id_known_calls": 0,
+          "settled_nanousd": 0,
+          "unsent": 0,
+          "usage_recomputed_calls": 0,
+          "usage_unknown_dispatched_calls": 0
+        }
+      },
+      "totals": {
+        "assignment_receipts": 1,
+        "generation_dispatched": 3,
+        "held_nanousd": 0,
+        "known_token_sums": {
+          "cached_input_tokens": 0,
+          "input_tokens": 7351,
+          "long_cache_write_tokens": 0,
+          "ordinary_input_tokens": 9,
+          "output_tokens": 393,
+          "reasoning_tokens": 108,
+          "short_cache_write_tokens": 7342,
+          "total_tokens": 7744
+        },
+        "request_id_known_calls": 3,
+        "reserved_calls": 3,
+        "response_id_known_calls": 3,
+        "settled_nanousd": 1115150,
+        "unsent": 0,
+        "usage_recomputed_calls": 3,
+        "usage_unknown_dispatched_calls": 0
+      }
+    },
+    "v2": {
+      "by_model": {
+        "gpt-6-luna": {
+          "assignment_receipts": 3,
+          "generation_dispatched": 10,
+          "held_nanousd": 0,
+          "known_token_sums": {
+            "cached_input_tokens": 4140,
+            "input_tokens": 24139,
+            "long_cache_write_tokens": 0,
+            "ordinary_input_tokens": 30,
+            "output_tokens": 2982,
+            "reasoning_tokens": 1000,
+            "short_cache_write_tokens": 19969,
+            "total_tokens": 27121
+          },
+          "request_id_known_calls": 10,
+          "reserved_calls": 10,
+          "response_id_known_calls": 10,
+          "settled_nanousd": 4031525,
+          "unsent": 0,
+          "usage_recomputed_calls": 10,
+          "usage_unknown_dispatched_calls": 0
+        },
+        "gpt-6.2-sol": {
+          "assignment_receipts": 4,
+          "generation_dispatched": 8,
+          "held_nanousd": 0,
+          "known_token_sums": {
+            "cached_input_tokens": 1681,
+            "input_tokens": 17244,
+            "long_cache_write_tokens": 0,
+            "ordinary_input_tokens": 120,
+            "output_tokens": 339,
+            "reasoning_tokens": 0,
+            "short_cache_write_tokens": 15443,
+            "total_tokens": 17583
+          },
+          "request_id_known_calls": 8,
+          "reserved_calls": 8,
+          "response_id_known_calls": 8,
+          "settled_nanousd": 42405600,
+          "unsent": 0,
+          "usage_recomputed_calls": 8,
+          "usage_unknown_dispatched_calls": 0
+        }
+      },
+      "totals": {
+        "assignment_receipts": 7,
+        "generation_dispatched": 18,
+        "held_nanousd": 0,
+        "known_token_sums": {
+          "cached_input_tokens": 5821,
+          "input_tokens": 41383,
+          "long_cache_write_tokens": 0,
+          "ordinary_input_tokens": 150,
+          "output_tokens": 3321,
+          "reasoning_tokens": 1000,
+          "short_cache_write_tokens": 35412,
+          "total_tokens": 44704
+        },
+        "request_id_known_calls": 18,
+        "reserved_calls": 18,
+        "response_id_known_calls": 18,
+        "settled_nanousd": 46437125,
+        "unsent": 0,
+        "usage_recomputed_calls": 18,
+        "usage_unknown_dispatched_calls": 0
+      }
+    }
+  },
+  "read_only": true,
+  "registered_source_files_verified": 233,
+  "registration_sha256": "640967d0289a2afaa2903d6b33599277af1c22afc2853fd12c75c28f5eaab7f6",
+  "schema": "independent-closed-v3-provider-billing/v1",
+  "scope_model_method_rows": [
+    {
+      "assignment_receipts": 1,
+      "assignment_states": {
+        "completed": 1
+      },
+      "generation_calls_per_registered_assignment": {
+        "1": 1
+      },
+      "generation_dispatched": 1,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 1758,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 3,
+        "output_tokens": 288,
+        "reasoning_tokens": 228,
+        "short_cache_write_tokens": 1755,
+        "total_tokens": 2046
+      },
+      "method": "direct",
+      "model": "gpt-6-luna",
+      "provider_states": {
+        "complete": 1
+      },
+      "request_id_known_calls": 1,
+      "reserved_calls": 1,
+      "response_id_known_calls": 1,
+      "scope": "development",
+      "settled_nanousd": 363675,
+      "unsent": 0,
+      "usage_recomputed_calls": 1,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 1,
+      "assignment_states": {
+        "completed": 1
+      },
+      "generation_calls_per_registered_assignment": {
+        "6": 1
+      },
+      "generation_dispatched": 6,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 4498,
+        "input_tokens": 13129,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 18,
+        "output_tokens": 1714,
+        "reasoning_tokens": 976,
+        "short_cache_write_tokens": 8613,
+        "total_tokens": 14843
+      },
+      "method": "react",
+      "model": "gpt-6-luna",
+      "provider_states": {
+        "complete": 6
+      },
+      "request_id_known_calls": 6,
+      "reserved_calls": 6,
+      "response_id_known_calls": 6,
+      "scope": "development",
+      "settled_nanousd": 1980405,
+      "unsent": 0,
+      "usage_recomputed_calls": 6,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 1,
+      "assignment_states": {
+        "completed": 1
+      },
+      "generation_calls_per_registered_assignment": {
+        "4": 1
+      },
+      "generation_dispatched": 4,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 8010,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 12,
+        "output_tokens": 1967,
+        "reasoning_tokens": 1143,
+        "short_cache_write_tokens": 7998,
+        "total_tokens": 9977
+      },
+      "method": "self_debugging",
+      "model": "gpt-6-luna",
+      "provider_states": {
+        "complete": 4
+      },
+      "request_id_known_calls": 4,
+      "reserved_calls": 4,
+      "response_id_known_calls": 4,
+      "scope": "development",
+      "settled_nanousd": 1984450,
+      "unsent": 0,
+      "usage_recomputed_calls": 4,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 1,
+      "assignment_states": {
+        "completed": 1
+      },
+      "generation_calls_per_registered_assignment": {
+        "3": 1
+      },
+      "generation_dispatched": 3,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 9411,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 9,
+        "output_tokens": 661,
+        "reasoning_tokens": 105,
+        "short_cache_write_tokens": 9402,
+        "total_tokens": 10072
+      },
+      "method": "swe_agent_official",
+      "model": "gpt-6-luna",
+      "provider_states": {
+        "complete": 3
+      },
+      "request_id_known_calls": 3,
+      "reserved_calls": 3,
+      "response_id_known_calls": 3,
+      "scope": "development",
+      "settled_nanousd": 1506650,
+      "unsent": 0,
+      "usage_recomputed_calls": 3,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 1,
+      "assignment_states": {
+        "completed": 1
+      },
+      "generation_calls_per_registered_assignment": {
+        "1": 1
+      },
+      "generation_dispatched": 1,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 1849,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 15,
+        "output_tokens": 58,
+        "reasoning_tokens": 0,
+        "short_cache_write_tokens": 1834,
+        "total_tokens": 1907
+      },
+      "method": "direct",
+      "model": "gpt-6.2-sol",
+      "provider_states": {
+        "complete": 1
+      },
+      "request_id_known_calls": 1,
+      "reserved_calls": 1,
+      "response_id_known_calls": 1,
+      "scope": "development",
+      "settled_nanousd": 5195000,
+      "unsent": 0,
+      "usage_recomputed_calls": 1,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 1,
+      "assignment_states": {
+        "completed": 1
+      },
+      "generation_calls_per_registered_assignment": {
+        "3": 1
+      },
+      "generation_dispatched": 3,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 6056,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 45,
+        "output_tokens": 99,
+        "reasoning_tokens": 0,
+        "short_cache_write_tokens": 6011,
+        "total_tokens": 6155
+      },
+      "method": "react",
+      "model": "gpt-6.2-sol",
+      "provider_states": {
+        "complete": 3
+      },
+      "request_id_known_calls": 3,
+      "reserved_calls": 3,
+      "response_id_known_calls": 3,
+      "scope": "development",
+      "settled_nanousd": 16107500,
+      "unsent": 0,
+      "usage_recomputed_calls": 3,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 1,
+      "assignment_states": {
+        "completed": 1
+      },
+      "generation_calls_per_registered_assignment": {
+        "1": 1
+      },
+      "generation_dispatched": 1,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 1851,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 15,
+        "output_tokens": 84,
+        "reasoning_tokens": 0,
+        "short_cache_write_tokens": 1836,
+        "total_tokens": 1935
+      },
+      "method": "self_debugging",
+      "model": "gpt-6.2-sol",
+      "provider_states": {
+        "complete": 1
+      },
+      "request_id_known_calls": 1,
+      "reserved_calls": 1,
+      "response_id_known_calls": 1,
+      "scope": "development",
+      "settled_nanousd": 5460000,
+      "unsent": 0,
+      "usage_recomputed_calls": 1,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 1,
+      "assignment_states": {
+        "completed": 1
+      },
+      "generation_calls_per_registered_assignment": {
+        "3": 1
+      },
+      "generation_dispatched": 3,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 8003,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 45,
+        "output_tokens": 107,
+        "reasoning_tokens": 0,
+        "short_cache_write_tokens": 7958,
+        "total_tokens": 8110
+      },
+      "method": "swe_agent_official",
+      "model": "gpt-6.2-sol",
+      "provider_states": {
+        "complete": 3
+      },
+      "request_id_known_calls": 3,
+      "reserved_calls": 3,
+      "response_id_known_calls": 3,
+      "scope": "development",
+      "settled_nanousd": 21055000,
+      "unsent": 0,
+      "usage_recomputed_calls": 3,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 12,
+      "assignment_states": {
+        "completed": 12
+      },
+      "generation_calls_per_registered_assignment": {
+        "1": 12
+      },
+      "generation_dispatched": 12,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 22731,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 36,
+        "output_tokens": 1996,
+        "reasoning_tokens": 1440,
+        "short_cache_write_tokens": 22695,
+        "total_tokens": 24727
+      },
+      "method": "direct",
+      "model": "gpt-6-luna",
+      "provider_states": {
+        "complete": 12
+      },
+      "request_id_known_calls": 12,
+      "reserved_calls": 12,
+      "response_id_known_calls": 12,
+      "scope": "scored",
+      "settled_nanousd": 3838475,
+      "unsent": 0,
+      "usage_recomputed_calls": 12,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 12,
+      "assignment_states": {
+        "completed": 12
+      },
+      "generation_calls_per_registered_assignment": {
+        "5": 1,
+        "6": 11
+      },
+      "generation_dispatched": 71,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 77832,
+        "input_tokens": 145792,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 213,
+        "output_tokens": 11047,
+        "reasoning_tokens": 7497,
+        "short_cache_write_tokens": 67747,
+        "total_tokens": 156839
+      },
+      "method": "react",
+      "model": "gpt-6-luna",
+      "provider_states": {
+        "complete": 71
+      },
+      "request_id_known_calls": 71,
+      "reserved_calls": 71,
+      "response_id_known_calls": 71,
+      "scope": "scored",
+      "settled_nanousd": 14791495,
+      "unsent": 0,
+      "usage_recomputed_calls": 71,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 12,
+      "assignment_states": {
+        "completed": 12
+      },
+      "generation_calls_per_registered_assignment": {
+        "1": 12
+      },
+      "generation_dispatched": 12,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 22755,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 36,
+        "output_tokens": 1669,
+        "reasoning_tokens": 1083,
+        "short_cache_write_tokens": 22719,
+        "total_tokens": 24424
+      },
+      "method": "self_debugging",
+      "model": "gpt-6-luna",
+      "provider_states": {
+        "complete": 12
+      },
+      "request_id_known_calls": 12,
+      "reserved_calls": 12,
+      "response_id_known_calls": 12,
+      "scope": "scored",
+      "settled_nanousd": 3677975,
+      "unsent": 0,
+      "usage_recomputed_calls": 12,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 12,
+      "assignment_states": {
+        "completed": 10,
+        "unanswered": 2
+      },
+      "generation_calls_per_registered_assignment": {
+        "1": 1,
+        "3": 8,
+        "4": 1,
+        "5": 1,
+        "6": 1
+      },
+      "generation_dispatched": 40,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 116243,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 120,
+        "output_tokens": 4519,
+        "reasoning_tokens": 2348,
+        "short_cache_write_tokens": 116123,
+        "total_tokens": 120762
+      },
+      "method": "swe_agent_official",
+      "model": "gpt-6-luna",
+      "provider_states": {
+        "complete": 40
+      },
+      "request_id_known_calls": 40,
+      "reserved_calls": 40,
+      "response_id_known_calls": 40,
+      "scope": "scored",
+      "settled_nanousd": 16786875,
+      "unsent": 0,
+      "usage_recomputed_calls": 40,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 12,
+      "assignment_states": {
+        "completed": 12
+      },
+      "generation_calls_per_registered_assignment": {
+        "1": 12
+      },
+      "generation_dispatched": 12,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 23823,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 180,
+        "output_tokens": 605,
+        "reasoning_tokens": 0,
+        "short_cache_write_tokens": 23643,
+        "total_tokens": 24428
+      },
+      "method": "direct",
+      "model": "gpt-6.2-sol",
+      "provider_states": {
+        "complete": 12
+      },
+      "request_id_known_calls": 12,
+      "reserved_calls": 12,
+      "response_id_known_calls": 12,
+      "scope": "scored",
+      "settled_nanousd": 65517500,
+      "unsent": 0,
+      "usage_recomputed_calls": 12,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 12,
+      "assignment_states": {
+        "completed": 12
+      },
+      "generation_calls_per_registered_assignment": {
+        "2": 12
+      },
+      "generation_dispatched": 24,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 51767,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 360,
+        "output_tokens": 750,
+        "reasoning_tokens": 0,
+        "short_cache_write_tokens": 51407,
+        "total_tokens": 52517
+      },
+      "method": "react",
+      "model": "gpt-6.2-sol",
+      "provider_states": {
+        "complete": 24
+      },
+      "request_id_known_calls": 24,
+      "reserved_calls": 24,
+      "response_id_known_calls": 24,
+      "scope": "scored",
+      "settled_nanousd": 136737500,
+      "unsent": 0,
+      "usage_recomputed_calls": 24,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 12,
+      "assignment_states": {
+        "completed": 12
+      },
+      "generation_calls_per_registered_assignment": {
+        "1": 12
+      },
+      "generation_dispatched": 12,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 23847,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 180,
+        "output_tokens": 522,
+        "reasoning_tokens": 0,
+        "short_cache_write_tokens": 23667,
+        "total_tokens": 24369
+      },
+      "method": "self_debugging",
+      "model": "gpt-6.2-sol",
+      "provider_states": {
+        "complete": 12
+      },
+      "request_id_known_calls": 12,
+      "reserved_calls": 12,
+      "response_id_known_calls": 12,
+      "scope": "scored",
+      "settled_nanousd": 64747500,
+      "unsent": 0,
+      "usage_recomputed_calls": 12,
+      "usage_unknown_dispatched_calls": 0
+    },
+    {
+      "assignment_receipts": 12,
+      "assignment_states": {
+        "completed": 12
+      },
+      "generation_calls_per_registered_assignment": {
+        "2": 6,
+        "3": 6
+      },
+      "generation_dispatched": 30,
+      "held_nanousd": 0,
+      "known_token_sums": {
+        "cached_input_tokens": 0,
+        "input_tokens": 82536,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 450,
+        "output_tokens": 920,
+        "reasoning_tokens": 0,
+        "short_cache_write_tokens": 82086,
+        "total_tokens": 83456
+      },
+      "method": "swe_agent_official",
+      "model": "gpt-6.2-sol",
+      "provider_states": {
+        "complete": 30
+      },
+      "request_id_known_calls": 30,
+      "reserved_calls": 30,
+      "response_id_known_calls": 30,
+      "scope": "scored",
+      "settled_nanousd": 215315000,
+      "unsent": 0,
+      "usage_recomputed_calls": 30,
+      "usage_unknown_dispatched_calls": 0
+    }
+  ],
+  "source_revision": "2e3853c40449159e07491e5845bd4af1e3da998c",
+  "terminal_assignments": 104,
+  "token_totals": "Known original-provider usage; reasoning is included in output, not added twice.",
+  "totals": {
+    "assignment_receipts": 104,
+    "generation_dispatched": 235,
+    "held_nanousd": 0,
+    "known_token_sums": {
+      "cached_input_tokens": 82330,
+      "input_tokens": 539561,
+      "long_cache_write_tokens": 0,
+      "ordinary_input_tokens": 1737,
+      "output_tokens": 27006,
+      "reasoning_tokens": 14820,
+      "short_cache_write_tokens": 455494,
+      "total_tokens": 566567
+    },
+    "request_id_known_calls": 235,
+    "reserved_calls": 235,
+    "response_id_known_calls": 235,
+    "settled_nanousd": 575065000,
+    "unsent": 0,
+    "usage_recomputed_calls": 235,
+    "usage_unknown_dispatched_calls": 0
+  }
+}

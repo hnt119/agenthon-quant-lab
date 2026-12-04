@@ -1,0 +1,372 @@
+{
+  "scope": "Only the two frozen-order illustrations; not corpus-wide totals or a method-effect estimate.",
+  "selection_rule": "Select first scored assignment in frozen registration order irrespective of outcome. If it starts correct, also select first defective starting case in that same order. No success/failure criterion is used.",
+  "closure_sha256": "a8ee5e663330da738b8e2b150de420755067bc8ccec3da8b1d51950e014f3d9c",
+  "rows": [
+    {
+      "assignment_id": "72f23d253aaf744d2896",
+      "case_id": "pb303553ab67",
+      "family": "fx",
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "method_label": "Restricted official SWE-agent",
+      "starting_correct": true,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "str_replace_editor view",
+        "str_replace_editor str_replace",
+        "run_tests",
+        "submit"
+      ],
+      "structured_test_feedback_passed": [
+        true
+      ],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [
+        "finproj/core.py"
+      ],
+      "analysis_record_sha256": "b01c5d0d13ca9e44d79cefcf01108c8d4db5203300c42bc941f467ffbc7fecef"
+    },
+    {
+      "assignment_id": "08a648cc01481fd2818d",
+      "case_id": "p9725a2fc783",
+      "family": "trade",
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "method_label": "Restricted official SWE-agent",
+      "starting_correct": false,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "str_replace_editor view",
+        "run_tests",
+        "str_replace_editor str_replace",
+        "run_tests",
+        "submit"
+      ],
+      "structured_test_feedback_passed": [
+        false,
+        true
+      ],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [
+        "finproj/core.py"
+      ],
+      "analysis_record_sha256": "94d8f74cfff550eb6d3f12e4afdba81123d05e46f6bb0739422e3153e557e0b9"
+    },
+    {
+      "assignment_id": "3fb5108a816a22071490",
+      "case_id": "pb303553ab67",
+      "family": "fx",
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "method_label": "Direct repair",
+      "starting_correct": true,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "keep"
+      ],
+      "structured_test_feedback_passed": [],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [],
+      "analysis_record_sha256": "70aa1d59f884f1a8ae7415fc5dae2b91c5490bed4e91992a77058159aacc89a0"
+    },
+    {
+      "assignment_id": "77107bed03b6729c1a9d",
+      "case_id": "p9725a2fc783",
+      "family": "trade",
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "method_label": "ReAct-style loop",
+      "starting_correct": false,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "patch",
+        "finish"
+      ],
+      "structured_test_feedback_passed": [],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [
+        "finproj/core.py"
+      ],
+      "analysis_record_sha256": "22e8803e802df08e996e374a15b43c2d70081781ea2b409a712b855c50c62ff1"
+    },
+    {
+      "assignment_id": "92efc2d2516339a17cc6",
+      "case_id": "pb303553ab67",
+      "family": "fx",
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "method_label": "Restricted official SWE-agent",
+      "starting_correct": true,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "structured_test_feedback_passed": [
+        true
+      ],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [],
+      "analysis_record_sha256": "486bb221100c9b31c50ab0e5e71deb9b97d7268bc9fb59e65ab3321550d9e9f8"
+    },
+    {
+      "assignment_id": "574cbeebf7ae021c2919",
+      "case_id": "p9725a2fc783",
+      "family": "trade",
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "method_label": "Self-Debugging-style loop",
+      "starting_correct": false,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "patch"
+      ],
+      "structured_test_feedback_passed": [
+        true
+      ],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [
+        "finproj/core.py"
+      ],
+      "analysis_record_sha256": "397ad144ff9970e0934e9609aa576a2464d35e1ea14590d06491cf19694a6847"
+    },
+    {
+      "assignment_id": "8a77d7d3caefc4f73683",
+      "case_id": "p9725a2fc783",
+      "family": "trade",
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "method_label": "Direct repair",
+      "starting_correct": false,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "patch"
+      ],
+      "structured_test_feedback_passed": [],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [
+        "finproj/core.py"
+      ],
+      "analysis_record_sha256": "2375947ea4d56e0871035a9055ddde7778d6224749c06479d1e7a6c7ae59aab9"
+    },
+    {
+      "assignment_id": "9b5fb0a2475f9bfe0af3",
+      "case_id": "p9725a2fc783",
+      "family": "trade",
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "method_label": "Direct repair",
+      "starting_correct": false,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "patch"
+      ],
+      "structured_test_feedback_passed": [],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [
+        "finproj/core.py"
+      ],
+      "analysis_record_sha256": "d9574bd0871da5c539e9954370f7b4b3ebd4fb449b76c3d09333620f195dd8eb"
+    },
+    {
+      "assignment_id": "cf81840e80961b2a30dc",
+      "case_id": "pb303553ab67",
+      "family": "fx",
+      "model": "gpt-6-luna",
+      "method": "react",
+      "method_label": "ReAct-style loop",
+      "starting_correct": true,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "structured_test_feedback_passed": [],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [],
+      "analysis_record_sha256": "d42a1915308de87b9f28fec73a96e3a11567ec59e93c53857dc7ec46278f4b4d"
+    },
+    {
+      "assignment_id": "5082dccb4dc6c72f0562",
+      "case_id": "pb303553ab67",
+      "family": "fx",
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "method_label": "Direct repair",
+      "starting_correct": true,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "keep"
+      ],
+      "structured_test_feedback_passed": [],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [],
+      "analysis_record_sha256": "19f0b5aa7d57ecc2a6234b947f341d224aa5a3cf2e0afb3915532e7f50929d3b"
+    },
+    {
+      "assignment_id": "07b1d45ab9bc2a8c4881",
+      "case_id": "p9725a2fc783",
+      "family": "trade",
+      "model": "gpt-6-luna",
+      "method": "react",
+      "method_label": "ReAct-style loop",
+      "starting_correct": false,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "patch",
+        "keep",
+        "test",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "structured_test_feedback_passed": [
+        true
+      ],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [
+        "finproj/core.py"
+      ],
+      "analysis_record_sha256": "a573e49239bea6f055b7180ad26b78b834d7f06e17a4c5bc3a4caa709a0c73da"
+    },
+    {
+      "assignment_id": "0ff9ed1da771db06b687",
+      "case_id": "p9725a2fc783",
+      "family": "trade",
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "method_label": "Restricted official SWE-agent",
+      "starting_correct": false,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "str_replace_editor str_replace",
+        "run_tests",
+        "submit"
+      ],
+      "structured_test_feedback_passed": [
+        true
+      ],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [
+        "finproj/core.py"
+      ],
+      "analysis_record_sha256": "76a3a4cf3ef7e56538834ca466242865db692c0d86e4ef2f9607a8b287227050"
+    },
+    {
+      "assignment_id": "cb27db159cb2e9fea4a0",
+      "case_id": "pb303553ab67",
+      "family": "fx",
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "method_label": "ReAct-style loop",
+      "starting_correct": true,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "keep",
+        "finish"
+      ],
+      "structured_test_feedback_passed": [],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [],
+      "analysis_record_sha256": "1d5fd47e4810059402363c1d7066a5ba8d99a61182c9b153fc7b44eac2476a51"
+    },
+    {
+      "assignment_id": "fa7020734c1c9dabd2bc",
+      "case_id": "pb303553ab67",
+      "family": "fx",
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "method_label": "Self-Debugging-style loop",
+      "starting_correct": true,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "keep"
+      ],
+      "structured_test_feedback_passed": [
+        true
+      ],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [],
+      "analysis_record_sha256": "ed8310db4935d6a8f259d71aad4d228c76ce054c7f3416b030b75ee7f2c6e231"
+    },
+    {
+      "assignment_id": "a5f31e55b91f8c6da7bc",
+      "case_id": "pb303553ab67",
+      "family": "fx",
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "method_label": "Self-Debugging-style loop",
+      "starting_correct": true,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "keep"
+      ],
+      "structured_test_feedback_passed": [
+        true
+      ],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [],
+      "analysis_record_sha256": "ca08ce1f919d068f69eeddaa56ad98475c937865a038fb6a929c41a5aafad3d8"
+    },
+    {
+      "assignment_id": "8042dd8dfcd463a4c441",
+      "case_id": "p9725a2fc783",
+      "family": "trade",
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "method_label": "Self-Debugging-style loop",
+      "starting_correct": false,
+      "terminal_status": "completed",
+      "recorded_actions": [
+        "patch"
+      ],
+      "structured_test_feedback_passed": [
+        true
+      ],
+      "eligible_final": true,
+      "final_all_pass": true,
+      "final_visible_pass": true,
+      "changed_paths": [
+        "finproj/core.py"
+      ],
+      "analysis_record_sha256": "8fb3028752bbb925080c76a42cea9b10a5126e3679764ae7141c4b5cebe9cf14"
+    }
+  ],
+  "no_candidate_code_executed": true,
+  "no_private_transcript_text_or_provider_ids": true
+}

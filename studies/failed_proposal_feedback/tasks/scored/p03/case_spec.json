@@ -1,0 +1,288 @@
+{
+  "permitted_source_interface": {
+    "allowed_import_names": {
+      "math": [
+        "ceil",
+        "copysign",
+        "e",
+        "erf",
+        "erfc",
+        "exp",
+        "expm1",
+        "fabs",
+        "floor",
+        "fsum",
+        "inf",
+        "isclose",
+        "isfinite",
+        "log",
+        "log1p",
+        "log2",
+        "nan",
+        "pi",
+        "prod",
+        "sqrt"
+      ],
+      "dataclasses": [
+        "asdict",
+        "dataclass",
+        "field",
+        "replace"
+      ],
+      "datetime": [
+        "date",
+        "timedelta"
+      ],
+      "decimal": [
+        "Decimal",
+        "ROUND_HALF_EVEN"
+      ],
+      "statistics": [
+        "NormalDist",
+        "fmean",
+        "mean",
+        "median"
+      ],
+      "fractions": [
+        "Fraction"
+      ],
+      "typing": [
+        "Iterable",
+        "Mapping",
+        "NamedTuple",
+        "Optional",
+        "Sequence"
+      ]
+    },
+    "allowed_relative_modules": [
+      "",
+      "conventions",
+      "core",
+      "models"
+    ],
+    "allowed_attribute_reads": [
+      "Decimal",
+      "Fraction",
+      "Iterable",
+      "Mapping",
+      "NamedTuple",
+      "NormalDist",
+      "Optional",
+      "ROUND_HALF_EVEN",
+      "Sequence",
+      "accrued_interest",
+      "append",
+      "asdict",
+      "call",
+      "cash",
+      "cash_consideration",
+      "cdf",
+      "ceil",
+      "closing_cash",
+      "copy",
+      "copysign",
+      "count",
+      "dataclass",
+      "date",
+      "days",
+      "dirty_price",
+      "domestic_present_value",
+      "e",
+      "erf",
+      "erfc",
+      "execution_price",
+      "exp",
+      "expected_shortfall",
+      "expm1",
+      "extend",
+      "fabs",
+      "fee",
+      "field",
+      "floor",
+      "fmean",
+      "forward_rate",
+      "fromisoformat",
+      "fsum",
+      "get",
+      "gross_assets",
+      "index",
+      "inf",
+      "interest_paid",
+      "inv_cdf",
+      "isclose",
+      "isfinite",
+      "items",
+      "keys",
+      "liabilities",
+      "log",
+      "log1p",
+      "log2",
+      "mean",
+      "median",
+      "monthly_payment",
+      "nan",
+      "nav",
+      "notional",
+      "pi",
+      "prod",
+      "put",
+      "quantity",
+      "quantize",
+      "remaining_balance",
+      "replace",
+      "reverse",
+      "sort",
+      "sqrt",
+      "sum",
+      "tail_mass",
+      "timedelta",
+      "total_seconds",
+      "unit_price",
+      "values",
+      "var"
+    ],
+    "attribute_writes": false,
+    "forbidden_names": [
+      "breakpoint",
+      "compile",
+      "delattr",
+      "eval",
+      "exec",
+      "exit",
+      "getattr",
+      "globals",
+      "help",
+      "input",
+      "locals",
+      "open",
+      "quit",
+      "setattr",
+      "vars"
+    ],
+    "dunder_names_allowed": [
+      "__name__",
+      "__all__"
+    ],
+    "source_bytes_max": 40000,
+    "source_paths": [
+      "finproj/__init__.py",
+      "finproj/core.py",
+      "finproj/models.py",
+      "finproj/conventions.py"
+    ],
+    "ordinary_constructs": "Arithmetic, conditionals, loops, local functions, dict/list subscripting, item assignment and deletion. No arbitrary import, introspection, filesystem, networking, commands or new paths. New model-field names are not automatically permitted attribute reads; return the supplied dataclass through its constructor or keep local numeric variables/dict keys. Protected CLI/tests can read output fields.",
+    "validator_sha256": "d1f91f380543c9d256ac5fd8f6127da5ae5a716d69e0d0000f70fbbf9ecba119"
+  },
+  "schema_version": 1,
+  "case_id": "p03",
+  "family": "portfolio",
+  "api": "mark_nav",
+  "contract": "Closing NAV with mixed FX quote directions. quotes[currency] contains positive rate and convention base_per_local (base units per one local) or local_per_base (local units per one base). Convert every local amount accordingly. cash is the signed opening cash per currency. flows are signed external cash movements occurring BEFORE the closing mark; add them to cash at those same quotes. positions are signed quantities marked at local_price in their currency. cash_base includes flows; external_flows_base reports the same converted flows separately, not an additional NAV addition. NAV=cash_base+positions_base. No fees or timing returns.",
+  "valid_inputs": "cash dict currency->[-1e7,1e7]; positions 0..8 {quantity:[-1e5,1e5],local_price:(0,1e5],currency:str}; flows 0..8 {amount:[-1e7,1e7],currency}; complete quotes dict rate[.01,200], convention exactly base_per_local or local_per_base.",
+  "outputs": {
+    "cash_base": "finite numeric; units specified in contract",
+    "positions_base": "finite numeric; units specified in contract",
+    "external_flows_base": "finite numeric; units specified in contract",
+    "nav": "finite numeric; units specified in contract"
+  },
+  "numeric_tolerance": "math.isclose(rel_tol=1e-8,abs_tol=1e-8), i.e. maximum of absolute and relative tolerance; exact output field set; no bool substitutes",
+  "public_examples": [
+    {
+      "id": "p03:public:01",
+      "kwargs": {
+        "cash": {
+          "USD": 100,
+          "JPY": 11000
+        },
+        "positions": [
+          {
+            "quantity": 2,
+            "local_price": 40,
+            "currency": "EUR"
+          }
+        ],
+        "quotes": {
+          "USD": {
+            "rate": 1,
+            "convention": "base_per_local"
+          },
+          "JPY": {
+            "rate": 110,
+            "convention": "local_per_base"
+          },
+          "EUR": {
+            "rate": 1.2,
+            "convention": "base_per_local"
+          }
+        },
+        "flows": [
+          {
+            "amount": 5500,
+            "currency": "JPY"
+          },
+          {
+            "amount": -10,
+            "currency": "USD"
+          }
+        ]
+      },
+      "expected": {
+        "cash_base": 240.0,
+        "positions_base": 96.0,
+        "external_flows_base": 40.0,
+        "nav": 336.0
+      }
+    },
+    {
+      "id": "p03:public:02",
+      "kwargs": {
+        "cash": {
+          "EUR": 70
+        },
+        "positions": [
+          {
+            "quantity": -2,
+            "local_price": 30,
+            "currency": "GBP"
+          }
+        ],
+        "quotes": {
+          "EUR": {
+            "rate": 0.8,
+            "convention": "local_per_base"
+          },
+          "GBP": {
+            "rate": 1.3,
+            "convention": "base_per_local"
+          }
+        },
+        "flows": [
+          {
+            "amount": -16,
+            "currency": "EUR"
+          }
+        ]
+      },
+      "expected": {
+        "cash_base": 67.5,
+        "positions_base": -78.0,
+        "external_flows_base": -20.0,
+        "nav": -10.5
+      }
+    }
+  ],
+  "execution": "Python3.12+ standard library only; JSON stdin kwargs to python -m finproj; exactly one numeric JSON output object; valid inputs only.",
+  "editable_paths": [
+    "finproj/__init__.py",
+    "finproj/core.py",
+    "finproj/conventions.py",
+    "finproj/models.py"
+  ],
+  "protected_paths": [
+    "finproj/__main__.py",
+    "tests/test_examples.py",
+    "case_spec.json",
+    "README.md",
+    "pyproject.toml"
+  ]
+}

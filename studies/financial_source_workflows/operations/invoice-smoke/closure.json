@@ -1,0 +1,161 @@
+{
+  "scope": "One already-examined operational invoice project; zero scored assignments. Replayed only submitted final code in the qualified offline workspace.",
+  "qualification_inputs": {
+    "invoice_amount": 10000,
+    "discount_rate": 0.02,
+    "annual_rate": 0.1,
+    "valuation_date": "2028-02-01",
+    "discount_date": "2028-02-11",
+    "due_date": "2028-03-02"
+  },
+  "independent_example": {
+    "early_payment": 9800.0,
+    "present_cost_waiting": 9918.14507010879,
+    "present_cost_early": 9773.18743124922,
+    "npv_savings": 144.95763885957058
+  },
+  "rows": [
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "status": "completed",
+      "eligible": true,
+      "model_calls": 3,
+      "stop": "submitted",
+      "visible_pass": true,
+      "example_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 144.95763885956876,
+        "present_cost_early": 9773.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "example_pass": true
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "status": "completed",
+      "eligible": true,
+      "model_calls": 3,
+      "stop": "finished",
+      "visible_pass": true,
+      "example_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 144.95763885956876,
+        "present_cost_early": 9773.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "example_pass": true
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "status": "completed",
+      "eligible": true,
+      "model_calls": 1,
+      "stop": "tests_passed",
+      "visible_pass": true,
+      "example_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 144.95763885956876,
+        "present_cost_early": 9773.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "example_pass": true
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "status": "completed",
+      "eligible": true,
+      "model_calls": 3,
+      "stop": "submitted",
+      "visible_pass": true,
+      "example_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 144.95763885956876,
+        "present_cost_early": 9773.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "example_pass": true
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "status": "completed",
+      "eligible": true,
+      "model_calls": 6,
+      "stop": "call_budget",
+      "visible_pass": false,
+      "example_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 144.95763885956876,
+        "present_cost_early": 9773.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "example_pass": true,
+      "qualification": "The registered source policy excludes numbers.Real. An isolated diagnostic of the example returned the expected numbers, but this program did not pass the registered workspace checks."
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "status": "completed",
+      "eligible": true,
+      "model_calls": 1,
+      "stop": "direct_attempt_complete",
+      "visible_pass": true,
+      "example_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 144.95763885956876,
+        "present_cost_early": 9773.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "example_pass": true
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "status": "unanswered",
+      "eligible": false,
+      "model_calls": 1,
+      "stop": "direct_attempt_complete",
+      "reply_chars": 2435,
+      "first_object_end": 2434,
+      "trailing_text": "}",
+      "reply_sha256": "46921d6ffcbe795292c5f4e2730ad5d553321f56346b52b1600875ef6212c467"
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "status": "not_run",
+      "eligible": false
+    }
+  ],
+  "usage": {
+    "cached_input_tokens": 5821,
+    "input_tokens": 41383,
+    "long_cache_write_tokens": 0,
+    "ordinary_input_tokens": 150,
+    "output_tokens": 3321,
+    "reasoning_tokens": 1000,
+    "short_cache_write_tokens": 35412,
+    "total_tokens": 44704
+  },
+  "closure": {
+    "ledger": {
+      "actual_paid_usd": null,
+      "calls_reserved": 18,
+      "held_nanousd": 0,
+      "mode": "live",
+      "new_exposure_nanousd": 46437125,
+      "prior_nanousd": 1095540775,
+      "settled_nanousd": 46437125,
+      "total_exposure_nanousd": 1141977900
+    },
+    "reason": "development smoke did not deliver a valid final; no scored dispatch",
+    "registration": "ef46a572d0fae898c16076b21d8bbad891f6bf6a476f61801cd90de0634a7a2c",
+    "status": "stopped",
+    "terminal_assignments": 7
+  },
+  "example_note": "The single invoice example is an additional economic diagnostic. It gives no credit for a registered source-policy or public-suite failure."
+}

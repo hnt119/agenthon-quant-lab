@@ -1,0 +1,39 @@
+{
+  "id": "financial-source-workflows-v1",
+  "version": 1,
+  "question": "Which workflows deliver executable, numerically correct financial Python projects while preserving correct implementations?",
+  "origin": "Agenthon generated financial programs. Earlier matched studies offered edits from a finite menu. Here the model authors arbitrary text patches across named Python modules.",
+  "scope": "Six authored families, no external financial data, no live trading. SWE-bench is a separate benchmark and was not used.",
+  "design": {
+    "families": ["trade settlement and transaction costs","multi-currency portfolio NAV","dividend-paying European options","bond coupon accrual","fractional empirical expected shortfall","FX forward valuation"],
+    "paired_starts_per_family": ["one originally correct","one seeded defect"],
+    "models": ["gpt-6-luna","gpt-6.2-sol"],
+    "scored_starts": 12, "methods": 4, "repetitions": 1, "assignments": 96,
+    "development": "Eight separate operational assignments on an amortizing loan, one per model and method. Require an eligible final response for every development assignment and a reconciled ledger; numerical success does not select or tune the study.",
+    "order": "Stable SHA-256 assignment IDs. Seed 20261203 shuffles scored and development lists separately. Development precedes evaluation; no shared model history.",
+    "shared_inputs": "Contract, protected example tests and identical starting source; no author labels, sibling program, gold repairs, hidden answers, filesystem tools or external search. Same low-reasoning Standard Responses route; plain-text JSON action responses.",
+    "direct": "One generated keep or authored multi-file edit; no intermediate observation.",
+    "react": "Named source inspection, free edits and fixed test observations selected by the model.",
+    "self_debugging": "Generate an edit or keep, execute protected tests automatically, revise after failures. Stop on public pass or a resource limit.",
+    "swe_agent_official": "Actual pinned SWE-agent DefaultAgent, function parser, history, native editor and submission. Official tool schema and message history are carried in the same text transport. Only view, unique string replacement, the common public suite and submit. No default shell or remote SWE-ReX daemon.",
+    "ceiling": "All have at most six generations per assignment, one per direct assignment; up to eight text adapter actions, with at most one accepted native action per generation. Max input 6656 and output 2304 tokens per generation, 60 s per provider operation, four hours whole campaign. Native history persists; local ReAct retains the current files and latest observation. Realized budgets and context differ and will be reported."
+  },
+  "grading": {
+    "unit": "One delivered final program, evaluated on the original case, per model/method.",
+    "threshold": "Successful fixed public suite and all independent held-out numerical checks. Finite nonboolean fields of the exact documented shape; abs(error) <= 1e-8 + 1e-8*abs(reference). The grader never imports candidate code. Host checks the extra public statement independently.",
+    "final": "Direct requires accepted edit or explicit keep. Iterative adapters retain the last accepted edit or keep at normal limits. Native explicit submission or retained edit after normal call limit qualifies. A provider exception is never an implicit final.",
+    "outcomes": ["whole-program success of 12","six seeded defects repaired","six correct controls preserved and damaged","newly broken previously passing probes","execution, incomplete, invalid and missing statuses","actual tool invocations, dispatched generations, tokens, list-price costs and latency"],
+    "primary": "Luna constrained official SWE-agent minus direct in whole-program correctness, percentage points on the same 12 starts. Report both discordant directions. Enumerate all 64 paired family sign flips, conditional on exchangeability. Only a fully resolved comparison has a point estimate; unresolved economic outcomes receive bounds.",
+    "secondary": "All four rows for each model; every other within-model method versus direct is descriptive. Include successful deliveries per scheduled denominator. Keep missing or invalid submissions distinct from damaging a correct program.",
+    "interpretation": "A positive difference is an observed advantage on these authored tasks; one draw per assignment and six selected families do not establish population superiority. Perfect scores have a ceiling. A numerical discrepancy can have multiple candidate causes; the suite does not estimate maintainability, security or general engineering skill."
+  },
+  "resources": {
+    "cumulative_ceiling_nanousd": 20000000000, "historic_exposure_nanousd": 1094425625,
+    "historic_unresolved_nanousd": 20669950, "new_conservative_ceiling_nanousd": 18450432000,
+    "maximum_cumulative_exposure_nanousd": 19544857625,
+    "reserve_derivation": "13 starts x 4 methods x 6 maximum calls per model, including the operational work. Per call reserve is 6656 times the highest eligible input price plus 2304 times output price. This 624-call upper bound deliberately includes five unused calls for every direct assignment. The actual policy can dispatch at most 494 generations and 494 free input counts.",
+    "tariff": "../../experiments/matched-financial-repair-v2/tariff.json",
+    "policy": "Hold unresolved dispatched requests and stop. No automatic campaign restart or retry. Run only against the single private ledger. Unused allocation remains unspent; invoice unknown."
+  },
+  "publication": "Release financial source programs, public sample statements, grader, final financial patches and aggregate scores following closure. Blank results carry no empirical claim. Operational smoke and scripted qualification stay separate."
+}

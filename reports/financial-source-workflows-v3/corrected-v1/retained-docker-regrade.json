@@ -1,0 +1,106 @@
+{
+  "schema": "financial-source-corrected-retained-regrades-v1",
+  "source_capture_sha256": "9097e058c4e2b9fd79629380115068cc487788a5d4a3cdfd540f49fb93038601",
+  "source_commit": "e4cf72c92f0df82b02788c86d8816b0e5a752682",
+  "regrades": [
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "case": "pf865e2843c0",
+      "source_sha256": "d679d80cdbcdba1adc65b493a51d3e2897918e5dd23292883603468a32ee431f",
+      "runtime_source_sha256": {
+        "isolated_workspace.py": "d1f91f380543c9d256ac5fd8f6127da5ae5a716d69e0d0000f70fbbf9ecba119",
+        "docker_worker.py": "8d07e2ea42894cb4035e337bace07c950ff7e26691f767eabf8612fc29a786d8",
+        "grading/economic_reference.py": "e95743d05b224969690a18341109991f9211eb63508f9aa6d03f53d9856a7028",
+        "grading/hidden_cases.py": "7a22ebb3bca1e43e74b7d028dcee522d6fa63134da620c7f3310d57a97aaa9da",
+        "grading/grade_observations.py": "dc66e3c24a014bde9219de20106689699d1ad262c82c23d91073f47e4ef7cb1b",
+        "analysis/aggregate.py": "2f724a533f742721c21491eee3c80f8e009c697afee1f6f2cb63c3785f09c9dd",
+        "analysis/replay.py": "d2cc844d7e87386fade8df25420d39c0ffbe44aa8840abb6b3dfd9062cc7e767"
+      },
+      "grade": {
+        "schema": "economic-grading-v1",
+        "family": "risk",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "clean_preservation_pass": true,
+        "all_pass": true,
+        "total": 9,
+        "passed": 9,
+        "malformed_rows": 0,
+        "duplicate_ids": [],
+        "unexpected_ids": [],
+        "details": [
+          {
+            "id": "risk:fractional",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:integral",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:ties",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:all-gains",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:two-equal",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:unsorted",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:half-tail",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:tiny-tail",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:constant",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          }
+        ],
+        "visible_pass": true
+      },
+      "saved_hidden_matches": true,
+      "saved_public_matches": true,
+      "execution": "Pinned offline Docker Workspace only"
+    }
+  ],
+  "provider_access": "NOT_USED"
+}

@@ -1,0 +1,271 @@
+{
+  "permitted_source_interface": {
+    "allowed_import_names": {
+      "math": [
+        "ceil",
+        "copysign",
+        "e",
+        "erf",
+        "erfc",
+        "exp",
+        "expm1",
+        "fabs",
+        "floor",
+        "fsum",
+        "inf",
+        "isclose",
+        "isfinite",
+        "log",
+        "log1p",
+        "log2",
+        "nan",
+        "pi",
+        "prod",
+        "sqrt"
+      ],
+      "dataclasses": [
+        "asdict",
+        "dataclass",
+        "field",
+        "replace"
+      ],
+      "datetime": [
+        "date",
+        "timedelta"
+      ],
+      "decimal": [
+        "Decimal",
+        "ROUND_HALF_EVEN"
+      ],
+      "statistics": [
+        "NormalDist",
+        "fmean",
+        "mean",
+        "median"
+      ],
+      "fractions": [
+        "Fraction"
+      ],
+      "typing": [
+        "Iterable",
+        "Mapping",
+        "NamedTuple",
+        "Optional",
+        "Sequence"
+      ]
+    },
+    "allowed_relative_modules": [
+      "",
+      "conventions",
+      "core",
+      "models"
+    ],
+    "allowed_attribute_reads": [
+      "Decimal",
+      "Fraction",
+      "Iterable",
+      "Mapping",
+      "NamedTuple",
+      "NormalDist",
+      "Optional",
+      "ROUND_HALF_EVEN",
+      "Sequence",
+      "accrued_interest",
+      "append",
+      "asdict",
+      "call",
+      "cash",
+      "cash_consideration",
+      "cdf",
+      "ceil",
+      "closing_cash",
+      "copy",
+      "copysign",
+      "count",
+      "dataclass",
+      "date",
+      "days",
+      "dirty_price",
+      "domestic_present_value",
+      "e",
+      "erf",
+      "erfc",
+      "execution_price",
+      "exp",
+      "expected_shortfall",
+      "expm1",
+      "extend",
+      "fabs",
+      "fee",
+      "field",
+      "floor",
+      "fmean",
+      "forward_rate",
+      "fromisoformat",
+      "fsum",
+      "get",
+      "gross_assets",
+      "index",
+      "inf",
+      "interest_paid",
+      "inv_cdf",
+      "isclose",
+      "isfinite",
+      "items",
+      "keys",
+      "liabilities",
+      "log",
+      "log1p",
+      "log2",
+      "mean",
+      "median",
+      "monthly_payment",
+      "nan",
+      "nav",
+      "notional",
+      "pi",
+      "prod",
+      "put",
+      "quantity",
+      "quantize",
+      "remaining_balance",
+      "replace",
+      "reverse",
+      "sort",
+      "sqrt",
+      "sum",
+      "tail_mass",
+      "timedelta",
+      "total_seconds",
+      "unit_price",
+      "values",
+      "var"
+    ],
+    "attribute_writes": false,
+    "forbidden_names": [
+      "breakpoint",
+      "compile",
+      "delattr",
+      "eval",
+      "exec",
+      "exit",
+      "getattr",
+      "globals",
+      "help",
+      "input",
+      "locals",
+      "open",
+      "quit",
+      "setattr",
+      "vars"
+    ],
+    "dunder_names_allowed": [
+      "__name__",
+      "__all__"
+    ],
+    "source_bytes_max": 40000,
+    "source_paths": [
+      "finproj/__init__.py",
+      "finproj/core.py",
+      "finproj/models.py",
+      "finproj/conventions.py"
+    ],
+    "ordinary_constructs": "Arithmetic, conditionals, loops, local functions, dict/list subscripting, item assignment and deletion. No arbitrary import, introspection, filesystem, networking, commands or new paths. New model-field names are not automatically permitted attribute reads; return the supplied dataclass through its constructor or keep local numeric variables/dict keys. Protected CLI/tests can read output fields.",
+    "validator_sha256": "d1f91f380543c9d256ac5fd8f6127da5ae5a716d69e0d0000f70fbbf9ecba119"
+  },
+  "schema_version": 1,
+  "case_id": "p02",
+  "family": "execution",
+  "api": "refund_orders",
+  "contract": "Partial refunds in the original payment currency. orders have order_id, original units, total_paid INCLUDING a nonrefundable processing fee, and that fee. refunds list chronological units returned against those orders; cumulative returns never exceed original units. Each returned unit refunds its proportional item value: (total_paid-nonrefundable_fee)/original_units. fee_not_refunded reports the proportional original fee allocated to refunded units, not the fee on all retained units. Seller cash is reduced by refunds only. No new fees, tax, currency conversion or rounding.",
+  "valid_inputs": "cash [0,1e7]; 1..8 orders unique order_id:str, units:(0,1e5], total_paid:(0,1e7], 0<=nonrefundable_fee<=total_paid; 1..12 refunds {order_id,units:(0,original units]} with cumulative units<=original.",
+  "outputs": {
+    "closing_cash": "finite numeric; units specified in contract",
+    "refund_total": "finite numeric; units specified in contract",
+    "fee_not_refunded": "finite numeric; units specified in contract",
+    "units_refunded": "finite numeric; units specified in contract"
+  },
+  "numeric_tolerance": "math.isclose(rel_tol=1e-8,abs_tol=1e-8), i.e. maximum of absolute and relative tolerance; exact output field set; no bool substitutes",
+  "public_examples": [
+    {
+      "id": "p02:public:01",
+      "kwargs": {
+        "cash": 1000,
+        "orders": [
+          {
+            "order_id": "A",
+            "units": 10,
+            "total_paid": 206,
+            "nonrefundable_fee": 6
+          }
+        ],
+        "refunds": [
+          {
+            "order_id": "A",
+            "units": 2
+          },
+          {
+            "order_id": "A",
+            "units": 3
+          }
+        ]
+      },
+      "expected": {
+        "closing_cash": 900.0,
+        "refund_total": 100.0,
+        "fee_not_refunded": 3.0,
+        "units_refunded": 5.0
+      }
+    },
+    {
+      "id": "p02:public:02",
+      "kwargs": {
+        "cash": 800,
+        "orders": [
+          {
+            "order_id": "X",
+            "units": 4,
+            "total_paid": 125,
+            "nonrefundable_fee": 5
+          },
+          {
+            "order_id": "Y",
+            "units": 3,
+            "total_paid": 96,
+            "nonrefundable_fee": 6
+          }
+        ],
+        "refunds": [
+          {
+            "order_id": "X",
+            "units": 1.5
+          },
+          {
+            "order_id": "Y",
+            "units": 1
+          }
+        ]
+      },
+      "expected": {
+        "closing_cash": 725.0,
+        "refund_total": 75.0,
+        "fee_not_refunded": 3.875,
+        "units_refunded": 2.5
+      }
+    }
+  ],
+  "execution": "Python3.12+ standard library only; JSON stdin kwargs to python -m finproj; exactly one numeric JSON output object; valid inputs only.",
+  "editable_paths": [
+    "finproj/__init__.py",
+    "finproj/core.py",
+    "finproj/conventions.py",
+    "finproj/models.py"
+  ],
+  "protected_paths": [
+    "finproj/__main__.py",
+    "tests/test_examples.py",
+    "case_spec.json",
+    "README.md",
+    "pyproject.toml"
+  ]
+}

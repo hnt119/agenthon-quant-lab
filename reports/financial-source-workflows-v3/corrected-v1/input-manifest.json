@@ -1,0 +1,10 @@
+{
+  "schema": "financial-source-corrected-input-manifest-v1",
+  "files": {
+    "capture": "../capture.json.gz",
+    "evidence": "final-rule-evidence.json",
+    "regrades": "retained-docker-regrade.json",
+    "original_replay": "../replay.json"
+  },
+  "original_capture_note": "The original compressed capture is shared byte-for-byte; no duplicate uncompressed source is installed."
+}

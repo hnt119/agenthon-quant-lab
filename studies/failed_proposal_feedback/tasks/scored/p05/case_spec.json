@@ -1,0 +1,259 @@
+{
+  "permitted_source_interface": {
+    "allowed_import_names": {
+      "math": [
+        "ceil",
+        "copysign",
+        "e",
+        "erf",
+        "erfc",
+        "exp",
+        "expm1",
+        "fabs",
+        "floor",
+        "fsum",
+        "inf",
+        "isclose",
+        "isfinite",
+        "log",
+        "log1p",
+        "log2",
+        "nan",
+        "pi",
+        "prod",
+        "sqrt"
+      ],
+      "dataclasses": [
+        "asdict",
+        "dataclass",
+        "field",
+        "replace"
+      ],
+      "datetime": [
+        "date",
+        "timedelta"
+      ],
+      "decimal": [
+        "Decimal",
+        "ROUND_HALF_EVEN"
+      ],
+      "statistics": [
+        "NormalDist",
+        "fmean",
+        "mean",
+        "median"
+      ],
+      "fractions": [
+        "Fraction"
+      ],
+      "typing": [
+        "Iterable",
+        "Mapping",
+        "NamedTuple",
+        "Optional",
+        "Sequence"
+      ]
+    },
+    "allowed_relative_modules": [
+      "",
+      "conventions",
+      "core",
+      "models"
+    ],
+    "allowed_attribute_reads": [
+      "Decimal",
+      "Fraction",
+      "Iterable",
+      "Mapping",
+      "NamedTuple",
+      "NormalDist",
+      "Optional",
+      "ROUND_HALF_EVEN",
+      "Sequence",
+      "accrued_interest",
+      "append",
+      "asdict",
+      "call",
+      "cash",
+      "cash_consideration",
+      "cdf",
+      "ceil",
+      "closing_cash",
+      "copy",
+      "copysign",
+      "count",
+      "dataclass",
+      "date",
+      "days",
+      "dirty_price",
+      "domestic_present_value",
+      "e",
+      "erf",
+      "erfc",
+      "execution_price",
+      "exp",
+      "expected_shortfall",
+      "expm1",
+      "extend",
+      "fabs",
+      "fee",
+      "field",
+      "floor",
+      "fmean",
+      "forward_rate",
+      "fromisoformat",
+      "fsum",
+      "get",
+      "gross_assets",
+      "index",
+      "inf",
+      "interest_paid",
+      "inv_cdf",
+      "isclose",
+      "isfinite",
+      "items",
+      "keys",
+      "liabilities",
+      "log",
+      "log1p",
+      "log2",
+      "mean",
+      "median",
+      "monthly_payment",
+      "nan",
+      "nav",
+      "notional",
+      "pi",
+      "prod",
+      "put",
+      "quantity",
+      "quantize",
+      "remaining_balance",
+      "replace",
+      "reverse",
+      "sort",
+      "sqrt",
+      "sum",
+      "tail_mass",
+      "timedelta",
+      "total_seconds",
+      "unit_price",
+      "values",
+      "var"
+    ],
+    "attribute_writes": false,
+    "forbidden_names": [
+      "breakpoint",
+      "compile",
+      "delattr",
+      "eval",
+      "exec",
+      "exit",
+      "getattr",
+      "globals",
+      "help",
+      "input",
+      "locals",
+      "open",
+      "quit",
+      "setattr",
+      "vars"
+    ],
+    "dunder_names_allowed": [
+      "__name__",
+      "__all__"
+    ],
+    "source_bytes_max": 40000,
+    "source_paths": [
+      "finproj/__init__.py",
+      "finproj/core.py",
+      "finproj/models.py",
+      "finproj/conventions.py"
+    ],
+    "ordinary_constructs": "Arithmetic, conditionals, loops, local functions, dict/list subscripting, item assignment and deletion. No arbitrary import, introspection, filesystem, networking, commands or new paths. New model-field names are not automatically permitted attribute reads; return the supplied dataclass through its constructor or keep local numeric variables/dict keys. Protected CLI/tests can read output fields.",
+    "validator_sha256": "d1f91f380543c9d256ac5fd8f6127da5ae5a716d69e0d0000f70fbbf9ecba119"
+  },
+  "schema_version": 1,
+  "case_id": "p05",
+  "family": "contingent_claims",
+  "api": "margin_account",
+  "contract": "Daily futures variation-margin cash account. Initial position is contracts held overnight from initial_settlement. For each day, settle P&L on the PREVIOUS position using multiplier*(new settlement-previous settlement), add it to cash, then charge trade_fee and resize to new_position AT that settlement price. Futures notional is not paid or received. The new position earns subsequent days only. Positions can be short; fees are nonnegative fixed cash totals supplied per resizing day. No collateral interest, initial-margin restriction or taxes.",
+  "valid_inputs": "initial_cash [-1e6,1e7], initial_position [-1000,1000] contracts, multiplier (0,1000], initial_settlement (0,1e5]; days1..8 {settlement:(0,1e5],new_position:[-1000,1000],trade_fee:[0,1000]}.",
+  "outputs": {
+    "closing_cash": "finite numeric; units specified in contract",
+    "total_variation_margin": "finite numeric; units specified in contract",
+    "fees_paid": "finite numeric; units specified in contract",
+    "final_position": "finite numeric; units specified in contract"
+  },
+  "numeric_tolerance": "math.isclose(rel_tol=1e-8,abs_tol=1e-8), i.e. maximum of absolute and relative tolerance; exact output field set; no bool substitutes",
+  "public_examples": [
+    {
+      "id": "p05:public:01",
+      "kwargs": {
+        "initial_cash": 1000,
+        "initial_position": 2,
+        "multiplier": 10,
+        "initial_settlement": 100,
+        "days": [
+          {
+            "settlement": 105,
+            "new_position": 1,
+            "trade_fee": 2
+          },
+          {
+            "settlement": 101,
+            "new_position": -1,
+            "trade_fee": 3
+          }
+        ]
+      },
+      "expected": {
+        "closing_cash": 1055,
+        "total_variation_margin": 60,
+        "fees_paid": 5,
+        "final_position": -1
+      }
+    },
+    {
+      "id": "p05:public:02",
+      "kwargs": {
+        "initial_cash": 3000,
+        "initial_position": -3,
+        "multiplier": 5,
+        "initial_settlement": 80,
+        "days": [
+          {
+            "settlement": 76,
+            "new_position": 0,
+            "trade_fee": 1
+          },
+          {
+            "settlement": 79,
+            "new_position": 2,
+            "trade_fee": 2
+          }
+        ]
+      },
+      "expected": {
+        "closing_cash": 3057,
+        "total_variation_margin": 60,
+        "fees_paid": 3,
+        "final_position": 2
+      }
+    }
+  ],
+  "execution": "Python3.12+ standard library only; JSON stdin kwargs to python -m finproj; exactly one numeric JSON output object; valid inputs only.",
+  "editable_paths": [
+    "finproj/__init__.py",
+    "finproj/core.py",
+    "finproj/conventions.py",
+    "finproj/models.py"
+  ],
+  "protected_paths": [
+    "finproj/__main__.py",
+    "tests/test_examples.py",
+    "case_spec.json",
+    "README.md",
+    "pyproject.toml"
+  ]
+}

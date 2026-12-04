@@ -1,0 +1,823 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "offline_scripted_mechanism_rehearsal",
+  "warning": "Model names are labels only. All envelopes, token counts and latencies are deterministic mocks; no model-quality, provider-access, empirical cost or latency evidence.",
+  "live_model_calls": 0,
+  "model_observations": 0,
+  "actual_paid_usd": 0,
+  "scored_assignments": 0,
+  "development_assignments": 8,
+  "mock_generation_envelopes": 22,
+  "mock_count_envelopes": 22,
+  "financial_units": "deposit currency at maturity; simple interest ACT/365F; withholding on interest only",
+  "statement_inputs": {
+    "principal": 15000,
+    "annual_rate": 0.073,
+    "tax_rate": 0.17,
+    "deposit_date": "2028-01-01",
+    "maturity_date": "2028-03-31"
+  },
+  "independent_expected": {
+    "gross_interest": 270.0,
+    "withholding_tax": 45.9,
+    "net_interest": 224.1,
+    "maturity_cash": 15224.1
+  },
+  "source_frozen_transport_sha256": "387b805acf508b57318900200417c91694791305dd3170b76b84fd449dd7d8d0",
+  "official_swe_agent_commit": "3ea751c087f32b16e039a2233dd6eefecef325d5",
+  "image": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "container_flags": [
+    "--pull",
+    "never",
+    "--network",
+    "none",
+    "--read-only",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges=true",
+    "--pids-limit",
+    "30",
+    "--memory",
+    "128m",
+    "--memory-swap",
+    "128m",
+    "--cpus",
+    "0.5",
+    "--user",
+    "65534:65534",
+    "--tmpfs",
+    "/workspace:rw,nosuid,nodev,noexec,size=4m,mode=1777",
+    "--tmpfs",
+    "/tmp:rw,nosuid,nodev,noexec,size=12m,mode=1777",
+    "--workdir",
+    "/workspace"
+  ],
+  "mock_gateway_totals": {
+    "settled_nanousd": 4620000,
+    "held_nanousd": 0,
+    "new_exposure_nanousd": 4620000,
+    "prior_nanousd": 1141977900,
+    "total_exposure_nanousd": 1146597900,
+    "calls_reserved": 22,
+    "actual_paid_usd": 0,
+    "mode": "offline_mock"
+  },
+  "rows": [
+    {
+      "model_label": "gpt-6-luna",
+      "method": "direct",
+      "scope": "offline_development_only",
+      "assignment_id": "d139cfe6896afc9f6986",
+      "scripted_policy_path": [
+        "patch"
+      ],
+      "scripted_response_count": 1,
+      "before_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 12674.1,
+        "net_interest": -2325.9,
+        "withholding_tax": 2595.9
+      },
+      "expected_output": {
+        "gross_interest": 270.0,
+        "withholding_tax": 45.9,
+        "net_interest": 224.1,
+        "maturity_cash": 15224.1
+      },
+      "final_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 15224.1,
+        "net_interest": 224.1,
+        "withholding_tax": 45.900000000000006
+      },
+      "maturity_cash_error_before": -2550.0,
+      "maturity_cash_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text_sha256": "5525573edb97568e88d55e19ba5156b1675d895c102a33f5b7cfb0de0a213ae2"
+      },
+      "final_test": {
+        "passed": true,
+        "text_sha256": "c2f6337bbd34f926e84639ff4ed2380487f6ab8ae530d6525d5778f4bb87f6f8"
+      },
+      "self_debug_test_passes": null,
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "d139cfe6896afc9f6986",
+          "project_id": "development-term-deposit-withholding-v3",
+          "scope": "development",
+          "model": "gpt-6-luna",
+          "method": "direct"
+        },
+        "status": "completed",
+        "requests": 1,
+        "responses": 1,
+        "method_turns": 1,
+        "final_available": true,
+        "operational_only": true,
+        "stop_reason": "direct_attempt_complete",
+        "tool_calls": 0,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 1
+      },
+      "tool_events": [],
+      "method_stop_reason": "direct_attempt_complete",
+      "provisional_output": null,
+      "final_source_sha256": {
+        "finproj/__init__.py": "417dd8ff5f0b7f74bfca928a29ac51e38fe5d26dc71eba890aee687c84405a21",
+        "finproj/conventions.py": "d164a366e2a5f9f792928bf873029166b95f26c8139f00fb28fbb5a699b627f9",
+        "finproj/core.py": "b423806fa263324c071eefdbfa6e54eba954ab11a146fa6bc39ba61ff2a55b98",
+        "finproj/models.py": "f5fdf88e0b20b552ca79cff96bc13a573ec768ccd896c3d4fe22fb5f4b55f811"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 1,
+        "timed_generation_requests": 1
+      }
+    },
+    {
+      "model_label": "gpt-6-luna",
+      "method": "react",
+      "scope": "offline_development_only",
+      "assignment_id": "b4d770d80611f054670c",
+      "scripted_policy_path": [
+        "inspect",
+        "patch",
+        "test",
+        "finish"
+      ],
+      "scripted_response_count": 4,
+      "before_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 12674.1,
+        "net_interest": -2325.9,
+        "withholding_tax": 2595.9
+      },
+      "expected_output": {
+        "gross_interest": 270.0,
+        "withholding_tax": 45.9,
+        "net_interest": 224.1,
+        "maturity_cash": 15224.1
+      },
+      "final_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 15224.1,
+        "net_interest": 224.1,
+        "withholding_tax": 45.900000000000006
+      },
+      "maturity_cash_error_before": -2550.0,
+      "maturity_cash_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text_sha256": "627af6daf842ec3c42e2120d8e7674373b02a9951f4873ec9eb4288d6dbf478a"
+      },
+      "final_test": {
+        "passed": true,
+        "text_sha256": "c2f6337bbd34f926e84639ff4ed2380487f6ab8ae530d6525d5778f4bb87f6f8"
+      },
+      "self_debug_test_passes": null,
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "b4d770d80611f054670c",
+          "project_id": "development-term-deposit-withholding-v3",
+          "scope": "development",
+          "model": "gpt-6-luna",
+          "method": "react"
+        },
+        "status": "completed",
+        "requests": 4,
+        "responses": 4,
+        "method_turns": 4,
+        "final_available": true,
+        "operational_only": true,
+        "stop_reason": "finished",
+        "tool_calls": 2,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 4
+      },
+      "tool_events": [
+        {
+          "changed": false,
+          "kind": "inspect",
+          "outcome": "returned"
+        },
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        }
+      ],
+      "method_stop_reason": "finished",
+      "provisional_output": null,
+      "final_source_sha256": {
+        "finproj/__init__.py": "417dd8ff5f0b7f74bfca928a29ac51e38fe5d26dc71eba890aee687c84405a21",
+        "finproj/conventions.py": "d164a366e2a5f9f792928bf873029166b95f26c8139f00fb28fbb5a699b627f9",
+        "finproj/core.py": "b423806fa263324c071eefdbfa6e54eba954ab11a146fa6bc39ba61ff2a55b98",
+        "finproj/models.py": "f5fdf88e0b20b552ca79cff96bc13a573ec768ccd896c3d4fe22fb5f4b55f811"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 4,
+        "timed_generation_requests": 4
+      }
+    },
+    {
+      "model_label": "gpt-6-luna",
+      "method": "self_debugging",
+      "scope": "offline_development_only",
+      "assignment_id": "67e0dbe24f72b03468ca",
+      "scripted_policy_path": [
+        "patch",
+        "patch"
+      ],
+      "scripted_response_count": 2,
+      "before_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 12674.1,
+        "net_interest": -2325.9,
+        "withholding_tax": 2595.9
+      },
+      "expected_output": {
+        "gross_interest": 270.0,
+        "withholding_tax": 45.9,
+        "net_interest": 224.1,
+        "maturity_cash": 15224.1
+      },
+      "final_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 15224.1,
+        "net_interest": 224.1,
+        "withholding_tax": 45.900000000000006
+      },
+      "maturity_cash_error_before": -2550.0,
+      "maturity_cash_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text_sha256": "5525573edb97568e88d55e19ba5156b1675d895c102a33f5b7cfb0de0a213ae2"
+      },
+      "final_test": {
+        "passed": true,
+        "text_sha256": "c2f6337bbd34f926e84639ff4ed2380487f6ab8ae530d6525d5778f4bb87f6f8"
+      },
+      "self_debug_test_passes": [
+        false,
+        true
+      ],
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "67e0dbe24f72b03468ca",
+          "project_id": "development-term-deposit-withholding-v3",
+          "scope": "development",
+          "model": "gpt-6-luna",
+          "method": "self_debugging"
+        },
+        "status": "completed",
+        "requests": 2,
+        "responses": 2,
+        "method_turns": 2,
+        "final_available": true,
+        "operational_only": true,
+        "stop_reason": "tests_passed",
+        "tool_calls": 2,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 2
+      },
+      "tool_events": [
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        },
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        }
+      ],
+      "method_stop_reason": "tests_passed",
+      "provisional_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 15223.1,
+        "net_interest": 223.1,
+        "withholding_tax": 46.900000000000006
+      },
+      "final_source_sha256": {
+        "finproj/__init__.py": "417dd8ff5f0b7f74bfca928a29ac51e38fe5d26dc71eba890aee687c84405a21",
+        "finproj/conventions.py": "d164a366e2a5f9f792928bf873029166b95f26c8139f00fb28fbb5a699b627f9",
+        "finproj/core.py": "b423806fa263324c071eefdbfa6e54eba954ab11a146fa6bc39ba61ff2a55b98",
+        "finproj/models.py": "f5fdf88e0b20b552ca79cff96bc13a573ec768ccd896c3d4fe22fb5f4b55f811"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 2,
+        "timed_generation_requests": 2
+      }
+    },
+    {
+      "model_label": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "scope": "offline_development_only",
+      "assignment_id": "df015aee2f3a8a88fd1d",
+      "scripted_policy_path": [
+        "run_tests",
+        "str_replace_editor",
+        "str_replace_editor",
+        "submit"
+      ],
+      "scripted_response_count": 4,
+      "before_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 12674.1,
+        "net_interest": -2325.9,
+        "withholding_tax": 2595.9
+      },
+      "expected_output": {
+        "gross_interest": 270.0,
+        "withholding_tax": 45.9,
+        "net_interest": 224.1,
+        "maturity_cash": 15224.1
+      },
+      "final_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 15224.1,
+        "net_interest": 224.1,
+        "withholding_tax": 45.900000000000006
+      },
+      "maturity_cash_error_before": -2550.0,
+      "maturity_cash_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text_sha256": "5525573edb97568e88d55e19ba5156b1675d895c102a33f5b7cfb0de0a213ae2"
+      },
+      "final_test": {
+        "passed": true,
+        "text_sha256": "c2f6337bbd34f926e84639ff4ed2380487f6ab8ae530d6525d5778f4bb87f6f8"
+      },
+      "self_debug_test_passes": null,
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "df015aee2f3a8a88fd1d",
+          "project_id": "development-term-deposit-withholding-v3",
+          "scope": "development",
+          "model": "gpt-6-luna",
+          "method": "swe_agent_official"
+        },
+        "status": "completed",
+        "requests": 4,
+        "responses": 4,
+        "method_turns": 4,
+        "final_available": true,
+        "operational_only": true,
+        "native_queries": 4,
+        "stop_reason": "submitted",
+        "tool_calls": 3,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 4
+      },
+      "tool_events": [
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        },
+        {
+          "argv": [
+            "str_replace_editor",
+            "view",
+            "/workspace/finproj/core.py"
+          ],
+          "changed": false,
+          "kind": "inspect",
+          "outcome": "returned"
+        },
+        {
+          "argv": [
+            "str_replace_editor",
+            "str_replace",
+            "/workspace/finproj/core.py",
+            "--old_str",
+            "withholding = (principal + gross_interest) * tax_rate",
+            "--new_str",
+            "withholding = gross_interest * tax_rate"
+          ],
+          "changed": true,
+          "kind": "edit",
+          "outcome": "returned"
+        }
+      ],
+      "method_stop_reason": "submitted",
+      "provisional_output": null,
+      "final_source_sha256": {
+        "finproj/__init__.py": "417dd8ff5f0b7f74bfca928a29ac51e38fe5d26dc71eba890aee687c84405a21",
+        "finproj/conventions.py": "d164a366e2a5f9f792928bf873029166b95f26c8139f00fb28fbb5a699b627f9",
+        "finproj/core.py": "b423806fa263324c071eefdbfa6e54eba954ab11a146fa6bc39ba61ff2a55b98",
+        "finproj/models.py": "f5fdf88e0b20b552ca79cff96bc13a573ec768ccd896c3d4fe22fb5f4b55f811"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 4,
+        "timed_generation_requests": 4
+      }
+    },
+    {
+      "model_label": "gpt-6.2-sol",
+      "method": "direct",
+      "scope": "offline_development_only",
+      "assignment_id": "abba4124f6e5e301b1b0",
+      "scripted_policy_path": [
+        "patch"
+      ],
+      "scripted_response_count": 1,
+      "before_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 12674.1,
+        "net_interest": -2325.9,
+        "withholding_tax": 2595.9
+      },
+      "expected_output": {
+        "gross_interest": 270.0,
+        "withholding_tax": 45.9,
+        "net_interest": 224.1,
+        "maturity_cash": 15224.1
+      },
+      "final_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 15224.1,
+        "net_interest": 224.1,
+        "withholding_tax": 45.900000000000006
+      },
+      "maturity_cash_error_before": -2550.0,
+      "maturity_cash_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text_sha256": "8872b1050bc45d91d6c580e1fce45f37b3222a03d6feec3f95a689b5ef494dd6"
+      },
+      "final_test": {
+        "passed": true,
+        "text_sha256": "c2f6337bbd34f926e84639ff4ed2380487f6ab8ae530d6525d5778f4bb87f6f8"
+      },
+      "self_debug_test_passes": null,
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "abba4124f6e5e301b1b0",
+          "project_id": "development-term-deposit-withholding-v3",
+          "scope": "development",
+          "model": "gpt-6.2-sol",
+          "method": "direct"
+        },
+        "status": "completed",
+        "requests": 1,
+        "responses": 1,
+        "method_turns": 1,
+        "final_available": true,
+        "operational_only": true,
+        "stop_reason": "direct_attempt_complete",
+        "tool_calls": 0,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 1
+      },
+      "tool_events": [],
+      "method_stop_reason": "direct_attempt_complete",
+      "provisional_output": null,
+      "final_source_sha256": {
+        "finproj/__init__.py": "417dd8ff5f0b7f74bfca928a29ac51e38fe5d26dc71eba890aee687c84405a21",
+        "finproj/conventions.py": "d164a366e2a5f9f792928bf873029166b95f26c8139f00fb28fbb5a699b627f9",
+        "finproj/core.py": "b423806fa263324c071eefdbfa6e54eba954ab11a146fa6bc39ba61ff2a55b98",
+        "finproj/models.py": "f5fdf88e0b20b552ca79cff96bc13a573ec768ccd896c3d4fe22fb5f4b55f811"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 1,
+        "timed_generation_requests": 1
+      }
+    },
+    {
+      "model_label": "gpt-6.2-sol",
+      "method": "react",
+      "scope": "offline_development_only",
+      "assignment_id": "12670c7b926667379af4",
+      "scripted_policy_path": [
+        "inspect",
+        "patch",
+        "test",
+        "finish"
+      ],
+      "scripted_response_count": 4,
+      "before_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 12674.1,
+        "net_interest": -2325.9,
+        "withholding_tax": 2595.9
+      },
+      "expected_output": {
+        "gross_interest": 270.0,
+        "withholding_tax": 45.9,
+        "net_interest": 224.1,
+        "maturity_cash": 15224.1
+      },
+      "final_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 15224.1,
+        "net_interest": 224.1,
+        "withholding_tax": 45.900000000000006
+      },
+      "maturity_cash_error_before": -2550.0,
+      "maturity_cash_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text_sha256": "5525573edb97568e88d55e19ba5156b1675d895c102a33f5b7cfb0de0a213ae2"
+      },
+      "final_test": {
+        "passed": true,
+        "text_sha256": "c2f6337bbd34f926e84639ff4ed2380487f6ab8ae530d6525d5778f4bb87f6f8"
+      },
+      "self_debug_test_passes": null,
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "12670c7b926667379af4",
+          "project_id": "development-term-deposit-withholding-v3",
+          "scope": "development",
+          "model": "gpt-6.2-sol",
+          "method": "react"
+        },
+        "status": "completed",
+        "requests": 4,
+        "responses": 4,
+        "method_turns": 4,
+        "final_available": true,
+        "operational_only": true,
+        "stop_reason": "finished",
+        "tool_calls": 2,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 4
+      },
+      "tool_events": [
+        {
+          "changed": false,
+          "kind": "inspect",
+          "outcome": "returned"
+        },
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        }
+      ],
+      "method_stop_reason": "finished",
+      "provisional_output": null,
+      "final_source_sha256": {
+        "finproj/__init__.py": "417dd8ff5f0b7f74bfca928a29ac51e38fe5d26dc71eba890aee687c84405a21",
+        "finproj/conventions.py": "d164a366e2a5f9f792928bf873029166b95f26c8139f00fb28fbb5a699b627f9",
+        "finproj/core.py": "b423806fa263324c071eefdbfa6e54eba954ab11a146fa6bc39ba61ff2a55b98",
+        "finproj/models.py": "f5fdf88e0b20b552ca79cff96bc13a573ec768ccd896c3d4fe22fb5f4b55f811"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 4,
+        "timed_generation_requests": 4
+      }
+    },
+    {
+      "model_label": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "scope": "offline_development_only",
+      "assignment_id": "b39f416a20b45050ad57",
+      "scripted_policy_path": [
+        "patch",
+        "patch"
+      ],
+      "scripted_response_count": 2,
+      "before_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 12674.1,
+        "net_interest": -2325.9,
+        "withholding_tax": 2595.9
+      },
+      "expected_output": {
+        "gross_interest": 270.0,
+        "withholding_tax": 45.9,
+        "net_interest": 224.1,
+        "maturity_cash": 15224.1
+      },
+      "final_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 15224.1,
+        "net_interest": 224.1,
+        "withholding_tax": 45.900000000000006
+      },
+      "maturity_cash_error_before": -2550.0,
+      "maturity_cash_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text_sha256": "627af6daf842ec3c42e2120d8e7674373b02a9951f4873ec9eb4288d6dbf478a"
+      },
+      "final_test": {
+        "passed": true,
+        "text_sha256": "c2f6337bbd34f926e84639ff4ed2380487f6ab8ae530d6525d5778f4bb87f6f8"
+      },
+      "self_debug_test_passes": [
+        false,
+        true
+      ],
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "b39f416a20b45050ad57",
+          "project_id": "development-term-deposit-withholding-v3",
+          "scope": "development",
+          "model": "gpt-6.2-sol",
+          "method": "self_debugging"
+        },
+        "status": "completed",
+        "requests": 2,
+        "responses": 2,
+        "method_turns": 2,
+        "final_available": true,
+        "operational_only": true,
+        "stop_reason": "tests_passed",
+        "tool_calls": 2,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 2
+      },
+      "tool_events": [
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        },
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        }
+      ],
+      "method_stop_reason": "tests_passed",
+      "provisional_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 15223.1,
+        "net_interest": 223.1,
+        "withholding_tax": 46.900000000000006
+      },
+      "final_source_sha256": {
+        "finproj/__init__.py": "417dd8ff5f0b7f74bfca928a29ac51e38fe5d26dc71eba890aee687c84405a21",
+        "finproj/conventions.py": "d164a366e2a5f9f792928bf873029166b95f26c8139f00fb28fbb5a699b627f9",
+        "finproj/core.py": "b423806fa263324c071eefdbfa6e54eba954ab11a146fa6bc39ba61ff2a55b98",
+        "finproj/models.py": "f5fdf88e0b20b552ca79cff96bc13a573ec768ccd896c3d4fe22fb5f4b55f811"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 2,
+        "timed_generation_requests": 2
+      }
+    },
+    {
+      "model_label": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "scope": "offline_development_only",
+      "assignment_id": "b236ef8e031efe416aa5",
+      "scripted_policy_path": [
+        "run_tests",
+        "str_replace_editor",
+        "str_replace_editor",
+        "submit"
+      ],
+      "scripted_response_count": 4,
+      "before_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 12674.1,
+        "net_interest": -2325.9,
+        "withholding_tax": 2595.9
+      },
+      "expected_output": {
+        "gross_interest": 270.0,
+        "withholding_tax": 45.9,
+        "net_interest": 224.1,
+        "maturity_cash": 15224.1
+      },
+      "final_output": {
+        "gross_interest": 270.0,
+        "maturity_cash": 15224.1,
+        "net_interest": 224.1,
+        "withholding_tax": 45.900000000000006
+      },
+      "maturity_cash_error_before": -2550.0,
+      "maturity_cash_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text_sha256": "627af6daf842ec3c42e2120d8e7674373b02a9951f4873ec9eb4288d6dbf478a"
+      },
+      "final_test": {
+        "passed": true,
+        "text_sha256": "c2f6337bbd34f926e84639ff4ed2380487f6ab8ae530d6525d5778f4bb87f6f8"
+      },
+      "self_debug_test_passes": null,
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "b236ef8e031efe416aa5",
+          "project_id": "development-term-deposit-withholding-v3",
+          "scope": "development",
+          "model": "gpt-6.2-sol",
+          "method": "swe_agent_official"
+        },
+        "status": "completed",
+        "requests": 4,
+        "responses": 4,
+        "method_turns": 4,
+        "final_available": true,
+        "operational_only": true,
+        "native_queries": 4,
+        "stop_reason": "submitted",
+        "tool_calls": 3,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 4
+      },
+      "tool_events": [
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        },
+        {
+          "argv": [
+            "str_replace_editor",
+            "view",
+            "/workspace/finproj/core.py"
+          ],
+          "changed": false,
+          "kind": "inspect",
+          "outcome": "returned"
+        },
+        {
+          "argv": [
+            "str_replace_editor",
+            "str_replace",
+            "/workspace/finproj/core.py",
+            "--old_str",
+            "withholding = (principal + gross_interest) * tax_rate",
+            "--new_str",
+            "withholding = gross_interest * tax_rate"
+          ],
+          "changed": true,
+          "kind": "edit",
+          "outcome": "returned"
+        }
+      ],
+      "method_stop_reason": "submitted",
+      "provisional_output": null,
+      "final_source_sha256": {
+        "finproj/__init__.py": "417dd8ff5f0b7f74bfca928a29ac51e38fe5d26dc71eba890aee687c84405a21",
+        "finproj/conventions.py": "d164a366e2a5f9f792928bf873029166b95f26c8139f00fb28fbb5a699b627f9",
+        "finproj/core.py": "b423806fa263324c071eefdbfa6e54eba954ab11a146fa6bc39ba61ff2a55b98",
+        "finproj/models.py": "f5fdf88e0b20b552ca79cff96bc13a573ec768ccd896c3d4fe22fb5f4b55f811"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 4,
+        "timed_generation_requests": 4
+      }
+    }
+  ],
+  "source_hashes": {
+    "final_wire/rehearse_deposit.py": "3a4fbf29be4e1c8717e3d6621b15639efbec4ed4e1c8de70cecf6ffe522d2536",
+    "isolated_workspace.py": "d1f91f380543c9d256ac5fd8f6127da5ae5a716d69e0d0000f70fbbf9ecba119",
+    "docker_worker.py": "8d07e2ea42894cb4035e337bace07c950ff7e26691f767eabf8612fc29a786d8",
+    "runner/campaign.py": "779862ca5392e10cd5b6002b29ca24dbed63eaccd2ae65e17417dcee093c50b7",
+    "provider/gateway.py": "84c84582a9b4820b81d4c9c43afe244929310b31aaa5180426369b51f5577af0",
+    "upstream/official_bridge.py": "d374e55c26d90d23df40a1cf96237ebf60a8dd6133e3ea31fc4427f7681d9f74",
+    "upstream/editor_worker.py": "ec1b24310ebe3f398606d6e184e6acf43b50fe64d05961ee5c45eed076ddb221",
+    "amendment/native_contract.py": "f3a9db6defdcb48e29970074615b8bc2480a8d381af68ce8427f5425cf2ce16c",
+    "final_wire/action_contract.py": "db11d54dedc57160d41cb7da9c777e7749001d6ed94e14ef24a88b164d0599bc"
+  }
+}

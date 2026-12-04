@@ -1,0 +1,2991 @@
+{
+  "schema": "closed-financial-source-method-use-v1",
+  "source_commit": "2e3853c40449159e07491e5845bd4af1e3da998c",
+  "scope": "All 24 scored Self-Debugging and 24 scored ReAct assignments; development excluded.",
+  "closure_sha256": "a8ee5e663330da738b8e2b150de420755067bc8ccec3da8b1d51950e014f3d9c",
+  "registration_sha256": "640967d0289a2afaa2903d6b33599277af1c22afc2853fd12c75c28f5eaab7f6",
+  "definitions": {
+    "method_visible_test": "Actual fixed public-test invocation recorded within method attempts and cross-checked against workspace tool events. Post-final independent public checks are excluded.",
+    "first_turn_final": "One method attempt with a retained edit/keep and completed final. It does not mean a model was never called before this assignment.",
+    "first_candidate_test_status": "Recorded agent-visible test on the identical first retained source snapshot (possibly an unchanged original); not_observed means no such runtime check, not numerical failure.",
+    "revision": "A real source change at a later turn than the first accepted retained edit/keep; repeated keep or an unchanged replacement is not a source revision.",
+    "after_feedback": "Chronological order only, with no counterfactual or causal attribution.",
+    "final_accepted": "Saved independent all_pass, which includes final protected public checks. Distinct from a model-visible passing test."
+  },
+  "groups": {
+    "self_debugging": {
+      "gpt-6-luna": {
+        "assignments": 12,
+        "correct_starts": 6,
+        "defective_starts": 6,
+        "first_turn_eligible_finals": 12,
+        "final_accepted": 12,
+        "clean_preserved": 6,
+        "defects_repaired": 6,
+        "first_candidate_agent_check_status": {
+          "passed": 12
+        },
+        "first_actions": {
+          "patch": 6,
+          "keep": 6
+        },
+        "assignments_with_provisional_agent_check_failure": 0,
+        "failed_agent_test_events": 0,
+        "assignments_with_real_source_revisions": 0,
+        "real_source_revision_events": 0,
+        "revisions_after_failed_test_events": 0,
+        "test_invocations": 12,
+        "inspection_invocations": 0,
+        "assignments_with_agent_tests": 12,
+        "assignments_with_inspection": 0,
+        "test_feedback_group_final_accepted": 12,
+        "no_test_feedback_group_final_accepted": 0,
+        "no_test_feedback_group_n": 0,
+        "last_agent_test_passed": {
+          "assignments": 12,
+          "final_accepted": 12
+        },
+        "last_agent_test_failed": {
+          "assignments": 0,
+          "final_accepted": 0
+        },
+        "passing_test_followed_by_source_change": {
+          "assignments": 0,
+          "final_accepted": 0
+        },
+        "clean_passing_test_followed_by_source_change": {
+          "assignments": 0,
+          "final_accepted": 0
+        }
+      },
+      "gpt-6.2-sol": {
+        "assignments": 12,
+        "correct_starts": 6,
+        "defective_starts": 6,
+        "first_turn_eligible_finals": 12,
+        "final_accepted": 12,
+        "clean_preserved": 6,
+        "defects_repaired": 6,
+        "first_candidate_agent_check_status": {
+          "passed": 12
+        },
+        "first_actions": {
+          "patch": 6,
+          "keep": 6
+        },
+        "assignments_with_provisional_agent_check_failure": 0,
+        "failed_agent_test_events": 0,
+        "assignments_with_real_source_revisions": 0,
+        "real_source_revision_events": 0,
+        "revisions_after_failed_test_events": 0,
+        "test_invocations": 12,
+        "inspection_invocations": 0,
+        "assignments_with_agent_tests": 12,
+        "assignments_with_inspection": 0,
+        "test_feedback_group_final_accepted": 12,
+        "no_test_feedback_group_final_accepted": 0,
+        "no_test_feedback_group_n": 0,
+        "last_agent_test_passed": {
+          "assignments": 12,
+          "final_accepted": 12
+        },
+        "last_agent_test_failed": {
+          "assignments": 0,
+          "final_accepted": 0
+        },
+        "passing_test_followed_by_source_change": {
+          "assignments": 0,
+          "final_accepted": 0
+        },
+        "clean_passing_test_followed_by_source_change": {
+          "assignments": 0,
+          "final_accepted": 0
+        }
+      }
+    },
+    "react": {
+      "gpt-6-luna": {
+        "assignments": 12,
+        "correct_starts": 6,
+        "defective_starts": 6,
+        "first_turn_eligible_finals": 0,
+        "final_accepted": 9,
+        "clean_preserved": 4,
+        "defects_repaired": 5,
+        "first_candidate_agent_check_status": {
+          "not_observed": 7,
+          "passed": 5
+        },
+        "first_actions": {
+          "patch": 6,
+          "keep": 6
+        },
+        "assignments_with_provisional_agent_check_failure": 1,
+        "failed_agent_test_events": 1,
+        "assignments_with_real_source_revisions": 4,
+        "real_source_revision_events": 5,
+        "revisions_after_failed_test_events": 0,
+        "test_invocations": 7,
+        "inspection_invocations": 0,
+        "assignments_with_agent_tests": 5,
+        "assignments_with_inspection": 0,
+        "test_feedback_group_final_accepted": 3,
+        "no_test_feedback_group_final_accepted": 6,
+        "no_test_feedback_group_n": 7,
+        "last_agent_test_passed": {
+          "assignments": 4,
+          "final_accepted": 3
+        },
+        "last_agent_test_failed": {
+          "assignments": 1,
+          "final_accepted": 0
+        },
+        "passing_test_followed_by_source_change": {
+          "assignments": 3,
+          "final_accepted": 1
+        },
+        "clean_passing_test_followed_by_source_change": {
+          "assignments": 2,
+          "final_accepted": 0
+        }
+      },
+      "gpt-6.2-sol": {
+        "assignments": 12,
+        "correct_starts": 6,
+        "defective_starts": 6,
+        "first_turn_eligible_finals": 0,
+        "final_accepted": 12,
+        "clean_preserved": 6,
+        "defects_repaired": 6,
+        "first_candidate_agent_check_status": {
+          "not_observed": 12
+        },
+        "first_actions": {
+          "patch": 6,
+          "keep": 6
+        },
+        "assignments_with_provisional_agent_check_failure": 0,
+        "failed_agent_test_events": 0,
+        "assignments_with_real_source_revisions": 0,
+        "real_source_revision_events": 0,
+        "revisions_after_failed_test_events": 0,
+        "test_invocations": 0,
+        "inspection_invocations": 0,
+        "assignments_with_agent_tests": 0,
+        "assignments_with_inspection": 0,
+        "test_feedback_group_final_accepted": 0,
+        "no_test_feedback_group_final_accepted": 12,
+        "no_test_feedback_group_n": 12,
+        "last_agent_test_passed": {
+          "assignments": 0,
+          "final_accepted": 0
+        },
+        "last_agent_test_failed": {
+          "assignments": 0,
+          "final_accepted": 0
+        },
+        "passing_test_followed_by_source_change": {
+          "assignments": 0,
+          "final_accepted": 0
+        },
+        "clean_passing_test_followed_by_source_change": {
+          "assignments": 0,
+          "final_accepted": 0
+        }
+      }
+    }
+  },
+  "combined_self_debugging": {
+    "assignments": 24,
+    "correct_starts": 12,
+    "defective_starts": 12,
+    "first_turn_eligible_finals": 24,
+    "final_accepted": 24,
+    "clean_preserved": 12,
+    "defects_repaired": 12,
+    "first_candidate_agent_check_status": {
+      "passed": 24
+    },
+    "first_actions": {
+      "patch": 12,
+      "keep": 12
+    },
+    "assignments_with_provisional_agent_check_failure": 0,
+    "failed_agent_test_events": 0,
+    "assignments_with_real_source_revisions": 0,
+    "real_source_revision_events": 0,
+    "revisions_after_failed_test_events": 0,
+    "test_invocations": 24,
+    "inspection_invocations": 0,
+    "assignments_with_agent_tests": 24,
+    "assignments_with_inspection": 0,
+    "test_feedback_group_final_accepted": 24,
+    "no_test_feedback_group_final_accepted": 0,
+    "no_test_feedback_group_n": 0,
+    "last_agent_test_passed": {
+      "assignments": 24,
+      "final_accepted": 24
+    },
+    "last_agent_test_failed": {
+      "assignments": 0,
+      "final_accepted": 0
+    },
+    "passing_test_followed_by_source_change": {
+      "assignments": 0,
+      "final_accepted": 0
+    },
+    "clean_passing_test_followed_by_source_change": {
+      "assignments": 0,
+      "final_accepted": 0
+    }
+  },
+  "interpretation": [
+    "All 24 Self-Debugging assignments ended after one retained action and an immediately passing public-test result: 12 repairs and 12 keeps. This run contains zero observed failed-provisional-test/revision cycles in that arm.",
+    "Luna ReAct used public tests selectively; Sol ReAct used no runtime tests or inspection. Both models already received source, economic contract and visible tests as text.",
+    "Passing feedback was followed by further edits in some Luna ReAct assignments, including two clean cases that ended unaccepted. These are chronological observations, not an estimate that feedback caused improvement or damage.",
+    "Untested first source proposals remain runtime-test-unobserved; post-final grading is not retroactively counted as agent feedback."
+  ],
+  "no_candidate_code_executed": true,
+  "no_private_transcript_text_or_provider_ids": true,
+  "rows": [
+    {
+      "assignment_id": "6b1871b63ff6a40223c1",
+      "case_id": "pdabe823189c",
+      "family": "risk",
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "finished",
+      "method_turns": 2,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+        },
+        {
+          "turn": 2,
+          "action": "finish",
+          "outcome": "finished",
+          "changed_source": false,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "866c958a1496030ed4abb147703e41d4f4011ac6b12957146b2a5f1b7e460fe3",
+        "method_record.json": "dd6bc6791ea54d808de07c79222acb16963f6ff381fa6bf53c381873f719c65d",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "0d2122d86d30bae3774c",
+      "case_id": "p28277064e9a",
+      "family": "option",
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "6bfb900e472607ce4b01c45acfcf21f3b7ddf42855059c648ddc89c349a2a8da"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "6bfb900e472607ce4b01c45acfcf21f3b7ddf42855059c648ddc89c349a2a8da"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "6bfb900e472607ce4b01c45acfcf21f3b7ddf42855059c648ddc89c349a2a8da",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "d42a2d85af5620c47f17a396a2e33004e9aeaf965b93831c6176b5e74110c604",
+        "method_record.json": "69af3b84dd60eda1c5fb90ac6d15e63345e19cb9883fbfb0600ff0f3294a1e97",
+        "workspace_tool_events.json": "98a5ffbf45f82c1b9106d1ebab9734c7a13da67feee560e418e30183a944fdbb"
+      }
+    },
+    {
+      "assignment_id": "77107bed03b6729c1a9d",
+      "case_id": "p9725a2fc783",
+      "family": "trade",
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "finished",
+      "method_turns": 2,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        },
+        {
+          "turn": 2,
+          "action": "finish",
+          "outcome": "finished",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "22e8803e802df08e996e374a15b43c2d70081781ea2b409a712b855c50c62ff1",
+        "method_record.json": "3b35749d3ca1b2841d742934dc9b7481025d14c28fef0417818066ede2ca409d",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "f0c5b33d789ddbed1541",
+      "case_id": "p5d9991dac98",
+      "family": "bond",
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "22cfa33f80a71b7ca285e327614fa8490d731ff9fe28120e9d0283d9d493c74c",
+        "method_record.json": "8267d41eeddd3f77fd79143cf8c7602a38317c53f13803b8eb49e14160e015b2",
+        "workspace_tool_events.json": "26fab0f6ca464f0c377bd43af0c792955892ac278d5084a45489aae4a275b1f9"
+      }
+    },
+    {
+      "assignment_id": "bd8939476f839293e651",
+      "case_id": "p5d9991dac98",
+      "family": "bond",
+      "model": "gpt-6-luna",
+      "method": "react",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": false,
+      "final_visible_public_checks_passed": false,
+      "method_stop_reason": "call_budget",
+      "method_turns": 6,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 2,
+      "revision_count_after_first_retained_candidate": 1,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        },
+        {
+          "turn": 2,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        },
+        {
+          "turn": 3,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        },
+        {
+          "turn": 4,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        },
+        {
+          "turn": 5,
+          "action": "replace",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "32848db4f98e8867cbc0a16fc7b9652e6c09419fe7c75e4ea8664430959442cd"
+        },
+        {
+          "turn": 6,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "32848db4f98e8867cbc0a16fc7b9652e6c09419fe7c75e4ea8664430959442cd"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "8e22113ca61af6f9ddef1d19bc3a82e1f2cf6ad80c1831d2796e8672bf1d09bb",
+        "method_record.json": "b78a43f780e4fa05b0fdccb1ecc104343cf9440c99e9b91dae144bd901ecd4a2",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "61150a4a57ee18055b89",
+      "case_id": "pdabe823189c",
+      "family": "risk",
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "2cd137fd07e844613d09d515982560c2deecdb4a08f1e693983f0b3cebbc56d8",
+        "method_record.json": "6ef71808da98dedbb816f76df712b4afe4a71da7b6f92809a9da35b18fdf6e68",
+        "workspace_tool_events.json": "24d04ee7ac8b47305202ca1c450721a44b53f0c3c97d51e3301c95d30e1abf94"
+      }
+    },
+    {
+      "assignment_id": "b0cf67fb5762f998da8e",
+      "case_id": "p6b33c7581cc",
+      "family": "fx",
+      "model": "gpt-6-luna",
+      "method": "react",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "call_budget",
+      "method_turns": 6,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        },
+        {
+          "turn": 2,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        },
+        {
+          "turn": 3,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        },
+        {
+          "turn": 4,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        },
+        {
+          "turn": 5,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        },
+        {
+          "turn": 6,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "f17480fa61e0c4de195ee8ac178f68ec58a575433ad2381692a0329c2336e7dd",
+        "method_record.json": "a55e2aeaa279954197b74a5f8442e1c4ad473121fbbc77ed6b931cd0dad135a5",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "cf4623f94613ad2a5436",
+      "case_id": "p075caabd79b",
+      "family": "trade",
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "e9100d6760a16876e1ef9fc08197560061446eb248b16d16e8cbc597753f593c",
+        "method_record.json": "f1029deaa29ae6b41cffa41031bb0f8756842cc1b1aac41abe480cba8c50c56c",
+        "workspace_tool_events.json": "7c4f6d4b1929ad9a2e4bdb4b529ef6b0c16469da1e4443a1d4faca18ece9079d"
+      }
+    },
+    {
+      "assignment_id": "744bd3962b0840144acb",
+      "case_id": "p28277064e9a",
+      "family": "option",
+      "model": "gpt-6-luna",
+      "method": "react",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "call_budget",
+      "method_turns": 6,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        },
+        {
+          "turn": 2,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        },
+        {
+          "turn": 3,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        },
+        {
+          "turn": 4,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        },
+        {
+          "turn": 5,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        },
+        {
+          "turn": 6,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "2289aa7c45a284f75d58d8e0d19b94ae97994597b51459868fe5d70d53ec45e4",
+        "method_record.json": "f60d5ca4562cb893135319ad0f40abc2e04bd0e0e98c44d4075880831961d3e1",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "574cbeebf7ae021c2919",
+      "case_id": "p9725a2fc783",
+      "family": "trade",
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "397ad144ff9970e0934e9609aa576a2464d35e1ea14590d06491cf19694a6847",
+        "method_record.json": "99ba2e0c93e4683a217668b9cfa46cd8b7fc7c4063a62d104a819e9e43abed34",
+        "workspace_tool_events.json": "249db67a1a120e28467e469bedadf41495bf2aef20ff5bf16691e63f55b4a4a4"
+      }
+    },
+    {
+      "assignment_id": "5908b62ca5c5ba854b48",
+      "case_id": "p28277064e9a",
+      "family": "option",
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "finished",
+      "method_turns": 2,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "6bfb900e472607ce4b01c45acfcf21f3b7ddf42855059c648ddc89c349a2a8da"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "6bfb900e472607ce4b01c45acfcf21f3b7ddf42855059c648ddc89c349a2a8da"
+        },
+        {
+          "turn": 2,
+          "action": "finish",
+          "outcome": "finished",
+          "changed_source": false,
+          "source_snapshot_sha256": "6bfb900e472607ce4b01c45acfcf21f3b7ddf42855059c648ddc89c349a2a8da"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "2a19c70e60b4d57d0d69aff1ecbfb9c33213f1efa68d699e90f034692bdd33fe",
+        "method_record.json": "8bb7e8eb0ca6a6ea6d59ef149626e6926dddb57c334786b165c0815473e40992",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "7ff4082e1bb4e96b9219",
+      "case_id": "p6b33c7581cc",
+      "family": "fx",
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "finished",
+      "method_turns": 2,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        },
+        {
+          "turn": 2,
+          "action": "finish",
+          "outcome": "finished",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "00942473923a1b1f1eaea06941c993e96cc747abd8a35abd03796050130876f5",
+        "method_record.json": "0a52e1cc4d51028dae4b7fb57136f1d2d32a9bcdc810da3352b69fafb82764e5",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "cf81840e80961b2a30dc",
+      "case_id": "pb303553ab67",
+      "family": "fx",
+      "model": "gpt-6-luna",
+      "method": "react",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "call_budget",
+      "method_turns": 6,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        },
+        {
+          "turn": 2,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        },
+        {
+          "turn": 3,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        },
+        {
+          "turn": 4,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        },
+        {
+          "turn": 5,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        },
+        {
+          "turn": 6,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "d42a1915308de87b9f28fec73a96e3a11567ec59e93c53857dc7ec46278f4b4d",
+        "method_record.json": "92d530e6b4d6eaa3cb8aeb7e42a2c98e573834d20d018e651444e91da8e53dc3",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "83f5c5f52175c02d3fff",
+      "case_id": "p075caabd79b",
+      "family": "trade",
+      "model": "gpt-6-luna",
+      "method": "react",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "call_budget",
+      "method_turns": 6,
+      "first_retained_candidate": {
+        "turn": 2,
+        "action": "keep",
+        "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true,
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 2,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        },
+        {
+          "turn": 6,
+          "passed": true,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "test",
+          "outcome": "tested",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d",
+          "public_test_passed": true
+        },
+        {
+          "turn": 2,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        },
+        {
+          "turn": 3,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        },
+        {
+          "turn": 4,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        },
+        {
+          "turn": 5,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        },
+        {
+          "turn": 6,
+          "action": "test",
+          "outcome": "tested",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "3d45d435a66f1891d544f6647ac61283a2d2ea2b361ddb6723a265f76af62d34",
+        "method_record.json": "025cd5d4e90b307a037cbeb9d84dc52a4f2145ff1d1c4339c312f3854e9033e0",
+        "workspace_tool_events.json": "2ddfac1ce00b2041d0ee900f45cdc62868393ee86b2805ba52eb75e5beab1e10"
+      }
+    },
+    {
+      "assignment_id": "d3925049c4b6223c819c",
+      "case_id": "p075caabd79b",
+      "family": "trade",
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "88b986c3a8e5a627dbee9acaae19b61098313d698ba668bbaffcdf3272d6eaeb",
+        "method_record.json": "f1029deaa29ae6b41cffa41031bb0f8756842cc1b1aac41abe480cba8c50c56c",
+        "workspace_tool_events.json": "ad1a4cfa6bf5d6b4bd24daab7a3f10f65905d6aacbdbe4bf01d220ca9bdf1530"
+      }
+    },
+    {
+      "assignment_id": "0a5dca961061d4dce508",
+      "case_id": "p5d9991dac98",
+      "family": "bond",
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "finished",
+      "method_turns": 2,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        },
+        {
+          "turn": 2,
+          "action": "finish",
+          "outcome": "finished",
+          "changed_source": false,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "47f00be0ba3ea756c5811b03deee1153d65a6689be1a89806c65c0891228c438",
+        "method_record.json": "7b5023653e9fef2b9200a26d7f8a436caeba67a5b320ad862591e9b6040041c4",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "07b1d45ab9bc2a8c4881",
+      "case_id": "p9725a2fc783",
+      "family": "trade",
+      "model": "gpt-6-luna",
+      "method": "react",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "call_budget",
+      "method_turns": 6,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 3,
+          "passed": true,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        },
+        {
+          "turn": 2,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        },
+        {
+          "turn": 3,
+          "action": "test",
+          "outcome": "tested",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d",
+          "public_test_passed": true
+        },
+        {
+          "turn": 4,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        },
+        {
+          "turn": 5,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        },
+        {
+          "turn": 6,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "a573e49239bea6f055b7180ad26b78b834d7f06e17a4c5bc3a4caa709a0c73da",
+        "method_record.json": "7ffd92d96657a125f503575ea751e3dfcfed212547f59d51d6a10c2ccccd683a",
+        "workspace_tool_events.json": "e95e50746fdb3ac28e79a376eb69ca69e6b21126ca635a0878a2f8c84d9f5cc5"
+      }
+    },
+    {
+      "assignment_id": "3ceee386318525b046e8",
+      "case_id": "pc43ee437453",
+      "family": "option",
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "finished",
+      "method_turns": 2,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        },
+        {
+          "turn": 2,
+          "action": "finish",
+          "outcome": "finished",
+          "changed_source": false,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "460faeab095a8fc2ef9ef37e17434369a0e7e102b988688d9d33fe21870e7d9f",
+        "method_record.json": "9a398cee215dc82ff4f0b5d42979e6f6234c3d2662119f5d8e6a8368792365f9",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "702992b5aee726ef66c6",
+      "case_id": "pc43ee437453",
+      "family": "option",
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "559aed2ea6825ccc5cda43672eb9d9424fe50c494dd3adbd6f7de7c6c76b531c",
+        "method_record.json": "f68f9ac50f9a690882a4485f76d57b57bc20529b91340dbfe0d52408502295eb",
+        "workspace_tool_events.json": "f0b691598d29000c3ce26044d7cf16503c409af67f3f4e4443218a421bcece06"
+      }
+    },
+    {
+      "assignment_id": "6821ade5354cb3e2d98d",
+      "case_id": "p6b33c7581cc",
+      "family": "fx",
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "8e820e58ee0e0151988dfb7a99b78a1eda9ef88042fa93fab48a91a76582a767",
+        "method_record.json": "a82425986a09b7b025507574c34a8608886cf8fbe216ae1ee616a24d3ec6dbbf",
+        "workspace_tool_events.json": "455c177ba1f765663ba087e110a7db5eb91e923201120f229ba6d24d4a0f4439"
+      }
+    },
+    {
+      "assignment_id": "7e7ec4bb4853a9d7c057",
+      "case_id": "pfa10c77ecb1",
+      "family": "portfolio",
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "c8a6fd8b18b180b561ff4b85b38a61ed72c17e1038df70266459aa9d2718f2d3",
+        "method_record.json": "beabda648705aa4fc97c3a3fac242ca290eeae926d17e0d084667a2d88d253a6",
+        "workspace_tool_events.json": "d63f6107811db365c0c8369d1c0ea13bdb06e5c481e7ce174c52103f1489b6bb"
+      }
+    },
+    {
+      "assignment_id": "4ffa16c3388b5d007a0b",
+      "case_id": "pf865e2843c0",
+      "family": "risk",
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "finished",
+      "method_turns": 2,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+        },
+        {
+          "turn": 2,
+          "action": "finish",
+          "outcome": "finished",
+          "changed_source": false,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "a920a2ccbe1dd37d6d9ca5f10146b3a1c623c32cee0ed7dca4c4a12bb2a0f0d0",
+        "method_record.json": "6a2a022159e24f6885ae2e1bb2007ba5852e89360b17ef926b0e16145abdcf31",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "56bac95992b8cec40981",
+      "case_id": "pcb83539a31f",
+      "family": "portfolio",
+      "model": "gpt-6-luna",
+      "method": "react",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "call_budget",
+      "method_turns": 6,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        },
+        {
+          "turn": 2,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        },
+        {
+          "turn": 3,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        },
+        {
+          "turn": 4,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        },
+        {
+          "turn": 5,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        },
+        {
+          "turn": 6,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "3ddc477b2828303dd2c121b571bf5fdad6d0a978dc23eb39349168352383f165",
+        "method_record.json": "4cbf606be08f876e1c5a6995c7d25f837e5819850489b04530be7c31d8c52afa",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "19d464b718c84e15dfb2",
+      "case_id": "p5d9991dac98",
+      "family": "bond",
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "227d977fba3a29280ca50c195d58795e4174ad56f0295926c0830042d6cef7bd",
+        "method_record.json": "8267d41eeddd3f77fd79143cf8c7602a38317c53f13803b8eb49e14160e015b2",
+        "workspace_tool_events.json": "c37bd16e4229c4a3a0647256f30b972c2dce1e1a8047e834e85b4e04ec126d78"
+      }
+    },
+    {
+      "assignment_id": "cb27db159cb2e9fea4a0",
+      "case_id": "pb303553ab67",
+      "family": "fx",
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "finished",
+      "method_turns": 2,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        },
+        {
+          "turn": 2,
+          "action": "finish",
+          "outcome": "finished",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "1d5fd47e4810059402363c1d7066a5ba8d99a61182c9b153fc7b44eac2476a51",
+        "method_record.json": "9856e454bd8ef28aa6fc0bb8360c656407e449945e8c919c1699869d449eb23c",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "02d7f8a5e23a25024aa8",
+      "case_id": "p28e0544a7af",
+      "family": "bond",
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "finished",
+      "method_turns": 2,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        },
+        {
+          "turn": 2,
+          "action": "finish",
+          "outcome": "finished",
+          "changed_source": false,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "98c24233a7a19a6d274c23a58df6f370504fe6a0b416e5a6c48c2e503c7487ab",
+        "method_record.json": "92e15eeed8a1bad3c270ca9ec988dbe38a6514c57958ec56419d9e526a917f29",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "9ad83b7b0a32d5aaf73f",
+      "case_id": "p28e0544a7af",
+      "family": "bond",
+      "model": "gpt-6-luna",
+      "method": "react",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": false,
+      "final_visible_public_checks_passed": false,
+      "method_stop_reason": "call_budget",
+      "method_turns": 6,
+      "first_retained_candidate": {
+        "turn": 2,
+        "action": "keep",
+        "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 2,
+      "revision_count_after_first_retained_candidate": 2,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 2,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "test",
+          "outcome": "tested",
+          "changed_source": false,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc",
+          "public_test_passed": true
+        },
+        {
+          "turn": 2,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        },
+        {
+          "turn": 3,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        },
+        {
+          "turn": 4,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        },
+        {
+          "turn": 5,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "97455b273c9c26541b35872cae73fc0fbaf90d68da985684661f5d97a849f224"
+        },
+        {
+          "turn": 6,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "e84c087ae8aa55fbf5fb614b89ad708974eb9d8ffa8f1e221a8ed15fba12f556"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "3f59a98c1b4eb388061e4164f9fa30b28837658fcc3146cfcaf30ba4a20e6e84",
+        "method_record.json": "8f882bc76597d69276b3907eb93253f9b13c7095d9f164366f92b4c433e8c50b",
+        "workspace_tool_events.json": "a69e13b01a7150cf07ef2e97d44afc8bb9ad65da242e60d3902f1977219d882c"
+      }
+    },
+    {
+      "assignment_id": "c0095a37b8323b2788d3",
+      "case_id": "pdabe823189c",
+      "family": "risk",
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "08690304030d5c3e0e5858a0111a0bdea3fe0ba8eefc35c24f70980d1ae10731",
+        "method_record.json": "6ef71808da98dedbb816f76df712b4afe4a71da7b6f92809a9da35b18fdf6e68",
+        "workspace_tool_events.json": "3e4f26082dfe6e983f57d9491be10b5370a65d3fda8263534085803abd7476e4"
+      }
+    },
+    {
+      "assignment_id": "bef89a15a032fa53c7f7",
+      "case_id": "p28e0544a7af",
+      "family": "bond",
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "f7aa31797ab141b71d97a6b68dae85d5ffbbd15076a89234eb21767397834f4d",
+        "method_record.json": "91b5523a1945fd7ba9b45dc497c7a08601eb9b81444e37aeac3d22b35aa53368",
+        "workspace_tool_events.json": "b8b6519f877ac3f4d2204041eb6c2bc715fbfb8944182d2f0f94adaa5d935bb4"
+      }
+    },
+    {
+      "assignment_id": "9d843980d5bc32e417ca",
+      "case_id": "pfa10c77ecb1",
+      "family": "portfolio",
+      "model": "gpt-6-luna",
+      "method": "react",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "call_budget",
+      "method_turns": 6,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        },
+        {
+          "turn": 2,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        },
+        {
+          "turn": 3,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        },
+        {
+          "turn": 4,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        },
+        {
+          "turn": 5,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        },
+        {
+          "turn": 6,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "40f319ad27a17afcb3f2d05b30cb5ff68bb34564ccaa7d84e6e301580e6587aa",
+        "method_record.json": "5720fcdb99f66c3f36bf33b250807885d6a4d9535c3365d4f06787edc5b77cf3",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "8fccf62bb47a8dfd3352",
+      "case_id": "pdabe823189c",
+      "family": "risk",
+      "model": "gpt-6-luna",
+      "method": "react",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "call_budget",
+      "method_turns": 6,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 2,
+      "revision_count_after_first_retained_candidate": 1,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 1,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 3,
+          "passed": true,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+        },
+        {
+          "turn": 2,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+        },
+        {
+          "turn": 3,
+          "action": "test",
+          "outcome": "tested",
+          "changed_source": false,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093",
+          "public_test_passed": true
+        },
+        {
+          "turn": 4,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+        },
+        {
+          "turn": 5,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "43017603547f7d834f107bd97836fd75d27327945fd3f304792e5b5bfaa6a2cc"
+        },
+        {
+          "turn": 6,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "43017603547f7d834f107bd97836fd75d27327945fd3f304792e5b5bfaa6a2cc"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "aaa515448578ccdc6154998c0d1b0330b1866981238401b54f9a6670a9bb1332",
+        "method_record.json": "0897c31a814c0c6a8b9184758acb1fa7b06e0aca6269479217a46d7f4f2e17a1",
+        "workspace_tool_events.json": "e8b23f4d0cdda286370c8c94bc7b6476452cc127b6eeae72b2cda5c723b58206"
+      }
+    },
+    {
+      "assignment_id": "0599eaf0ab828c598719",
+      "case_id": "pc43ee437453",
+      "family": "option",
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "d4f283b8a4d83879e0b445f67e43a35f3a47d29ba7e57c48ae464089c69aafd3",
+        "method_record.json": "f68f9ac50f9a690882a4485f76d57b57bc20529b91340dbfe0d52408502295eb",
+        "workspace_tool_events.json": "f52673a2eafab005ee09f8b8c2a0f1577ed3b2fbcf2a3127f856aba966f3cb59"
+      }
+    },
+    {
+      "assignment_id": "af65796e7fec3347e82d",
+      "case_id": "pc43ee437453",
+      "family": "option",
+      "model": "gpt-6-luna",
+      "method": "react",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "finished",
+      "method_turns": 5,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        },
+        {
+          "turn": 2,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        },
+        {
+          "turn": 3,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        },
+        {
+          "turn": 4,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        },
+        {
+          "turn": 5,
+          "action": "finish",
+          "outcome": "finished",
+          "changed_source": false,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "276246ce6d4a721a366358a74d73f81ed40f163061da31c1f53240e9c6354c07",
+        "method_record.json": "514f3dd40cbc297618b8c06e82347090e48b4d67937c06af572f53beda6e9cf2",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "871e3ebd05ff77eee9d1",
+      "case_id": "pcb83539a31f",
+      "family": "portfolio",
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "da4cef8d2476461fac930a21cc3fbfbc290828320e3f09ee4542e43fc861c035",
+        "method_record.json": "193617f152de91f91d8e943dae6ad95db8036f6510df1d6c54c32b27e495c1a9",
+        "workspace_tool_events.json": "51cf62c30becf0c2c1429b82c841e26f6bf13b76f1e1ade8ddd3cfc643e0bdef"
+      }
+    },
+    {
+      "assignment_id": "ed78bd9d7eb93e93ac22",
+      "case_id": "pcb83539a31f",
+      "family": "portfolio",
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "61d85a0c87877546c565a45ef6580af493f7414e89efc9f804465b5ed5d74abd",
+        "method_record.json": "193617f152de91f91d8e943dae6ad95db8036f6510df1d6c54c32b27e495c1a9",
+        "workspace_tool_events.json": "cb471092b005e632675227ad7d149d1816101279b8fd5f1e225700123e3f6c62"
+      }
+    },
+    {
+      "assignment_id": "fa7020734c1c9dabd2bc",
+      "case_id": "pb303553ab67",
+      "family": "fx",
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "ed8310db4935d6a8f259d71aad4d228c76ce054c7f3416b030b75ee7f2c6e231",
+        "method_record.json": "55e318506eea1dccb59af9f4d0784e2d7f99889b547e8a177bc20721d242e138",
+        "workspace_tool_events.json": "df36e5c7f0a5eedf6783458851ac95bba64e633d5afe113eef1110eba50c6cdc"
+      }
+    },
+    {
+      "assignment_id": "d483f1fdc03ea893f460",
+      "case_id": "pf865e2843c0",
+      "family": "risk",
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "37f9f087fcb76d309762ef6d3c86b8376ef8f85b4baf6077cc4538dc8d95bed2",
+        "method_record.json": "47ca0c38ced8e9b6b664e0506d33497abb391373a21b1a798af4544638bd8afd",
+        "workspace_tool_events.json": "9a5e7c055f5f97f289baf16842234e86c82492637770bdfaf77888e770152c73"
+      }
+    },
+    {
+      "assignment_id": "afe5b175a642f38dcff4",
+      "case_id": "pfa10c77ecb1",
+      "family": "portfolio",
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "finished",
+      "method_turns": 2,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        },
+        {
+          "turn": 2,
+          "action": "finish",
+          "outcome": "finished",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "239265710bfe8c985fa1decc1522380148bae74b3d20af37f6e6745a824f1bdb",
+        "method_record.json": "73f132d982be52b71b6c2c4cccb21060f18782ee76da9136d1b97c6f4233e329",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "230bb77b070a740d741f",
+      "case_id": "pfa10c77ecb1",
+      "family": "portfolio",
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "b6789cd7ead705769a93c7bc75e709b003b0860440fd689405b8b27fcf102e3c",
+        "method_record.json": "2bd8457d3e61281f6ffee03c31afd5d2d5151d8c11591479c79cdaaa6ed04f67",
+        "workspace_tool_events.json": "c1f64aeb208b67aa34cd2b73482a7940d665702cbe559b0a5b805994ac7874f6"
+      }
+    },
+    {
+      "assignment_id": "991eda3d8b9791410c8d",
+      "case_id": "pf865e2843c0",
+      "family": "risk",
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "94da298d68c6be1963ce02c9da84bf4de67147d221ca174a2de2b37122e0e32f",
+        "method_record.json": "47ca0c38ced8e9b6b664e0506d33497abb391373a21b1a798af4544638bd8afd",
+        "workspace_tool_events.json": "4c4ad1b53ba1cc9a329a4d11b1c955f8cf432307a401c2865fbff01a31e7ebb6"
+      }
+    },
+    {
+      "assignment_id": "a5f31e55b91f8c6da7bc",
+      "case_id": "pb303553ab67",
+      "family": "fx",
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "ca08ce1f919d068f69eeddaa56ad98475c937865a038fb6a929c41a5aafad3d8",
+        "method_record.json": "55e318506eea1dccb59af9f4d0784e2d7f99889b547e8a177bc20721d242e138",
+        "workspace_tool_events.json": "4527c6298714148704460d278cd54049af4a81fd795ad62ef18479d5ea39f12b"
+      }
+    },
+    {
+      "assignment_id": "afd0395922c538785ee5",
+      "case_id": "pf865e2843c0",
+      "family": "risk",
+      "model": "gpt-6-luna",
+      "method": "react",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": false,
+      "final_visible_public_checks_passed": false,
+      "method_stop_reason": "call_budget",
+      "method_turns": 6,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 1,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 1,
+      "method_visible_test_count": 2,
+      "method_visible_test_results": [
+        {
+          "turn": 2,
+          "passed": true,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+        },
+        {
+          "turn": 4,
+          "passed": false,
+          "source_snapshot_sha256": "ad3b8da06556d2dbabfbacb5f6525aa5818bff6fc20a7b667893934799d94c79"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093"
+        },
+        {
+          "turn": 2,
+          "action": "test",
+          "outcome": "tested",
+          "changed_source": false,
+          "source_snapshot_sha256": "8a484792167e2e62ec95237b5deaf16777aed7a0a01468ed3b4bcecfb1881093",
+          "public_test_passed": true
+        },
+        {
+          "turn": 3,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "ad3b8da06556d2dbabfbacb5f6525aa5818bff6fc20a7b667893934799d94c79"
+        },
+        {
+          "turn": 4,
+          "action": "test",
+          "outcome": "tested",
+          "changed_source": false,
+          "source_snapshot_sha256": "ad3b8da06556d2dbabfbacb5f6525aa5818bff6fc20a7b667893934799d94c79",
+          "public_test_passed": false
+        },
+        {
+          "turn": 5,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "ad3b8da06556d2dbabfbacb5f6525aa5818bff6fc20a7b667893934799d94c79"
+        },
+        {
+          "turn": 6,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "ad3b8da06556d2dbabfbacb5f6525aa5818bff6fc20a7b667893934799d94c79"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "671cfc8a22293b3db1a9666fefa8d77686f1ca08f7cf2a47b71ad3fbc2f5ef78",
+        "method_record.json": "1c897f1e2dbfe68c7575a34fd10095267a2f23a22e830aa36b5ea7ccfffe7729",
+        "workspace_tool_events.json": "f59d98db4c88da2acd5164b7b95cf2b55ae17798e4b0367059649a84d163a657"
+      }
+    },
+    {
+      "assignment_id": "8042dd8dfcd463a4c441",
+      "case_id": "p9725a2fc783",
+      "family": "trade",
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "8fb3028752bbb925080c76a42cea9b10a5126e3679764ae7141c4b5cebe9cf14",
+        "method_record.json": "eb416dc9026bf9475d278a955ac7bc92301c04410efa2c8095ad8322a4da2d0e",
+        "workspace_tool_events.json": "5645203376bae8018555e1d2265e8bc717181161ddd66f2cb31ca9341b5bf6cc"
+      }
+    },
+    {
+      "assignment_id": "5f3854392300e7e819ae",
+      "case_id": "pcb83539a31f",
+      "family": "portfolio",
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "finished",
+      "method_turns": 2,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        },
+        {
+          "turn": 2,
+          "action": "finish",
+          "outcome": "finished",
+          "changed_source": false,
+          "source_snapshot_sha256": "3d7d74ca8d2e3a1ad78564176003f3c93411b5bdba907a97c2d0998de04f707a"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "733421f48a56bd948e4382569a55e35b9d4532e3240c0700a96c52ea86ab7943",
+        "method_record.json": "21aec569bd517bac1594c0b8f0eaacc27a4ae1ddb4220b3e1456bcf78eb60a12",
+        "workspace_tool_events.json": null
+      }
+    },
+    {
+      "assignment_id": "957e813ce398bb31e221",
+      "case_id": "p28277064e9a",
+      "family": "option",
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "398ec17d7c0b3a203d3a123fbb94443a05c7a76de4829d422b5937610aaffd35",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "48f1a9a90f1833a1be7f6a43dd260918c47bfe39d27c387faf5b6f702e244b29",
+        "method_record.json": "675d43b02636e47c30b0473a0499b435a7b6b098f605be20b5a02a4c070f670b",
+        "workspace_tool_events.json": "786c3d34b2962c7ba6156124aaf9432b99120d941790988da86b61d6e3338ab5"
+      }
+    },
+    {
+      "assignment_id": "557d5fcf840ab9940ea8",
+      "case_id": "p6b33c7581cc",
+      "family": "fx",
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "starting_correct": false,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "patch",
+        "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 1,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "patch",
+          "outcome": "proposal_accepted",
+          "changed_source": true,
+          "source_snapshot_sha256": "7d3b34139081fee238f922f77bb13f14a871bb8700a1da90e41ea697e38ba7c7",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "3058cb7e6eba6acf4e91aa5e025a499fddd70ec56c71f4a14e14627949b935f3",
+        "method_record.json": "049c151ac2cd326306a9fe0d4c2765b575623828c28cd3f898761793f1e20c8d",
+        "workspace_tool_events.json": "9c7d9e57cc9ee43f09bc2518ee04434a3fdf51fb517d897ff98f66cea84d7e2b"
+      }
+    },
+    {
+      "assignment_id": "91eea1d289ca9c79b052",
+      "case_id": "p28e0544a7af",
+      "family": "bond",
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "tests_passed",
+      "method_turns": 1,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+      },
+      "agent_tests_on_first_retained_candidate": [
+        true
+      ],
+      "first_retained_candidate_test_status": "passed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 1,
+      "method_visible_test_results": [
+        {
+          "turn": 1,
+          "passed": true,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc"
+        }
+      ],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "c57cc625ff7e5aec1fdd068e48c7600564dff6b6e9bdd57676ef504a454dabdc",
+          "public_test_passed": true
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "cf291e4f60a6c970b3d72e678f8aafedf87b73867ef9670274bcfd80fbe604d7",
+        "method_record.json": "91b5523a1945fd7ba9b45dc497c7a08601eb9b81444e37aeac3d22b35aa53368",
+        "workspace_tool_events.json": "2e15e3b3b5752e3e863c65488c818d7cc8102166b2140a814db65f7ca28ca130"
+      }
+    },
+    {
+      "assignment_id": "a8894ae41d5e356fe9df",
+      "case_id": "p075caabd79b",
+      "family": "trade",
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "starting_correct": true,
+      "eligible_final": true,
+      "final_accepted": true,
+      "final_visible_public_checks_passed": true,
+      "method_stop_reason": "finished",
+      "method_turns": 2,
+      "first_retained_candidate": {
+        "turn": 1,
+        "action": "keep",
+        "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+      },
+      "agent_tests_on_first_retained_candidate": [],
+      "first_retained_candidate_test_status": "not_observed",
+      "source_change_count": 0,
+      "revision_count_after_first_retained_candidate": 0,
+      "source_changes_after_failed_agent_test": 0,
+      "source_changes_after_passing_agent_test": 0,
+      "method_visible_test_count": 0,
+      "method_visible_test_results": [],
+      "method_visible_inspection_count": 0,
+      "timeline": [
+        {
+          "turn": 1,
+          "action": "keep",
+          "outcome": "kept_current_files",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        },
+        {
+          "turn": 2,
+          "action": "finish",
+          "outcome": "finished",
+          "changed_source": false,
+          "source_snapshot_sha256": "aba91cdfc72e5c83bcd5886fdc5aedeb6a2d11cd918cc8c298732dc5fc34303d"
+        }
+      ],
+      "evidence_sha256": {
+        "analysis_record.json": "ba86e702d15a90d0ec0cd986affab909759484971ab1e17b19ca50098bd31710",
+        "method_record.json": "27d6f3634b0e4e4045e1cd91c460f27197b6125ea227a37dbca8cf43e9853814",
+        "workspace_tool_events.json": null
+      }
+    }
+  ]
+}

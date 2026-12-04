@@ -1,0 +1,127 @@
+{
+  "info": {
+    "model_stats": {
+      "instance_cost": 0.0,
+      "tokens_sent": 0.0,
+      "tokens_received": 0.0,
+      "api_calls": 1.0
+    },
+    "exit_status": "exit_cost",
+    "submission": null,
+    "edited_files30": "Empty. No edited files found.",
+    "edited_files50": "Empty. No edited files found.",
+    "edited_files70": "Empty. No edited files found.",
+    "swe_agent_hash": "3ea751c087f32b16e039a2233dd6eefecef325d5",
+    "swe_agent_version": "1.1.0",
+    "swe_rex_version": "1.4.0",
+    "swe_rex_hash": "unavailable"
+  },
+  "trajectory": [
+    {
+      "action": "str_replace_editor view /workspace/cash.py",
+      "observation": "def cash(balance, fee):\n    return balance + fee\n",
+      "response": "Scripted cap check only",
+      "state": {
+        "working_dir": "/workspace"
+      },
+      "thought": "Scripted cap check only",
+      "execution_time": 5.93746080994606e-05,
+      "query": [
+        {
+          "role": "system",
+          "content": "Repair only the supplied financial Python project. Use str_replace_editor to inspect and replace a unique string, run_tests for the fixed public suite, then submit. No shell or networking is available.",
+          "agent": "main",
+          "message_type": "system_prompt"
+        },
+        {
+          "role": "user",
+          "content": "Inspect this financial file.\nEditable project: /workspace",
+          "agent": "main",
+          "message_type": "observation"
+        }
+      ],
+      "extra_info": {}
+    },
+    {
+      "action": "",
+      "observation": "",
+      "response": "Exit due to cost limit",
+      "state": {},
+      "thought": "Exit due to cost limit",
+      "execution_time": 0.0,
+      "query": [
+        {}
+      ],
+      "extra_info": {}
+    }
+  ],
+  "history": [
+    {
+      "role": "system",
+      "content": "Repair only the supplied financial Python project. Use str_replace_editor to inspect and replace a unique string, run_tests for the fixed public suite, then submit. No shell or networking is available.",
+      "agent": "main",
+      "message_type": "system_prompt"
+    },
+    {
+      "role": "user",
+      "content": "Inspect this financial file.\nEditable project: /workspace",
+      "agent": "main",
+      "message_type": "observation"
+    },
+    {
+      "role": "assistant",
+      "content": "Scripted cap check only",
+      "thought": "Scripted cap check only",
+      "action": "str_replace_editor view /workspace/cash.py",
+      "agent": "main",
+      "tool_calls": [
+        {
+          "id": "cap1",
+          "type": "function",
+          "function": {
+            "name": "str_replace_editor",
+            "arguments": "{\"command\": \"view\", \"path\": \"/workspace/cash.py\"}"
+          }
+        }
+      ],
+      "message_type": "action",
+      "thinking_blocks": []
+    },
+    {
+      "role": "tool",
+      "content": "Observation: def cash(balance, fee):\n    return balance + fee\n",
+      "agent": "main",
+      "message_type": "observation",
+      "tool_call_ids": [
+        "cap1"
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": "Exit due to cost limit",
+      "thought": "Exit due to cost limit",
+      "action": "",
+      "agent": "main",
+      "tool_calls": null,
+      "message_type": "action",
+      "thinking_blocks": null
+    },
+    {
+      "role": "user",
+      "content": "Observation: ",
+      "agent": "main",
+      "message_type": "observation"
+    }
+  ],
+  "backend_events": [
+    {
+      "argv": [
+        "str_replace_editor",
+        "view",
+        "/workspace/cash.py"
+      ]
+    }
+  ],
+  "patch": "",
+  "evidence_class": "scripted native call-cap/virtual autosubmission smoke, zero provider calls"
+}

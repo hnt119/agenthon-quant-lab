@@ -1,0 +1,50 @@
+{
+  "family": "fx",
+  "api": "mark_forward",
+  "fields": [
+    "forward_rate",
+    "domestic_present_value"
+  ],
+  "description": "Mark an existing physically settled FX forward before maturity under deterministic continuously compounded curves. foreign_notional is signed units of foreign currency to receive at maturity; domestic payment at maturity is foreign_notional*contract_rate. spot and contract_rate are domestic currency per foreign currency. domestic_rate and foreign_rate are continuously compounded annual decimal rates, years is remaining term. forward_rate is spot*exp((domestic_rate-foreign_rate)*years); domestic_present_value is foreign_notional*(forward_rate-contract_rate)*exp(-domestic_rate*years). It is value to the holder receiving signed foreign notional, in today's domestic currency. No basis, collateral, bid-ask spread or settlement lag.",
+  "domain": {
+    "foreign_notional": "finite [-1e8,1e8] foreign currency",
+    "contract_rate": "finite [0.01,300] domestic/foreign",
+    "spot": "finite [0.01,300] domestic/foreign",
+    "domestic_rate": "finite [-0.05,0.25] per year",
+    "foreign_rate": "finite [-0.05,0.25] per year",
+    "years": "finite [0.01,20] years"
+  },
+  "examples": [
+    {
+      "foreign_notional": 1000,
+      "contract_rate": 1.1,
+      "spot": 1.2,
+      "domestic_rate": 0.05,
+      "foreign_rate": 0.05,
+      "years": 1
+    }
+  ],
+  "runner": {
+    "command": [
+      "python",
+      "-m",
+      "finproj"
+    ],
+    "stdin": "One JSON object containing keyword arguments.",
+    "stdout": "One JSON object containing all specified numeric output fields.",
+    "valid_inputs_only": true,
+    "numeric_tolerance": "Economic grader uses finite numeric comparisons with abs 1e-8 + rel 1e-8. No currency rounding."
+  },
+  "public_statement_check": {
+    "inputs": {
+      "foreign_notional": 18000,
+      "contract_rate": 1.24,
+      "spot": 1.19,
+      "domestic_rate": 0.035,
+      "foreign_rate": 0.018,
+      "years": 0.86
+    },
+    "field": "domestic_present_value",
+    "value": -567.206732832986
+  }
+}

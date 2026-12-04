@@ -1,0 +1,34 @@
+{
+  "id": "financial-source-workflows-v3",
+  "kind": "final operational response-format amendment",
+  "original_science_commit": "7d7a20d9691095bff004a9ea6c63c7526f125f7a",
+  "original_registration_sha256": "28bbb98e090b8835d88e096c139e41cbdc3ff4ebd943eb426223efa8d1e0bf28",
+  "second_registration_sha256": "ef46a572d0fae898c16076b21d8bbad891f6bf6a476f61801cd90de0634a7a2c",
+  "motivation": "The second development smoke stopped when the direct arm returned an otherwise parseable edit followed by an extra closing brace. Its original unanswered status stands.",
+  "changes": {
+    "direct_react_self_debugging": "The provider constrains the outer JSON object to one typed action. File replacements use named source entries. The local decoder translates permitted actions for the frozen method adapters and rejects a malformed reply in full.",
+    "official_swe_agent": "Carry the second registration's single-action schema, prompt, parser and limits unchanged.",
+    "development": "A distinct term-deposit withholding project with eight operational assignments. All arms must deliver an eligible final. Economic correctness on this rehearsal does not determine admission.",
+    "private_records": "Retain exact raw replies before decoding, status and accounting in a third, exclusively created directory. Read the original two closed campaign ledgers without writing to them."
+  },
+  "fixed": ["both model identities", "all twelve scored starts", "96 scored assignment identities and order", "task specifications, examples and method feedback", "editable source and available operations", "method-specific stop and acceptance rules", "independent grader and numerical tolerances", "registered primary comparison and analysis", "per-request limits and cumulative owner ceiling"],
+  "resources": {
+    "currency": "USD",
+    "prior_exposure_nanousd": 1141977900,
+    "prior_unresolved_included_nanousd": 20669950,
+    "gateway_new_exposure_ceiling_nanousd": 18402879725,
+    "original_cumulative_gateway_envelope_nanousd": 19544857625,
+    "owner_cumulative_ceiling_nanousd": 20000000000,
+    "registered_schedule_maximum_new_nanousd": 14606592000,
+    "maximum_development_generations": 38,
+    "maximum_scored_generations": 456,
+    "maximum_free_input_counts": 494,
+    "max_input_tokens_per_generation": 6656,
+    "max_output_tokens_per_generation": 2304,
+    "provider_timeout_seconds": 60,
+    "deadline_hours": 4,
+    "automatic_retries": 0
+  },
+  "final_stopping_rule": "Stop on an unanswered development assignment, an operational failure, uncertain billing, expired qualification or a resource limit. Preserve all prior observations. No further operational amendment is scheduled. Scored assignments run only after eight eligible development finals.",
+  "interpretation": "Development outcomes are operational evidence only. The model-facing syntax was adjusted using development observations before any scored dispatch. Treat the final formats as part of the measured workflows."
+}

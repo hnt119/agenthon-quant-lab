@@ -1,0 +1,259 @@
+{
+  "permitted_source_interface": {
+    "allowed_import_names": {
+      "math": [
+        "ceil",
+        "copysign",
+        "e",
+        "erf",
+        "erfc",
+        "exp",
+        "expm1",
+        "fabs",
+        "floor",
+        "fsum",
+        "inf",
+        "isclose",
+        "isfinite",
+        "log",
+        "log1p",
+        "log2",
+        "nan",
+        "pi",
+        "prod",
+        "sqrt"
+      ],
+      "dataclasses": [
+        "asdict",
+        "dataclass",
+        "field",
+        "replace"
+      ],
+      "datetime": [
+        "date",
+        "timedelta"
+      ],
+      "decimal": [
+        "Decimal",
+        "ROUND_HALF_EVEN"
+      ],
+      "statistics": [
+        "NormalDist",
+        "fmean",
+        "mean",
+        "median"
+      ],
+      "fractions": [
+        "Fraction"
+      ],
+      "typing": [
+        "Iterable",
+        "Mapping",
+        "NamedTuple",
+        "Optional",
+        "Sequence"
+      ]
+    },
+    "allowed_relative_modules": [
+      "",
+      "conventions",
+      "core",
+      "models"
+    ],
+    "allowed_attribute_reads": [
+      "Decimal",
+      "Fraction",
+      "Iterable",
+      "Mapping",
+      "NamedTuple",
+      "NormalDist",
+      "Optional",
+      "ROUND_HALF_EVEN",
+      "Sequence",
+      "accrued_interest",
+      "append",
+      "asdict",
+      "call",
+      "cash",
+      "cash_consideration",
+      "cdf",
+      "ceil",
+      "closing_cash",
+      "copy",
+      "copysign",
+      "count",
+      "dataclass",
+      "date",
+      "days",
+      "dirty_price",
+      "domestic_present_value",
+      "e",
+      "erf",
+      "erfc",
+      "execution_price",
+      "exp",
+      "expected_shortfall",
+      "expm1",
+      "extend",
+      "fabs",
+      "fee",
+      "field",
+      "floor",
+      "fmean",
+      "forward_rate",
+      "fromisoformat",
+      "fsum",
+      "get",
+      "gross_assets",
+      "index",
+      "inf",
+      "interest_paid",
+      "inv_cdf",
+      "isclose",
+      "isfinite",
+      "items",
+      "keys",
+      "liabilities",
+      "log",
+      "log1p",
+      "log2",
+      "mean",
+      "median",
+      "monthly_payment",
+      "nan",
+      "nav",
+      "notional",
+      "pi",
+      "prod",
+      "put",
+      "quantity",
+      "quantize",
+      "remaining_balance",
+      "replace",
+      "reverse",
+      "sort",
+      "sqrt",
+      "sum",
+      "tail_mass",
+      "timedelta",
+      "total_seconds",
+      "unit_price",
+      "values",
+      "var"
+    ],
+    "attribute_writes": false,
+    "forbidden_names": [
+      "breakpoint",
+      "compile",
+      "delattr",
+      "eval",
+      "exec",
+      "exit",
+      "getattr",
+      "globals",
+      "help",
+      "input",
+      "locals",
+      "open",
+      "quit",
+      "setattr",
+      "vars"
+    ],
+    "dunder_names_allowed": [
+      "__name__",
+      "__all__"
+    ],
+    "source_bytes_max": 40000,
+    "source_paths": [
+      "finproj/__init__.py",
+      "finproj/core.py",
+      "finproj/models.py",
+      "finproj/conventions.py"
+    ],
+    "ordinary_constructs": "Arithmetic, conditionals, loops, local functions, dict/list subscripting, item assignment and deletion. No arbitrary import, introspection, filesystem, networking, commands or new paths. New model-field names are not automatically permitted attribute reads; return the supplied dataclass through its constructor or keep local numeric variables/dict keys. Protected CLI/tests can read output fields.",
+    "validator_sha256": "d1f91f380543c9d256ac5fd8f6127da5ae5a716d69e0d0000f70fbbf9ecba119"
+  },
+  "schema_version": 1,
+  "case_id": "p06",
+  "family": "contingent_claims",
+  "api": "barrier_note",
+  "contract": "Discretely observed down-and-out note cash receipts, without discounting. Start alive. At EACH observation first test level<=barrier. On breach, redeem notional*level/initial_level immediately, pay NO coupon on that date even if coupon_due, retain earlier paid coupons, stop processing later observations. If alive after the barrier check and coupon_due is true, pay notional*coupon_rate. If no breach occurs, redeem full notional after the last observation. coupon_rate is per due observation, not annualized. Return knocked_out as numeric0or1. No continuous monitoring, recovery lag, interest or interim principal.",
+  "valid_inputs": "notional [1,1e7], coupon_rate[0,.2], initial_level(0,1e5], barrier(0,initial_level); observations1..8 {level:(0,1e5],coupon_due:bool}.",
+  "outputs": {
+    "coupons": "finite numeric; units specified in contract",
+    "principal_redemption": "finite numeric; units specified in contract",
+    "total_cash": "finite numeric; units specified in contract",
+    "knocked_out": "finite numeric; units specified in contract"
+  },
+  "numeric_tolerance": "math.isclose(rel_tol=1e-8,abs_tol=1e-8), i.e. maximum of absolute and relative tolerance; exact output field set; no bool substitutes",
+  "public_examples": [
+    {
+      "id": "p06:public:01",
+      "kwargs": {
+        "notional": 1000,
+        "coupon_rate": 0.03,
+        "barrier": 70,
+        "initial_level": 100,
+        "observations": [
+          {
+            "level": 90,
+            "coupon_due": true
+          },
+          {
+            "level": 70,
+            "coupon_due": true
+          },
+          {
+            "level": 100,
+            "coupon_due": true
+          }
+        ]
+      },
+      "expected": {
+        "coupons": 30.0,
+        "principal_redemption": 700.0,
+        "total_cash": 730.0,
+        "knocked_out": 1.0
+      }
+    },
+    {
+      "id": "p06:public:02",
+      "kwargs": {
+        "notional": 2500,
+        "coupon_rate": 0.02,
+        "barrier": 80,
+        "initial_level": 120,
+        "observations": [
+          {
+            "level": 115,
+            "coupon_due": false
+          },
+          {
+            "level": 75,
+            "coupon_due": true
+          }
+        ]
+      },
+      "expected": {
+        "coupons": 0,
+        "principal_redemption": 1562.5,
+        "total_cash": 1562.5,
+        "knocked_out": 1.0
+      }
+    }
+  ],
+  "execution": "Python3.12+ standard library only; JSON stdin kwargs to python -m finproj; exactly one numeric JSON output object; valid inputs only.",
+  "editable_paths": [
+    "finproj/__init__.py",
+    "finproj/core.py",
+    "finproj/conventions.py",
+    "finproj/models.py"
+  ],
+  "protected_paths": [
+    "finproj/__main__.py",
+    "tests/test_examples.py",
+    "case_spec.json",
+    "README.md",
+    "pyproject.toml"
+  ]
+}

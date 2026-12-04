@@ -1,0 +1,13 @@
+{
+  "actual_invoice_paid_usd": null,
+  "carried_prior_nanousd": 1141977900,
+  "cumulative_exposure_nanousd": 1717042900,
+  "database_bytes_unchanged": true,
+  "generation_dispatched": 235,
+  "held_nanousd": 0,
+  "passed": true,
+  "raw_usage_recomputed": 235,
+  "read_only": true,
+  "schema": "failed-proposal-prior-reconciliation/v1",
+  "settled_nanousd": 575065000
+}

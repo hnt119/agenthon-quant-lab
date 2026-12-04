@@ -18,7 +18,13 @@
     "matched_registration": "24d540a7c044972e6c50f260bc3ec21758ce71cf",
     "matched_stopped_results": "ec8d73025b3134e7ec7382ba3a1308cf1631bc54",
     "successor_registered": "1db8b006052abf1d7818175a16bad1a0cfff0238",
-    "successor_results": "1b67298425e42962232d19d964c32d70134c6452"
+    "successor_results": "1b67298425e42962232d19d964c32d70134c6452",
+    "source_repair_frozen": "2e3853c40449159e07491e5845bd4af1e3da998c",
+    "source_repair_results": "2a9cb11abf035d85276aa7b45e2129f5bc09a145",
+    "source_rule_correction": "634a89c327289cad9d66296df0b53636ce207525",
+    "paired_feedback_results": "45109c18fc0a0a858dc6da33335cba826bdd6d93",
+    "paired_feedback_freeze": "7ee082049d9babf7c75e47d1c15a3c13203fc143",
+    "paired_feedback_presentation": "ccb701c600b6f37cce8df7a36c0bf7495d241d14"
   },
   "stages": [
     {
@@ -116,10 +122,12 @@
     {
       "id": "improving-workflows",
       "title": "Improving agent workflows",
-      "state": "completed comparison; earlier campaign stopped",
-      "question": "Which observation helps a model repair a program when several causes produce the same discrepancy?",
+      "state": "three completed comparisons; earlier operational stop",
+      "question": "Which workflows repair financial defects and preserve correct programs when models select edits or write the code themselves?",
       "study_ids": [
         "matched-financial-repair-v2",
+        "financial-source-workflows-v3",
+        "failed-proposal-feedback-v1",
         "future-workflows"
       ]
     }
@@ -749,6 +757,116 @@
       "label": "Regrade both phases and regenerate the report",
       "revision": "successor_results",
       "path": "reports/matched-financial-repair-v2/README.md#cost-limits-and-reproduction"
+    },
+    "source_protocol": {
+      "label": "Design and criteria for source-level repair",
+      "revision": "source_repair_frozen",
+      "path": "studies/financial_source_workflows/protocol.json"
+    },
+    "source_final_freeze": {
+      "label": "Final registered inputs and assignment order",
+      "revision": "source_repair_frozen",
+      "path": "studies/financial_source_workflows/final_wire/registration.json"
+    },
+    "source_native": {
+      "label": "Pinned official SWE-agent integration and method limits",
+      "revision": "source_repair_frozen",
+      "path": "studies/financial_source_workflows/upstream/INTEGRATION.md"
+    },
+    "source_report": {
+      "revision": "source_rule_correction",
+      "path": "reports/financial-source-workflows-v3/README.md",
+      "label": "Corrected study findings and interface limits"
+    },
+    "source_exhibit": {
+      "revision": "source_rule_correction",
+      "path": "reports/financial-source-workflows-v3/corrected-v1/public.json",
+      "label": "Corrected eight-row acceptance and diagnostic exhibit"
+    },
+    "source_replay": {
+      "label": "Public source and normalized accounting for offline replay",
+      "revision": "source_repair_results",
+      "path": "reports/financial-source-workflows-v3/capture.json.gz"
+    },
+    "source_verification": {
+      "label": "Independent numerical and usage checks",
+      "revision": "source_repair_results",
+      "path": "reports/financial-source-workflows-v3/verification.json"
+    },
+    "source_eligibility": {
+      "label": "Native final eligibility and written-rule sensitivity",
+      "revision": "source_repair_results",
+      "path": "reports/financial-source-workflows-v3/eligibility-audit.json"
+    },
+    "source_billing": {
+      "label": "Reconciliation of 235 original provider receipts",
+      "revision": "source_repair_results",
+      "path": "reports/financial-source-workflows-v3/billing.json"
+    },
+    "source_reproduce": {
+      "revision": "source_rule_correction",
+      "path": "reports/financial-source-workflows-v3/corrected-v1/README.md",
+      "label": "Reproduce the corrected public exhibit"
+    },
+    "source_corrected_check": {
+      "revision": "source_rule_correction",
+      "path": "reports/financial-source-workflows-v3/corrected-v1/checker-receipt.json",
+      "label": "Independent check of all 96 final decisions"
+    },
+    "source_stdlib": {
+      "revision": "source_rule_correction",
+      "path": "reports/financial-source-workflows-v3/stdlib-feasibility-v1.json",
+      "label": "Four unchanged programs under the separately documented interface"
+    },
+    "source_original": {
+      "revision": "source_rule_correction",
+      "path": "reports/financial-source-workflows-v3/recorded-analysis-v1.md",
+      "label": "Original runner output with two missing finals"
+    },
+    "paired_freeze": {
+      "revision": "paired_feedback_freeze",
+      "path": "studies/failed_proposal_feedback/registration.json",
+      "label": "Case roster and frozen code hashes"
+    },
+    "paired_study": {
+      "revision": "paired_feedback_presentation",
+      "path": "studies/failed_proposal_feedback/README.md",
+      "label": "Financial grading, revision access and evidence custody"
+    },
+    "paired_exhibit": {
+      "revision": "paired_feedback_results",
+      "path": "reports/failed-proposal-feedback-v1/public.json",
+      "label": "First proposals, paired revisions and refund discrepancy"
+    },
+    "paired_checks": {
+      "revision": "paired_feedback_results",
+      "path": "reports/failed-proposal-feedback-v1/verification.json",
+      "label": "Offline source replay of all 30 answers"
+    },
+    "paired_arithmetic": {
+      "revision": "paired_feedback_results",
+      "path": "reports/failed-proposal-feedback-v1/arithmetic.json",
+      "label": "Independent financial checks of 180 recorded probe outcomes"
+    },
+    "paired_billing": {
+      "revision": "paired_feedback_results",
+      "path": "reports/failed-proposal-feedback-v1/billing-audit.json",
+      "label": "Repriced original usage and cumulative exposure"
+    },
+    "paired_report": {
+      "revision": "paired_feedback_presentation",
+      "path": "reports/failed-proposal-feedback-v1/README.md",
+      "label": "One eligible refund repair across 24 scored proposals"
+    },
+    "paired_reproduction": {
+      "revision": "paired_feedback_presentation",
+      "path": "reports/failed-proposal-feedback-v1/README.md#reproduce-the-result-offline",
+      "label": "Reproduce the paired result from the public capture"
+    },
+    "failed_proposal_protocol": {
+      "revision": "paired_feedback_freeze",
+      "path": "studies/failed_proposal_feedback/protocol.json",
+      "label": "Registered paired revision protocol"
     }
   },
   "studies": [
@@ -1380,6 +1498,123 @@
           "evidence": [
             "successor_reproduce",
             "successor_replay"
+          ]
+        }
+      }
+    },
+    {
+      "id": "financial-source-workflows-v3",
+      "title": "Repairing financial Python programs",
+      "state": "completed",
+      "question": "Which workflows deliver correct financial software when they must author edits and preserve working programs?",
+      "finding": "Luna direct passed 12/12 and constrained official SWE-agent passed 11/12. One missing final leaves their paired difference between −8.33 and 0 percentage points. Four programs rejected by the registered Python interface passed all numerical checks in a separate offline replay. All 24 Self-Debugging initial proposals passed, leaving revision untested.",
+      "evidence_kind": "Completed provider evaluation and independent isolated financial replay on twelve authored starting projects",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "architecture",
+            "source_native"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "source_protocol"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "source_protocol",
+            "source_final_freeze"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "source_native",
+            "source_final_freeze"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "source_exhibit",
+            "source_replay"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "source_corrected_check",
+            "source_stdlib",
+            "source_verification",
+            "source_original",
+            "source_billing"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "source_report",
+            "source_exhibit"
+          ],
+          "status": "partial"
+        },
+        "reproduction": {
+          "evidence": [
+            "source_reproduce",
+            "source_replay"
+          ]
+        }
+      }
+    },
+    {
+      "id": "failed-proposal-feedback-v1",
+      "title": "Revising a failed financial proposal",
+      "state": "completed",
+      "question": "After a numerical check fails, does showing the observed discrepancy improve the next repair?",
+      "finding": "Twenty-three of 24 first proposals passed. Both revisions fixed the only remaining failure. One comparison was insufficient to determine whether detailed feedback generally improves repair.",
+      "evidence_kind": "Completed paired model revisions on a fixed synthetic roster, with independent financial arithmetic and isolated source replay",
+      "stages": {
+        "foundations": {
+          "evidence": [
+            "source_original",
+            "source_report"
+          ]
+        },
+        "hypothesis": {
+          "evidence": [
+            "failed_proposal_protocol"
+          ]
+        },
+        "design": {
+          "evidence": [
+            "failed_proposal_protocol",
+            "paired_freeze"
+          ]
+        },
+        "implementation": {
+          "evidence": [
+            "paired_study",
+            "paired_freeze"
+          ]
+        },
+        "evaluation": {
+          "evidence": [
+            "paired_exhibit"
+          ]
+        },
+        "verification": {
+          "evidence": [
+            "paired_checks",
+            "paired_arithmetic",
+            "paired_billing"
+          ]
+        },
+        "findings": {
+          "evidence": [
+            "paired_report",
+            "paired_exhibit"
+          ]
+        },
+        "reproduction": {
+          "evidence": [
+            "paired_reproduction"
           ]
         }
       }

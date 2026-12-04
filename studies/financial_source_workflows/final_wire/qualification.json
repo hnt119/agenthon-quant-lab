@@ -1,0 +1,40 @@
+{
+  "scope": "Offline qualification under Python 3.12, the registered Docker image and pinned official SWE-agent",
+  "financial_or_model_inference": "Scripted term-deposit rehearsal only. Zero live generation requests or new charges in this qualification.",
+  "focused_tests": {
+    "run": 133,
+    "passed": 133,
+    "skipped": 0
+  },
+  "repository_tests": {
+    "run": 501,
+    "passed": 500,
+    "skipped": 1,
+    "skip_reason": "existing hosted manual clock evidence check"
+  },
+  "independent_review": {
+    "scored_assignment_records_and_order_identical": 96,
+    "all_authorized_slots_checked": 104,
+    "same_four_editable_paths_and_original_method_adapters": true,
+    "correction_before_freeze": "Preserve raw Unicode in the decoded action. A 4201-character wire response previously expanded to 24667 characters. The actual original adapter now accepts the 4167-character decoded edit. Raw responses above 24000 characters remain inadmissible.",
+    "actual_model_schema_acceptance": "Not tested for this version. Each generation requires a successful exact-body input count and a durable reservation."
+  },
+  "closed_runs": {
+    "generations_independently_repriced": 21,
+    "settled_list_nanousd": 47552275,
+    "held_from_these_runs_nanousd": 0,
+    "historical_held_nanousd": 20669950,
+    "total_exposure_nanousd": 1141977900,
+    "actual_invoice_usd": null
+  },
+  "rehearsal": {
+    "development_slots": 8,
+    "eligible_finals": 8,
+    "passed_public_checks": 8,
+    "mock_generation_responses": 22,
+    "model_observations": 0,
+    "scored_dispatches": 0,
+    "receipt": "deposit-mechanism-rehearsal.json",
+    "repeat_check": "The final decoder rehearsal reproduced every economic output, method action, source artifact, eligibility result and billing count. Unittest output includes elapsed time and its raw text hash can differ."
+  }
+}

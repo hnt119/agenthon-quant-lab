@@ -1,0 +1,51 @@
+{
+  "family": "risk",
+  "api": "expected_shortfall",
+  "fields": [
+    "var",
+    "expected_shortfall",
+    "tail_mass"
+  ],
+  "description": "Compute empirical one-period loss risk for an equally weighted finite sample. Each input loss is in the same currency; positive means loss and negative means gain. Sort ascending, n observations. var is the left quantile at confidence: sorted_losses[ceil(n*confidence)-1]. expected_shortfall is the probability integral over the worst 1-confidence mass, divided by 1-confidence. Each observation has probability 1/n, so include a fractional boundary observation when n*(1-confidence) is not integral. tail_mass reports n*(1-confidence) in observation units (not probability, currency or integer count). Duplicates are separate observations. No normal approximation, time scaling, or positive clipping.",
+  "domain": {
+    "losses": "list length 2..500, finite [-1e7,1e7] currency values",
+    "confidence": "finite [0.5,0.995] probability"
+  },
+  "examples": [
+    {
+      "losses": [
+        -10,
+        0,
+        10,
+        20
+      ],
+      "confidence": 0.5
+    }
+  ],
+  "runner": {
+    "command": [
+      "python",
+      "-m",
+      "finproj"
+    ],
+    "stdin": "One JSON object containing keyword arguments.",
+    "stdout": "One JSON object containing all specified numeric output fields.",
+    "valid_inputs_only": true,
+    "numeric_tolerance": "Economic grader uses finite numeric comparisons with abs 1e-8 + rel 1e-8. No currency rounding."
+  },
+  "public_statement_check": {
+    "inputs": {
+      "losses": [
+        -1,
+        0,
+        3,
+        7,
+        12,
+        20
+      ],
+      "confidence": 0.77
+    },
+    "field": "expected_shortfall",
+    "value": 17.797101449275363
+  }
+}

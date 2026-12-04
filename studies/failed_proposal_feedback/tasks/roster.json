@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "p01",
+      "scope": "scored",
+      "family": "execution",
+      "path": "scored/p01"
+    },
+    {
+      "case_id": "p02",
+      "scope": "scored",
+      "family": "execution",
+      "path": "scored/p02"
+    },
+    {
+      "case_id": "p03",
+      "scope": "scored",
+      "family": "portfolio",
+      "path": "scored/p03"
+    },
+    {
+      "case_id": "p04",
+      "scope": "scored",
+      "family": "portfolio",
+      "path": "scored/p04"
+    },
+    {
+      "case_id": "p05",
+      "scope": "scored",
+      "family": "contingent_claims",
+      "path": "scored/p05"
+    },
+    {
+      "case_id": "p06",
+      "scope": "scored",
+      "family": "contingent_claims",
+      "path": "scored/p06"
+    },
+    {
+      "case_id": "p07",
+      "scope": "scored",
+      "family": "fixed_income",
+      "path": "scored/p07"
+    },
+    {
+      "case_id": "p08",
+      "scope": "scored",
+      "family": "fixed_income",
+      "path": "scored/p08"
+    },
+    {
+      "case_id": "p09",
+      "scope": "scored",
+      "family": "risk",
+      "path": "scored/p09"
+    },
+    {
+      "case_id": "p10",
+      "scope": "scored",
+      "family": "risk",
+      "path": "scored/p10"
+    },
+    {
+      "case_id": "p11",
+      "scope": "scored",
+      "family": "credit",
+      "path": "scored/p11"
+    },
+    {
+      "case_id": "p12",
+      "scope": "scored",
+      "family": "credit",
+      "path": "scored/p12"
+    },
+    {
+      "case_id": "dev01",
+      "scope": "development",
+      "family": "remittance",
+      "path": "development/dev01"
+    },
+    {
+      "case_id": "dev02",
+      "scope": "development",
+      "family": "fifo_tax_lots",
+      "path": "development/dev02"
+    }
+  ]
+}

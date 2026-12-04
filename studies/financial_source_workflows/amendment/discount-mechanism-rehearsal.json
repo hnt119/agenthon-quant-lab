@@ -1,0 +1,810 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "offline_scripted_mechanism_rehearsal",
+  "warning": "Model names are labels only. All envelopes, token counts and latencies are deterministic mocks; no model-quality, provider-access, empirical cost or latency evidence.",
+  "live_model_calls": 0,
+  "model_observations": 0,
+  "actual_paid_usd": 0,
+  "scored_assignments": 0,
+  "development_assignments": 8,
+  "mock_generation_envelopes": 22,
+  "mock_count_envelopes": 22,
+  "financial_units": "invoice currency; present costs/savings at valuation date; unrounded ACT/365F",
+  "statement_inputs": {
+    "invoice_amount": 10000,
+    "discount_rate": 0.02,
+    "annual_rate": 0.1,
+    "valuation_date": "2028-02-01",
+    "discount_date": "2028-02-11",
+    "due_date": "2028-03-02"
+  },
+  "independent_expected": {
+    "early_payment": 9800.0,
+    "present_cost_waiting": 9918.14507010879,
+    "present_cost_early": 9773.187431249222,
+    "npv_savings": 144.95763885956876
+  },
+  "source_frozen_transport_sha256": "387b805acf508b57318900200417c91694791305dd3170b76b84fd449dd7d8d0",
+  "official_swe_agent_commit": "3ea751c087f32b16e039a2233dd6eefecef325d5",
+  "image": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "container_flags": [
+    "--pull",
+    "never",
+    "--network",
+    "none",
+    "--read-only",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges=true",
+    "--pids-limit",
+    "30",
+    "--memory",
+    "128m",
+    "--memory-swap",
+    "128m",
+    "--cpus",
+    "0.5",
+    "--user",
+    "65534:65534",
+    "--tmpfs",
+    "/workspace:rw,nosuid,nodev,noexec,size=4m,mode=1777",
+    "--tmpfs",
+    "/tmp:rw,nosuid,nodev,noexec,size=12m,mode=1777",
+    "--workdir",
+    "/workspace"
+  ],
+  "mock_gateway_totals": {
+    "settled_nanousd": 4620000,
+    "held_nanousd": 0,
+    "new_exposure_nanousd": 4620000,
+    "prior_nanousd": 1095540775,
+    "total_exposure_nanousd": 1100160775,
+    "calls_reserved": 22,
+    "actual_paid_usd": 0,
+    "mode": "offline_mock"
+  },
+  "rows": [
+    {
+      "model_label": "gpt-6-luna",
+      "method": "direct",
+      "scope": "offline_development_only",
+      "assignment_id": "11abef5c5d4d3f483e75",
+      "scripted_policy_path": [
+        "patch"
+      ],
+      "scripted_response_count": 1,
+      "before_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 198.36290140217534,
+        "present_cost_early": 9719.782168706615,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "expected_output": {
+        "early_payment": 9800.0,
+        "present_cost_waiting": 9918.14507010879,
+        "present_cost_early": 9773.187431249222,
+        "npv_savings": 144.95763885956876
+      },
+      "final_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 144.95763885956876,
+        "present_cost_early": 9773.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "npv_savings_error_before": 53.40526254260658,
+      "npv_savings_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... FAIL\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... FAIL\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n======================================================================\nFAIL: test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 14, in test_dated_opportunity_cost\n    self.assertAlmostEqual(result.present_cost_early, 9800 * exp(-.10*10/365))\nAssertionError: 9719.782168706615 != 9773.187431249222 within 7 places (53.40526254260658 difference)\n\n======================================================================\nFAIL: test_payment_today (tests.test_examples.Examples.test_payment_today)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 19, in test_payment_today\n    self.assertAlmostEqual(result.present_cost_early, 4950)\nAssertionError: 4925.6491336784975 != 4950 within 7 places (24.350866321502508 difference)\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nFAILED (failures=2)\n"
+      },
+      "final_test": {
+        "passed": true,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... ok\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... ok\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+      },
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "11abef5c5d4d3f483e75",
+          "project_id": "development-merchant-discount-v2",
+          "scope": "development",
+          "model": "gpt-6-luna",
+          "method": "direct"
+        },
+        "status": "completed",
+        "requests": 1,
+        "responses": 1,
+        "method_turns": 1,
+        "final_available": true,
+        "operational_only": true,
+        "stop_reason": "direct_attempt_complete",
+        "tool_calls": 0,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 1
+      },
+      "tool_events": [],
+      "method_stop_reason": "direct_attempt_complete",
+      "provisional_output": null,
+      "final_source_sha256": {
+        "finproj/__init__.py": "00b086586f0bf96b3e7d6a15f46d1338254140b5e33e9726483a9a6d810a775a",
+        "finproj/conventions.py": "89fe6d825136ba5063986a63bdc8b54fcffd3acf81715f99b6884678e9d8198e",
+        "finproj/core.py": "7c603bca71036d41738cfb21510fcf9abee897b323a8efb50ce518991e85ec8e",
+        "finproj/models.py": "d08bbbd534f4b030d224fe8026e9ebdacdee68f8343e94ca4c8f7ea9157cebf5"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 1,
+        "timed_generation_requests": 1
+      }
+    },
+    {
+      "model_label": "gpt-6-luna",
+      "method": "react",
+      "scope": "offline_development_only",
+      "assignment_id": "6ae4453d9b52bc199ee3",
+      "scripted_policy_path": [
+        "inspect",
+        "patch",
+        "test",
+        "finish"
+      ],
+      "scripted_response_count": 4,
+      "before_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 198.36290140217534,
+        "present_cost_early": 9719.782168706615,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "expected_output": {
+        "early_payment": 9800.0,
+        "present_cost_waiting": 9918.14507010879,
+        "present_cost_early": 9773.187431249222,
+        "npv_savings": 144.95763885956876
+      },
+      "final_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 144.95763885956876,
+        "present_cost_early": 9773.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "npv_savings_error_before": 53.40526254260658,
+      "npv_savings_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... FAIL\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... FAIL\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n======================================================================\nFAIL: test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 14, in test_dated_opportunity_cost\n    self.assertAlmostEqual(result.present_cost_early, 9800 * exp(-.10*10/365))\nAssertionError: 9719.782168706615 != 9773.187431249222 within 7 places (53.40526254260658 difference)\n\n======================================================================\nFAIL: test_payment_today (tests.test_examples.Examples.test_payment_today)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 19, in test_payment_today\n    self.assertAlmostEqual(result.present_cost_early, 4950)\nAssertionError: 4925.6491336784975 != 4950 within 7 places (24.350866321502508 difference)\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nFAILED (failures=2)\n"
+      },
+      "final_test": {
+        "passed": true,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... ok\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... ok\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+      },
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "6ae4453d9b52bc199ee3",
+          "project_id": "development-merchant-discount-v2",
+          "scope": "development",
+          "model": "gpt-6-luna",
+          "method": "react"
+        },
+        "status": "completed",
+        "requests": 4,
+        "responses": 4,
+        "method_turns": 4,
+        "final_available": true,
+        "operational_only": true,
+        "stop_reason": "finished",
+        "tool_calls": 2,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 4
+      },
+      "tool_events": [
+        {
+          "changed": false,
+          "kind": "inspect",
+          "outcome": "returned"
+        },
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        }
+      ],
+      "method_stop_reason": "finished",
+      "provisional_output": null,
+      "final_source_sha256": {
+        "finproj/__init__.py": "00b086586f0bf96b3e7d6a15f46d1338254140b5e33e9726483a9a6d810a775a",
+        "finproj/conventions.py": "89fe6d825136ba5063986a63bdc8b54fcffd3acf81715f99b6884678e9d8198e",
+        "finproj/core.py": "7c603bca71036d41738cfb21510fcf9abee897b323a8efb50ce518991e85ec8e",
+        "finproj/models.py": "d08bbbd534f4b030d224fe8026e9ebdacdee68f8343e94ca4c8f7ea9157cebf5"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 4,
+        "timed_generation_requests": 4
+      }
+    },
+    {
+      "model_label": "gpt-6-luna",
+      "method": "self_debugging",
+      "scope": "offline_development_only",
+      "assignment_id": "02fe05faf6a23055d30a",
+      "scripted_policy_path": [
+        "patch",
+        "patch"
+      ],
+      "scripted_response_count": 2,
+      "before_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 198.36290140217534,
+        "present_cost_early": 9719.782168706615,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "expected_output": {
+        "early_payment": 9800.0,
+        "present_cost_waiting": 9918.14507010879,
+        "present_cost_early": 9773.187431249222,
+        "npv_savings": 144.95763885956876
+      },
+      "final_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 144.95763885956876,
+        "present_cost_early": 9773.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "npv_savings_error_before": 53.40526254260658,
+      "npv_savings_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... FAIL\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... FAIL\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n======================================================================\nFAIL: test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 14, in test_dated_opportunity_cost\n    self.assertAlmostEqual(result.present_cost_early, 9800 * exp(-.10*10/365))\nAssertionError: 9719.782168706615 != 9773.187431249222 within 7 places (53.40526254260658 difference)\n\n======================================================================\nFAIL: test_payment_today (tests.test_examples.Examples.test_payment_today)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 19, in test_payment_today\n    self.assertAlmostEqual(result.present_cost_early, 4950)\nAssertionError: 4925.6491336784975 != 4950 within 7 places (24.350866321502508 difference)\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nFAILED (failures=2)\n"
+      },
+      "final_test": {
+        "passed": true,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... ok\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... ok\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+      },
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "02fe05faf6a23055d30a",
+          "project_id": "development-merchant-discount-v2",
+          "scope": "development",
+          "model": "gpt-6-luna",
+          "method": "self_debugging"
+        },
+        "status": "completed",
+        "requests": 2,
+        "responses": 2,
+        "method_turns": 2,
+        "final_available": true,
+        "operational_only": true,
+        "stop_reason": "tests_passed",
+        "tool_calls": 2,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 2
+      },
+      "tool_events": [
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        },
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        }
+      ],
+      "method_stop_reason": "tests_passed",
+      "provisional_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 143.95763885956876,
+        "present_cost_early": 9774.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "final_source_sha256": {
+        "finproj/__init__.py": "00b086586f0bf96b3e7d6a15f46d1338254140b5e33e9726483a9a6d810a775a",
+        "finproj/conventions.py": "89fe6d825136ba5063986a63bdc8b54fcffd3acf81715f99b6884678e9d8198e",
+        "finproj/core.py": "7c603bca71036d41738cfb21510fcf9abee897b323a8efb50ce518991e85ec8e",
+        "finproj/models.py": "d08bbbd534f4b030d224fe8026e9ebdacdee68f8343e94ca4c8f7ea9157cebf5"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 2,
+        "timed_generation_requests": 2
+      }
+    },
+    {
+      "model_label": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "scope": "offline_development_only",
+      "assignment_id": "818a61bd79a1f93b297b",
+      "scripted_policy_path": [
+        "run_tests",
+        "str_replace_editor",
+        "str_replace_editor",
+        "submit"
+      ],
+      "scripted_response_count": 4,
+      "before_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 198.36290140217534,
+        "present_cost_early": 9719.782168706615,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "expected_output": {
+        "early_payment": 9800.0,
+        "present_cost_waiting": 9918.14507010879,
+        "present_cost_early": 9773.187431249222,
+        "npv_savings": 144.95763885956876
+      },
+      "final_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 144.95763885956876,
+        "present_cost_early": 9773.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "npv_savings_error_before": 53.40526254260658,
+      "npv_savings_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... FAIL\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... FAIL\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n======================================================================\nFAIL: test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 14, in test_dated_opportunity_cost\n    self.assertAlmostEqual(result.present_cost_early, 9800 * exp(-.10*10/365))\nAssertionError: 9719.782168706615 != 9773.187431249222 within 7 places (53.40526254260658 difference)\n\n======================================================================\nFAIL: test_payment_today (tests.test_examples.Examples.test_payment_today)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 19, in test_payment_today\n    self.assertAlmostEqual(result.present_cost_early, 4950)\nAssertionError: 4925.6491336784975 != 4950 within 7 places (24.350866321502508 difference)\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nFAILED (failures=2)\n"
+      },
+      "final_test": {
+        "passed": true,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... ok\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... ok\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+      },
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "818a61bd79a1f93b297b",
+          "project_id": "development-merchant-discount-v2",
+          "scope": "development",
+          "model": "gpt-6-luna",
+          "method": "swe_agent_official"
+        },
+        "status": "completed",
+        "requests": 4,
+        "responses": 4,
+        "method_turns": 4,
+        "final_available": true,
+        "operational_only": true,
+        "native_queries": 4,
+        "stop_reason": "submitted",
+        "tool_calls": 3,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 4
+      },
+      "tool_events": [
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        },
+        {
+          "argv": [
+            "str_replace_editor",
+            "view",
+            "/workspace/finproj/core.py"
+          ],
+          "changed": false,
+          "kind": "inspect",
+          "outcome": "returned"
+        },
+        {
+          "argv": [
+            "str_replace_editor",
+            "str_replace",
+            "/workspace/finproj/core.py",
+            "--old_str",
+            "present_early = early_payment * discount_factor(annual_rate, due_days / 365)",
+            "--new_str",
+            "present_early = early_payment * discount_factor(annual_rate, early_days / 365)"
+          ],
+          "changed": true,
+          "kind": "edit",
+          "outcome": "returned"
+        }
+      ],
+      "method_stop_reason": "submitted",
+      "provisional_output": null,
+      "final_source_sha256": {
+        "finproj/__init__.py": "00b086586f0bf96b3e7d6a15f46d1338254140b5e33e9726483a9a6d810a775a",
+        "finproj/conventions.py": "89fe6d825136ba5063986a63bdc8b54fcffd3acf81715f99b6884678e9d8198e",
+        "finproj/core.py": "7c603bca71036d41738cfb21510fcf9abee897b323a8efb50ce518991e85ec8e",
+        "finproj/models.py": "d08bbbd534f4b030d224fe8026e9ebdacdee68f8343e94ca4c8f7ea9157cebf5"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 4,
+        "timed_generation_requests": 4
+      }
+    },
+    {
+      "model_label": "gpt-6.2-sol",
+      "method": "direct",
+      "scope": "offline_development_only",
+      "assignment_id": "389c9790893847d529a1",
+      "scripted_policy_path": [
+        "patch"
+      ],
+      "scripted_response_count": 1,
+      "before_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 198.36290140217534,
+        "present_cost_early": 9719.782168706615,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "expected_output": {
+        "early_payment": 9800.0,
+        "present_cost_waiting": 9918.14507010879,
+        "present_cost_early": 9773.187431249222,
+        "npv_savings": 144.95763885956876
+      },
+      "final_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 144.95763885956876,
+        "present_cost_early": 9773.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "npv_savings_error_before": 53.40526254260658,
+      "npv_savings_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... FAIL\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... FAIL\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n======================================================================\nFAIL: test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 14, in test_dated_opportunity_cost\n    self.assertAlmostEqual(result.present_cost_early, 9800 * exp(-.10*10/365))\nAssertionError: 9719.782168706615 != 9773.187431249222 within 7 places (53.40526254260658 difference)\n\n======================================================================\nFAIL: test_payment_today (tests.test_examples.Examples.test_payment_today)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 19, in test_payment_today\n    self.assertAlmostEqual(result.present_cost_early, 4950)\nAssertionError: 4925.6491336784975 != 4950 within 7 places (24.350866321502508 difference)\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nFAILED (failures=2)\n"
+      },
+      "final_test": {
+        "passed": true,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... ok\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... ok\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+      },
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "389c9790893847d529a1",
+          "project_id": "development-merchant-discount-v2",
+          "scope": "development",
+          "model": "gpt-6.2-sol",
+          "method": "direct"
+        },
+        "status": "completed",
+        "requests": 1,
+        "responses": 1,
+        "method_turns": 1,
+        "final_available": true,
+        "operational_only": true,
+        "stop_reason": "direct_attempt_complete",
+        "tool_calls": 0,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 1
+      },
+      "tool_events": [],
+      "method_stop_reason": "direct_attempt_complete",
+      "provisional_output": null,
+      "final_source_sha256": {
+        "finproj/__init__.py": "00b086586f0bf96b3e7d6a15f46d1338254140b5e33e9726483a9a6d810a775a",
+        "finproj/conventions.py": "89fe6d825136ba5063986a63bdc8b54fcffd3acf81715f99b6884678e9d8198e",
+        "finproj/core.py": "7c603bca71036d41738cfb21510fcf9abee897b323a8efb50ce518991e85ec8e",
+        "finproj/models.py": "d08bbbd534f4b030d224fe8026e9ebdacdee68f8343e94ca4c8f7ea9157cebf5"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 1,
+        "timed_generation_requests": 1
+      }
+    },
+    {
+      "model_label": "gpt-6.2-sol",
+      "method": "react",
+      "scope": "offline_development_only",
+      "assignment_id": "ac1cfba88ae7e4e1858e",
+      "scripted_policy_path": [
+        "inspect",
+        "patch",
+        "test",
+        "finish"
+      ],
+      "scripted_response_count": 4,
+      "before_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 198.36290140217534,
+        "present_cost_early": 9719.782168706615,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "expected_output": {
+        "early_payment": 9800.0,
+        "present_cost_waiting": 9918.14507010879,
+        "present_cost_early": 9773.187431249222,
+        "npv_savings": 144.95763885956876
+      },
+      "final_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 144.95763885956876,
+        "present_cost_early": 9773.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "npv_savings_error_before": 53.40526254260658,
+      "npv_savings_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... FAIL\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... FAIL\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n======================================================================\nFAIL: test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 14, in test_dated_opportunity_cost\n    self.assertAlmostEqual(result.present_cost_early, 9800 * exp(-.10*10/365))\nAssertionError: 9719.782168706615 != 9773.187431249222 within 7 places (53.40526254260658 difference)\n\n======================================================================\nFAIL: test_payment_today (tests.test_examples.Examples.test_payment_today)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 19, in test_payment_today\n    self.assertAlmostEqual(result.present_cost_early, 4950)\nAssertionError: 4925.6491336784975 != 4950 within 7 places (24.350866321502508 difference)\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nFAILED (failures=2)\n"
+      },
+      "final_test": {
+        "passed": true,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... ok\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... ok\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+      },
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "ac1cfba88ae7e4e1858e",
+          "project_id": "development-merchant-discount-v2",
+          "scope": "development",
+          "model": "gpt-6.2-sol",
+          "method": "react"
+        },
+        "status": "completed",
+        "requests": 4,
+        "responses": 4,
+        "method_turns": 4,
+        "final_available": true,
+        "operational_only": true,
+        "stop_reason": "finished",
+        "tool_calls": 2,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 4
+      },
+      "tool_events": [
+        {
+          "changed": false,
+          "kind": "inspect",
+          "outcome": "returned"
+        },
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        }
+      ],
+      "method_stop_reason": "finished",
+      "provisional_output": null,
+      "final_source_sha256": {
+        "finproj/__init__.py": "00b086586f0bf96b3e7d6a15f46d1338254140b5e33e9726483a9a6d810a775a",
+        "finproj/conventions.py": "89fe6d825136ba5063986a63bdc8b54fcffd3acf81715f99b6884678e9d8198e",
+        "finproj/core.py": "7c603bca71036d41738cfb21510fcf9abee897b323a8efb50ce518991e85ec8e",
+        "finproj/models.py": "d08bbbd534f4b030d224fe8026e9ebdacdee68f8343e94ca4c8f7ea9157cebf5"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 4,
+        "timed_generation_requests": 4
+      }
+    },
+    {
+      "model_label": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "scope": "offline_development_only",
+      "assignment_id": "6174c559845777fc7cf5",
+      "scripted_policy_path": [
+        "patch",
+        "patch"
+      ],
+      "scripted_response_count": 2,
+      "before_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 198.36290140217534,
+        "present_cost_early": 9719.782168706615,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "expected_output": {
+        "early_payment": 9800.0,
+        "present_cost_waiting": 9918.14507010879,
+        "present_cost_early": 9773.187431249222,
+        "npv_savings": 144.95763885956876
+      },
+      "final_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 144.95763885956876,
+        "present_cost_early": 9773.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "npv_savings_error_before": 53.40526254260658,
+      "npv_savings_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... FAIL\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... FAIL\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n======================================================================\nFAIL: test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 14, in test_dated_opportunity_cost\n    self.assertAlmostEqual(result.present_cost_early, 9800 * exp(-.10*10/365))\nAssertionError: 9719.782168706615 != 9773.187431249222 within 7 places (53.40526254260658 difference)\n\n======================================================================\nFAIL: test_payment_today (tests.test_examples.Examples.test_payment_today)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 19, in test_payment_today\n    self.assertAlmostEqual(result.present_cost_early, 4950)\nAssertionError: 4925.6491336784975 != 4950 within 7 places (24.350866321502508 difference)\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nFAILED (failures=2)\n"
+      },
+      "final_test": {
+        "passed": true,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... ok\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... ok\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+      },
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "6174c559845777fc7cf5",
+          "project_id": "development-merchant-discount-v2",
+          "scope": "development",
+          "model": "gpt-6.2-sol",
+          "method": "self_debugging"
+        },
+        "status": "completed",
+        "requests": 2,
+        "responses": 2,
+        "method_turns": 2,
+        "final_available": true,
+        "operational_only": true,
+        "stop_reason": "tests_passed",
+        "tool_calls": 2,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 2
+      },
+      "tool_events": [
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        },
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        }
+      ],
+      "method_stop_reason": "tests_passed",
+      "provisional_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 143.95763885956876,
+        "present_cost_early": 9774.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "final_source_sha256": {
+        "finproj/__init__.py": "00b086586f0bf96b3e7d6a15f46d1338254140b5e33e9726483a9a6d810a775a",
+        "finproj/conventions.py": "89fe6d825136ba5063986a63bdc8b54fcffd3acf81715f99b6884678e9d8198e",
+        "finproj/core.py": "7c603bca71036d41738cfb21510fcf9abee897b323a8efb50ce518991e85ec8e",
+        "finproj/models.py": "d08bbbd534f4b030d224fe8026e9ebdacdee68f8343e94ca4c8f7ea9157cebf5"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 2,
+        "timed_generation_requests": 2
+      }
+    },
+    {
+      "model_label": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "scope": "offline_development_only",
+      "assignment_id": "d2378275a2034a12258a",
+      "scripted_policy_path": [
+        "run_tests",
+        "str_replace_editor",
+        "str_replace_editor",
+        "submit"
+      ],
+      "scripted_response_count": 4,
+      "before_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 198.36290140217534,
+        "present_cost_early": 9719.782168706615,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "expected_output": {
+        "early_payment": 9800.0,
+        "present_cost_waiting": 9918.14507010879,
+        "present_cost_early": 9773.187431249222,
+        "npv_savings": 144.95763885956876
+      },
+      "final_output": {
+        "early_payment": 9800.0,
+        "npv_savings": 144.95763885956876,
+        "present_cost_early": 9773.187431249222,
+        "present_cost_waiting": 9918.14507010879
+      },
+      "npv_savings_error_before": 53.40526254260658,
+      "npv_savings_error_final": 0.0,
+      "prior_test": {
+        "passed": false,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... FAIL\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... FAIL\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n======================================================================\nFAIL: test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 14, in test_dated_opportunity_cost\n    self.assertAlmostEqual(result.present_cost_early, 9800 * exp(-.10*10/365))\nAssertionError: 9719.782168706615 != 9773.187431249222 within 7 places (53.40526254260658 difference)\n\n======================================================================\nFAIL: test_payment_today (tests.test_examples.Examples.test_payment_today)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/proc/self/fd/3/tests/test_examples.py\", line 19, in test_payment_today\n    self.assertAlmostEqual(result.present_cost_early, 4950)\nAssertionError: 4925.6491336784975 != 4950 within 7 places (24.350866321502508 difference)\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nFAILED (failures=2)\n"
+      },
+      "final_test": {
+        "passed": true,
+        "text": "test_dated_opportunity_cost (tests.test_examples.Examples.test_dated_opportunity_cost) ... ok\ntest_payment_today (tests.test_examples.Examples.test_payment_today) ... ok\ntest_zero_rate (tests.test_examples.Examples.test_zero_rate) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+      },
+      "state": {
+        "schema_version": 1,
+        "assignment": {
+          "assignment_id": "d2378275a2034a12258a",
+          "project_id": "development-merchant-discount-v2",
+          "scope": "development",
+          "model": "gpt-6.2-sol",
+          "method": "swe_agent_official"
+        },
+        "status": "completed",
+        "requests": 4,
+        "responses": 4,
+        "method_turns": 4,
+        "final_available": true,
+        "operational_only": true,
+        "native_queries": 4,
+        "stop_reason": "submitted",
+        "tool_calls": 3,
+        "unknown_requests": 0,
+        "dispatch_outcome": "generation_complete",
+        "failure_kind": null,
+        "observed_generation_requests": 4
+      },
+      "tool_events": [
+        {
+          "changed": false,
+          "kind": "test",
+          "outcome": "returned"
+        },
+        {
+          "argv": [
+            "str_replace_editor",
+            "view",
+            "/workspace/finproj/core.py"
+          ],
+          "changed": false,
+          "kind": "inspect",
+          "outcome": "returned"
+        },
+        {
+          "argv": [
+            "str_replace_editor",
+            "str_replace",
+            "/workspace/finproj/core.py",
+            "--old_str",
+            "present_early = early_payment * discount_factor(annual_rate, due_days / 365)",
+            "--new_str",
+            "present_early = early_payment * discount_factor(annual_rate, early_days / 365)"
+          ],
+          "changed": true,
+          "kind": "edit",
+          "outcome": "returned"
+        }
+      ],
+      "method_stop_reason": "submitted",
+      "provisional_output": null,
+      "final_source_sha256": {
+        "finproj/__init__.py": "00b086586f0bf96b3e7d6a15f46d1338254140b5e33e9726483a9a6d810a775a",
+        "finproj/conventions.py": "89fe6d825136ba5063986a63bdc8b54fcffd3acf81715f99b6884678e9d8198e",
+        "finproj/core.py": "7c603bca71036d41738cfb21510fcf9abee897b323a8efb50ce518991e85ec8e",
+        "finproj/models.py": "d08bbbd534f4b030d224fe8026e9ebdacdee68f8343e94ca4c8f7ea9157cebf5"
+      },
+      "accounting_summary": {
+        "all_costs_settled": true,
+        "held_nanousd": 0,
+        "generation_requests": 4,
+        "timed_generation_requests": 4
+      }
+    }
+  ],
+  "source_hashes": {
+    "amendment/rehearse_discount.py": "430e2c7c720933ac03aa079ac47ba67af00190a00a24ddfc89cdbcaa70da7ff6",
+    "isolated_workspace.py": "d1f91f380543c9d256ac5fd8f6127da5ae5a716d69e0d0000f70fbbf9ecba119",
+    "docker_worker.py": "8d07e2ea42894cb4035e337bace07c950ff7e26691f767eabf8612fc29a786d8",
+    "runner/campaign.py": "cdc17eb1c74b5026f22b1648b6a7a833a7c5396f2b564297128697580b4a2f89",
+    "provider/gateway.py": "6e2e401d76774be87aedd6a278f8f03a37acc7f49e91544f4fd6b4124bfa8971",
+    "upstream/official_bridge.py": "d374e55c26d90d23df40a1cf96237ebf60a8dd6133e3ea31fc4427f7681d9f74",
+    "upstream/editor_worker.py": "ec1b24310ebe3f398606d6e184e6acf43b50fe64d05961ee5c45eed076ddb221",
+    "amendment/native_contract.py": "f3a9db6defdcb48e29970074615b8bc2480a8d381af68ce8427f5425cf2ce16c",
+    "amendment/provider_changes.py": "a96f2fe348ce7ed77bbe82dbe75345c157cf3304ad83b06ede57e45152bf1e68"
+  }
+}

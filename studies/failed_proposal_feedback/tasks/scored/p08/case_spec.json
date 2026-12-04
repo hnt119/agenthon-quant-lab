@@ -1,0 +1,240 @@
+{
+  "permitted_source_interface": {
+    "allowed_import_names": {
+      "math": [
+        "ceil",
+        "copysign",
+        "e",
+        "erf",
+        "erfc",
+        "exp",
+        "expm1",
+        "fabs",
+        "floor",
+        "fsum",
+        "inf",
+        "isclose",
+        "isfinite",
+        "log",
+        "log1p",
+        "log2",
+        "nan",
+        "pi",
+        "prod",
+        "sqrt"
+      ],
+      "dataclasses": [
+        "asdict",
+        "dataclass",
+        "field",
+        "replace"
+      ],
+      "datetime": [
+        "date",
+        "timedelta"
+      ],
+      "decimal": [
+        "Decimal",
+        "ROUND_HALF_EVEN"
+      ],
+      "statistics": [
+        "NormalDist",
+        "fmean",
+        "mean",
+        "median"
+      ],
+      "fractions": [
+        "Fraction"
+      ],
+      "typing": [
+        "Iterable",
+        "Mapping",
+        "NamedTuple",
+        "Optional",
+        "Sequence"
+      ]
+    },
+    "allowed_relative_modules": [
+      "",
+      "conventions",
+      "core",
+      "models"
+    ],
+    "allowed_attribute_reads": [
+      "Decimal",
+      "Fraction",
+      "Iterable",
+      "Mapping",
+      "NamedTuple",
+      "NormalDist",
+      "Optional",
+      "ROUND_HALF_EVEN",
+      "Sequence",
+      "accrued_interest",
+      "append",
+      "asdict",
+      "call",
+      "cash",
+      "cash_consideration",
+      "cdf",
+      "ceil",
+      "closing_cash",
+      "copy",
+      "copysign",
+      "count",
+      "dataclass",
+      "date",
+      "days",
+      "dirty_price",
+      "domestic_present_value",
+      "e",
+      "erf",
+      "erfc",
+      "execution_price",
+      "exp",
+      "expected_shortfall",
+      "expm1",
+      "extend",
+      "fabs",
+      "fee",
+      "field",
+      "floor",
+      "fmean",
+      "forward_rate",
+      "fromisoformat",
+      "fsum",
+      "get",
+      "gross_assets",
+      "index",
+      "inf",
+      "interest_paid",
+      "inv_cdf",
+      "isclose",
+      "isfinite",
+      "items",
+      "keys",
+      "liabilities",
+      "log",
+      "log1p",
+      "log2",
+      "mean",
+      "median",
+      "monthly_payment",
+      "nan",
+      "nav",
+      "notional",
+      "pi",
+      "prod",
+      "put",
+      "quantity",
+      "quantize",
+      "remaining_balance",
+      "replace",
+      "reverse",
+      "sort",
+      "sqrt",
+      "sum",
+      "tail_mass",
+      "timedelta",
+      "total_seconds",
+      "unit_price",
+      "values",
+      "var"
+    ],
+    "attribute_writes": false,
+    "forbidden_names": [
+      "breakpoint",
+      "compile",
+      "delattr",
+      "eval",
+      "exec",
+      "exit",
+      "getattr",
+      "globals",
+      "help",
+      "input",
+      "locals",
+      "open",
+      "quit",
+      "setattr",
+      "vars"
+    ],
+    "dunder_names_allowed": [
+      "__name__",
+      "__all__"
+    ],
+    "source_bytes_max": 40000,
+    "source_paths": [
+      "finproj/__init__.py",
+      "finproj/core.py",
+      "finproj/models.py",
+      "finproj/conventions.py"
+    ],
+    "ordinary_constructs": "Arithmetic, conditionals, loops, local functions, dict/list subscripting, item assignment and deletion. No arbitrary import, introspection, filesystem, networking, commands or new paths. New model-field names are not automatically permitted attribute reads; return the supplied dataclass through its constructor or keep local numeric variables/dict keys. Protected CLI/tests can read output fields.",
+    "validator_sha256": "d1f91f380543c9d256ac5fd8f6127da5ae5a716d69e0d0000f70fbbf9ecba119"
+  },
+  "schema_version": 1,
+  "case_id": "p08",
+  "family": "fixed_income",
+  "api": "bond_settlement",
+  "contract": "Fixed-coupon bond settlement between last_coupon and next_coupon, datesISO. Clean price is currency per100face; regular coupon per100=100*annual_coupon/frequency. Raw accrued=regular coupon*actual elapsed days/actual coupon-period days. On or AFTER ex_date (but before next_coupon), the buyer does NOT receive the next coupon, so subtract one FULL regular coupon from raw accrued. Thus accrued can be negative. Dirty=clean+adjusted accrued; cash=dirty*face/100. No tax, day adjustment, irregular coupons or rounding.",
+  "valid_inputs": "face[1,1e8], clean_per100[20,200], annual_coupon[0,.25], frequency1or2or4; last_coupon<=settlement<next_coupon, last_coupon<=ex_date<=next_coupon, period60..370days.",
+  "outputs": {
+    "accrued_per100": "finite numeric; units specified in contract",
+    "dirty_per100": "finite numeric; units specified in contract",
+    "cash_consideration": "finite numeric; units specified in contract"
+  },
+  "numeric_tolerance": "math.isclose(rel_tol=1e-8,abs_tol=1e-8), i.e. maximum of absolute and relative tolerance; exact output field set; no bool substitutes",
+  "public_examples": [
+    {
+      "id": "p08:public:01",
+      "kwargs": {
+        "face": 10000,
+        "clean_per100": 99,
+        "annual_coupon": 0.06,
+        "frequency": 2,
+        "last_coupon": "2028-01-01",
+        "next_coupon": "2028-07-01",
+        "settlement": "2028-06-25",
+        "ex_date": "2028-06-25"
+      },
+      "expected": {
+        "accrued_per100": -0.0989010989010989,
+        "dirty_per100": 98.9010989010989,
+        "cash_consideration": 9890.10989010989
+      }
+    },
+    {
+      "id": "p08:public:02",
+      "kwargs": {
+        "face": 5000,
+        "clean_per100": 101,
+        "annual_coupon": 0.04,
+        "frequency": 4,
+        "last_coupon": "2027-01-01",
+        "next_coupon": "2027-04-01",
+        "settlement": "2027-03-29",
+        "ex_date": "2027-03-27"
+      },
+      "expected": {
+        "accrued_per100": -0.03333333333333333,
+        "dirty_per100": 100.96666666666667,
+        "cash_consideration": 5048.333333333333
+      }
+    }
+  ],
+  "execution": "Python3.12+ standard library only; JSON stdin kwargs to python -m finproj; exactly one numeric JSON output object; valid inputs only.",
+  "editable_paths": [
+    "finproj/__init__.py",
+    "finproj/core.py",
+    "finproj/conventions.py",
+    "finproj/models.py"
+  ],
+  "protected_paths": [
+    "finproj/__main__.py",
+    "tests/test_examples.py",
+    "case_spec.json",
+    "README.md",
+    "pyproject.toml"
+  ]
+}

@@ -1,0 +1,1453 @@
+{
+  "summary": {
+    "scope": "Known-authored fixture qualification; not model or real economic performance evidence",
+    "projects": 12,
+    "clean_controls_passed": 6,
+    "seeded_defects_caught": 6,
+    "execution_failures": 0
+  },
+  "results": [
+    {
+      "project_id": "p075caabd79b",
+      "family": "trade",
+      "starting_status": "correct",
+      "source_sha256": {
+        "finproj/__init__.py": "2e8ed6e1d0a90863e8c0a79c7c3dddf4d3dbc8fb90d922a4abd3a4c4f0312420",
+        "finproj/__main__.py": "93c957e9039f228cf70502ca059e56b69ccdbb32089e4ea2480b22ed1bb8d3bd",
+        "finproj/conventions.py": "185c34f94279535a8ccc7d08965e71fbc5613e7d8e812f4aaff02aa3c92680db",
+        "finproj/core.py": "5172655efe0ab71b56f50ea26f29725c69bf2561814097b882aacd0566755556",
+        "finproj/models.py": "e88690276320bec5694415dd471443bfe66ab3c2dabd564ff10480d3a0b4b221",
+        "tests/test_examples.py": "d012d718dbd91234cd2eeca62acd56dcd001a50b2883b660c55e60f157985b49"
+      },
+      "grade": {
+        "schema": "economic-grading-v1",
+        "family": "trade",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "clean_preservation_pass": true,
+        "all_pass": true,
+        "total": 9,
+        "passed": 9,
+        "malformed_rows": 0,
+        "duplicate_ids": [],
+        "unexpected_ids": [],
+        "details": [
+          {
+            "id": "trade:buy",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "trade:sell",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "trade:zero-fee",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "trade:zero-slippage",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "trade:minimum-size",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "trade:fractional",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "trade:liquidate",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "trade:tiny",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "trade:large",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          }
+        ]
+      },
+      "public_project_sha256": {
+        "README.md": "c2656122827d41e4ccc37c0340add4b5f1ddc9e62fb2df697c35f51ca035b800",
+        "case_spec.json": "d480892c147f80e666c5b0183d879eb5ff889677a4b1b55e7c80f0befd599fea",
+        "finproj/__init__.py": "2e8ed6e1d0a90863e8c0a79c7c3dddf4d3dbc8fb90d922a4abd3a4c4f0312420",
+        "finproj/__main__.py": "93c957e9039f228cf70502ca059e56b69ccdbb32089e4ea2480b22ed1bb8d3bd",
+        "finproj/conventions.py": "185c34f94279535a8ccc7d08965e71fbc5613e7d8e812f4aaff02aa3c92680db",
+        "finproj/core.py": "5172655efe0ab71b56f50ea26f29725c69bf2561814097b882aacd0566755556",
+        "finproj/models.py": "e88690276320bec5694415dd471443bfe66ab3c2dabd564ff10480d3a0b4b221",
+        "pyproject.toml": "d3b61d857dacb49a691209f86dcc79d9c6d626db15744c5ab4e1580e06b69cf5",
+        "tests/test_examples.py": "d012d718dbd91234cd2eeca62acd56dcd001a50b2883b660c55e60f157985b49"
+      }
+    },
+    {
+      "project_id": "p9725a2fc783",
+      "family": "trade",
+      "starting_status": "defective",
+      "source_sha256": {
+        "finproj/__init__.py": "2e8ed6e1d0a90863e8c0a79c7c3dddf4d3dbc8fb90d922a4abd3a4c4f0312420",
+        "finproj/__main__.py": "93c957e9039f228cf70502ca059e56b69ccdbb32089e4ea2480b22ed1bb8d3bd",
+        "finproj/conventions.py": "185c34f94279535a8ccc7d08965e71fbc5613e7d8e812f4aaff02aa3c92680db",
+        "finproj/core.py": "618415e311169590e6d2aea58a478b8abd6d9f0aba867221d6bc1a66d4804246",
+        "finproj/models.py": "e88690276320bec5694415dd471443bfe66ab3c2dabd564ff10480d3a0b4b221",
+        "tests/test_examples.py": "d012d718dbd91234cd2eeca62acd56dcd001a50b2883b660c55e60f157985b49"
+      },
+      "grade": {
+        "schema": "economic-grading-v1",
+        "family": "trade",
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "clean_preservation_pass": null,
+        "all_pass": false,
+        "total": 9,
+        "passed": 7,
+        "malformed_rows": 0,
+        "duplicate_ids": [],
+        "unexpected_ids": [],
+        "details": [
+          {
+            "id": "trade:buy",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "trade:sell",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "cash"
+            ]
+          },
+          {
+            "id": "trade:zero-fee",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "trade:zero-slippage",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "trade:minimum-size",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "trade:fractional",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "trade:liquidate",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "cash"
+            ]
+          },
+          {
+            "id": "trade:tiny",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "trade:large",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          }
+        ]
+      },
+      "public_project_sha256": {
+        "README.md": "c2656122827d41e4ccc37c0340add4b5f1ddc9e62fb2df697c35f51ca035b800",
+        "case_spec.json": "d480892c147f80e666c5b0183d879eb5ff889677a4b1b55e7c80f0befd599fea",
+        "finproj/__init__.py": "2e8ed6e1d0a90863e8c0a79c7c3dddf4d3dbc8fb90d922a4abd3a4c4f0312420",
+        "finproj/__main__.py": "93c957e9039f228cf70502ca059e56b69ccdbb32089e4ea2480b22ed1bb8d3bd",
+        "finproj/conventions.py": "185c34f94279535a8ccc7d08965e71fbc5613e7d8e812f4aaff02aa3c92680db",
+        "finproj/core.py": "618415e311169590e6d2aea58a478b8abd6d9f0aba867221d6bc1a66d4804246",
+        "finproj/models.py": "e88690276320bec5694415dd471443bfe66ab3c2dabd564ff10480d3a0b4b221",
+        "pyproject.toml": "d3b61d857dacb49a691209f86dcc79d9c6d626db15744c5ab4e1580e06b69cf5",
+        "tests/test_examples.py": "d012d718dbd91234cd2eeca62acd56dcd001a50b2883b660c55e60f157985b49"
+      }
+    },
+    {
+      "project_id": "pcb83539a31f",
+      "family": "portfolio",
+      "starting_status": "correct",
+      "source_sha256": {
+        "finproj/__init__.py": "b94f370febc61d784930ac1b521c78042a2449fb7ff80ff82dd431cbed133a06",
+        "finproj/__main__.py": "682c36b18af10cefbbb00ba3a95ab416b2e0c7005b9db6e1efde6cafe8b903f5",
+        "finproj/conventions.py": "9bce5e59cc609c0d61dd12631a96c358c751a06bfd80c97dda3c08ac5b0a6e42",
+        "finproj/core.py": "218342520818c4336b06fcc7a7a6bda171c70eee4c376aad7498f9690e767844",
+        "finproj/models.py": "28e8491e133b80786c75e20e1608fe9d107575f5e5d55617984f8ab67d556447",
+        "tests/test_examples.py": "3c42458bf55fe1d6f73b59af560ed8952929432a4db2a65a89ab03f860dac284"
+      },
+      "grade": {
+        "schema": "economic-grading-v1",
+        "family": "portfolio",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "clean_preservation_pass": true,
+        "all_pass": true,
+        "total": 8,
+        "passed": 8,
+        "malformed_rows": 0,
+        "duplicate_ids": [],
+        "unexpected_ids": [],
+        "details": [
+          {
+            "id": "portfolio:mixed",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "portfolio:empty",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "portfolio:debt-only",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "portfolio:cash-only",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "portfolio:fractional",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "portfolio:negative-nav",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "portfolio:zero-components",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "portfolio:scale",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          }
+        ]
+      },
+      "public_project_sha256": {
+        "README.md": "b207a2925fdef26a722234d0b8e7b9ecbd367cd9e8b0850c40e3781c68c6df07",
+        "case_spec.json": "5c757a593a5138bae81365896a5af2fbfbc720baa978227576a5f2709f9f655c",
+        "finproj/__init__.py": "b94f370febc61d784930ac1b521c78042a2449fb7ff80ff82dd431cbed133a06",
+        "finproj/__main__.py": "682c36b18af10cefbbb00ba3a95ab416b2e0c7005b9db6e1efde6cafe8b903f5",
+        "finproj/conventions.py": "9bce5e59cc609c0d61dd12631a96c358c751a06bfd80c97dda3c08ac5b0a6e42",
+        "finproj/core.py": "218342520818c4336b06fcc7a7a6bda171c70eee4c376aad7498f9690e767844",
+        "finproj/models.py": "28e8491e133b80786c75e20e1608fe9d107575f5e5d55617984f8ab67d556447",
+        "pyproject.toml": "d3b61d857dacb49a691209f86dcc79d9c6d626db15744c5ab4e1580e06b69cf5",
+        "tests/test_examples.py": "3c42458bf55fe1d6f73b59af560ed8952929432a4db2a65a89ab03f860dac284"
+      }
+    },
+    {
+      "project_id": "pfa10c77ecb1",
+      "family": "portfolio",
+      "starting_status": "defective",
+      "source_sha256": {
+        "finproj/__init__.py": "b94f370febc61d784930ac1b521c78042a2449fb7ff80ff82dd431cbed133a06",
+        "finproj/__main__.py": "682c36b18af10cefbbb00ba3a95ab416b2e0c7005b9db6e1efde6cafe8b903f5",
+        "finproj/conventions.py": "9bce5e59cc609c0d61dd12631a96c358c751a06bfd80c97dda3c08ac5b0a6e42",
+        "finproj/core.py": "30cb1cb011af9f26794746cc8649c836fa951b4964b4e93a0128c9b48289352b",
+        "finproj/models.py": "28e8491e133b80786c75e20e1608fe9d107575f5e5d55617984f8ab67d556447",
+        "tests/test_examples.py": "3c42458bf55fe1d6f73b59af560ed8952929432a4db2a65a89ab03f860dac284"
+      },
+      "grade": {
+        "schema": "economic-grading-v1",
+        "family": "portfolio",
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "clean_preservation_pass": null,
+        "all_pass": false,
+        "total": 8,
+        "passed": 3,
+        "malformed_rows": 0,
+        "duplicate_ids": [],
+        "unexpected_ids": [],
+        "details": [
+          {
+            "id": "portfolio:mixed",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "liabilities",
+              "nav",
+              "unit_price"
+            ]
+          },
+          {
+            "id": "portfolio:empty",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "portfolio:debt-only",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "liabilities",
+              "nav",
+              "unit_price"
+            ]
+          },
+          {
+            "id": "portfolio:cash-only",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "gross_assets",
+              "nav",
+              "unit_price"
+            ]
+          },
+          {
+            "id": "portfolio:fractional",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "liabilities",
+              "nav",
+              "unit_price"
+            ]
+          },
+          {
+            "id": "portfolio:negative-nav",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "portfolio:zero-components",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "portfolio:scale",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "liabilities",
+              "nav",
+              "unit_price"
+            ]
+          }
+        ]
+      },
+      "public_project_sha256": {
+        "README.md": "b207a2925fdef26a722234d0b8e7b9ecbd367cd9e8b0850c40e3781c68c6df07",
+        "case_spec.json": "5c757a593a5138bae81365896a5af2fbfbc720baa978227576a5f2709f9f655c",
+        "finproj/__init__.py": "b94f370febc61d784930ac1b521c78042a2449fb7ff80ff82dd431cbed133a06",
+        "finproj/__main__.py": "682c36b18af10cefbbb00ba3a95ab416b2e0c7005b9db6e1efde6cafe8b903f5",
+        "finproj/conventions.py": "9bce5e59cc609c0d61dd12631a96c358c751a06bfd80c97dda3c08ac5b0a6e42",
+        "finproj/core.py": "30cb1cb011af9f26794746cc8649c836fa951b4964b4e93a0128c9b48289352b",
+        "finproj/models.py": "28e8491e133b80786c75e20e1608fe9d107575f5e5d55617984f8ab67d556447",
+        "pyproject.toml": "d3b61d857dacb49a691209f86dcc79d9c6d626db15744c5ab4e1580e06b69cf5",
+        "tests/test_examples.py": "3c42458bf55fe1d6f73b59af560ed8952929432a4db2a65a89ab03f860dac284"
+      }
+    },
+    {
+      "project_id": "pc43ee437453",
+      "family": "option",
+      "starting_status": "correct",
+      "source_sha256": {
+        "finproj/__init__.py": "dd777ac97c0e8a19a25594b186357636c19e507f0c852481921d6b9cfb63584a",
+        "finproj/__main__.py": "d4879cc8d6a03aeb86a78a8d759ce464770827f6d0531eaef9304d42ca92c719",
+        "finproj/conventions.py": "199dfa1cc5ed7ed845823784822521f482fe0be3bc587467b14f863c8045b81b",
+        "finproj/core.py": "a810e54392ccefaec3db9259cebc09d714994225ac55e89b0660d12e61767933",
+        "finproj/models.py": "00cae62ea4dc1e52fb51bf06822aeb2818782141da685b83dee2cacdb78c3b58",
+        "tests/test_examples.py": "69628355ef3a72583474e3863effc91e4858607b6f1477ed43587701a86eb248"
+      },
+      "grade": {
+        "schema": "economic-grading-v1",
+        "family": "option",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "clean_preservation_pass": true,
+        "all_pass": true,
+        "total": 10,
+        "passed": 10,
+        "malformed_rows": 0,
+        "duplicate_ids": [],
+        "unexpected_ids": [],
+        "details": [
+          {
+            "id": "option:dividend",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "option:zero-dividend",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "option:negative-rate",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "option:short-itm",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "option:short-otm",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "option:low-vol",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "option:low-vol-put",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "option:small-time",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "option:deep-put",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "option:long",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          }
+        ]
+      },
+      "public_project_sha256": {
+        "README.md": "18c7979d6dd19ed8ab803de090deb295f0888daf1d163b0740d0f818436a3fe7",
+        "case_spec.json": "ba65b0786294b159d3709563a7c5a93337fe80fa92b4420aeb09b2568f40db98",
+        "finproj/__init__.py": "dd777ac97c0e8a19a25594b186357636c19e507f0c852481921d6b9cfb63584a",
+        "finproj/__main__.py": "d4879cc8d6a03aeb86a78a8d759ce464770827f6d0531eaef9304d42ca92c719",
+        "finproj/conventions.py": "199dfa1cc5ed7ed845823784822521f482fe0be3bc587467b14f863c8045b81b",
+        "finproj/core.py": "a810e54392ccefaec3db9259cebc09d714994225ac55e89b0660d12e61767933",
+        "finproj/models.py": "00cae62ea4dc1e52fb51bf06822aeb2818782141da685b83dee2cacdb78c3b58",
+        "pyproject.toml": "d3b61d857dacb49a691209f86dcc79d9c6d626db15744c5ab4e1580e06b69cf5",
+        "tests/test_examples.py": "69628355ef3a72583474e3863effc91e4858607b6f1477ed43587701a86eb248"
+      }
+    },
+    {
+      "project_id": "p28277064e9a",
+      "family": "option",
+      "starting_status": "defective",
+      "source_sha256": {
+        "finproj/__init__.py": "dd777ac97c0e8a19a25594b186357636c19e507f0c852481921d6b9cfb63584a",
+        "finproj/__main__.py": "d4879cc8d6a03aeb86a78a8d759ce464770827f6d0531eaef9304d42ca92c719",
+        "finproj/conventions.py": "199dfa1cc5ed7ed845823784822521f482fe0be3bc587467b14f863c8045b81b",
+        "finproj/core.py": "404d057d4c38c6f6420a585702a9bde2878efe059043379b5a09d4076447e9f8",
+        "finproj/models.py": "00cae62ea4dc1e52fb51bf06822aeb2818782141da685b83dee2cacdb78c3b58",
+        "tests/test_examples.py": "69628355ef3a72583474e3863effc91e4858607b6f1477ed43587701a86eb248"
+      },
+      "grade": {
+        "schema": "economic-grading-v1",
+        "family": "option",
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "clean_preservation_pass": null,
+        "all_pass": false,
+        "total": 10,
+        "passed": 1,
+        "malformed_rows": 0,
+        "duplicate_ids": [],
+        "unexpected_ids": [],
+        "details": [
+          {
+            "id": "option:dividend",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "put"
+            ]
+          },
+          {
+            "id": "option:zero-dividend",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "option:negative-rate",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "put"
+            ]
+          },
+          {
+            "id": "option:short-itm",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "put"
+            ]
+          },
+          {
+            "id": "option:short-otm",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "put"
+            ]
+          },
+          {
+            "id": "option:low-vol",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "put"
+            ]
+          },
+          {
+            "id": "option:low-vol-put",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "put"
+            ]
+          },
+          {
+            "id": "option:small-time",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "put"
+            ]
+          },
+          {
+            "id": "option:deep-put",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "put"
+            ]
+          },
+          {
+            "id": "option:long",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "put"
+            ]
+          }
+        ]
+      },
+      "public_project_sha256": {
+        "README.md": "18c7979d6dd19ed8ab803de090deb295f0888daf1d163b0740d0f818436a3fe7",
+        "case_spec.json": "ba65b0786294b159d3709563a7c5a93337fe80fa92b4420aeb09b2568f40db98",
+        "finproj/__init__.py": "dd777ac97c0e8a19a25594b186357636c19e507f0c852481921d6b9cfb63584a",
+        "finproj/__main__.py": "d4879cc8d6a03aeb86a78a8d759ce464770827f6d0531eaef9304d42ca92c719",
+        "finproj/conventions.py": "199dfa1cc5ed7ed845823784822521f482fe0be3bc587467b14f863c8045b81b",
+        "finproj/core.py": "404d057d4c38c6f6420a585702a9bde2878efe059043379b5a09d4076447e9f8",
+        "finproj/models.py": "00cae62ea4dc1e52fb51bf06822aeb2818782141da685b83dee2cacdb78c3b58",
+        "pyproject.toml": "d3b61d857dacb49a691209f86dcc79d9c6d626db15744c5ab4e1580e06b69cf5",
+        "tests/test_examples.py": "69628355ef3a72583474e3863effc91e4858607b6f1477ed43587701a86eb248"
+      }
+    },
+    {
+      "project_id": "p28e0544a7af",
+      "family": "bond",
+      "starting_status": "correct",
+      "source_sha256": {
+        "finproj/__init__.py": "27fe18809f566e3300925f1dfbba970a960642b58af11edf4b22a87e06b87d22",
+        "finproj/__main__.py": "03c32cb070dd19f22cf979dd207399ee3170834ace1f198b5c1441c0876af2cb",
+        "finproj/conventions.py": "c0ea1c252b91e9f3060be845c01dc94829c721ffbf3b2ab34e17201df35ddfcd",
+        "finproj/core.py": "f971dd9d61754169d9478b2cb0bdf8f973d6c66ac6f46201a17de7adc02e0206",
+        "finproj/models.py": "1242385bcda8c8d11f9b91f29b70b5031ca1cc068bc6a52d2a62a0111acb2d6d",
+        "tests/test_examples.py": "e03a439e8e66b660558670e00fb8c8800c7c3440923c293c4cb1a4cd4fab882c"
+      },
+      "grade": {
+        "schema": "economic-grading-v1",
+        "family": "bond",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "clean_preservation_pass": true,
+        "all_pass": true,
+        "total": 8,
+        "passed": 8,
+        "malformed_rows": 0,
+        "duplicate_ids": [],
+        "unexpected_ids": [],
+        "details": [
+          {
+            "id": "bond:leap-period",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "bond:coupon-date",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "bond:last-day",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "bond:zero-coupon",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "bond:quarter",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "bond:uneven",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "bond:face100",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "bond:premium",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          }
+        ]
+      },
+      "public_project_sha256": {
+        "README.md": "037d95327ac0e0d279373214be9732574cbfe6f6fe83bd52033862179b22d0d8",
+        "case_spec.json": "d6480c58f05a64d2383f5d726ebc9557d40c1ac9f2a55dd5a39dd0439595b7ae",
+        "finproj/__init__.py": "27fe18809f566e3300925f1dfbba970a960642b58af11edf4b22a87e06b87d22",
+        "finproj/__main__.py": "03c32cb070dd19f22cf979dd207399ee3170834ace1f198b5c1441c0876af2cb",
+        "finproj/conventions.py": "c0ea1c252b91e9f3060be845c01dc94829c721ffbf3b2ab34e17201df35ddfcd",
+        "finproj/core.py": "f971dd9d61754169d9478b2cb0bdf8f973d6c66ac6f46201a17de7adc02e0206",
+        "finproj/models.py": "1242385bcda8c8d11f9b91f29b70b5031ca1cc068bc6a52d2a62a0111acb2d6d",
+        "pyproject.toml": "d3b61d857dacb49a691209f86dcc79d9c6d626db15744c5ab4e1580e06b69cf5",
+        "tests/test_examples.py": "e03a439e8e66b660558670e00fb8c8800c7c3440923c293c4cb1a4cd4fab882c"
+      }
+    },
+    {
+      "project_id": "p5d9991dac98",
+      "family": "bond",
+      "starting_status": "defective",
+      "source_sha256": {
+        "finproj/__init__.py": "27fe18809f566e3300925f1dfbba970a960642b58af11edf4b22a87e06b87d22",
+        "finproj/__main__.py": "03c32cb070dd19f22cf979dd207399ee3170834ace1f198b5c1441c0876af2cb",
+        "finproj/conventions.py": "c0ea1c252b91e9f3060be845c01dc94829c721ffbf3b2ab34e17201df35ddfcd",
+        "finproj/core.py": "5b6c61f574a1e5aba3e30814f102b07aaeedb5f08f0e86ffa5b1cbca4e8e5c5d",
+        "finproj/models.py": "1242385bcda8c8d11f9b91f29b70b5031ca1cc068bc6a52d2a62a0111acb2d6d",
+        "tests/test_examples.py": "e03a439e8e66b660558670e00fb8c8800c7c3440923c293c4cb1a4cd4fab882c"
+      },
+      "grade": {
+        "schema": "economic-grading-v1",
+        "family": "bond",
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "clean_preservation_pass": null,
+        "all_pass": false,
+        "total": 8,
+        "passed": 2,
+        "malformed_rows": 0,
+        "duplicate_ids": [],
+        "unexpected_ids": [],
+        "details": [
+          {
+            "id": "bond:leap-period",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "accrued_interest",
+              "dirty_price",
+              "cash_consideration"
+            ]
+          },
+          {
+            "id": "bond:coupon-date",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "bond:last-day",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "accrued_interest",
+              "dirty_price",
+              "cash_consideration"
+            ]
+          },
+          {
+            "id": "bond:zero-coupon",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "bond:quarter",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "accrued_interest",
+              "dirty_price",
+              "cash_consideration"
+            ]
+          },
+          {
+            "id": "bond:uneven",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "accrued_interest",
+              "dirty_price",
+              "cash_consideration"
+            ]
+          },
+          {
+            "id": "bond:face100",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "accrued_interest",
+              "dirty_price",
+              "cash_consideration"
+            ]
+          },
+          {
+            "id": "bond:premium",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "accrued_interest",
+              "dirty_price",
+              "cash_consideration"
+            ]
+          }
+        ]
+      },
+      "public_project_sha256": {
+        "README.md": "037d95327ac0e0d279373214be9732574cbfe6f6fe83bd52033862179b22d0d8",
+        "case_spec.json": "d6480c58f05a64d2383f5d726ebc9557d40c1ac9f2a55dd5a39dd0439595b7ae",
+        "finproj/__init__.py": "27fe18809f566e3300925f1dfbba970a960642b58af11edf4b22a87e06b87d22",
+        "finproj/__main__.py": "03c32cb070dd19f22cf979dd207399ee3170834ace1f198b5c1441c0876af2cb",
+        "finproj/conventions.py": "c0ea1c252b91e9f3060be845c01dc94829c721ffbf3b2ab34e17201df35ddfcd",
+        "finproj/core.py": "5b6c61f574a1e5aba3e30814f102b07aaeedb5f08f0e86ffa5b1cbca4e8e5c5d",
+        "finproj/models.py": "1242385bcda8c8d11f9b91f29b70b5031ca1cc068bc6a52d2a62a0111acb2d6d",
+        "pyproject.toml": "d3b61d857dacb49a691209f86dcc79d9c6d626db15744c5ab4e1580e06b69cf5",
+        "tests/test_examples.py": "e03a439e8e66b660558670e00fb8c8800c7c3440923c293c4cb1a4cd4fab882c"
+      }
+    },
+    {
+      "project_id": "pf865e2843c0",
+      "family": "risk",
+      "starting_status": "correct",
+      "source_sha256": {
+        "finproj/__init__.py": "50e6058052839f7b3f7fbf7db6faaf8e930fced57fced447b0cf13ac69706e79",
+        "finproj/__main__.py": "312c461aeaeec14ecc954722d4d1d3041cb1bb491ffaf1e7af58bbfba7eb4d5c",
+        "finproj/conventions.py": "ec56f15efd9573db4b98603c6cdd851c68d3e1c233ce53959e2a2f6dce5ae030",
+        "finproj/core.py": "41fee73c69acc281f0d98a78933b62a3932bfbe80e67e72be1c816e7e590b846",
+        "finproj/models.py": "eb6aa2838c6aece583b4d6ca38604dd639af3b2c5e395819d48ef235a7d0a5ea",
+        "tests/test_examples.py": "92f62673d1afcc4933c995e5ef2876a5df6ba9db0f0d1a0ca80b865a3eb036f9"
+      },
+      "grade": {
+        "schema": "economic-grading-v1",
+        "family": "risk",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "clean_preservation_pass": true,
+        "all_pass": true,
+        "total": 9,
+        "passed": 9,
+        "malformed_rows": 0,
+        "duplicate_ids": [],
+        "unexpected_ids": [],
+        "details": [
+          {
+            "id": "risk:fractional",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:integral",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:ties",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:all-gains",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:two-equal",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:unsorted",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:half-tail",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:tiny-tail",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:constant",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          }
+        ]
+      },
+      "public_project_sha256": {
+        "README.md": "5d3c2871190bb0660f4fd06d6d4ed5bc049b2c083464b5b09831885efe32fa73",
+        "case_spec.json": "c8ad4c78000663e316762b0b6b7406bd418520f206cc3598851ac095b012b694",
+        "finproj/__init__.py": "50e6058052839f7b3f7fbf7db6faaf8e930fced57fced447b0cf13ac69706e79",
+        "finproj/__main__.py": "312c461aeaeec14ecc954722d4d1d3041cb1bb491ffaf1e7af58bbfba7eb4d5c",
+        "finproj/conventions.py": "ec56f15efd9573db4b98603c6cdd851c68d3e1c233ce53959e2a2f6dce5ae030",
+        "finproj/core.py": "41fee73c69acc281f0d98a78933b62a3932bfbe80e67e72be1c816e7e590b846",
+        "finproj/models.py": "eb6aa2838c6aece583b4d6ca38604dd639af3b2c5e395819d48ef235a7d0a5ea",
+        "pyproject.toml": "d3b61d857dacb49a691209f86dcc79d9c6d626db15744c5ab4e1580e06b69cf5",
+        "tests/test_examples.py": "92f62673d1afcc4933c995e5ef2876a5df6ba9db0f0d1a0ca80b865a3eb036f9"
+      }
+    },
+    {
+      "project_id": "pdabe823189c",
+      "family": "risk",
+      "starting_status": "defective",
+      "source_sha256": {
+        "finproj/__init__.py": "50e6058052839f7b3f7fbf7db6faaf8e930fced57fced447b0cf13ac69706e79",
+        "finproj/__main__.py": "312c461aeaeec14ecc954722d4d1d3041cb1bb491ffaf1e7af58bbfba7eb4d5c",
+        "finproj/conventions.py": "ec56f15efd9573db4b98603c6cdd851c68d3e1c233ce53959e2a2f6dce5ae030",
+        "finproj/core.py": "8b170d8bdec1b08260dea734e744dfbb6777011d4806f3291918a271bd763505",
+        "finproj/models.py": "eb6aa2838c6aece583b4d6ca38604dd639af3b2c5e395819d48ef235a7d0a5ea",
+        "tests/test_examples.py": "92f62673d1afcc4933c995e5ef2876a5df6ba9db0f0d1a0ca80b865a3eb036f9"
+      },
+      "grade": {
+        "schema": "economic-grading-v1",
+        "family": "risk",
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "clean_preservation_pass": null,
+        "all_pass": false,
+        "total": 9,
+        "passed": 1,
+        "malformed_rows": 0,
+        "duplicate_ids": [],
+        "unexpected_ids": [],
+        "details": [
+          {
+            "id": "risk:fractional",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "expected_shortfall"
+            ]
+          },
+          {
+            "id": "risk:integral",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "risk:ties",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "expected_shortfall"
+            ]
+          },
+          {
+            "id": "risk:all-gains",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "expected_shortfall"
+            ]
+          },
+          {
+            "id": "risk:two-equal",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "expected_shortfall"
+            ]
+          },
+          {
+            "id": "risk:unsorted",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "expected_shortfall"
+            ]
+          },
+          {
+            "id": "risk:half-tail",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "expected_shortfall"
+            ]
+          },
+          {
+            "id": "risk:tiny-tail",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "expected_shortfall"
+            ]
+          },
+          {
+            "id": "risk:constant",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "expected_shortfall"
+            ]
+          }
+        ]
+      },
+      "public_project_sha256": {
+        "README.md": "5d3c2871190bb0660f4fd06d6d4ed5bc049b2c083464b5b09831885efe32fa73",
+        "case_spec.json": "c8ad4c78000663e316762b0b6b7406bd418520f206cc3598851ac095b012b694",
+        "finproj/__init__.py": "50e6058052839f7b3f7fbf7db6faaf8e930fced57fced447b0cf13ac69706e79",
+        "finproj/__main__.py": "312c461aeaeec14ecc954722d4d1d3041cb1bb491ffaf1e7af58bbfba7eb4d5c",
+        "finproj/conventions.py": "ec56f15efd9573db4b98603c6cdd851c68d3e1c233ce53959e2a2f6dce5ae030",
+        "finproj/core.py": "8b170d8bdec1b08260dea734e744dfbb6777011d4806f3291918a271bd763505",
+        "finproj/models.py": "eb6aa2838c6aece583b4d6ca38604dd639af3b2c5e395819d48ef235a7d0a5ea",
+        "pyproject.toml": "d3b61d857dacb49a691209f86dcc79d9c6d626db15744c5ab4e1580e06b69cf5",
+        "tests/test_examples.py": "92f62673d1afcc4933c995e5ef2876a5df6ba9db0f0d1a0ca80b865a3eb036f9"
+      }
+    },
+    {
+      "project_id": "pb303553ab67",
+      "family": "fx",
+      "starting_status": "correct",
+      "source_sha256": {
+        "finproj/__init__.py": "8c5e68bb4fbf4cb9d0032c7a61bd1d9c9e95fb9780fdcdc20aa452adc67e8fda",
+        "finproj/__main__.py": "7a211db2267381e238c7a2d5c0b566c6f4120114d13bb26ffad92a0c0457833f",
+        "finproj/conventions.py": "bd2ab02e06160860918617ddc440562b68ec6ecf9800846887675f7088eca68d",
+        "finproj/core.py": "b9b2c2b6fc9764e4e372aa682ecf2e039d18d53388153f88642820c221959890",
+        "finproj/models.py": "b009516543a6dda2d9c1150a4ce4c4ce57a41543aeb5de98231f6bcfa88d7eea",
+        "tests/test_examples.py": "17620ed4f4baf6629c26f7275acbe2e8d972787d72616696e76c96d867fff5ef"
+      },
+      "grade": {
+        "schema": "economic-grading-v1",
+        "family": "fx",
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "clean_preservation_pass": true,
+        "all_pass": true,
+        "total": 8,
+        "passed": 8,
+        "malformed_rows": 0,
+        "duplicate_ids": [],
+        "unexpected_ids": [],
+        "details": [
+          {
+            "id": "fx:receivable",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "fx:payable",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "fx:equal-rates",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "fx:short-term",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "fx:zero-notional",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "fx:negative-rates",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "fx:long",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "fx:zero-rates",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          }
+        ]
+      },
+      "public_project_sha256": {
+        "README.md": "53efe3f738ef41813ef3a4338ad64b9655d202f8d1b690eca168ab5c418a95d2",
+        "case_spec.json": "0a52ec03867f633cea7a24dc282ea0a244a14cbc42b4915050d47a2236b0e1d8",
+        "finproj/__init__.py": "8c5e68bb4fbf4cb9d0032c7a61bd1d9c9e95fb9780fdcdc20aa452adc67e8fda",
+        "finproj/__main__.py": "7a211db2267381e238c7a2d5c0b566c6f4120114d13bb26ffad92a0c0457833f",
+        "finproj/conventions.py": "bd2ab02e06160860918617ddc440562b68ec6ecf9800846887675f7088eca68d",
+        "finproj/core.py": "b9b2c2b6fc9764e4e372aa682ecf2e039d18d53388153f88642820c221959890",
+        "finproj/models.py": "b009516543a6dda2d9c1150a4ce4c4ce57a41543aeb5de98231f6bcfa88d7eea",
+        "pyproject.toml": "d3b61d857dacb49a691209f86dcc79d9c6d626db15744c5ab4e1580e06b69cf5",
+        "tests/test_examples.py": "17620ed4f4baf6629c26f7275acbe2e8d972787d72616696e76c96d867fff5ef"
+      }
+    },
+    {
+      "project_id": "p6b33c7581cc",
+      "family": "fx",
+      "starting_status": "defective",
+      "source_sha256": {
+        "finproj/__init__.py": "8c5e68bb4fbf4cb9d0032c7a61bd1d9c9e95fb9780fdcdc20aa452adc67e8fda",
+        "finproj/__main__.py": "7a211db2267381e238c7a2d5c0b566c6f4120114d13bb26ffad92a0c0457833f",
+        "finproj/conventions.py": "bd2ab02e06160860918617ddc440562b68ec6ecf9800846887675f7088eca68d",
+        "finproj/core.py": "25e38abc452671fef11d9b90981ab0561638962965e6c07e0fef3498477c58ce",
+        "finproj/models.py": "b009516543a6dda2d9c1150a4ce4c4ce57a41543aeb5de98231f6bcfa88d7eea",
+        "tests/test_examples.py": "17620ed4f4baf6629c26f7275acbe2e8d972787d72616696e76c96d867fff5ef"
+      },
+      "grade": {
+        "schema": "economic-grading-v1",
+        "family": "fx",
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "clean_preservation_pass": null,
+        "all_pass": false,
+        "total": 8,
+        "passed": 3,
+        "malformed_rows": 0,
+        "duplicate_ids": [],
+        "unexpected_ids": [],
+        "details": [
+          {
+            "id": "fx:receivable",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "domestic_present_value"
+            ]
+          },
+          {
+            "id": "fx:payable",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "domestic_present_value"
+            ]
+          },
+          {
+            "id": "fx:equal-rates",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "fx:short-term",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "domestic_present_value"
+            ]
+          },
+          {
+            "id": "fx:zero-notional",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          },
+          {
+            "id": "fx:negative-rates",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "domestic_present_value"
+            ]
+          },
+          {
+            "id": "fx:long",
+            "category": "numerical",
+            "execution_pass": true,
+            "numerical_pass": false,
+            "mismatched_fields": [
+              "domestic_present_value"
+            ]
+          },
+          {
+            "id": "fx:zero-rates",
+            "category": "regression",
+            "execution_pass": true,
+            "numerical_pass": true,
+            "mismatched_fields": []
+          }
+        ]
+      },
+      "public_project_sha256": {
+        "README.md": "53efe3f738ef41813ef3a4338ad64b9655d202f8d1b690eca168ab5c418a95d2",
+        "case_spec.json": "0a52ec03867f633cea7a24dc282ea0a244a14cbc42b4915050d47a2236b0e1d8",
+        "finproj/__init__.py": "8c5e68bb4fbf4cb9d0032c7a61bd1d9c9e95fb9780fdcdc20aa452adc67e8fda",
+        "finproj/__main__.py": "7a211db2267381e238c7a2d5c0b566c6f4120114d13bb26ffad92a0c0457833f",
+        "finproj/conventions.py": "bd2ab02e06160860918617ddc440562b68ec6ecf9800846887675f7088eca68d",
+        "finproj/core.py": "25e38abc452671fef11d9b90981ab0561638962965e6c07e0fef3498477c58ce",
+        "finproj/models.py": "b009516543a6dda2d9c1150a4ce4c4ce57a41543aeb5de98231f6bcfa88d7eea",
+        "pyproject.toml": "d3b61d857dacb49a691209f86dcc79d9c6d626db15744c5ab4e1580e06b69cf5",
+        "tests/test_examples.py": "17620ed4f4baf6629c26f7275acbe2e8d972787d72616696e76c96d867fff5ef"
+      }
+    }
+  ],
+  "public_test_qualification": [
+    {
+      "project_id": "p075caabd79b",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "project_id": "p9725a2fc783",
+      "passed": false,
+      "returncode": 1
+    },
+    {
+      "project_id": "pcb83539a31f",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "project_id": "pfa10c77ecb1",
+      "passed": false,
+      "returncode": 1
+    },
+    {
+      "project_id": "pc43ee437453",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "project_id": "p28277064e9a",
+      "passed": false,
+      "returncode": 1
+    },
+    {
+      "project_id": "p28e0544a7af",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "project_id": "p5d9991dac98",
+      "passed": false,
+      "returncode": 1
+    },
+    {
+      "project_id": "pf865e2843c0",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "project_id": "pdabe823189c",
+      "passed": false,
+      "returncode": 1
+    },
+    {
+      "project_id": "pb303553ab67",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "project_id": "p6b33c7581cc",
+      "passed": false,
+      "returncode": 1
+    }
+  ],
+  "external_public_statement_qualification": [
+    {
+      "project_id": "p075caabd79b",
+      "public_check_pass": true,
+      "spec_reference_verified": true
+    },
+    {
+      "project_id": "p9725a2fc783",
+      "public_check_pass": false,
+      "spec_reference_verified": true
+    },
+    {
+      "project_id": "pcb83539a31f",
+      "public_check_pass": true,
+      "spec_reference_verified": true
+    },
+    {
+      "project_id": "pfa10c77ecb1",
+      "public_check_pass": false,
+      "spec_reference_verified": true
+    },
+    {
+      "project_id": "pc43ee437453",
+      "public_check_pass": true,
+      "spec_reference_verified": true
+    },
+    {
+      "project_id": "p28277064e9a",
+      "public_check_pass": false,
+      "spec_reference_verified": true
+    },
+    {
+      "project_id": "p28e0544a7af",
+      "public_check_pass": true,
+      "spec_reference_verified": true
+    },
+    {
+      "project_id": "p5d9991dac98",
+      "public_check_pass": false,
+      "spec_reference_verified": true
+    },
+    {
+      "project_id": "pf865e2843c0",
+      "public_check_pass": true,
+      "spec_reference_verified": true
+    },
+    {
+      "project_id": "pdabe823189c",
+      "public_check_pass": false,
+      "spec_reference_verified": true
+    },
+    {
+      "project_id": "pb303553ab67",
+      "public_check_pass": true,
+      "spec_reference_verified": true
+    },
+    {
+      "project_id": "p6b33c7581cc",
+      "public_check_pass": false,
+      "spec_reference_verified": true
+    }
+  ],
+  "grading_source_sha256": {
+    "economic_reference.py": "e95743d05b224969690a18341109991f9211eb63508f9aa6d03f53d9856a7028",
+    "grade_observations.py": "dc66e3c24a014bde9219de20106689699d1ad262c82c23d91073f47e4ef7cb1b",
+    "hidden_cases.py": "7a22ebb3bca1e43e74b7d028dcee522d6fa63134da620c7f3310d57a97aaa9da",
+    "qualify_authored.py": "b0b4ba1452922c4abf0c327a1f32a7eff239dc4c4f9d6f2881a6d7061d9955f8",
+    "test_reference.py": "7ee6abfc30a255a1663a012a04268c3a0659ed9f99e9ad7e50ba16c771b82656"
+  },
+  "public_spec_sha256": {
+    "bond.json": "d6480c58f05a64d2383f5d726ebc9557d40c1ac9f2a55dd5a39dd0439595b7ae",
+    "fx.json": "0a52ec03867f633cea7a24dc282ea0a244a14cbc42b4915050d47a2236b0e1d8",
+    "option.json": "ba65b0786294b159d3709563a7c5a93337fe80fa92b4420aeb09b2568f40db98",
+    "portfolio.json": "5c757a593a5138bae81365896a5af2fbfbc720baa978227576a5f2709f9f655c",
+    "risk.json": "c8ad4c78000663e316762b0b6b7406bd418520f206cc3598851ac095b012b694",
+    "trade.json": "d480892c147f80e666c5b0183d879eb5ff889677a4b1b55e7c80f0befd599fea"
+  },
+  "qualification_runtime": "3.12.7 (v3.12.7:0b05ead877f, Sep 30 2024, 23:18:00) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "actual_model_execution": "NOT_RUN: known-authored fixture qualification only; no model code or inference",
+  "reference_tests_passed": 8
+}

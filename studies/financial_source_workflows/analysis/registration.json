@@ -1,0 +1,33 @@
+{
+  "schema": "financial-repair-analysis-registration-v1",
+  "primary": {
+    "model": "gpt-6-luna",
+    "method": "swe_agent_official",
+    "comparator": "direct",
+    "outcome": "whole_program_correctness",
+    "direction": "official minus direct"
+  },
+  "cases": 12,
+  "family_blocks": 6,
+  "planned_model_method_rows": 8,
+  "planned_assignments": 96,
+  "incomplete_policy": "suspend unresolved matched contrast; do not impute numeric failures",
+  "conditional_reference": "all 64 within-family method-label sign choices; descriptive exchangeability-conditional reference only",
+  "implementation_sha256": {
+    "aggregate.py": "2f724a533f742721c21491eee3c80f8e009c697afee1f6f2cb63c3785f09c9dd",
+    "make_fixture.py": "9aee45f05f08f2e449a1741266f4bc1ebf524e4caacf8afc353155035fd9d4c6",
+    "replay.py": "d2cc844d7e87386fade8df25420d39c0ffbe44aa8840abb6b3dfd9062cc7e767",
+    "test_aggregate.py": "ae8d386a94d1708a0b17c2ef4a4238a61598c151e6ddd50e394876dc7795a1d5",
+    "test_replay.py": "9079f8e5f0d8091286bffda4231c01409e969bbaa2198f8ec03ff3962ab80e40"
+  },
+  "measurement_status": "NOT_RUN: actual capture replay pending saved capture path; no model access",
+  "cost_definition": "Recorded usage priced at published list prices; not invoice or confirmed billed charge. Invoice amount unknown. Held ledger separate and may be unknown.",
+  "missing_correctness_bounds": "Sharp lower/upper contrast over 12 scheduled cases, treating each missing/ungraded final economic correctness as unknown [0,1]. Single effect and family-label enumeration only for complete resolved pairs.",
+  "operational_reliability": "attempted assignments, delivered finals and delivered verified-correct finals per 12 scheduled cases; no-final is not an economic failure",
+  "regression_reporting": "Final regression-tag suite failures reported separately from newly broken baseline-passing probe IDs",
+  "implementation_tests": {
+    "aggregate": 13,
+    "replay": 11,
+    "scope": "synthetic fake Workspace tests; no generated-code, Docker final capture, provider or model execution"
+  }
+}

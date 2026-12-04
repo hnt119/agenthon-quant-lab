@@ -1,0 +1,229 @@
+{
+  "evidence_kind": "frozen_neutral_operational_scripts",
+  "warning": "Model labels only; no model observations or performance claims. Scripts predate corrected smoke.",
+  "script_sha256": "3a4fbf29be4e1c8717e3d6621b15639efbec4ed4e1c8de70cecf6ffe522d2536",
+  "inputs": {
+    "principal": 15000,
+    "annual_rate": 0.073,
+    "tax_rate": 0.17,
+    "deposit_date": "2028-01-01",
+    "maturity_date": "2028-03-31"
+  },
+  "independent_expected": {
+    "gross_interest": 270.0,
+    "withholding_tax": 45.9,
+    "net_interest": 224.1,
+    "maturity_cash": 15224.1
+  },
+  "arithmetic": "15000*(73/1000)*(90/365)=270; 270*(17/100)=45.9; principal returned intact.",
+  "rows": [
+    {
+      "model_label": "gpt-6-luna",
+      "method": "direct",
+      "scripted_responses": [
+        {
+          "step": {
+            "action": "patch",
+            "edits": [
+              {
+                "path": "finproj/core.py",
+                "old": "withholding = (principal + gross_interest) * tax_rate",
+                "new": "withholding = gross_interest * tax_rate"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "model_label": "gpt-6-luna",
+      "method": "react",
+      "scripted_responses": [
+        {
+          "step": {
+            "action": "inspect",
+            "path": "finproj/core.py"
+          }
+        },
+        {
+          "step": {
+            "action": "patch",
+            "edits": [
+              {
+                "path": "finproj/core.py",
+                "old": "withholding = (principal + gross_interest) * tax_rate",
+                "new": "withholding = gross_interest * tax_rate"
+              }
+            ]
+          }
+        },
+        {
+          "step": {
+            "action": "test"
+          }
+        },
+        {
+          "step": {
+            "action": "finish"
+          }
+        }
+      ]
+    },
+    {
+      "model_label": "gpt-6-luna",
+      "method": "self_debugging",
+      "scripted_responses": [
+        {
+          "step": {
+            "action": "patch",
+            "edits": [
+              {
+                "path": "finproj/core.py",
+                "old": "withholding = (principal + gross_interest) * tax_rate",
+                "new": "withholding = gross_interest * tax_rate + 1.0"
+              }
+            ]
+          }
+        },
+        {
+          "step": {
+            "action": "patch",
+            "edits": [
+              {
+                "path": "finproj/core.py",
+                "old": "withholding = gross_interest * tax_rate + 1.0",
+                "new": "withholding = gross_interest * tax_rate"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "model_label": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "scripted_responses": [
+        {
+          "name": "run_tests",
+          "arguments": "{}"
+        },
+        {
+          "name": "str_replace_editor",
+          "arguments": "{\"command\": \"view\", \"path\": \"/workspace/finproj/core.py\"}"
+        },
+        {
+          "name": "str_replace_editor",
+          "arguments": "{\"command\": \"str_replace\", \"path\": \"/workspace/finproj/core.py\", \"old_str\": \"withholding = (principal + gross_interest) * tax_rate\", \"new_str\": \"withholding = gross_interest * tax_rate\"}"
+        },
+        {
+          "name": "submit",
+          "arguments": "{}"
+        }
+      ]
+    },
+    {
+      "model_label": "gpt-6.2-sol",
+      "method": "direct",
+      "scripted_responses": [
+        {
+          "step": {
+            "action": "patch",
+            "edits": [
+              {
+                "path": "finproj/core.py",
+                "old": "withholding = (principal + gross_interest) * tax_rate",
+                "new": "withholding = gross_interest * tax_rate"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "model_label": "gpt-6.2-sol",
+      "method": "react",
+      "scripted_responses": [
+        {
+          "step": {
+            "action": "inspect",
+            "path": "finproj/core.py"
+          }
+        },
+        {
+          "step": {
+            "action": "patch",
+            "edits": [
+              {
+                "path": "finproj/core.py",
+                "old": "withholding = (principal + gross_interest) * tax_rate",
+                "new": "withholding = gross_interest * tax_rate"
+              }
+            ]
+          }
+        },
+        {
+          "step": {
+            "action": "test"
+          }
+        },
+        {
+          "step": {
+            "action": "finish"
+          }
+        }
+      ]
+    },
+    {
+      "model_label": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "scripted_responses": [
+        {
+          "step": {
+            "action": "patch",
+            "edits": [
+              {
+                "path": "finproj/core.py",
+                "old": "withholding = (principal + gross_interest) * tax_rate",
+                "new": "withholding = gross_interest * tax_rate + 1.0"
+              }
+            ]
+          }
+        },
+        {
+          "step": {
+            "action": "patch",
+            "edits": [
+              {
+                "path": "finproj/core.py",
+                "old": "withholding = gross_interest * tax_rate + 1.0",
+                "new": "withholding = gross_interest * tax_rate"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "model_label": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "scripted_responses": [
+        {
+          "name": "run_tests",
+          "arguments": "{}"
+        },
+        {
+          "name": "str_replace_editor",
+          "arguments": "{\"command\": \"view\", \"path\": \"/workspace/finproj/core.py\"}"
+        },
+        {
+          "name": "str_replace_editor",
+          "arguments": "{\"command\": \"str_replace\", \"path\": \"/workspace/finproj/core.py\", \"old_str\": \"withholding = (principal + gross_interest) * tax_rate\", \"new_str\": \"withholding = gross_interest * tax_rate\"}"
+        },
+        {
+          "name": "submit",
+          "arguments": "{}"
+        }
+      ]
+    }
+  ]
+}

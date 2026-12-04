@@ -1,0 +1,20 @@
+{
+  "schema": "failed-proposal-offline-replay-qualification/v1",
+  "evidence_kind": "OFFLINE MOCK FIXTURE ONLY",
+  "passed": true,
+  "new_model_generations": 0,
+  "mocked_envelopes_in_saved_fixture": 3,
+  "original_sql_answer_reconstruction_passed": true,
+  "exact_prompt_seed_feedback_order_audit_passed": true,
+  "mock_sources_independently_evaluated_in_capture": 3,
+  "public_replay_candidate_evaluations": 3,
+  "public_replay_without_private_oracle_or_fixture_files_passed": true,
+  "pending_status_contains_no_task_or_probe_inputs": true,
+  "private_provider_access": "NOT_USED",
+  "historical_records_modified": false,
+  "limits": [
+    "No full mock projection is shipped; temporary test projection and references were deleted.",
+    "This proves offline data flow and numerical replay, not any live model result.",
+    "Public replay checks disclosed closed reference commitments; custodial capture verifies their frozen oracle derivation."
+  ]
+}

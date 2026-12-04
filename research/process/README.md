@@ -4,6 +4,7 @@
 
 - **Agenthon development.** Follow direct repair, bounded ReAct and the on/off diagnostic trial. The eight live solves produced no diagnostic calls. [Recovered comparisons and receipt identities](agenthon-comparisons.md)
 - **Controlled financial debugging.** The twelve settlements share one dataset across execution, repair and diagnosis. The later binary-rule comparison measures how models used decisive feedback on a different set of twenty programs. [Scripted study](../../reports/workflow-lab-v1/README.md) · [Two-model comparison](../../reports/feedback-comparison-v2/README.md) · [Stopped matched comparison and receipt audit](../../reports/matched-financial-repair-v1/README.md)
+- **Financial software repair.** Four workflows edited Python on twelve starting projects. Direct repair solved all twelve for Luna; two native final-delivery failures limited the primary contrast. The report distinguishes a tested workflow from a mechanism the model actually used. [Source repair, eligibility and public replay](../../reports/financial-source-workflows-v3/README.md)
 - **Investment research.** Once the calculations are correct, does the investment strategy remain useful after costs and comparison with a simple alternative? The five BTC comparisons use four retrospective experiments. [Study catalogue](../programme.json)
 
 ## Follow a finding

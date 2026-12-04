@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "family": "term_deposit_withholding",
+  "api": "quote_deposit",
+  "description": "Value a fixed-term deposit at contractual maturity with simple interest and interest-only withholding. principal is positive currency deposited at deposit_date and returned in full at maturity_date. annual_rate is the contractual simple annual decimal rate. Calculate elapsed actual calendar days (including leap days) divided by fixed 365, without compounding. gross_interest=principal*annual_rate*elapsed_days/365. tax_rate is the decimal withholding rate applied only to gross interest, collected at maturity. withholding_tax=gross_interest*tax_rate. net_interest=gross_interest-withholding_tax. maturity_cash=principal+net_interest. All four outputs are currency amounts at maturity, with no present-value discounting. Principal is never taxable. No interim payments, early withdrawal, additional charges, rounding, tax allowances or business-day adjustments.",
+  "domain": {
+    "principal": "finite [10,10000000] currency",
+    "annual_rate": "finite [0,0.25] simple annual decimal",
+    "tax_rate": "finite [0,0.5] decimal fraction of interest",
+    "deposit_date": "ISO YYYY-MM-DD date of principal deposit",
+    "maturity_date": "ISO YYYY-MM-DD, 0..1826 actual calendar days after deposit_date"
+  },
+  "fields": [
+    "gross_interest",
+    "withholding_tax",
+    "net_interest",
+    "maturity_cash"
+  ],
+  "output_units": {
+    "gross_interest": "currency at maturity_date",
+    "withholding_tax": "currency at maturity_date",
+    "net_interest": "currency at maturity_date",
+    "maturity_cash": "currency at maturity_date"
+  },
+  "runner": {
+    "command": [
+      "python3",
+      "-m",
+      "finproj"
+    ],
+    "stdin": "one JSON object of keyword arguments",
+    "stdout": "one JSON object with exactly four numeric output fields"
+  },
+  "numeric_tolerance": "abs 1e-8 + rel 1e-8; no currency rounding",
+  "examples": [
+    {
+      "principal": 15000,
+      "annual_rate": 0.073,
+      "tax_rate": 0.17,
+      "deposit_date": "2028-01-01",
+      "maturity_date": "2028-03-31"
+    }
+  ],
+  "scope": "Third fresh operational development smoke only. Excluded from scored assignments, financial corpus, research outcomes and model/method selection."
+}

@@ -74,3 +74,31 @@ jobs:
           for file in public.json verification.json README.md; do
             cmp "$study/$file" "$rebuilt/$file"
           done
+      - name: Rebuild the financial source-repair exhibit from the public receipts
+        run: |
+          report=reports/financial-source-workflows-v3
+          .venv/bin/python studies/financial_source_workflows/analysis/public_result.py "$report" --out runs/source-workflow-exhibit.json
+          cmp "$report/public.json" runs/source-workflow-exhibit.json
+      - name: Verify the corrected source eligibility and separate financial diagnostic
+        run: |
+          report=reports/financial-source-workflows-v3/corrected-v1
+          checker=studies/financial_source_workflows/analysis/corrected_v1
+          .venv/bin/python "$checker/corrected_analysis.py" verify --bundle "$report" --output runs/source-correction-receipt.json
+          .venv/bin/python "$checker/principal_exhibit.py" --bundle "$report" --output runs/source-corrected-exhibit.json
+          cmp "$report/public.json" runs/source-corrected-exhibit.json
+          .venv/bin/python -m unittest discover -s "$checker"
+      - name: Check the paired revision analysis and spending controls offline
+        run: |
+          study=studies/failed_proposal_feedback
+          AQ_FROZEN_REPO="$PWD" .venv/bin/python -m unittest studies.failed_proposal_feedback.provider.test_gateway studies.failed_proposal_feedback.provider.test_audit
+          .venv/bin/python -m unittest discover -s "$study/analysis" -p 'test_replay.py'
+          .venv/bin/python "$study/analysis/replay.py" not-run --output runs/paired-registration.json
+          cmp reports/failed-proposal-feedback-v1/at-registration.json runs/paired-registration.json
+      - name: Reproduce the closed paired revision arithmetic and article exhibit
+        run: |
+          report=reports/failed-proposal-feedback-v1
+          analysis=studies/failed_proposal_feedback/analysis
+          .venv/bin/python "$analysis/independent_financial_check.py" "$report/closed.json.gz" --output runs/paired-arithmetic.json
+          cmp "$report/arithmetic.json" runs/paired-arithmetic.json
+          .venv/bin/python "$analysis/exhibit.py" "$report" > runs/paired-exhibit.json
+          cmp "$report/public.json" runs/paired-exhibit.json

@@ -1,0 +1,66 @@
+{
+  "classification": "development_source_workflow_operational_stop",
+  "study_registration": "28bbb98e090b8835d88e096c139e41cbdc3ff4ebd943eb426223efa8d1e0bf28",
+  "eligible_scored_assignments": 0,
+  "scored_assignments_planned": 96,
+  "development_completed": 0,
+  "development_attempted": 1,
+  "metadata_access": {
+    "gpt-6-luna": 200,
+    "gpt-6.2-sol": 200
+  },
+  "method": "constrained official SWE-agent",
+  "model": "gpt-6-luna",
+  "events": [
+    {
+      "turn": 1,
+      "requested_actions": [
+        {
+          "name": "str_replace_editor",
+          "command": "view"
+        }
+      ],
+      "response_sha256": "f1f810fd46e52cf3d2d0c00f664ba5737d5929f5e9fb561a1e7a295d9abef71d"
+    },
+    {
+      "turn": 2,
+      "requested_actions": [
+        {
+          "name": "str_replace_editor",
+          "command": "view"
+        }
+      ],
+      "response_sha256": "58dfb583b6df2d5d3ace8c4010ccd7db7ea1c62c1187d9ba053801652bcabdec"
+    },
+    {
+      "turn": 3,
+      "requested_actions": [
+        {
+          "name": "str_replace_editor",
+          "command": "str_replace"
+        },
+        {
+          "name": "run_tests",
+          "command": null
+        }
+      ],
+      "response_sha256": "378a6a2daee929caf9fa9e5fb5182a283c39b13852bb5d07d4bb75e868959f39"
+    }
+  ],
+  "native_exit": "exit_format",
+  "native_tool_executions": 1,
+  "provider_generation_responses": 3,
+  "financial_final": false,
+  "ledger": {
+    "actual_paid_usd": null,
+    "calls_reserved": 3,
+    "held_nanousd": 0,
+    "mode": "live",
+    "new_exposure_nanousd": 1115150,
+    "prior_nanousd": 1094425625,
+    "settled_nanousd": 1115150,
+    "total_exposure_nanousd": 1095540775
+  },
+  "start_utc": "2026-12-03T07:49:45.664737+00:00",
+  "end_utc": "2026-12-03T07:49:55.777530+00:00"
+}

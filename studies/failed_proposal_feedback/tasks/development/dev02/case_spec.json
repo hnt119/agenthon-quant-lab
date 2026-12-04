@@ -1,0 +1,273 @@
+{
+  "permitted_source_interface": {
+    "allowed_import_names": {
+      "math": [
+        "ceil",
+        "copysign",
+        "e",
+        "erf",
+        "erfc",
+        "exp",
+        "expm1",
+        "fabs",
+        "floor",
+        "fsum",
+        "inf",
+        "isclose",
+        "isfinite",
+        "log",
+        "log1p",
+        "log2",
+        "nan",
+        "pi",
+        "prod",
+        "sqrt"
+      ],
+      "dataclasses": [
+        "asdict",
+        "dataclass",
+        "field",
+        "replace"
+      ],
+      "datetime": [
+        "date",
+        "timedelta"
+      ],
+      "decimal": [
+        "Decimal",
+        "ROUND_HALF_EVEN"
+      ],
+      "statistics": [
+        "NormalDist",
+        "fmean",
+        "mean",
+        "median"
+      ],
+      "fractions": [
+        "Fraction"
+      ],
+      "typing": [
+        "Iterable",
+        "Mapping",
+        "NamedTuple",
+        "Optional",
+        "Sequence"
+      ]
+    },
+    "allowed_relative_modules": [
+      "",
+      "conventions",
+      "core",
+      "models"
+    ],
+    "allowed_attribute_reads": [
+      "Decimal",
+      "Fraction",
+      "Iterable",
+      "Mapping",
+      "NamedTuple",
+      "NormalDist",
+      "Optional",
+      "ROUND_HALF_EVEN",
+      "Sequence",
+      "accrued_interest",
+      "append",
+      "asdict",
+      "call",
+      "cash",
+      "cash_consideration",
+      "cdf",
+      "ceil",
+      "closing_cash",
+      "copy",
+      "copysign",
+      "count",
+      "dataclass",
+      "date",
+      "days",
+      "dirty_price",
+      "domestic_present_value",
+      "e",
+      "erf",
+      "erfc",
+      "execution_price",
+      "exp",
+      "expected_shortfall",
+      "expm1",
+      "extend",
+      "fabs",
+      "fee",
+      "field",
+      "floor",
+      "fmean",
+      "forward_rate",
+      "fromisoformat",
+      "fsum",
+      "get",
+      "gross_assets",
+      "index",
+      "inf",
+      "interest_paid",
+      "inv_cdf",
+      "isclose",
+      "isfinite",
+      "items",
+      "keys",
+      "liabilities",
+      "log",
+      "log1p",
+      "log2",
+      "mean",
+      "median",
+      "monthly_payment",
+      "nan",
+      "nav",
+      "notional",
+      "pi",
+      "prod",
+      "put",
+      "quantity",
+      "quantize",
+      "remaining_balance",
+      "replace",
+      "reverse",
+      "sort",
+      "sqrt",
+      "sum",
+      "tail_mass",
+      "timedelta",
+      "total_seconds",
+      "unit_price",
+      "values",
+      "var"
+    ],
+    "attribute_writes": false,
+    "forbidden_names": [
+      "breakpoint",
+      "compile",
+      "delattr",
+      "eval",
+      "exec",
+      "exit",
+      "getattr",
+      "globals",
+      "help",
+      "input",
+      "locals",
+      "open",
+      "quit",
+      "setattr",
+      "vars"
+    ],
+    "dunder_names_allowed": [
+      "__name__",
+      "__all__"
+    ],
+    "source_bytes_max": 40000,
+    "source_paths": [
+      "finproj/__init__.py",
+      "finproj/core.py",
+      "finproj/models.py",
+      "finproj/conventions.py"
+    ],
+    "ordinary_constructs": "Arithmetic, conditionals, loops, local functions, dict/list subscripting, item assignment and deletion. No arbitrary import, introspection, filesystem, networking, commands or new paths. New model-field names are not automatically permitted attribute reads; return the supplied dataclass through its constructor or keep local numeric variables/dict keys. Protected CLI/tests can read output fields.",
+    "validator_sha256": "d1f91f380543c9d256ac5fd8f6127da5ae5a716d69e0d0000f70fbbf9ecba119"
+  },
+  "schema_version": 1,
+  "case_id": "dev02",
+  "family": "fifo_tax_lots",
+  "api": "realized_gain",
+  "contract": "FIFO realized gain on sales from an initial list of purchase lots in chronological purchase order. Each lot has quantity and unit_cost. All lots are available before the sales, sales occur in given order and never exceed total initial quantity. Consume oldest remaining lot first, splitting lots as needed. Sale cash is quantity*price-fee; all sale fees reduce proceeds, not the cost basis of unsold lots. Return total remaining quantity/cost, consumed cost basis, net realized gain, and net cash proceeds. No tax rate, new purchases, wash-sale rule or rounding.",
+  "valid_inputs": "lots1..8 {quantity:(0,1e5],unit_cost:(0,1e5]}; sales1..8 {quantity:(0,totalquantity],price:(0,1e5],fee:[0,1000]}; cumulativesales<=totalquantity.",
+  "outputs": {
+    "remaining_quantity": "finite numeric; units specified in contract",
+    "remaining_cost": "finite numeric; units specified in contract",
+    "cost_sold": "finite numeric; units specified in contract",
+    "realized_gain": "finite numeric; units specified in contract",
+    "cash_proceeds": "finite numeric; units specified in contract"
+  },
+  "numeric_tolerance": "math.isclose(rel_tol=1e-8,abs_tol=1e-8), i.e. maximum of absolute and relative tolerance; exact output field set; no bool substitutes",
+  "public_examples": [
+    {
+      "id": "dev02:public:01",
+      "kwargs": {
+        "lots": [
+          {
+            "quantity": 5,
+            "unit_cost": 10
+          },
+          {
+            "quantity": 5,
+            "unit_cost": 16
+          }
+        ],
+        "sales": [
+          {
+            "quantity": 7,
+            "price": 20,
+            "fee": 2
+          }
+        ]
+      },
+      "expected": {
+        "remaining_quantity": 3.0,
+        "remaining_cost": 48.0,
+        "cost_sold": 82.0,
+        "realized_gain": 56.0,
+        "cash_proceeds": 138
+      }
+    },
+    {
+      "id": "dev02:public:02",
+      "kwargs": {
+        "lots": [
+          {
+            "quantity": 3,
+            "unit_cost": 30
+          },
+          {
+            "quantity": 4,
+            "unit_cost": 24
+          },
+          {
+            "quantity": 2,
+            "unit_cost": 40
+          }
+        ],
+        "sales": [
+          {
+            "quantity": 2,
+            "price": 35,
+            "fee": 1
+          },
+          {
+            "quantity": 3,
+            "price": 38,
+            "fee": 2
+          }
+        ]
+      },
+      "expected": {
+        "remaining_quantity": 4.0,
+        "remaining_cost": 128.0,
+        "cost_sold": 138.0,
+        "realized_gain": 43.0,
+        "cash_proceeds": 181
+      }
+    }
+  ],
+  "execution": "Python3.12+ standard library only; JSON stdin kwargs to python -m finproj; exactly one numeric JSON output object; valid inputs only.",
+  "editable_paths": [
+    "finproj/__init__.py",
+    "finproj/core.py",
+    "finproj/conventions.py",
+    "finproj/models.py"
+  ],
+  "protected_paths": [
+    "finproj/__main__.py",
+    "tests/test_examples.py",
+    "case_spec.json",
+    "README.md",
+    "pyproject.toml"
+  ]
+}

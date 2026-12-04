@@ -1,0 +1,2468 @@
+{
+  "data_kind": "synthetic_fixture",
+  "warning": "ALL VALUES ARE SCRIPTED TEST FIXTURES, NOT MODEL MEASUREMENTS.",
+  "case_manifest": [
+    {
+      "case": "trade-clean",
+      "family": "trade",
+      "starting_correct": true
+    },
+    {
+      "case": "trade-defect",
+      "family": "trade",
+      "starting_correct": false
+    },
+    {
+      "case": "portfolio-clean",
+      "family": "portfolio",
+      "starting_correct": true
+    },
+    {
+      "case": "portfolio-defect",
+      "family": "portfolio",
+      "starting_correct": false
+    },
+    {
+      "case": "option-clean",
+      "family": "option",
+      "starting_correct": true
+    },
+    {
+      "case": "option-defect",
+      "family": "option",
+      "starting_correct": false
+    },
+    {
+      "case": "bond-clean",
+      "family": "bond",
+      "starting_correct": true
+    },
+    {
+      "case": "bond-defect",
+      "family": "bond",
+      "starting_correct": false
+    },
+    {
+      "case": "risk-clean",
+      "family": "risk",
+      "starting_correct": true
+    },
+    {
+      "case": "risk-defect",
+      "family": "risk",
+      "starting_correct": false
+    },
+    {
+      "case": "fx-clean",
+      "family": "fx",
+      "starting_correct": true
+    },
+    {
+      "case": "fx-defect",
+      "family": "fx",
+      "starting_correct": false
+    }
+  ],
+  "assignments": [
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "case": "trade-clean",
+      "family": "trade",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "case": "trade-defect",
+      "family": "trade",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "case": "portfolio-clean",
+      "family": "portfolio",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "case": "portfolio-defect",
+      "family": "portfolio",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "case": "option-clean",
+      "family": "option",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "case": "option-defect",
+      "family": "option",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "case": "bond-clean",
+      "family": "bond",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "case": "bond-defect",
+      "family": "bond",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "case": "risk-clean",
+      "family": "risk",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "case": "risk-defect",
+      "family": "risk",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "case": "fx-clean",
+      "family": "fx",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "direct",
+      "case": "fx-defect",
+      "family": "fx",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": null,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "trade-clean",
+      "family": "trade",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "trade-defect",
+      "family": "trade",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "portfolio-clean",
+      "family": "portfolio",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "portfolio-defect",
+      "family": "portfolio",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "option-clean",
+      "family": "option",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "option-defect",
+      "family": "option",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "bond-clean",
+      "family": "bond",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "bond-defect",
+      "family": "bond",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "risk-clean",
+      "family": "risk",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "risk-defect",
+      "family": "risk",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "fx-clean",
+      "family": "fx",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "react",
+      "case": "fx-defect",
+      "family": "fx",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": null,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "case": "trade-clean",
+      "family": "trade",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "case": "trade-defect",
+      "family": "trade",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "case": "portfolio-clean",
+      "family": "portfolio",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "case": "portfolio-defect",
+      "family": "portfolio",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "case": "option-clean",
+      "family": "option",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "case": "option-defect",
+      "family": "option",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "case": "bond-clean",
+      "family": "bond",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "case": "bond-defect",
+      "family": "bond",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "case": "risk-clean",
+      "family": "risk",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "case": "risk-defect",
+      "family": "risk",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "case": "fx-clean",
+      "family": "fx",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "self_debugging",
+      "case": "fx-defect",
+      "family": "fx",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": null,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "case": "trade-clean",
+      "family": "trade",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "case": "trade-defect",
+      "family": "trade",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "case": "portfolio-clean",
+      "family": "portfolio",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "case": "portfolio-defect",
+      "family": "portfolio",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "case": "option-clean",
+      "family": "option",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "case": "option-defect",
+      "family": "option",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "case": "bond-clean",
+      "family": "bond",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "case": "bond-defect",
+      "family": "bond",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "case": "risk-clean",
+      "family": "risk",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "case": "risk-defect",
+      "family": "risk",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "case": "fx-clean",
+      "family": "fx",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "case": "fx-defect",
+      "family": "fx",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": null,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "case": "trade-clean",
+      "family": "trade",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "case": "trade-defect",
+      "family": "trade",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "case": "portfolio-clean",
+      "family": "portfolio",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "case": "portfolio-defect",
+      "family": "portfolio",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "case": "option-clean",
+      "family": "option",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "case": "option-defect",
+      "family": "option",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "case": "bond-clean",
+      "family": "bond",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "case": "bond-defect",
+      "family": "bond",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "case": "risk-clean",
+      "family": "risk",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "case": "risk-defect",
+      "family": "risk",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "case": "fx-clean",
+      "family": "fx",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "direct",
+      "case": "fx-defect",
+      "family": "fx",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "latency_seconds": 1.25,
+      "cost_nanousd": null,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "case": "trade-clean",
+      "family": "trade",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "case": "trade-defect",
+      "family": "trade",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "case": "portfolio-clean",
+      "family": "portfolio",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "case": "portfolio-defect",
+      "family": "portfolio",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "case": "option-clean",
+      "family": "option",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "case": "option-defect",
+      "family": "option",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "case": "bond-clean",
+      "family": "bond",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "case": "bond-defect",
+      "family": "bond",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "case": "risk-clean",
+      "family": "risk",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "case": "risk-defect",
+      "family": "risk",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "case": "fx-clean",
+      "family": "fx",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "react",
+      "case": "fx-defect",
+      "family": "fx",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": null,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "case": "trade-clean",
+      "family": "trade",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "case": "trade-defect",
+      "family": "trade",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "case": "portfolio-clean",
+      "family": "portfolio",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "case": "portfolio-defect",
+      "family": "portfolio",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "case": "option-clean",
+      "family": "option",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "case": "option-defect",
+      "family": "option",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "case": "bond-clean",
+      "family": "bond",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "case": "bond-defect",
+      "family": "bond",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "case": "risk-clean",
+      "family": "risk",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "case": "risk-defect",
+      "family": "risk",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "case": "fx-clean",
+      "family": "fx",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "self_debugging",
+      "case": "fx-defect",
+      "family": "fx",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": null,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "case": "trade-clean",
+      "family": "trade",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "case": "trade-defect",
+      "family": "trade",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "case": "portfolio-clean",
+      "family": "portfolio",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "case": "portfolio-defect",
+      "family": "portfolio",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "case": "option-clean",
+      "family": "option",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "case": "option-defect",
+      "family": "option",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "case": "bond-clean",
+      "family": "bond",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "case": "bond-defect",
+      "family": "bond",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "case": "risk-clean",
+      "family": "risk",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "case": "risk-defect",
+      "family": "risk",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "case": "fx-clean",
+      "family": "fx",
+      "starting_correct": true,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": true,
+        "regression_pass": true,
+        "all_pass": true
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": 1000000,
+      "held_nanousd": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "method": "swe_agent_official",
+      "case": "fx-defect",
+      "family": "fx",
+      "starting_correct": false,
+      "baseline_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "final_grade": {
+        "execution_pass": true,
+        "numerical_pass": false,
+        "regression_pass": false,
+        "all_pass": false
+      },
+      "stop_reason": "completed",
+      "model_calls": 3,
+      "tool_calls": 2,
+      "latency_seconds": 1.25,
+      "cost_nanousd": null,
+      "held_nanousd": 0
+    }
+  ]
+}

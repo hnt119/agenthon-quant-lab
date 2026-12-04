@@ -1,0 +1,294 @@
+{
+  "schema": "failed-proposal-public-independent-arithmetic-check/v1",
+  "passed": true,
+  "reference_financial_rows_checked": 84,
+  "observed_financial_rows_checked": 180,
+  "source_actions_reapplied": 30,
+  "judgement_discrepancies": [],
+  "scopes": {
+    "development": {
+      "models": {
+        "gpt-6-luna": {
+          "scheduled_initials": 2,
+          "initial_answers": 2,
+          "initial_whole_correct": 2,
+          "eligible_failed_initials": 0,
+          "eligible_fraction": 0.0,
+          "arms": {
+            "masked": {
+              "eligible_denominator": 0,
+              "finals": 0,
+              "whole_correct": 0,
+              "repaired_without_new_failed_checks": 0,
+              "registered_previously_passing_check_opportunities": 0,
+              "programs_with_registered_regressions": 0,
+              "registered_new_failed_checks": 0,
+              "supplementary_previously_correct_field_values": 0,
+              "supplementary_new_failed_field_values": 0
+            },
+            "feedback": {
+              "eligible_denominator": 0,
+              "finals": 0,
+              "whole_correct": 0,
+              "repaired_without_new_failed_checks": 0,
+              "registered_previously_passing_check_opportunities": 0,
+              "programs_with_registered_regressions": 0,
+              "registered_new_failed_checks": 0,
+              "supplementary_previously_correct_field_values": 0,
+              "supplementary_new_failed_field_values": 0
+            }
+          },
+          "registered_feedback_minus_masked": {
+            "eligible_pairs": 0,
+            "resolved_pairs": 0,
+            "delta_cases": null,
+            "denominator": 0,
+            "percentage_points": null,
+            "sharp_bounds_cases": null,
+            "status": "NO_ELIGIBLE_FAILURES",
+            "population_inference": "NOT_ESTIMATED"
+          }
+        },
+        "gpt-6.2-sol": {
+          "scheduled_initials": 2,
+          "initial_answers": 2,
+          "initial_whole_correct": 2,
+          "eligible_failed_initials": 0,
+          "eligible_fraction": 0.0,
+          "arms": {
+            "masked": {
+              "eligible_denominator": 0,
+              "finals": 0,
+              "whole_correct": 0,
+              "repaired_without_new_failed_checks": 0,
+              "registered_previously_passing_check_opportunities": 0,
+              "programs_with_registered_regressions": 0,
+              "registered_new_failed_checks": 0,
+              "supplementary_previously_correct_field_values": 0,
+              "supplementary_new_failed_field_values": 0
+            },
+            "feedback": {
+              "eligible_denominator": 0,
+              "finals": 0,
+              "whole_correct": 0,
+              "repaired_without_new_failed_checks": 0,
+              "registered_previously_passing_check_opportunities": 0,
+              "programs_with_registered_regressions": 0,
+              "registered_new_failed_checks": 0,
+              "supplementary_previously_correct_field_values": 0,
+              "supplementary_new_failed_field_values": 0
+            }
+          },
+          "registered_feedback_minus_masked": {
+            "eligible_pairs": 0,
+            "resolved_pairs": 0,
+            "delta_cases": null,
+            "denominator": 0,
+            "percentage_points": null,
+            "sharp_bounds_cases": null,
+            "status": "NO_ELIGIBLE_FAILURES",
+            "population_inference": "NOT_ESTIMATED"
+          }
+        }
+      },
+      "pooled": {
+        "scheduled_initials": 4,
+        "initial_answers": 4,
+        "initial_whole_correct": 4,
+        "eligible_failed_initials": 0,
+        "eligible_fraction": 0.0,
+        "arms": {
+          "masked": {
+            "eligible_denominator": 0,
+            "finals": 0,
+            "whole_correct": 0,
+            "repaired_without_new_failed_checks": 0,
+            "registered_previously_passing_check_opportunities": 0,
+            "programs_with_registered_regressions": 0,
+            "registered_new_failed_checks": 0,
+            "supplementary_previously_correct_field_values": 0,
+            "supplementary_new_failed_field_values": 0
+          },
+          "feedback": {
+            "eligible_denominator": 0,
+            "finals": 0,
+            "whole_correct": 0,
+            "repaired_without_new_failed_checks": 0,
+            "registered_previously_passing_check_opportunities": 0,
+            "programs_with_registered_regressions": 0,
+            "registered_new_failed_checks": 0,
+            "supplementary_previously_correct_field_values": 0,
+            "supplementary_new_failed_field_values": 0
+          }
+        },
+        "registered_feedback_minus_masked": {
+          "eligible_pairs": 0,
+          "resolved_pairs": 0,
+          "delta_cases": null,
+          "denominator": 0,
+          "percentage_points": null,
+          "sharp_bounds_cases": null,
+          "status": "NO_ELIGIBLE_FAILURES",
+          "population_inference": "NOT_ESTIMATED"
+        }
+      }
+    },
+    "scored": {
+      "models": {
+        "gpt-6-luna": {
+          "scheduled_initials": 12,
+          "initial_answers": 12,
+          "initial_whole_correct": 11,
+          "eligible_failed_initials": 1,
+          "eligible_fraction": 0.08333333333333333,
+          "arms": {
+            "masked": {
+              "eligible_denominator": 1,
+              "finals": 1,
+              "whole_correct": 1,
+              "repaired_without_new_failed_checks": 1,
+              "registered_previously_passing_check_opportunities": 0,
+              "programs_with_registered_regressions": 0,
+              "registered_new_failed_checks": 0,
+              "supplementary_previously_correct_field_values": 12,
+              "supplementary_new_failed_field_values": 0
+            },
+            "feedback": {
+              "eligible_denominator": 1,
+              "finals": 1,
+              "whole_correct": 1,
+              "repaired_without_new_failed_checks": 1,
+              "registered_previously_passing_check_opportunities": 0,
+              "programs_with_registered_regressions": 0,
+              "registered_new_failed_checks": 0,
+              "supplementary_previously_correct_field_values": 12,
+              "supplementary_new_failed_field_values": 0
+            }
+          },
+          "registered_feedback_minus_masked": {
+            "eligible_pairs": 1,
+            "resolved_pairs": 1,
+            "delta_cases": 0,
+            "denominator": 1,
+            "percentage_points": 0.0,
+            "sharp_bounds_cases": [
+              0,
+              0
+            ],
+            "status": "COMPLETE",
+            "population_inference": "NOT_ESTIMATED"
+          }
+        },
+        "gpt-6.2-sol": {
+          "scheduled_initials": 12,
+          "initial_answers": 12,
+          "initial_whole_correct": 12,
+          "eligible_failed_initials": 0,
+          "eligible_fraction": 0.0,
+          "arms": {
+            "masked": {
+              "eligible_denominator": 0,
+              "finals": 0,
+              "whole_correct": 0,
+              "repaired_without_new_failed_checks": 0,
+              "registered_previously_passing_check_opportunities": 0,
+              "programs_with_registered_regressions": 0,
+              "registered_new_failed_checks": 0,
+              "supplementary_previously_correct_field_values": 0,
+              "supplementary_new_failed_field_values": 0
+            },
+            "feedback": {
+              "eligible_denominator": 0,
+              "finals": 0,
+              "whole_correct": 0,
+              "repaired_without_new_failed_checks": 0,
+              "registered_previously_passing_check_opportunities": 0,
+              "programs_with_registered_regressions": 0,
+              "registered_new_failed_checks": 0,
+              "supplementary_previously_correct_field_values": 0,
+              "supplementary_new_failed_field_values": 0
+            }
+          },
+          "registered_feedback_minus_masked": {
+            "eligible_pairs": 0,
+            "resolved_pairs": 0,
+            "delta_cases": null,
+            "denominator": 0,
+            "percentage_points": null,
+            "sharp_bounds_cases": null,
+            "status": "NO_ELIGIBLE_FAILURES",
+            "population_inference": "NOT_ESTIMATED"
+          }
+        }
+      },
+      "pooled": {
+        "scheduled_initials": 24,
+        "initial_answers": 24,
+        "initial_whole_correct": 23,
+        "eligible_failed_initials": 1,
+        "eligible_fraction": 0.041666666666666664,
+        "arms": {
+          "masked": {
+            "eligible_denominator": 1,
+            "finals": 1,
+            "whole_correct": 1,
+            "repaired_without_new_failed_checks": 1,
+            "registered_previously_passing_check_opportunities": 0,
+            "programs_with_registered_regressions": 0,
+            "registered_new_failed_checks": 0,
+            "supplementary_previously_correct_field_values": 12,
+            "supplementary_new_failed_field_values": 0
+          },
+          "feedback": {
+            "eligible_denominator": 1,
+            "finals": 1,
+            "whole_correct": 1,
+            "repaired_without_new_failed_checks": 1,
+            "registered_previously_passing_check_opportunities": 0,
+            "programs_with_registered_regressions": 0,
+            "registered_new_failed_checks": 0,
+            "supplementary_previously_correct_field_values": 12,
+            "supplementary_new_failed_field_values": 0
+          }
+        },
+        "registered_feedback_minus_masked": {
+          "eligible_pairs": 1,
+          "resolved_pairs": 1,
+          "delta_cases": 0,
+          "denominator": 1,
+          "percentage_points": 0.0,
+          "sharp_bounds_cases": [
+            0,
+            0
+          ],
+          "status": "COMPLETE",
+          "population_inference": "NOT_ESTIMATED"
+        }
+      }
+    }
+  },
+  "registered_primary": {
+    "eligible_pairs": 1,
+    "resolved_pairs": 1,
+    "delta_cases": 0,
+    "denominator": 1,
+    "percentage_points": 0.0,
+    "sharp_bounds_cases": [
+      0,
+      0
+    ],
+    "status": "COMPLETE",
+    "population_inference": "NOT_ESTIMATED"
+  },
+  "verification_limits": [
+    "Independent financial identities recheck saved references and observed-output judgements.",
+    "Protected-suite verdicts are saved isolated evidence; this checker does not rerun programs.",
+    "Sanitized input has no provider responses. Private raw-to-source linkage was checked separately.",
+    "Probe rows repeat across models/phases; they are not independent financial cases.",
+    "One eligible pair cannot establish equivalence or population effects; Sol has no repair contrast."
+  ],
+  "candidate_source_execution": "NOT_USED",
+  "provider_model_network_access": "NOT_USED",
+  "source_capture_file_sha256": "3ae8e6b061c764200c0d77d3f665d68d10f0f41a2334a36905d0dab06aad98c6",
+  "checker_sha256": "75705bc011f22d2877fc948ca475c8a4d7f550cb88468d6ac0deec960a54f300"
+}

@@ -1,0 +1,131 @@
+{
+  "schema": "financial-source-corrected-checker-receipt-v1",
+  "passed": true,
+  "analysis_version": "financial-source-workflows-v3-corrected-v1",
+  "corrected_totals": {
+    "scheduled": 96,
+    "attempted": 96,
+    "eligible": 95,
+    "verified_correct": 91,
+    "invalid_programs": 4,
+    "missing_finals": 1,
+    "repairs": 46,
+    "preserved": 45
+  },
+  "original_totals": {
+    "eligible": 94,
+    "verified_correct": 90,
+    "invalid_programs": 4,
+    "missing_finals": 2
+  },
+  "classification_changes": [
+    {
+      "model": "gpt-6-luna",
+      "method": "swe_agent_official",
+      "case": "pf865e2843c0",
+      "original_eligible": false,
+      "corrected_eligible": true,
+      "reason": "native_normal_call_cap_retained_edit"
+    }
+  ],
+  "registered_primary": {
+    "model": "gpt-6-luna",
+    "method": "swe_agent_official",
+    "comparator": "direct",
+    "registered_primary": true,
+    "status": "not_estimated_missing_final",
+    "resolved_pairs": 11,
+    "denominator": 12,
+    "sharp_bounds_cases": [
+      -1,
+      0
+    ],
+    "sharp_bounds_percentage_points": [
+      -8.333333333333334,
+      0.0
+    ],
+    "point_effect_percentage_points": null,
+    "family_reference": null,
+    "paired_cases": [
+      {
+        "case": "p075caabd79b",
+        "family": "trade",
+        "difference": 0
+      },
+      {
+        "case": "p28277064e9a",
+        "family": "option",
+        "difference": 0
+      },
+      {
+        "case": "p28e0544a7af",
+        "family": "bond",
+        "difference": 0
+      },
+      {
+        "case": "p5d9991dac98",
+        "family": "bond",
+        "difference": 0
+      },
+      {
+        "case": "p6b33c7581cc",
+        "family": "fx",
+        "difference": 0
+      },
+      {
+        "case": "p9725a2fc783",
+        "family": "trade",
+        "difference": 0
+      },
+      {
+        "case": "pb303553ab67",
+        "family": "fx",
+        "difference": 0
+      },
+      {
+        "case": "pc43ee437453",
+        "family": "option",
+        "difference": null
+      },
+      {
+        "case": "pcb83539a31f",
+        "family": "portfolio",
+        "difference": 0
+      },
+      {
+        "case": "pdabe823189c",
+        "family": "risk",
+        "difference": 0
+      },
+      {
+        "case": "pf865e2843c0",
+        "family": "risk",
+        "difference": 0
+      },
+      {
+        "case": "pfa10c77ecb1",
+        "family": "portfolio",
+        "difference": 0
+      }
+    ]
+  },
+  "resource_totals": {
+    "scored_list_cost_nanousd": 521412320,
+    "development_list_cost_nanousd": 53652680,
+    "total_list_cost_nanousd": 575065000,
+    "scored_generation_calls": 213,
+    "development_generation_calls": 22,
+    "held_nanousd": 0,
+    "invoice_amount": null
+  },
+  "input_file_sha256": {
+    "../capture.json.gz": "968b20bb0f39b3a7189aaf45ae09e6b3275e5eb75d79a93e89b6fe20491e4550",
+    "final-rule-evidence.json": "dc4c427aa7eceb706c38dc2d3e280d8af0ab01eb0485b0229caa655e0c5bfb14",
+    "retained-docker-regrade.json": "23b609005e372e9bdc9b3ab831fd3a03311fa024b256d6f6cfbd40856284e6bb",
+    "../replay.json": "9c6090846b017137fcb4f8c5a0c7d9a8fa38c8c3cee5fe065471d24e6dac3b6b"
+  },
+  "expected_result_sha256": "111d9b4887760880b7a798f96f097ec7b15d981ef41deb5f187992fb68491e83",
+  "checker_sha256": "13ff5db9d4aaa9a133794c696699418c3aa631e4bc1df39cc35983db657cc191",
+  "model_access": "NOT_USED",
+  "candidate_source_execution": "NOT_USED: JSON-only replay; optional Docker regrade is separately recorded"
+}

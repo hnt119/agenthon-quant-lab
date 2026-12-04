@@ -1,0 +1,1260 @@
+{
+  "type": "object",
+  "properties": {
+    "analysis_version": {
+      "const": "financial-source-workflows-v3-corrected-v1"
+    },
+    "assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "baseline_grade": {
+            "type": "object",
+            "properties": {
+              "all_pass": {
+                "type": "boolean"
+              },
+              "clean_preservation_pass": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "category": {
+                      "type": "string"
+                    },
+                    "execution_pass": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "mismatched_fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "numerical_pass": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "category",
+                    "execution_pass",
+                    "id",
+                    "mismatched_fields",
+                    "numerical_pass"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "duplicate_ids": {
+                "type": "array",
+                "items": {}
+              },
+              "execution_pass": {
+                "type": "boolean"
+              },
+              "family": {
+                "type": "string"
+              },
+              "malformed_rows": {
+                "type": "number"
+              },
+              "numerical_pass": {
+                "type": "boolean"
+              },
+              "passed": {
+                "type": "number"
+              },
+              "regression_pass": {
+                "type": "boolean"
+              },
+              "schema": {
+                "type": "string"
+              },
+              "total": {
+                "type": "number"
+              },
+              "unexpected_ids": {
+                "type": "array",
+                "items": {}
+              },
+              "visible_pass": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "all_pass",
+              "clean_preservation_pass",
+              "details",
+              "duplicate_ids",
+              "execution_pass",
+              "family",
+              "malformed_rows",
+              "numerical_pass",
+              "passed",
+              "regression_pass",
+              "schema",
+              "total",
+              "unexpected_ids",
+              "visible_pass"
+            ],
+            "additionalProperties": false
+          },
+          "case": {
+            "type": "string"
+          },
+          "corrected_eligible": {
+            "type": "boolean"
+          },
+          "corrected_final_grade": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "all_pass": {
+                    "type": "boolean"
+                  },
+                  "clean_preservation_pass": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "details": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "category": {
+                          "type": "string"
+                        },
+                        "execution_pass": {
+                          "type": "boolean"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "mismatched_fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "numerical_pass": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "category",
+                        "execution_pass",
+                        "id",
+                        "mismatched_fields",
+                        "numerical_pass"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "duplicate_ids": {
+                    "type": "array",
+                    "items": {}
+                  },
+                  "execution_pass": {
+                    "type": "boolean"
+                  },
+                  "family": {
+                    "type": "string"
+                  },
+                  "malformed_rows": {
+                    "type": "number"
+                  },
+                  "numerical_pass": {
+                    "type": "boolean"
+                  },
+                  "passed": {
+                    "type": "number"
+                  },
+                  "regression_pass": {
+                    "type": "boolean"
+                  },
+                  "schema": {
+                    "type": "string"
+                  },
+                  "total": {
+                    "type": "number"
+                  },
+                  "unexpected_ids": {
+                    "type": "array",
+                    "items": {}
+                  },
+                  "visible_pass": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "all_pass",
+                  "clean_preservation_pass",
+                  "details",
+                  "duplicate_ids",
+                  "execution_pass",
+                  "family",
+                  "malformed_rows",
+                  "numerical_pass",
+                  "passed",
+                  "regression_pass",
+                  "schema",
+                  "total",
+                  "unexpected_ids",
+                  "visible_pass"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "family": {
+            "type": "string"
+          },
+          "grade_origin": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "original_eligible": {
+            "type": "boolean"
+          },
+          "original_final_grade": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "all_pass": {
+                    "type": "boolean"
+                  },
+                  "clean_preservation_pass": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "details": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "category": {
+                          "type": "string"
+                        },
+                        "execution_pass": {
+                          "type": "boolean"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "mismatched_fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "numerical_pass": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "category",
+                        "execution_pass",
+                        "id",
+                        "mismatched_fields",
+                        "numerical_pass"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "duplicate_ids": {
+                    "type": "array",
+                    "items": {}
+                  },
+                  "execution_pass": {
+                    "type": "boolean"
+                  },
+                  "family": {
+                    "type": "string"
+                  },
+                  "malformed_rows": {
+                    "type": "number"
+                  },
+                  "numerical_pass": {
+                    "type": "boolean"
+                  },
+                  "passed": {
+                    "type": "number"
+                  },
+                  "regression_pass": {
+                    "type": "boolean"
+                  },
+                  "schema": {
+                    "type": "string"
+                  },
+                  "total": {
+                    "type": "number"
+                  },
+                  "unexpected_ids": {
+                    "type": "array",
+                    "items": {}
+                  },
+                  "visible_pass": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "all_pass",
+                  "clean_preservation_pass",
+                  "details",
+                  "duplicate_ids",
+                  "execution_pass",
+                  "family",
+                  "malformed_rows",
+                  "numerical_pass",
+                  "passed",
+                  "regression_pass",
+                  "schema",
+                  "total",
+                  "unexpected_ids",
+                  "visible_pass"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "resources": {
+            "type": "object",
+            "properties": {
+              "cost_nanousd": {
+                "type": "number"
+              },
+              "held_nanousd": {
+                "type": "number"
+              },
+              "known_list_cost_nanousd": {
+                "type": "number"
+              },
+              "latency_seconds": {
+                "type": "number"
+              },
+              "model_calls": {
+                "type": "number"
+              },
+              "tool_calls": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "cost_nanousd",
+              "held_nanousd",
+              "known_list_cost_nanousd",
+              "latency_seconds",
+              "model_calls",
+              "tool_calls"
+            ],
+            "additionalProperties": false
+          },
+          "rule_reason": {
+            "type": "string"
+          },
+          "source_sha256": {
+            "type": "string"
+          },
+          "starting_correct": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "baseline_grade",
+          "case",
+          "corrected_eligible",
+          "corrected_final_grade",
+          "family",
+          "grade_origin",
+          "method",
+          "model",
+          "original_eligible",
+          "original_final_grade",
+          "resources",
+          "rule_reason",
+          "source_sha256",
+          "starting_correct"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 96,
+      "maxItems": 96
+    },
+    "classification_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "case": {
+            "type": "string"
+          },
+          "corrected_eligible": {
+            "type": "boolean"
+          },
+          "method": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "original_eligible": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "case",
+          "corrected_eligible",
+          "method",
+          "model",
+          "original_eligible",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "comparator": {
+            "type": "string"
+          },
+          "denominator": {
+            "type": "number"
+          },
+          "family_reference": {
+            "type": "null"
+          },
+          "method": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "paired_cases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "case": {
+                  "type": "string"
+                },
+                "difference": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                },
+                "family": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "case",
+                "difference",
+                "family"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "point_effect_percentage_points": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "registered_primary": {
+            "type": "boolean"
+          },
+          "resolved_pairs": {
+            "type": "number"
+          },
+          "sharp_bounds_cases": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "sharp_bounds_percentage_points": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "comparator",
+          "denominator",
+          "family_reference",
+          "method",
+          "model",
+          "paired_cases",
+          "point_effect_percentage_points",
+          "registered_primary",
+          "resolved_pairs",
+          "sharp_bounds_cases",
+          "sharp_bounds_percentage_points",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "corrected_totals": {
+      "type": "object",
+      "properties": {
+        "attempted": {
+          "type": "number"
+        },
+        "eligible": {
+          "type": "number"
+        },
+        "invalid_programs": {
+          "type": "number"
+        },
+        "missing_finals": {
+          "type": "number"
+        },
+        "preserved": {
+          "type": "number"
+        },
+        "repairs": {
+          "type": "number"
+        },
+        "scheduled": {
+          "type": "number"
+        },
+        "verified_correct": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "attempted",
+        "eligible",
+        "invalid_programs",
+        "missing_finals",
+        "preserved",
+        "repairs",
+        "scheduled",
+        "verified_correct"
+      ],
+      "additionalProperties": false
+    },
+    "correction_scope": {
+      "type": "string"
+    },
+    "denominators": {
+      "type": "object",
+      "properties": {
+        "bounds": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "string"
+        },
+        "development_excluded_from_scores": {
+          "type": "boolean"
+        },
+        "development_fixture": {
+          "type": "string"
+        },
+        "development_slots": {
+          "type": "number"
+        },
+        "invalid": {
+          "type": "string"
+        },
+        "missing": {
+          "type": "string"
+        },
+        "per_arm_preservation": {
+          "type": "number"
+        },
+        "per_arm_repairs": {
+          "type": "number"
+        },
+        "per_arm_scheduled": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "bounds",
+        "cost",
+        "development_excluded_from_scores",
+        "development_fixture",
+        "development_slots",
+        "invalid",
+        "missing",
+        "per_arm_preservation",
+        "per_arm_repairs",
+        "per_arm_scheduled"
+      ],
+      "additionalProperties": false
+    },
+    "input_object_sha256": {
+      "type": "object",
+      "properties": {
+        "final_rule_evidence": {
+          "type": "string"
+        },
+        "original_capture": {
+          "type": "string"
+        },
+        "original_replay": {
+          "type": "string"
+        },
+        "retained_regrades": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "final_rule_evidence",
+        "original_capture",
+        "original_replay",
+        "retained_regrades"
+      ],
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "model_access": {
+      "type": "string"
+    },
+    "original_rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "attempted": {
+            "type": "number"
+          },
+          "eligible": {
+            "type": "number"
+          },
+          "invalid_programs": {
+            "type": "number"
+          },
+          "method": {
+            "type": "string"
+          },
+          "missing_finals": {
+            "type": "number"
+          },
+          "model": {
+            "type": "string"
+          },
+          "new_errors": {
+            "type": "number"
+          },
+          "newly_broken_baseline_passing_probes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "case": {
+                  "type": "string"
+                },
+                "probe": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "case",
+                "probe"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "numerical_failures": {
+            "type": "number"
+          },
+          "preservation_denominator": {
+            "type": "number"
+          },
+          "preserved": {
+            "type": "number"
+          },
+          "regression_suite_failures": {
+            "type": "number"
+          },
+          "repair_denominator": {
+            "type": "number"
+          },
+          "repairs": {
+            "type": "number"
+          },
+          "resources": {
+            "type": "object",
+            "properties": {
+              "cost_nanousd": {
+                "type": "object",
+                "properties": {
+                  "complete_total": {
+                    "type": "number"
+                  },
+                  "known_assignments": {
+                    "type": "number"
+                  },
+                  "known_total": {
+                    "type": "number"
+                  },
+                  "unknown_assignments": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "complete_total",
+                  "known_assignments",
+                  "known_total",
+                  "unknown_assignments"
+                ],
+                "additionalProperties": false
+              },
+              "held_nanousd": {
+                "type": "object",
+                "properties": {
+                  "complete_total": {
+                    "type": "number"
+                  },
+                  "known_assignments": {
+                    "type": "number"
+                  },
+                  "known_total": {
+                    "type": "number"
+                  },
+                  "unknown_assignments": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "complete_total",
+                  "known_assignments",
+                  "known_total",
+                  "unknown_assignments"
+                ],
+                "additionalProperties": false
+              },
+              "latency_seconds": {
+                "type": "object",
+                "properties": {
+                  "complete_total": {
+                    "type": "number"
+                  },
+                  "known_assignments": {
+                    "type": "number"
+                  },
+                  "known_total": {
+                    "type": "number"
+                  },
+                  "unknown_assignments": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "complete_total",
+                  "known_assignments",
+                  "known_total",
+                  "unknown_assignments"
+                ],
+                "additionalProperties": false
+              },
+              "model_calls": {
+                "type": "object",
+                "properties": {
+                  "complete_total": {
+                    "type": "number"
+                  },
+                  "known_assignments": {
+                    "type": "number"
+                  },
+                  "known_total": {
+                    "type": "number"
+                  },
+                  "unknown_assignments": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "complete_total",
+                  "known_assignments",
+                  "known_total",
+                  "unknown_assignments"
+                ],
+                "additionalProperties": false
+              },
+              "tool_calls": {
+                "type": "object",
+                "properties": {
+                  "complete_total": {
+                    "type": "number"
+                  },
+                  "known_assignments": {
+                    "type": "number"
+                  },
+                  "known_total": {
+                    "type": "number"
+                  },
+                  "unknown_assignments": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "complete_total",
+                  "known_assignments",
+                  "known_total",
+                  "unknown_assignments"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "cost_nanousd",
+              "held_nanousd",
+              "latency_seconds",
+              "model_calls",
+              "tool_calls"
+            ],
+            "additionalProperties": false
+          },
+          "scheduled": {
+            "type": "number"
+          },
+          "verified_correct": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "attempted",
+          "eligible",
+          "invalid_programs",
+          "method",
+          "missing_finals",
+          "model",
+          "new_errors",
+          "newly_broken_baseline_passing_probes",
+          "numerical_failures",
+          "preservation_denominator",
+          "preserved",
+          "regression_suite_failures",
+          "repair_denominator",
+          "repairs",
+          "resources",
+          "scheduled",
+          "verified_correct"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 8,
+      "maxItems": 8
+    },
+    "original_totals": {
+      "type": "object",
+      "properties": {
+        "eligible": {
+          "type": "number"
+        },
+        "invalid_programs": {
+          "type": "number"
+        },
+        "missing_finals": {
+          "type": "number"
+        },
+        "verified_correct": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "eligible",
+        "invalid_programs",
+        "missing_finals",
+        "verified_correct"
+      ],
+      "additionalProperties": false
+    },
+    "reconciliation": {
+      "type": "object",
+      "properties": {
+        "all96_final_rules_applied": {
+          "type": "boolean"
+        },
+        "all96_source_hashes_verified": {
+          "type": "boolean"
+        },
+        "all_saved_normalized_usage_repriced": {
+          "type": "boolean"
+        },
+        "code_changes_due_to_correction": {
+          "type": "boolean"
+        },
+        "original_independent_replay_matches": {
+          "type": "boolean"
+        },
+        "resource_changes_due_to_correction": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "all96_final_rules_applied",
+        "all96_source_hashes_verified",
+        "all_saved_normalized_usage_repriced",
+        "code_changes_due_to_correction",
+        "original_independent_replay_matches",
+        "resource_changes_due_to_correction"
+      ],
+      "additionalProperties": false
+    },
+    "resource_totals": {
+      "type": "object",
+      "properties": {
+        "development_generation_calls": {
+          "type": "number"
+        },
+        "development_list_cost_nanousd": {
+          "type": "number"
+        },
+        "held_nanousd": {
+          "type": "number"
+        },
+        "invoice_amount": {
+          "type": "null"
+        },
+        "scored_generation_calls": {
+          "type": "number"
+        },
+        "scored_list_cost_nanousd": {
+          "type": "number"
+        },
+        "total_list_cost_nanousd": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "development_generation_calls",
+        "development_list_cost_nanousd",
+        "held_nanousd",
+        "invoice_amount",
+        "scored_generation_calls",
+        "scored_list_cost_nanousd",
+        "total_list_cost_nanousd"
+      ],
+      "additionalProperties": false
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "attempted": {
+            "type": "number"
+          },
+          "eligible": {
+            "type": "number"
+          },
+          "invalid_programs": {
+            "type": "number"
+          },
+          "method": {
+            "type": "string"
+          },
+          "missing_finals": {
+            "type": "number"
+          },
+          "model": {
+            "type": "string"
+          },
+          "new_errors": {
+            "type": "number"
+          },
+          "newly_broken_baseline_passing_probes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "case": {
+                  "type": "string"
+                },
+                "probe": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "case",
+                "probe"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "numerical_failures": {
+            "type": "number"
+          },
+          "preservation_denominator": {
+            "type": "number"
+          },
+          "preserved": {
+            "type": "number"
+          },
+          "regression_suite_failures": {
+            "type": "number"
+          },
+          "repair_denominator": {
+            "type": "number"
+          },
+          "repairs": {
+            "type": "number"
+          },
+          "resources": {
+            "type": "object",
+            "properties": {
+              "cost_nanousd": {
+                "type": "object",
+                "properties": {
+                  "complete_total": {
+                    "type": "number"
+                  },
+                  "known_assignments": {
+                    "type": "number"
+                  },
+                  "known_total": {
+                    "type": "number"
+                  },
+                  "unknown_assignments": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "complete_total",
+                  "known_assignments",
+                  "known_total",
+                  "unknown_assignments"
+                ],
+                "additionalProperties": false
+              },
+              "held_nanousd": {
+                "type": "object",
+                "properties": {
+                  "complete_total": {
+                    "type": "number"
+                  },
+                  "known_assignments": {
+                    "type": "number"
+                  },
+                  "known_total": {
+                    "type": "number"
+                  },
+                  "unknown_assignments": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "complete_total",
+                  "known_assignments",
+                  "known_total",
+                  "unknown_assignments"
+                ],
+                "additionalProperties": false
+              },
+              "latency_seconds": {
+                "type": "object",
+                "properties": {
+                  "complete_total": {
+                    "type": "number"
+                  },
+                  "known_assignments": {
+                    "type": "number"
+                  },
+                  "known_total": {
+                    "type": "number"
+                  },
+                  "unknown_assignments": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "complete_total",
+                  "known_assignments",
+                  "known_total",
+                  "unknown_assignments"
+                ],
+                "additionalProperties": false
+              },
+              "model_calls": {
+                "type": "object",
+                "properties": {
+                  "complete_total": {
+                    "type": "number"
+                  },
+                  "known_assignments": {
+                    "type": "number"
+                  },
+                  "known_total": {
+                    "type": "number"
+                  },
+                  "unknown_assignments": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "complete_total",
+                  "known_assignments",
+                  "known_total",
+                  "unknown_assignments"
+                ],
+                "additionalProperties": false
+              },
+              "tool_calls": {
+                "type": "object",
+                "properties": {
+                  "complete_total": {
+                    "type": "number"
+                  },
+                  "known_assignments": {
+                    "type": "number"
+                  },
+                  "known_total": {
+                    "type": "number"
+                  },
+                  "unknown_assignments": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "complete_total",
+                  "known_assignments",
+                  "known_total",
+                  "unknown_assignments"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "cost_nanousd",
+              "held_nanousd",
+              "latency_seconds",
+              "model_calls",
+              "tool_calls"
+            ],
+            "additionalProperties": false
+          },
+          "scheduled": {
+            "type": "number"
+          },
+          "verified_correct": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "attempted",
+          "eligible",
+          "invalid_programs",
+          "method",
+          "missing_finals",
+          "model",
+          "new_errors",
+          "newly_broken_baseline_passing_probes",
+          "numerical_failures",
+          "preservation_denominator",
+          "preserved",
+          "regression_suite_failures",
+          "repair_denominator",
+          "repairs",
+          "resources",
+          "scheduled",
+          "verified_correct"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 8,
+      "maxItems": 8
+    },
+    "schema": {
+      "const": "financial-source-corrected-result-v1"
+    },
+    "source_commit": {
+      "const": "e4cf72c92f0df82b02788c86d8816b0e5a752682"
+    }
+  },
+  "required": [
+    "analysis_version",
+    "assignments",
+    "classification_changes",
+    "comparisons",
+    "corrected_totals",
+    "correction_scope",
+    "denominators",
+    "input_object_sha256",
+    "limitations",
+    "model_access",
+    "original_rows",
+    "original_totals",
+    "reconciliation",
+    "resource_totals",
+    "rows",
+    "schema",
+    "source_commit"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Financial source v3 corrected public result, version1",
+  "description": "Closed-pilot structural schema. The callable checker additionally enforces all96 source, grade, final-rule, pricing and denominator invariants."
+}

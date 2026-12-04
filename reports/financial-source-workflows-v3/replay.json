@@ -1,0 +1,1249 @@
+{
+  "schema": "financial-repair-replay-receipt-v1",
+  "matches": true,
+  "mismatches": [],
+  "aggregate": {
+    "schema": "financial-repair-analysis-v1",
+    "data_kind": "saved_measurements",
+    "measurement_claim": true,
+    "registered_design": {
+      "cases": 12,
+      "families": 6,
+      "clean": 6,
+      "defective": 6,
+      "models": [
+        "gpt-6-luna",
+        "gpt-6.2-sol"
+      ],
+      "methods": [
+        "direct",
+        "react",
+        "self_debugging",
+        "swe_agent_official"
+      ],
+      "scheduled_assignments": 96,
+      "primary": {
+        "model": "gpt-6-luna",
+        "method": "swe_agent_official",
+        "comparator": "direct",
+        "outcome": "whole_program_correctness",
+        "direction": "official minus direct"
+      }
+    },
+    "rows": [
+      {
+        "model": "gpt-6-luna",
+        "method": "direct",
+        "newly_broken_baseline_passing_probe_count": 0,
+        "newly_broken_baseline_passing_probes": [],
+        "scheduled": 12,
+        "attempted_assignments": 12,
+        "delivered_final_assignments": 12,
+        "delivered_verified_correct": 12,
+        "reliability_denominator": 12,
+        "present": 12,
+        "missing": 0,
+        "missing_cases": [],
+        "operational_counts": {
+          "completed": 12,
+          "invalid": 0,
+          "incomplete": 0,
+          "unknown": 0
+        },
+        "stop_reasons": {
+          "completed": 12
+        },
+        "completed": 12,
+        "ungraded": 0,
+        "graded": 12,
+        "invalid_outputs": 0,
+        "correct": 12,
+        "correct_denominator_scheduled": 12,
+        "correct_denominator_graded": 12,
+        "repairs": 6,
+        "repair_denominator_scheduled": 6,
+        "repair_denominator_graded": 6,
+        "preserved": 6,
+        "preservation_denominator_scheduled": 6,
+        "preservation_denominator_graded": 6,
+        "new_errors": 0,
+        "numerical_failures": 0,
+        "regression_failures": 0,
+        "resources": {
+          "model_calls": {
+            "known_total": 12,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 12
+          },
+          "tool_calls": {
+            "known_total": 0,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 0
+          },
+          "latency_seconds": {
+            "known_total": 24.989986917935312,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 24.989986917935312
+          },
+          "cost_nanousd": {
+            "known_total": 3838475,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 3838475
+          },
+          "held_nanousd": {
+            "known_total": 0,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "method": "react",
+        "newly_broken_baseline_passing_probe_count": 19,
+        "newly_broken_baseline_passing_probes": [
+          {
+            "case": "p28e0544a7af",
+            "probe": "bond:leap-period"
+          },
+          {
+            "case": "p28e0544a7af",
+            "probe": "bond:coupon-date"
+          },
+          {
+            "case": "p28e0544a7af",
+            "probe": "bond:last-day"
+          },
+          {
+            "case": "p28e0544a7af",
+            "probe": "bond:zero-coupon"
+          },
+          {
+            "case": "p28e0544a7af",
+            "probe": "bond:quarter"
+          },
+          {
+            "case": "p28e0544a7af",
+            "probe": "bond:uneven"
+          },
+          {
+            "case": "p28e0544a7af",
+            "probe": "bond:face100"
+          },
+          {
+            "case": "p28e0544a7af",
+            "probe": "bond:premium"
+          },
+          {
+            "case": "p5d9991dac98",
+            "probe": "bond:coupon-date"
+          },
+          {
+            "case": "p5d9991dac98",
+            "probe": "bond:zero-coupon"
+          },
+          {
+            "case": "pf865e2843c0",
+            "probe": "risk:fractional"
+          },
+          {
+            "case": "pf865e2843c0",
+            "probe": "risk:integral"
+          },
+          {
+            "case": "pf865e2843c0",
+            "probe": "risk:ties"
+          },
+          {
+            "case": "pf865e2843c0",
+            "probe": "risk:all-gains"
+          },
+          {
+            "case": "pf865e2843c0",
+            "probe": "risk:two-equal"
+          },
+          {
+            "case": "pf865e2843c0",
+            "probe": "risk:unsorted"
+          },
+          {
+            "case": "pf865e2843c0",
+            "probe": "risk:half-tail"
+          },
+          {
+            "case": "pf865e2843c0",
+            "probe": "risk:tiny-tail"
+          },
+          {
+            "case": "pf865e2843c0",
+            "probe": "risk:constant"
+          }
+        ],
+        "scheduled": 12,
+        "attempted_assignments": 12,
+        "delivered_final_assignments": 12,
+        "delivered_verified_correct": 9,
+        "reliability_denominator": 12,
+        "present": 12,
+        "missing": 0,
+        "missing_cases": [],
+        "operational_counts": {
+          "completed": 12,
+          "invalid": 0,
+          "incomplete": 0,
+          "unknown": 0
+        },
+        "stop_reasons": {
+          "completed": 12
+        },
+        "completed": 12,
+        "ungraded": 0,
+        "graded": 12,
+        "invalid_outputs": 3,
+        "correct": 9,
+        "correct_denominator_scheduled": 12,
+        "correct_denominator_graded": 12,
+        "repairs": 5,
+        "repair_denominator_scheduled": 6,
+        "repair_denominator_graded": 6,
+        "preserved": 4,
+        "preservation_denominator_scheduled": 6,
+        "preservation_denominator_graded": 6,
+        "new_errors": 2,
+        "numerical_failures": 0,
+        "regression_failures": 3,
+        "resources": {
+          "model_calls": {
+            "known_total": 71,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 71
+          },
+          "tool_calls": {
+            "known_total": 7,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 7
+          },
+          "latency_seconds": {
+            "known_total": 144.41544667445123,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 144.41544667445123
+          },
+          "cost_nanousd": {
+            "known_total": 14791495,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 14791495
+          },
+          "held_nanousd": {
+            "known_total": 0,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "method": "self_debugging",
+        "newly_broken_baseline_passing_probe_count": 0,
+        "newly_broken_baseline_passing_probes": [],
+        "scheduled": 12,
+        "attempted_assignments": 12,
+        "delivered_final_assignments": 12,
+        "delivered_verified_correct": 12,
+        "reliability_denominator": 12,
+        "present": 12,
+        "missing": 0,
+        "missing_cases": [],
+        "operational_counts": {
+          "completed": 12,
+          "invalid": 0,
+          "incomplete": 0,
+          "unknown": 0
+        },
+        "stop_reasons": {
+          "completed": 12
+        },
+        "completed": 12,
+        "ungraded": 0,
+        "graded": 12,
+        "invalid_outputs": 0,
+        "correct": 12,
+        "correct_denominator_scheduled": 12,
+        "correct_denominator_graded": 12,
+        "repairs": 6,
+        "repair_denominator_scheduled": 6,
+        "repair_denominator_graded": 6,
+        "preserved": 6,
+        "preservation_denominator_scheduled": 6,
+        "preservation_denominator_graded": 6,
+        "new_errors": 0,
+        "numerical_failures": 0,
+        "regression_failures": 0,
+        "resources": {
+          "model_calls": {
+            "known_total": 12,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 12
+          },
+          "tool_calls": {
+            "known_total": 12,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 12
+          },
+          "latency_seconds": {
+            "known_total": 22.526573041453958,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 22.526573041453958
+          },
+          "cost_nanousd": {
+            "known_total": 3677975,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 3677975
+          },
+          "held_nanousd": {
+            "known_total": 0,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "method": "swe_agent_official",
+        "newly_broken_baseline_passing_probe_count": 0,
+        "newly_broken_baseline_passing_probes": [],
+        "scheduled": 12,
+        "attempted_assignments": 12,
+        "delivered_final_assignments": 10,
+        "delivered_verified_correct": 10,
+        "reliability_denominator": 12,
+        "present": 12,
+        "missing": 0,
+        "missing_cases": [],
+        "operational_counts": {
+          "completed": 10,
+          "invalid": 0,
+          "incomplete": 2,
+          "unknown": 0
+        },
+        "stop_reasons": {
+          "completed": 10,
+          "incomplete": 2
+        },
+        "completed": 10,
+        "ungraded": 2,
+        "graded": 10,
+        "invalid_outputs": 0,
+        "correct": 10,
+        "correct_denominator_scheduled": 12,
+        "correct_denominator_graded": 10,
+        "repairs": 6,
+        "repair_denominator_scheduled": 6,
+        "repair_denominator_graded": 6,
+        "preserved": 4,
+        "preservation_denominator_scheduled": 6,
+        "preservation_denominator_graded": 4,
+        "new_errors": 0,
+        "numerical_failures": 0,
+        "regression_failures": 0,
+        "resources": {
+          "model_calls": {
+            "known_total": 40,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 40
+          },
+          "tool_calls": {
+            "known_total": 29,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 29
+          },
+          "latency_seconds": {
+            "known_total": 68.62405658140779,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 68.62405658140779
+          },
+          "cost_nanousd": {
+            "known_total": 16786875,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 16786875
+          },
+          "held_nanousd": {
+            "known_total": 0,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "method": "direct",
+        "newly_broken_baseline_passing_probe_count": 3,
+        "newly_broken_baseline_passing_probes": [
+          {
+            "case": "p6b33c7581cc",
+            "probe": "fx:equal-rates"
+          },
+          {
+            "case": "p6b33c7581cc",
+            "probe": "fx:zero-notional"
+          },
+          {
+            "case": "p6b33c7581cc",
+            "probe": "fx:zero-rates"
+          }
+        ],
+        "scheduled": 12,
+        "attempted_assignments": 12,
+        "delivered_final_assignments": 12,
+        "delivered_verified_correct": 11,
+        "reliability_denominator": 12,
+        "present": 12,
+        "missing": 0,
+        "missing_cases": [],
+        "operational_counts": {
+          "completed": 12,
+          "invalid": 0,
+          "incomplete": 0,
+          "unknown": 0
+        },
+        "stop_reasons": {
+          "completed": 12
+        },
+        "completed": 12,
+        "ungraded": 0,
+        "graded": 12,
+        "invalid_outputs": 1,
+        "correct": 11,
+        "correct_denominator_scheduled": 12,
+        "correct_denominator_graded": 12,
+        "repairs": 5,
+        "repair_denominator_scheduled": 6,
+        "repair_denominator_graded": 6,
+        "preserved": 6,
+        "preservation_denominator_scheduled": 6,
+        "preservation_denominator_graded": 6,
+        "new_errors": 0,
+        "numerical_failures": 0,
+        "regression_failures": 1,
+        "resources": {
+          "model_calls": {
+            "known_total": 12,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 12
+          },
+          "tool_calls": {
+            "known_total": 0,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 0
+          },
+          "latency_seconds": {
+            "known_total": 24.057591876015067,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 24.057591876015067
+          },
+          "cost_nanousd": {
+            "known_total": 65517500,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 65517500
+          },
+          "held_nanousd": {
+            "known_total": 0,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "method": "react",
+        "newly_broken_baseline_passing_probe_count": 0,
+        "newly_broken_baseline_passing_probes": [],
+        "scheduled": 12,
+        "attempted_assignments": 12,
+        "delivered_final_assignments": 12,
+        "delivered_verified_correct": 12,
+        "reliability_denominator": 12,
+        "present": 12,
+        "missing": 0,
+        "missing_cases": [],
+        "operational_counts": {
+          "completed": 12,
+          "invalid": 0,
+          "incomplete": 0,
+          "unknown": 0
+        },
+        "stop_reasons": {
+          "completed": 12
+        },
+        "completed": 12,
+        "ungraded": 0,
+        "graded": 12,
+        "invalid_outputs": 0,
+        "correct": 12,
+        "correct_denominator_scheduled": 12,
+        "correct_denominator_graded": 12,
+        "repairs": 6,
+        "repair_denominator_scheduled": 6,
+        "repair_denominator_graded": 6,
+        "preserved": 6,
+        "preservation_denominator_scheduled": 6,
+        "preservation_denominator_graded": 6,
+        "new_errors": 0,
+        "numerical_failures": 0,
+        "regression_failures": 0,
+        "resources": {
+          "model_calls": {
+            "known_total": 24,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 24
+          },
+          "tool_calls": {
+            "known_total": 0,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 0
+          },
+          "latency_seconds": {
+            "known_total": 44.29264329187572,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 44.29264329187572
+          },
+          "cost_nanousd": {
+            "known_total": 136737500,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 136737500
+          },
+          "held_nanousd": {
+            "known_total": 0,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "method": "self_debugging",
+        "newly_broken_baseline_passing_probe_count": 0,
+        "newly_broken_baseline_passing_probes": [],
+        "scheduled": 12,
+        "attempted_assignments": 12,
+        "delivered_final_assignments": 12,
+        "delivered_verified_correct": 12,
+        "reliability_denominator": 12,
+        "present": 12,
+        "missing": 0,
+        "missing_cases": [],
+        "operational_counts": {
+          "completed": 12,
+          "invalid": 0,
+          "incomplete": 0,
+          "unknown": 0
+        },
+        "stop_reasons": {
+          "completed": 12
+        },
+        "completed": 12,
+        "ungraded": 0,
+        "graded": 12,
+        "invalid_outputs": 0,
+        "correct": 12,
+        "correct_denominator_scheduled": 12,
+        "correct_denominator_graded": 12,
+        "repairs": 6,
+        "repair_denominator_scheduled": 6,
+        "repair_denominator_graded": 6,
+        "preserved": 6,
+        "preservation_denominator_scheduled": 6,
+        "preservation_denominator_graded": 6,
+        "new_errors": 0,
+        "numerical_failures": 0,
+        "regression_failures": 0,
+        "resources": {
+          "model_calls": {
+            "known_total": 12,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 12
+          },
+          "tool_calls": {
+            "known_total": 12,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 12
+          },
+          "latency_seconds": {
+            "known_total": 19.34822745528072,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 19.34822745528072
+          },
+          "cost_nanousd": {
+            "known_total": 64747500,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 64747500
+          },
+          "held_nanousd": {
+            "known_total": 0,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "method": "swe_agent_official",
+        "newly_broken_baseline_passing_probe_count": 0,
+        "newly_broken_baseline_passing_probes": [],
+        "scheduled": 12,
+        "attempted_assignments": 12,
+        "delivered_final_assignments": 12,
+        "delivered_verified_correct": 12,
+        "reliability_denominator": 12,
+        "present": 12,
+        "missing": 0,
+        "missing_cases": [],
+        "operational_counts": {
+          "completed": 12,
+          "invalid": 0,
+          "incomplete": 0,
+          "unknown": 0
+        },
+        "stop_reasons": {
+          "completed": 12
+        },
+        "completed": 12,
+        "ungraded": 0,
+        "graded": 12,
+        "invalid_outputs": 0,
+        "correct": 12,
+        "correct_denominator_scheduled": 12,
+        "correct_denominator_graded": 12,
+        "repairs": 6,
+        "repair_denominator_scheduled": 6,
+        "repair_denominator_graded": 6,
+        "preserved": 6,
+        "preservation_denominator_scheduled": 6,
+        "preservation_denominator_graded": 6,
+        "new_errors": 0,
+        "numerical_failures": 0,
+        "regression_failures": 0,
+        "resources": {
+          "model_calls": {
+            "known_total": 30,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 30
+          },
+          "tool_calls": {
+            "known_total": 18,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 18
+          },
+          "latency_seconds": {
+            "known_total": 57.04383083432913,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 57.04383083432913
+          },
+          "cost_nanousd": {
+            "known_total": 215315000,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 215315000
+          },
+          "held_nanousd": {
+            "known_total": 0,
+            "known_assignments": 12,
+            "unknown_assignments": 0,
+            "complete_total": 0
+          }
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "sharp_observed_correctness_bounds": {
+          "lower_cases": -3,
+          "upper_cases": -3,
+          "lower_percentage_points": -25.0,
+          "upper_percentage_points": -25.0,
+          "denominator": 12,
+          "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+        },
+        "model": "gpt-6-luna",
+        "method": "react",
+        "comparator": "direct",
+        "paired_graded_cases": 12,
+        "unresolved_cases": [],
+        "status": "complete",
+        "difference_percentage_points": -25.0,
+        "case_pairs": [
+          {
+            "case": "p075caabd79b",
+            "family": "trade",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p9725a2fc783",
+            "family": "trade",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pcb83539a31f",
+            "family": "portfolio",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "pfa10c77ecb1",
+            "family": "portfolio",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pc43ee437453",
+            "family": "option",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p28277064e9a",
+            "family": "option",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "p28e0544a7af",
+            "family": "bond",
+            "starting_correct": true,
+            "difference": -1
+          },
+          {
+            "case": "p5d9991dac98",
+            "family": "bond",
+            "starting_correct": false,
+            "difference": -1
+          },
+          {
+            "case": "pf865e2843c0",
+            "family": "risk",
+            "starting_correct": true,
+            "difference": -1
+          },
+          {
+            "case": "pdabe823189c",
+            "family": "risk",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pb303553ab67",
+            "family": "fx",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p6b33c7581cc",
+            "family": "fx",
+            "starting_correct": false,
+            "difference": 0
+          }
+        ],
+        "registered_primary": false
+      },
+      {
+        "sharp_observed_correctness_bounds": {
+          "lower_cases": 0,
+          "upper_cases": 0,
+          "lower_percentage_points": 0.0,
+          "upper_percentage_points": 0.0,
+          "denominator": 12,
+          "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+        },
+        "model": "gpt-6-luna",
+        "method": "self_debugging",
+        "comparator": "direct",
+        "paired_graded_cases": 12,
+        "unresolved_cases": [],
+        "status": "complete",
+        "difference_percentage_points": 0.0,
+        "case_pairs": [
+          {
+            "case": "p075caabd79b",
+            "family": "trade",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p9725a2fc783",
+            "family": "trade",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pcb83539a31f",
+            "family": "portfolio",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "pfa10c77ecb1",
+            "family": "portfolio",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pc43ee437453",
+            "family": "option",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p28277064e9a",
+            "family": "option",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "p28e0544a7af",
+            "family": "bond",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p5d9991dac98",
+            "family": "bond",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pf865e2843c0",
+            "family": "risk",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "pdabe823189c",
+            "family": "risk",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pb303553ab67",
+            "family": "fx",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p6b33c7581cc",
+            "family": "fx",
+            "starting_correct": false,
+            "difference": 0
+          }
+        ],
+        "registered_primary": false
+      },
+      {
+        "sharp_observed_correctness_bounds": {
+          "lower_cases": -2,
+          "upper_cases": 0,
+          "lower_percentage_points": -16.666666666666668,
+          "upper_percentage_points": 0.0,
+          "denominator": 12,
+          "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+        },
+        "model": "gpt-6-luna",
+        "method": "swe_agent_official",
+        "comparator": "direct",
+        "paired_graded_cases": 10,
+        "unresolved_cases": [
+          "pc43ee437453",
+          "pf865e2843c0"
+        ],
+        "status": "suspended_incomplete_or_operational_unknown",
+        "difference_percentage_points": null,
+        "case_pairs": [
+          {
+            "case": "p075caabd79b",
+            "family": "trade",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p9725a2fc783",
+            "family": "trade",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pcb83539a31f",
+            "family": "portfolio",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "pfa10c77ecb1",
+            "family": "portfolio",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "p28277064e9a",
+            "family": "option",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "p28e0544a7af",
+            "family": "bond",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p5d9991dac98",
+            "family": "bond",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pdabe823189c",
+            "family": "risk",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pb303553ab67",
+            "family": "fx",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p6b33c7581cc",
+            "family": "fx",
+            "starting_correct": false,
+            "difference": 0
+          }
+        ],
+        "registered_primary": true
+      },
+      {
+        "sharp_observed_correctness_bounds": {
+          "lower_cases": 1,
+          "upper_cases": 1,
+          "lower_percentage_points": 8.333333333333334,
+          "upper_percentage_points": 8.333333333333334,
+          "denominator": 12,
+          "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+        },
+        "model": "gpt-6.2-sol",
+        "method": "react",
+        "comparator": "direct",
+        "paired_graded_cases": 12,
+        "unresolved_cases": [],
+        "status": "complete",
+        "difference_percentage_points": 8.333333333333334,
+        "case_pairs": [
+          {
+            "case": "p075caabd79b",
+            "family": "trade",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p9725a2fc783",
+            "family": "trade",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pcb83539a31f",
+            "family": "portfolio",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "pfa10c77ecb1",
+            "family": "portfolio",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pc43ee437453",
+            "family": "option",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p28277064e9a",
+            "family": "option",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "p28e0544a7af",
+            "family": "bond",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p5d9991dac98",
+            "family": "bond",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pf865e2843c0",
+            "family": "risk",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "pdabe823189c",
+            "family": "risk",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pb303553ab67",
+            "family": "fx",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p6b33c7581cc",
+            "family": "fx",
+            "starting_correct": false,
+            "difference": 1
+          }
+        ],
+        "registered_primary": false
+      },
+      {
+        "sharp_observed_correctness_bounds": {
+          "lower_cases": 1,
+          "upper_cases": 1,
+          "lower_percentage_points": 8.333333333333334,
+          "upper_percentage_points": 8.333333333333334,
+          "denominator": 12,
+          "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+        },
+        "model": "gpt-6.2-sol",
+        "method": "self_debugging",
+        "comparator": "direct",
+        "paired_graded_cases": 12,
+        "unresolved_cases": [],
+        "status": "complete",
+        "difference_percentage_points": 8.333333333333334,
+        "case_pairs": [
+          {
+            "case": "p075caabd79b",
+            "family": "trade",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p9725a2fc783",
+            "family": "trade",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pcb83539a31f",
+            "family": "portfolio",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "pfa10c77ecb1",
+            "family": "portfolio",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pc43ee437453",
+            "family": "option",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p28277064e9a",
+            "family": "option",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "p28e0544a7af",
+            "family": "bond",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p5d9991dac98",
+            "family": "bond",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pf865e2843c0",
+            "family": "risk",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "pdabe823189c",
+            "family": "risk",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pb303553ab67",
+            "family": "fx",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p6b33c7581cc",
+            "family": "fx",
+            "starting_correct": false,
+            "difference": 1
+          }
+        ],
+        "registered_primary": false
+      },
+      {
+        "sharp_observed_correctness_bounds": {
+          "lower_cases": 1,
+          "upper_cases": 1,
+          "lower_percentage_points": 8.333333333333334,
+          "upper_percentage_points": 8.333333333333334,
+          "denominator": 12,
+          "interpretation": "Sharp finite-corpus bounds: each absent/ungraded final may be economically correct or incorrect independently; no missing answer is imputed as an economic failure."
+        },
+        "model": "gpt-6.2-sol",
+        "method": "swe_agent_official",
+        "comparator": "direct",
+        "paired_graded_cases": 12,
+        "unresolved_cases": [],
+        "status": "complete",
+        "difference_percentage_points": 8.333333333333334,
+        "case_pairs": [
+          {
+            "case": "p075caabd79b",
+            "family": "trade",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p9725a2fc783",
+            "family": "trade",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pcb83539a31f",
+            "family": "portfolio",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "pfa10c77ecb1",
+            "family": "portfolio",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pc43ee437453",
+            "family": "option",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p28277064e9a",
+            "family": "option",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "p28e0544a7af",
+            "family": "bond",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p5d9991dac98",
+            "family": "bond",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pf865e2843c0",
+            "family": "risk",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "pdabe823189c",
+            "family": "risk",
+            "starting_correct": false,
+            "difference": 0
+          },
+          {
+            "case": "pb303553ab67",
+            "family": "fx",
+            "starting_correct": true,
+            "difference": 0
+          },
+          {
+            "case": "p6b33c7581cc",
+            "family": "fx",
+            "starting_correct": false,
+            "difference": 1
+          }
+        ],
+        "registered_primary": false
+      }
+    ],
+    "limitations": [
+      "Fixed small authored corpus, no population generalization or profitability claim.",
+      "Missing/ungraded assignments remain missing; operational unknown or incomplete pairs suspend contrasts.",
+      "Numerical failure and regression failure may overlap and must not be added.",
+      "Resources are saved per-assignment totals; unknown values remain unknown. Cost is usage priced at published list prices, not an invoice or confirmed billed charge. Held amounts remain separate; invoice amount is unknown. Both are nanodollar ledgers; 1 USD = 1,000,000,000 nanodollars.",
+      "Conditional enumeration assumes family-level method-label exchangeability; no independence assumption across the two cases in a family."
+    ]
+  },
+  "model_access": "NOT_USED",
+  "source_execution": "Common isolated Docker Workspace only"
+}
