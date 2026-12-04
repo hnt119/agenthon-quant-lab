@@ -1,0 +1,43 @@
+{
+  "attempted": 2,
+  "eligible": 2,
+  "passed": true,
+  "protocol_sha256": "bcc9c429379722666d3f8da7fb68fc2b5599f0736335f410b298f33d1acac224",
+  "provider_calls": 0,
+  "rows": [
+    {
+      "attempted_source_hash": "dfc55a2fa4577387da3b8e620e2f579ed904c95d794fe2c6456596805fe74b10",
+      "baseline_hash": "bc78272d97e44b6ff476db5c3ed216c319971bc26e158b9c118b7684712cbcd5",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "7448a2eadf2a1561fee8e8f6f7bf73971197ab4afdbba5239b12b5c3070bed95",
+      "eligible": true,
+      "family": "merchant_escrow",
+      "id": "dev-a",
+      "public_inputs": 2,
+      "scope": "development",
+      "title": "Merchant settlement with release of old holdback",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    },
+    {
+      "attempted_source_hash": "585236c5d93639124b62a6aeebc32442f2f3d2ca629888b28956cb1e7bb3a6e0",
+      "baseline_hash": "5c2d2e57eb2e9c4443a46e40c69308487053628fbfc7ba3de6a24254b3891390",
+      "baseline_passes": {
+        "public": 1,
+        "withheld": 2
+      },
+      "case_hash": "e558f20813e0a63cf0e14cb9fb9e3bd9d9bf7381de00feb8f22226dd5ac462bf",
+      "eligible": true,
+      "family": "payroll_benefits",
+      "id": "dev-b",
+      "public_inputs": 2,
+      "scope": "development",
+      "title": "Per-employee employer pension matching cap",
+      "withheld_inputs": 4,
+      "witness_passed": true
+    }
+  ]
+}
