@@ -1,43 +1,49 @@
 # Does showing execution results improve the next financial repair?
 
-GPT-6 Luna delivered a fully correct repair on **35 of 36 programs with a failure notice** and **36 of 36 when the notice included the observed discrepancy**. The one extra delivery came from a merchant-fee task where the notice-only edit could not be applied. On all 35 programs for which both edits could be graded, both passed every financial check. The study found a difference in delivering a usable edit, with no observed difference in numerical correctness among those 35 pairs. [Paired results](public.json) · [Frozen protocol](../../studies/authored_failure_feedback/protocol.json)
+**Execution results did not establish a meaningful repair advantage on these short financial programs.** GPT-6 Luna delivered 35/36 correct programs with a failure notice and 36/36 with a failure notice plus execution results. The difference was one edit that could not be applied. Both repairs passed every financial check on all 35 pairs where both edits could be graded. The registered meaningful-benefit criterion was not met. [Checked results](public.json) · [Registered comparison](../../studies/authored_failure_feedback/protocol.json)
+
+## How the question narrowed
+
+**1. Can a complete workflow deliver correct financial Python?** On the same twelve starting projects, direct repair had one proposal. The ReAct adaptation could inspect files, edit and test. Self-Debugging ran public checks after a proposal, and constrained official SWE-agent used its native editing and submission loop. Applying the written eligibility rule gave Luna direct 12/12 accepted deliveries and constrained official SWE-agent 11/12, with one absent final. All 24 Self-Debugging assignments across both models passed on the first proposal. The methods had different call budgets, so those scores alone cannot identify the effect of feedback. A separate diagnostic tested four unchanged programs that the original interface rejected. The registered scores remain available with the eligibility correction. [Corrected eligibility and original scores](../financial-source-workflows-v3/README.md) · [Separate standard-library diagnostic](../financial-source-workflows-v3/stdlib-feasibility-v1.json)
+
+**2. What happened after a model’s own proposal failed?** Twenty-three of 24 first proposals passed. On Luna’s one failure, both revisions saw the code, contract, public inputs, expected answers and a failure notice. Only one also saw the actual failing values. Both fixed the double fee deduction in the refund example. One pair was too little to estimate a general benefit, and Sol had no eligible revision. [Failed-proposal pilot and worked refund](../failed-proposal-feedback-v1/README.md)
+
+**3. Would explicit execution results help on a collection of known failures?** We froze 36 distinct authored failures across twelve financial families, then gave Luna one revision in each condition on every program. This stage isolates the extra execution information. Because the failures were supplied, it measures repair conditional on a known error. [Collection and eligibility](collection-scored.json) · [Registered assignments](../../studies/authored_failure_feedback/assignments.json)
 
 ## What changed between the two attempts?
 
-Both conditions received the same financial contract, failed Python program, public inputs, expected answers and failure notice. Each got one revision in a fresh context using the same model and resource ceiling. Only the execution-results condition also saw the actual failing outputs and the fields that disagreed with the public examples. Neither condition saw the withheld inputs.
-
-In the [preceding pilot](../failed-proposal-feedback-v1/README.md), only one of 24 first proposals failed. Here we deliberately started with **36 distinct authored failures in 12 financial families**. All 36 attempts met the eligibility rule and were retained. Each starting program passed some inputs and failed others. This measures repair given a known failure. It cannot estimate how frequently a model encounters or fixes its own errors. The four revisions on two separate development programs also passed. They are excluded from the scored comparison. [Collection](collection-scored.json) · [Development cases](collection-development.json) · [Registered assignments](../../studies/authored_failure_feedback/assignments.json)
+Both conditions received the same failed code, financial contract, public inputs and expected answers, and a failure notice. Each ran in a fresh context with the same model and budget. Only the execution-results condition also saw the actual failing public outputs and which fields disagreed. The final programs were graded on two public inputs and four withheld inputs per project.
 
 ## Repairs and preservation
 
-| Scored outcome | Failure notice | Failure notice + execution results |
+| On the 36 authored failures | Failure notice | Failure notice + execution results |
 | --- | ---: | ---: |
-| Delivered a program passing all six inputs | 35/36 | 36/36 |
-| Evaluable programs with a numerical failure | 0/35 | 0/36 |
+| Correct programs delivered | 35/36 | 36/36 |
 | Edits that could not be applied | 1 | 0 |
-| Missing replies | 0 | 0 |
-| Previously correct withheld inputs verified as preserved | 71/73 | 73/73 |
-| Previously correct withheld inputs observed to regress | 0/71 tested | 0/73 tested |
+| Correct on pairs where both edits ran | 35/35 | 35/35 |
 
-The primary comparison counted all 36 assignments per condition. The paired difference was **+2.78 percentage points**, with a **95% family-bootstrap interval of 0.00 to +8.33 points**. The registered meaningful-benefit criterion required at least +15 points, a strictly positive lower interval endpoint, and no increase in programs losing confirmed preservation. Only the preservation requirement was met.
-
-The sole delivery difference occurred in merchant acquiring. The [notice-only edit](inapplicable-edit.json) asked to replace text that did not match the starting file. Its two previously passing withheld inputs could not be tested on a final program. The conservative preservation measure records one program with unconfirmed preservation in that condition and zero with execution results. The other eleven families tied on every delivery. [All family results, missing-answer bounds and preservation denominators](analysis.json)
+**The merchant-fee edit.** The notice-only patch asked to replace a block beginning with `processing = 0.0`. The file initialized three totals together with `gross = discount = processing = 0.0`. The requested block had no exact match, so the submission produced no final program and counted as an unsuccessful delivery. The execution-results submission passed. This one pair cannot tell us whether seeing the failing output prevented an editing error. [Submitted edit](inapplicable-edit.json) · [Paired interval, preservation denominators and family results](analysis.json)
 
 ## Worked example: a foreign-currency commission
 
-A customer exchanges 1,200 foreign units for base currency at 1.5 foreign units per base unit. The commission is 2%, charged in foreign currency. Deducting the 24-unit fee leaves 1,176 foreign units, worth **784 base units**. The starting program converted the gross amount and then subtracted 24 from the result, producing **776**.
+A customer sells 1,200 foreign units at 1.5 foreign units per base unit. The 2% commission is 24 **foreign** units. The starting program converted 1,200 to 800 base units and subtracted 24, reporting **776**. Deducting the commission in its own currency gives 1,176 foreign units, or **784 base units**.
 
-Both revisions saw the expected 784. Only the execution-results revision was explicitly told that the starting program had returned 776. Both submitted the same correction to the inverse quote calculation, converting the amount remaining after the fee. Both passed the two public and four withheld inputs. The protocol selected this first evaluable pair because there was no pair in which two gradable repairs differed in whole-program correctness. [Starting program and public example](../../studies/authored_failure_feedback/public-corpus.json) · [Worked result](public.json)
+Both revisions saw the expected 784. Only one was shown the actual 776. Both changed the inverse-quote calculation to divide the net foreign amount by the rate, and both passed all six inputs. The registered selection rule chose this first gradable pair because there was no pair with two gradable programs and different financial verdicts. [Starting program and examples](../../studies/authored_failure_feedback/public-corpus.json) · [Verified worked result](public.json)
 
 ## What the comparison establishes
 
-These short, fully specified programs left little room for improvement once the model had the code and expected answers. Even the notice-only condition could work out the mismatch from those inputs. The interval resamples the twelve observed families, keeping each family's three paired programs together. It describes variation within this purpose-built collection and single model run. It does not establish equivalence or predict performance on unfamiliar software, ambiguous contracts or an agent's own errors.
+A visible discrepancy can help a person understand an error while adding little to a model that already has the code and expected answers. With 35 correct notice-only deliveries, there was room for just one additional success on this run. The evidence comes from one model run per condition on short programs with explicit contracts and synthetic inputs. Performance on unfamiliar software remains open.
+
+**Roadmap.** A future study could ask whether inspecting intermediate balances helps locate an error that produces the same final discrepancy at two different accounting steps. Before evaluating that question, demonstrate on separate development tasks that the simpler method leaves meaningful room for improvement.
 
 ## Evidence and offline reproduction
 
-The custodian reconstructed the submissions from the saved provider responses. The registered grader re-executed the starting and final programs in its network-disabled container. A separate checker derived the financial reference values from the contracts, verified 228 starting-program and 450 final-program observations, and rebuilt the paired result. Its independently calculated upper interval endpoint agrees to 14 decimal places. The provider envelopes and account identifiers remain private. The four development requests and 72 scored requests together settled at **$0.019343425** in list-price charges for 110,669 input and 11,031 output tokens, with **$0** newly unresolved. Cumulative recorded exposure reached **$1.841925875**, including the earlier **$0.020669950** reservation. Actual invoice charges are unknown. [Independent reference arithmetic](reference-review.json) · [Public source replay](replay.json) · [Verification](independent.json) · [Billing](billing.json) · [Independent raw-usage reconciliation](independent-billing.json)
+Visitors can reconstruct the grades from the saved observations, independently calculate the expected financial values, rebuild the paired comparison and article exhibit, and replay the disclosed edits in an isolated grader. The original provider envelopes stay private. [Sanitized programs and observations](closed.json.gz) · [Independent financial checks](independent.json) · [Source replay](replay.json) · [Billing reconciliation](independent-billing.json)
 
-From a checkout containing this report, run the following commands with Python 3.12. The first checks use the released observations and Python’s standard library. The final check executes the disclosed financial programs again with Docker and the [registered image](../../studies/authored_failure_feedback/registration.json) available locally.
+<details>
+<summary>Reproduce the public calculations and source replay</summary>
+
+From a checkout containing this report, use Python 3.12 and a fresh output directory. The arithmetic, statistical analysis and exhibit use Python’s standard library. For the final source replay, start Docker with the [registered image](../../studies/authored_failure_feedback/registration.json) available locally. These commands read the closed study and send no model requests.
 
 ```sh
 report=reports/authored-failure-feedback-v1
@@ -53,4 +59,4 @@ python3.12 -B -m studies.authored_failure_feedback.replay replay --input "$out/c
 cmp "$out/replay.json" "$report/replay.json"
 ```
 
-The [sanitized replay data](closed.json.gz) disclose the closed study's evaluated inputs, outputs and applicable edits. The [pre-run record](offline-qualification.json) preserves the offline rehearsal and zero model observations at registration.
+</details>
