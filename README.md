@@ -47,13 +47,13 @@ We tested whether a positive 20-session price change predicted the next tradable
 
 We used 2017–2019 for development and five chronological evaluation years, 2020–2024, on Bitstamp spot data. Accounts carried their balances across years and earned zero interest on cash. Fills used the first trade-bearing minute open at or after 00:05 UTC following the signal. Base costs were a 0.50% fee and 0.10% adverse slippage per fill. These minute prices are proxies. The archive does not establish executable size or spreads. [Data and protocol](experiments/btc-financial-v1/README.md)
 
-**Did the signal predict returns and beat a passive allocation?** After positive signals the next return averaged 20.7 basis points more than after nonpositive signals. The paired 95% interval (−9.6 to +49.5) included zero. BTC appreciated over the five years. The fully invested account earned the most and suffered the deepest decline of these three. [Returns, exposure and risk](reports/btc-financial-v1/README.md)
+**Did the signal predict returns and beat a passive allocation?** After positive signals the next return averaged 20.7 basis points more than after nonpositive signals. The paired 95% interval (−9.6 to +49.5) included zero. At base costs, daily momentum traded 188 times, passive BTC/cash five times and the buy-and-hold account once. BTC appreciated over the five years. The fully invested account earned the most and suffered the deepest decline of these three. [Returns, exposure and risk](reports/btc-financial-v1/README.md)
 
-| 2020–2024, base costs | Ending USD | Max. drawdown | Fills |
-| --- | ---: | ---: | ---: |
-| Daily momentum | 39,414 | 71.82% | 188 |
-| Passive BTC/cash | 70,715 | 53.52% | 5 |
-| Buy-and-hold | 129,705 | 76.66% | 1 |
+| Portfolio at base costs | Ending USD | Max. drawdown |
+| --- | ---: | ---: |
+| Daily momentum | 39,414 | 71.82% |
+| Passive BTC/cash | 70,715 | 53.52% |
+| Buy-and-hold | 129,705 | 76.66% |
 
 **Where did costs reverse the ranking?** Scaling the fee and slippage together, daily momentum lost its advantage over passive at **0.3071×** base costs for net Sharpe (return relative to variability) and **0.4781×** for ending wealth. Those thresholds depend on the fee/slippage ratio and history. [Cost curves](reports/btc-cost-break-even-v1/README.md)
 
