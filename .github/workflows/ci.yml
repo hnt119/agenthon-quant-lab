@@ -121,3 +121,7 @@ jobs:
           .venv/bin/python -B scripts/authored_feedback_exhibit.py "$report" --output runs/authored-exhibit.json
           cmp "$report/public.json" runs/authored-exhibit.json
           .venv/bin/python -B -m unittest discover -s tests -p 'test_authored_feedback_exhibit.py'
+      - name: Reproduce the backtest error study and its independent accounting checks
+        run: |
+          .venv/bin/python -m unittest discover -s tests -p 'test_backtest_error_*.py'
+          .venv/bin/python scripts/backtest_errors.py --out runs/backtest-errors-ci --check reports/backtest-error-conclusions-v1/cases.csv
