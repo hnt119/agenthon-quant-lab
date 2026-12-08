@@ -1,0 +1,26 @@
+{
+  "both_directions_of_metric_disagreement_checked": true,
+  "correct_leaders_balanced_by_stage": true,
+  "development_pairs": 6,
+  "evidence": "pre-call offline registration",
+  "families": 6,
+  "family_and_category_counts_checked": true,
+  "fresh_input_paths": 120,
+  "fresh_programs": 30,
+  "frozen_utc": "2026-12-08T18:25:13.490039+00:00",
+  "generation_calls": 0,
+  "held_and_withheld_inputs_exposed_to_model": 0,
+  "official_count": "Required before each individual generation",
+  "passed": true,
+  "prior_exposure_nanousd": 1846364250,
+  "protocol_sha256": "1ca27424af8fa50cf246fa3bc874cbdc6a003c11c5be0a44509e048a070475ca",
+  "registration_sha256": "359612c35a5317644c2a403a2b19ba527b2acd202738473a3d4491e236d0e2af",
+  "request_checks": {
+    "feedback_pairs": 23,
+    "identical_clean_pairs": 7,
+    "maximum_request_bytes": 12728,
+    "request_bodies_checked": 60
+  },
+  "scored_pairs_reserved": 24,
+  "study": "dated-discrepancy-v2"
+}
