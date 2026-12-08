@@ -1,0 +1,41 @@
+{
+  "base_revision": "af2c8b6fc12ede72f01b66ad4b8b6751922e6f7f",
+  "completed_checks": {
+    "PR18_public_numerical_regrade_byte_identical": true,
+    "PR19_public_arithmetic_check_byte_identical": true,
+    "PR20_public_independent_check_byte_identical": true,
+    "binary_model_aggregate_checker": "passed",
+    "original_provider_authenticity": "NOT_VERIFIED_BY_PUBLIC_REGRADING",
+    "private_binary_reference_rerun": "NOT_RUN_PRIVATE_PACKET_NOT_OPENED"
+  },
+  "focused_tests_passed": 5,
+  "historical_immutable_bytes": {
+    "authored": {
+      "immutable_git_bytes_match": true,
+      "sha256": "7b4e0e76be08815c5d2447b6fcd9a21e1c1ce1c2379e087e7ba8afcfa2f96c9d"
+    },
+    "binary_models": {
+      "immutable_git_bytes_match": true,
+      "sha256": "4c193f35b6304983f17540ff1481a5519c651ffcb38b846115fa18a5bfdea242"
+    },
+    "matched": {
+      "immutable_git_bytes_match": true,
+      "sha256": "e191b95b4e682f5d7b8f4b438290ca8bbdc3c9c46c3e1806a4f961521987ea6d"
+    },
+    "own_failure": {
+      "immutable_git_bytes_match": true,
+      "sha256": "7ffdce2a6c7f101ec216cb023d603f11c8f49fa05875f29a4aeabd8dc0fd8e56"
+    },
+    "reference": {
+      "immutable_git_bytes_match": true,
+      "sha256": "0649017e9050b6e4c9fbb4156102ca3559ca277e907d3db9c020ca3f9b140e25"
+    }
+  },
+  "implementation_before_results_commit": "2f9d15fbaf0e78e00f0f4d0ff805aca21666d9eb",
+  "implementation_unchanged_after_first_run": true,
+  "input_result_repeat_byte_identical": true,
+  "methods_commit": "5a507240c9da1b14cda486ebcb849e900e654fa4",
+  "no_model_calls": true,
+  "no_private_successor_packets_read": true,
+  "schema": "deterministic-public-diagnostic-verification/v1"
+}
