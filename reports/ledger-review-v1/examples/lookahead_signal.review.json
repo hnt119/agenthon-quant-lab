@@ -1,0 +1,81 @@
+{
+  "acceptance": {
+    "absolute_tolerance": 1e-07,
+    "nonnumeric_rule": "exact value and type; every required field present",
+    "numeric_rule": "abs(observed-correct) <= max(abs_tol, rel_tol*max(abs(observed),abs(correct)))",
+    "relative_tolerance": 1e-10
+  },
+  "coverage": {
+    "aligned_rows": 28,
+    "expected_rows": 28,
+    "supplied_rows": 28,
+    "valid": true
+  },
+  "financial_conclusion": {
+    "basis": "Mechanically derived from submitted metrics only after complete independent row and summary reconciliation",
+    "leaders": null,
+    "reason": "Incorrect, missing, invalid or unreconciled ledger; withhold investment ranking",
+    "status": "abstained"
+  },
+  "first_discrepancy": {
+    "account": "active",
+    "correct": "2025-01-04",
+    "date": "2025-01-05",
+    "field": "signal_date",
+    "observed": "2025-01-05",
+    "observed_present": true
+  },
+  "implementation": {
+    "src/agenthon_quant/trading.py": "993490fa3632d913af07e85b16008dee55fa2656d78ad9bf2f6a6bdbcde9657b",
+    "studies/dated_discrepancy/finance.py": "7daad00121a746b2833a1d1f4e57c70682b9752e507144eb6cfbd69cef29d655",
+    "studies/ledger_review/checker.py": "2cf3bbb6ab873e12923be9ecdf767c60e178e1ac59e3d354221d02a398a2a0a7"
+  },
+  "inputs": {
+    "contract_sha256": "2326ea393ccac65184bdb2a1dca94905486da32ed39bbcdfbaa5cc0177697df2",
+    "ledger_sha256": "3b17e5d305c5869b4a3f3cc15d778cdca443d2cc42538c392d34b09687848dea"
+  },
+  "mismatching_fields": 147,
+  "ranking_impact": {
+    "sharpe": {
+      "changed": true,
+      "correct": "passive",
+      "correct_values": {
+        "active": -7.18937450740965,
+        "passive": 0.23250785308422353
+      },
+      "observed": "active",
+      "observed_values": {
+        "active": 3.546671603780733,
+        "passive": 0.23250785308422764
+      }
+    },
+    "wealth": {
+      "changed": true,
+      "correct": "passive",
+      "correct_values": {
+        "active": 6975.469134215959,
+        "passive": 9918.276954731442
+      },
+      "observed": "active",
+      "observed_values": {
+        "active": 11828.067653872664,
+        "passive": 9918.276954731442
+      }
+    }
+  },
+  "ranking_impact_kind": "diagnostic_only_not_a_publishable_conclusion",
+  "schema": "ledger-review-v1",
+  "scope": {
+    "accounts": [
+      "active",
+      "passive"
+    ],
+    "contract": "Synthetic spot accounts start with $10000 each, in cash, at 2025-01-05. The active account targets all BTC when the previous completed UTC close is strictly above its close 3 sessions earlier, and zero BTC otherwise. The passive account targets 0.55 BTC weight on rebalance_dates and drifts between them. Every date's supplied open is the first eligible quote at 00:05 UTC. A previous daily close is available at 00:00 UTC on the next date. Execute only after availability. Solve fractional quantity for the target weight at the raw quote using post-cost equity. No leverage, shorts, cash interest or terminal liquidation. The fee is 80 bp of fill notional on both sides. Adverse slippage is 15 bp per trade. Carry cash and units continuously across all dates and years. Mark every day at its close. Measure day-one return relative to initial capital, then relative to the preceding closing wealth. Net Sharpe is arithmetic daily mean divided by sample standard deviation times sqrt(365), zero interest. Ending wealth is marked cash plus BTC. Ties use 1e-10 Sharpe and $1e-6 wealth; zero variance Sharpe is undefined. Program semantics: lookback and passive_weight supply those constants; signal_lag counts completed rows backward from execution date (0 includes that date's close, 1 uses the preceding close); comparison gt/lt/ge compares the selected close to its lookback close. fee_basis fill/quote/equity charges the percentage on fill notional, raw-quote notional, or the whole pretrade equity per order. fee_sides chooses both/buy/sell. slippage adverse raises buy prices and lowers sale prices; favorable does the opposite; none uses the quote. return_origin initial includes day-one change from initial capital; first_close assigns zero day-one return. mark close/open/fill values active units at that close, open, or most recent fill respectively. passive_schedule declared/daily/initial_only follows rebalance_dates, every date, or the initial date only. carry continuous retains inventory; cash_at_year converts active inventory at the previous close without a liquidation order each later January 1. Fee/slippage/valuation/return/carry rule variations apply to the active account; passive fees, slippage, close valuation, and return/carry accounting follow this contract.",
+    "first_date": "2025-01-05",
+    "kind": "offline supplied-input accounting verification",
+    "last_date": "2025-01-18",
+    "limits": "Checks only supplied prices, calendar and declared contract. Does not establish data authenticity, executable-code correctness on other inputs, or future profitability.",
+    "ranking": "Observed leaders are implied by submitted daily returns and terminal equity, even when those fields fail accounting checks."
+  },
+  "verdict": "failed"
+}

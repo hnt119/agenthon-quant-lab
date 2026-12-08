@@ -1,0 +1,19 @@
+{
+  "focused": {
+    "command": "PYTHONPATH=src:. python -m unittest tests.test_candidate_ledger tests.test_dated_finance tests.test_dated_scoring -v",
+    "status": "passed",
+    "tests": 25
+  },
+  "full_suite": {
+    "status": "running; final evidence will follow"
+  },
+  "no_live_provider_calls": true,
+  "python": "3.12.7",
+  "registered_code_and_dependencies": "unchanged against af2c8b6fc12ede72f01b66ad4b8b6751922e6f7f",
+  "replay": {
+    "artifacts": 10,
+    "command": "python3 scripts/reproduce_ledger_review.py --output FRESH_DIRECTORY",
+    "status": "matched"
+  },
+  "schema": "ledger-review-validation-v1"
+}

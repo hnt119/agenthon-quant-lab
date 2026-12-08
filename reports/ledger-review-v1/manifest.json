@@ -1,0 +1,15 @@
+{
+  "files_sha256": {
+    "clean.ledger.json": "af426434346895881984eada70c0f14ea4ac0b9c70d63c571e555c64fbb3ef9b",
+    "clean.review.json": "36cf2f179514bc2afeea7cd371149f645a95145d8f276a10fd53ea64ba9b3404",
+    "contract.json": "7152a5bfdd2a4d6e9ee12cb41a11a9bf16cca88d9601057f8dbc892196a1ff17",
+    "lookahead_signal.ledger.json": "076940c1c85611f80419f2c152abedf1174fccc332388e6d78334479e3d28326",
+    "lookahead_signal.review.json": "344aa3edb6c481b1bb72f6bccd6d77b2a4183830ef88343e5f2de43fb22a353f",
+    "material_valuation_same_ranking.ledger.json": "d23d123bca0849f2594a8e7000b470daecdbc711b578dae18cfde245fe8a1b2b",
+    "material_valuation_same_ranking.review.json": "71be0d1f7e680dfda8fa191f4d35bb1265368c9413a115084b7a5e541cb5f9df",
+    "omitted_sale_fee.ledger.json": "8daa65d394a94d8f774ab139cf287291c472f778e29adceef2e1c7b6949fd609",
+    "omitted_sale_fee.review.json": "58f93653dd8cfff08a01b1f8ce939bed0adb05b22669b21882dedd89e2d22033",
+    "summary.json": "cc9ef7f09ed712a9950f15c8de98cc423f3318c49e5eb8f18c84c3dcc1dfd7ea"
+  },
+  "schema": "ledger-review-demonstration-v1"
+}

@@ -1,0 +1,178 @@
+{
+  "clean": {
+    "financial_conclusion": {
+      "basis": "Mechanically derived from submitted metrics only after complete independent row and summary reconciliation",
+      "leaders": {
+        "sharpe": "passive",
+        "wealth": "passive"
+      },
+      "reason": null,
+      "status": "reconciled"
+    },
+    "first_discrepancy": null,
+    "ranking_impact": {
+      "sharpe": {
+        "changed": false,
+        "correct": "passive",
+        "correct_values": {
+          "active": -7.18937450740965,
+          "passive": 0.23250785308422353
+        },
+        "observed": "passive",
+        "observed_values": {
+          "active": -7.18937450740966,
+          "passive": 0.23250785308422764
+        }
+      },
+      "wealth": {
+        "changed": false,
+        "correct": "passive",
+        "correct_values": {
+          "active": 6975.469134215959,
+          "passive": 9918.276954731442
+        },
+        "observed": "passive",
+        "observed_values": {
+          "active": 6975.469134215958,
+          "passive": 9918.276954731442
+        }
+      }
+    },
+    "verdict": "passed"
+  },
+  "lookahead_signal": {
+    "financial_conclusion": {
+      "basis": "Mechanically derived from submitted metrics only after complete independent row and summary reconciliation",
+      "leaders": null,
+      "reason": "Incorrect, missing, invalid or unreconciled ledger; withhold investment ranking",
+      "status": "abstained"
+    },
+    "first_discrepancy": {
+      "account": "active",
+      "correct": "2025-01-04",
+      "date": "2025-01-05",
+      "field": "signal_date",
+      "observed": "2025-01-05",
+      "observed_present": true
+    },
+    "ranking_impact": {
+      "sharpe": {
+        "changed": true,
+        "correct": "passive",
+        "correct_values": {
+          "active": -7.18937450740965,
+          "passive": 0.23250785308422353
+        },
+        "observed": "active",
+        "observed_values": {
+          "active": 3.546671603780733,
+          "passive": 0.23250785308422764
+        }
+      },
+      "wealth": {
+        "changed": true,
+        "correct": "passive",
+        "correct_values": {
+          "active": 6975.469134215959,
+          "passive": 9918.276954731442
+        },
+        "observed": "active",
+        "observed_values": {
+          "active": 11828.067653872664,
+          "passive": 9918.276954731442
+        }
+      }
+    },
+    "verdict": "failed"
+  },
+  "material_valuation_same_ranking": {
+    "financial_conclusion": {
+      "basis": "Mechanically derived from submitted metrics only after complete independent row and summary reconciliation",
+      "leaders": null,
+      "reason": "Incorrect, missing, invalid or unreconciled ledger; withhold investment ranking",
+      "status": "abstained"
+    },
+    "first_discrepancy": {
+      "account": "active",
+      "correct": 8682.681693961888,
+      "date": "2025-01-09",
+      "field": "equity",
+      "observed": 9682.681693961888,
+      "observed_present": true
+    },
+    "ranking_impact": {
+      "sharpe": {
+        "changed": false,
+        "correct": "passive",
+        "correct_values": {
+          "active": -7.18937450740965,
+          "passive": 0.23250785308422353
+        },
+        "observed": "passive",
+        "observed_values": {
+          "active": -7.18937450740966,
+          "passive": 0.23250785308422764
+        }
+      },
+      "wealth": {
+        "changed": false,
+        "correct": "passive",
+        "correct_values": {
+          "active": 6975.469134215959,
+          "passive": 9918.276954731442
+        },
+        "observed": "passive",
+        "observed_values": {
+          "active": 6975.469134215958,
+          "passive": 9918.276954731442
+        }
+      }
+    },
+    "verdict": "failed"
+  },
+  "omitted_sale_fee": {
+    "financial_conclusion": {
+      "basis": "Mechanically derived from submitted metrics only after complete independent row and summary reconciliation",
+      "leaders": null,
+      "reason": "Incorrect, missing, invalid or unreconciled ledger; withhold investment ranking",
+      "status": "abstained"
+    },
+    "first_discrepancy": {
+      "account": "active",
+      "correct": 70.02162656420877,
+      "date": "2025-01-08",
+      "field": "fee",
+      "observed": 0.0,
+      "observed_present": true
+    },
+    "ranking_impact": {
+      "sharpe": {
+        "changed": false,
+        "correct": "passive",
+        "correct_values": {
+          "active": -7.18937450740965,
+          "passive": 0.23250785308422353
+        },
+        "observed": "passive",
+        "observed_values": {
+          "active": -6.795858032651803,
+          "passive": 0.23250785308422764
+        }
+      },
+      "wealth": {
+        "changed": false,
+        "correct": "passive",
+        "correct_values": {
+          "active": 6975.469134215959,
+          "passive": 9918.276954731442
+        },
+        "observed": "passive",
+        "observed_values": {
+          "active": 7088.430360439928,
+          "passive": 9918.276954731442
+        }
+      }
+    },
+    "verdict": "failed"
+  }
+}
