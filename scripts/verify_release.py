@@ -29,7 +29,8 @@ def main():
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     started = time.monotonic()
     test_command = [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"]
-    tests = subprocess.run(test_command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
+    # Keep the full suite bounded while allowing its 600+ tests to finish on CI.
+    tests = subprocess.run(test_command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=480)
     (out / "tests.log").write_text(tests.stdout + tests.stderr)
     commands = []
     helper = ROOT / "skills/quant-research/scripts/quant.py"
