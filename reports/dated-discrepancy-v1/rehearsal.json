@@ -1,0 +1,73 @@
+{
+  "arms": {
+    "dated": {
+      "abstentions": 0,
+      "assigned": 4,
+      "claims_ungradable": 1,
+      "clean_assigned": 1,
+      "clean_damaged": 1,
+      "clean_preserved": 0,
+      "clean_undelivered": 0,
+      "correct_joint_claims": 2,
+      "correct_sharpe_claims": 2,
+      "correct_wealth_claims": 2,
+      "defective_assigned": 3,
+      "graded": 3,
+      "invalid": 1,
+      "missing": 0,
+      "originally_passing_paths": 3,
+      "passing_paths_damaged": 2,
+      "passing_paths_unmeasured_after_nondelivery": 0,
+      "program_deliveries": 3,
+      "right_claims_faulty_ledger": 1,
+      "verified_repair_rate": 0.3333333333333333,
+      "verified_repairs": 1,
+      "wrong_conclusions_delivered": 1,
+      "wrong_sharpe_conclusions": 1,
+      "wrong_wealth_conclusions": 1
+    },
+    "verdict": {
+      "abstentions": 1,
+      "assigned": 4,
+      "claims_ungradable": 1,
+      "clean_assigned": 1,
+      "clean_damaged": 0,
+      "clean_preserved": 1,
+      "clean_undelivered": 0,
+      "correct_joint_claims": 3,
+      "correct_sharpe_claims": 3,
+      "correct_wealth_claims": 3,
+      "defective_assigned": 3,
+      "graded": 2,
+      "invalid": 0,
+      "missing": 1,
+      "originally_passing_paths": 3,
+      "passing_paths_damaged": 0,
+      "passing_paths_unmeasured_after_nondelivery": 1,
+      "program_deliveries": 2,
+      "right_claims_faulty_ledger": 1,
+      "verified_repair_rate": 0.0,
+      "verified_repairs": 0,
+      "wrong_conclusions_delivered": 0,
+      "wrong_sharpe_conclusions": 0,
+      "wrong_wealth_conclusions": 0
+    }
+  },
+  "assigned": 8,
+  "distinct_states": [
+    "abstain",
+    "graded",
+    "invalid",
+    "missing"
+  ],
+  "evidence_kind": "scripted offline rehearsal using disposable public paths",
+  "interpretation": "Exercise the scorer and treatment boundary. No model comparison has been observed.",
+  "model_calls": 0,
+  "paid_nanousd": 0,
+  "paired_counts": {
+    "both_repaired": 0,
+    "dated_only": 1,
+    "neither": 2,
+    "verdict_only": 0
+  }
+}
