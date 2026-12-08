@@ -1,0 +1,7 @@
+{
+  "study": "transfer-bitstamp-octnov2026-v1",
+  "parent_protocol_commit": "ccf20c3",
+  "timing": "Added with coordinator authorization before any portfolio outcome computation. Primary protocol, fixed sample and four scenarios unchanged.",
+  "secondary_only": {"fee_bps":20,"adverse_slippage_bps":4,"delay_minutes":5,"clean_arms":["momentum20","passive_mix"],"fault":"On momentum sales only omit both recorded proportional fee and its cash debit. Keep normal buy charges and adverse slippage. Carry erroneous units/cash and actually replay every erroneous ledger entry. Comparator remains clean at same20/4 costs.","report":"Clean and faulty momentum-minus-passive Sharpe and final wealth contrasts and ranks, strict reversal/tie/undefined; first changed sale if present; compounded terminal overstatement. No grid or root search.","independent":"Separate Decimal40 transaction replay plus all-in strategy identity erroneous/clean final wealth=(1-.002)^(-number_of_sales), if final inventory scale property holds. Identity supplements the full erroneous ledger replay, not a substitute."},
+  "limits":"Same59 previously unmeasured retrospective daily observations. No new market, inference about error frequency, models, paid calls or prospective claim."
+}
