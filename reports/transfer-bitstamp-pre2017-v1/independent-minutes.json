@@ -1,0 +1,41 @@
+{
+  "data_attribution": {
+    "api_updates_attribution": "Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data; API-only portion CC BY 4.0.",
+    "derived_data_license": "CC BY-SA 4.0",
+    "historical_attribution": "Zielak (mczielinski), Bitcoin Historical Data, Kaggle v706; normalized by ff137/bitstamp-btcusd-minute-data.",
+    "terms_url": "https://github.com/ff137/bitstamp-btcusd-minute-data/blob/caba5c3966a578d42ccd2fb71a0d65af830b118a/DATA_LICENSE",
+    "transformations": "Daily positive-volume UTC close and delayed opening proxies, combined source portions, fixed transfer accounting and independent verification; preserve original credits and change notices."
+  },
+  "days": {
+    "2015-01-06": {
+      "invalid_ohlcv": 0,
+      "labels": 1440,
+      "nonflat_zero_volume": 0,
+      "positive_close": false,
+      "positive_delayed_5_or_30_proxy": false,
+      "positive_trade_minutes": 0
+    },
+    "2015-01-07": {
+      "invalid_ohlcv": 0,
+      "labels": 1440,
+      "nonflat_zero_volume": 0,
+      "positive_close": false,
+      "positive_delayed_5_or_30_proxy": false,
+      "positive_trade_minutes": 0
+    },
+    "2015-01-08": {
+      "invalid_ohlcv": 0,
+      "labels": 1440,
+      "nonflat_zero_volume": 0,
+      "positive_close": false,
+      "positive_delayed_5_or_30_proxy": false,
+      "positive_trade_minutes": 0
+    }
+  },
+  "original_private_receipt_sha256": "2da9fa21b61e1ce3f0c30d4f35fb38b8d07445dbe5adaeff6807e07d94119ec3",
+  "original_private_verifier_sha256": "5e27500208c3fe10e538b0744717b3c35fa57157a29d4da819a771c2cd95f8c7",
+  "passed": true,
+  "scope": "Raw-minute data quality only on three rejected dates; no strategy outcomes.",
+  "source_sha256": "1be152060b39327b669cbed236eeb283191fadaf3862f76c1e974be54ceb1a20",
+  "verifier_sha256": "72ea3d4fe4a9c6447437e754b48408e34e01e93c02e12658bc3fef46b1204f41"
+}

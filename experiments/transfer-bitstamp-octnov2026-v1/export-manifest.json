@@ -1,0 +1,29 @@
+{
+  "artifacts": {
+    "admission.json": {
+      "bytes": 6102,
+      "sha256": "25f6f9f20af45d0d5257ea4e9b925ddf99fbf97d859afdfe4fd2ec71a564d92e"
+    },
+    "daily-quality.csv": {
+      "bytes": 191997,
+      "sha256": "6b78425510fd8245adb16cc32654d996ce4fb8845d4b74a904d09a658dc04f72"
+    },
+    "license-verification.json": {
+      "bytes": 569,
+      "sha256": "ed7267c31227d652261ebf0efa6f405cce88acf5978b10cedb15688342a13f45"
+    },
+    "sessions.csv": {
+      "bytes": 279399,
+      "sha256": "cea8ba0b560ee615ac0c7fba21cb85816c82430dd84736bfa9abad01e660c942"
+    }
+  },
+  "attribution": [
+    "Zielak (mczielinski), Bitcoin Historical Data, Kaggle v706; normalized by ff137/bitstamp-btcusd-minute-data",
+    "Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data (API-only portion CC BY4.0)"
+  ],
+  "changes": "Fixed-date selection, UTC positive-volume session/proxy aggregation, quality audit and/or hypothetical financial calculations and independent verification; no actual executions.",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "notice": "DATA-NOTICE.md",
+  "source_terms": "https://github.com/ff137/bitstamp-btcusd-minute-data/blob/caba5c3966a578d42ccd2fb71a0d65af830b118a/DATA_LICENSE"
+}

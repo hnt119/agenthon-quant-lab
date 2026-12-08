@@ -1,0 +1,41 @@
+{
+  "artifacts": {
+    "frozen-bootstrap-starts.json": {
+      "bytes": 42273,
+      "sha256": "90bf5786cc3a4e19b1d0677fd7fa60b289a4443be04d4f5eb5684ed2050d2f0f"
+    },
+    "independent-stdlib.json": {
+      "bytes": 19315,
+      "sha256": "ccdcef4c118c7e902fe09026731c6e73ed000fa201def3196f67a2afeebc4fc8"
+    },
+    "ledger.json": {
+      "bytes": 447649,
+      "sha256": "9ef429b81ee4abd7d0751e5ab69706710ec50aa20de4c065c3ba3c6f9fde0cae"
+    },
+    "summary.json": {
+      "bytes": 13059,
+      "sha256": "00caf33d03601d91ea3de11b2b105bd93130dc30de6a978e9cdfc917a9f77dfd"
+    },
+    "table.csv": {
+      "bytes": 986,
+      "sha256": "ba07b41cc9775bb96e1fd88632b7ef85a967fdaab74b09e21645acc7ff13a0a3"
+    },
+    "validation.json": {
+      "bytes": 2473,
+      "sha256": "37d23f3431bf128c9956d25b29f7d60c96970255ea67b59e65fe297876bf5d8c"
+    },
+    "verification.json": {
+      "bytes": 1991,
+      "sha256": "dc3128b9336ffd22d97419ece69676f94a70fbeffb52a27fd30689500c09e40b"
+    }
+  },
+  "attribution": [
+    "Zielak (mczielinski), Bitcoin Historical Data, Kaggle v706; normalized by ff137/bitstamp-btcusd-minute-data",
+    "Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data (API-only portion CC BY4.0)"
+  ],
+  "changes": "Fixed-date selection, UTC positive-volume session/proxy aggregation, quality audit and/or hypothetical financial calculations and independent verification; no actual executions.",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "notice": "DATA-NOTICE.md",
+  "source_terms": "https://github.com/ff137/bitstamp-btcusd-minute-data/blob/caba5c3966a578d42ccd2fb71a0d65af830b118a/DATA_LICENSE"
+}

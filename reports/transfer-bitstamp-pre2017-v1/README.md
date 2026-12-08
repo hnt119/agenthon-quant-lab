@@ -20,3 +20,11 @@ PYTHONPATH=src:. python -B -m unittest discover -s tests -p 'test_transfer_bitst
 The auditor verifies full compressed bytes before processing. Duplicate labels cannot repair missing coverage. Seven disposable synthetic tests cover valid delayed quotes, sparse labels, all-zero-volume grids, duplicate/misordered timestamps, invalid/nonflat candles, absent days and schema failures.
 
 Data adapts **Zielak (mczielinski), Bitcoin Historical Data, Kaggle v706**, normalized by **ff137/bitstamp-btcusd-minute-data**, under **CC BY-SA 4.0**. Changes: select fixed dates and summarize label coverage and trade-bearing candle availability. Preserve attribution, license and this change notice. [Pinned publisher terms](https://github.com/ff137/bitstamp-btcusd-minute-data/blob/d7156d68d85714e188a1e152818281e97c89fbe5/DATA_LICENSE) · [Pinned acquisition manifest](https://github.com/ff137/bitstamp-btcusd-minute-data/blob/d7156d68d85714e188a1e152818281e97c89fbe5/data/original/source-manifest.json).
+
+An independent data-only reader also inspected the original raw minutes for the three rejected dates. Each has exactly 1,440 labels, zero positive-volume candles and no valid trade-bearing close or delayed proxy. [Independent raw-minute receipt](independent-minutes.json). It calculated no portfolio outcomes.
+
+```sh
+python3 studies/transfer_bitstamp_pre2017/verify_rejected_minutes.py --source /path/to/archive.csv.gz --out /tmp/rejected-minutes-independent-fresh.json
+```
+
+[Export identities and data licensing](export-manifest.json) accompany the quality records.
