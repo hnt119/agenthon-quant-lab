@@ -1,0 +1,56 @@
+{
+  "admission_sha256": "25f6f9f20af45d0d5257ea4e9b925ddf99fbf97d859afdfe4fd2ec71a564d92e",
+  "code_sha256": {
+    "src/agenthon_financial/study.py": "6e304a15b6029759a397ad25826dd915e67ea9fe4418d4a5567bcae40013f65e",
+    "src/agenthon_quant/trading.py": "993490fa3632d913af07e85b16008dee55fa2656d78ad9bf2f6a6bdbcde9657b",
+    "studies/transfer_bitstamp_2026/independent.py": "4d0530dd5e55b3ff1ed2525c3b3d71c49e5e287979dc933404ecfdf6b0d3b8be",
+    "studies/transfer_bitstamp_2026/protocol.json": "6e046aa5ba9c76e912d78e444c89d3ff7d8b167e2caf195adca6b516bf35b18e",
+    "studies/transfer_bitstamp_2026/run.py": "d0d5f598e868fa26af3425eec47acdd73b4b0fb0b259bef864a4e55a89858556",
+    "studies/transfer_bitstamp_2026/worked-cost-addendum.json": "8782b040b78b2bc03874359e1cb0d34322a2eff92a4649a4735ba04fbddf2553"
+  },
+  "independent": {
+    "base": {
+      "checked_fields": 1924,
+      "decimal_precision": 40,
+      "engine_imported": false,
+      "portfolio_sessions": 118,
+      "status": "PASS"
+    },
+    "double_cost": {
+      "checked_fields": 1924,
+      "decimal_precision": 40,
+      "engine_imported": false,
+      "portfolio_sessions": 118,
+      "status": "PASS"
+    },
+    "gross": {
+      "checked_fields": 1924,
+      "decimal_precision": 40,
+      "engine_imported": false,
+      "portfolio_sessions": 118,
+      "status": "PASS"
+    },
+    "later_fill": {
+      "checked_fields": 1924,
+      "decimal_precision": 40,
+      "engine_imported": false,
+      "portfolio_sessions": 118,
+      "status": "PASS"
+    },
+    "worked_cost": {
+      "checked_fields": 1924,
+      "decimal_precision": 40,
+      "engine_imported": false,
+      "portfolio_sessions": 118,
+      "status": "PASS"
+    },
+    "worked_cost_sale_fee_omitted": {
+      "checked_fields": 1924,
+      "decimal_precision": 40,
+      "engine_imported": false,
+      "portfolio_sessions": 118,
+      "status": "PASS"
+    }
+  },
+  "sessions_sha256": "cea8ba0b560ee615ac0c7fba21cb85816c82430dd84736bfa9abad01e660c942"
+}

@@ -1,0 +1,7 @@
+{
+  "terms_url": "https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/caba5c3966a578d42ccd2fb71a0d65af830b118a/DATA_LICENSE",
+  "sha256": "225b67dd9cfb5f96475264247ae1125bd1a01fbcb5645dc2b79cddc410f8dfd5",
+  "bytes": 2564,
+  "terms_verified": "Bulk/Kaggle-derived portion CC BY-SA4.0; post2025-01-07 API-collected update portion CC BY4.0; combined adaptations CC BY-SA4.0. Preserve both source attributions and transformations.",
+  "scope": "Publisher terms verified at exact immutable revision; no independent legal or raw-trade authenticity claim."
+}

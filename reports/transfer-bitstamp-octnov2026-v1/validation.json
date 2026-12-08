@@ -1,0 +1,52 @@
+{
+  "calculation_and_admitted_input_commit": "26d33c1",
+  "checks": {
+    "complete_repository_suite": {
+      "log_sha256": "330c4a5e5cba2c63f639410404dfb52987b6430f39c2736f0bbbb84aee1e1b5a",
+      "result": "OK",
+      "skip_reason": "Existing test_actual_hosted_clock_and_public_source_against_disposable_registration requires hosted manual clock evidence",
+      "skipped": 1,
+      "tests": 627
+    },
+    "extra_independent_stdlib": {
+      "bootstrap_starts_sha256": "90bf5786cc3a4e19b1d0677fd7fa60b289a4443be04d4f5eb5684ed2050d2f0f",
+      "portable_cli_recheck": "PASS; identical numerical evidence, source paths canonicalized to repository-relative location",
+      "receipt_sha256": "ccdcef4c118c7e902fe09026731c6e73ed000fa201def3196f67a2afeebc4fc8",
+      "scalar_checks": 14325,
+      "status": "PASS",
+      "verifier_sha256": "0a5494f4ad3ec39c8cf1c5370ad2755fd1c659d36c93df4c09bd5d26cb84d03f"
+    },
+    "independent_decimal": {
+      "checked_fields": 11544,
+      "paths": 12,
+      "portfolio_sessions": 708,
+      "status": "PASS"
+    },
+    "new_admission_synthetic_tests": 7,
+    "new_transfer_synthetic_tests": 6,
+    "original_2017_2024_sessions_prefix": "byte-identical",
+    "source_licenses": "exact immutable terms verified"
+  },
+  "environment": {
+    "numpy": "2.5.4",
+    "python": "3.12.7",
+    "scipy": "1.18.1"
+  },
+  "limitations": [
+    "Same asset and venue, retrospective later source vintage; not new market or prospective performance.",
+    "59 evaluation sessions and two active fills; primary Sharpe interval suppressed after457/4000 undefined draws.",
+    "Passive clean boundary entry uses previously fixed2026 annual weight, not inventory carried since January.",
+    "No market performance calculated for blocked2015-2016 candidate; no gap substitution.",
+    "No provider or broker calls, private scored cases, paid services, remote publication or original result modifications."
+  ],
+  "output_sha256": {
+    "ledger.json": "9ef429b81ee4abd7d0751e5ab69706710ec50aa20de4c065c3ba3c6f9fde0cae",
+    "summary.json": "00caf33d03601d91ea3de11b2b105bd93130dc30de6a978e9cdfc917a9f77dfd",
+    "table.csv": "ba07b41cc9775bb96e1fd88632b7ef85a967fdaab74b09e21645acc7ff13a0a3",
+    "verification.json": "dc3128b9336ffd22d97419ece69676f94a70fbeffb52a27fd30689500c09e40b"
+  },
+  "protocol_commit": "ccf20c3",
+  "secondary_addendum_commit": "0ba9f37",
+  "study": "transfer-bitstamp-octnov2026-v1",
+  "successful_market_performance_runs": 1
+}

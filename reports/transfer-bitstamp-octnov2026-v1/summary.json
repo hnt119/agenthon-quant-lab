@@ -1,0 +1,376 @@
+{
+  "conditional_uncertainty": {
+    "sharpe_delta": {
+      "block_sessions": 20,
+      "draws": 4000,
+      "interval95": null,
+      "seed": 20261121,
+      "sessions": 59,
+      "undefined_draws": 457
+    },
+    "total_return_delta": {
+      "block_sessions": 20,
+      "draws": 4000,
+      "interval95": [
+        0.02743972284922382,
+        0.2878781815592059
+      ],
+      "seed": 20261121,
+      "sessions": 59,
+      "undefined_draws": 0
+    }
+  },
+  "evaluation": [
+    "2026-10-01",
+    "2026-11-28"
+  ],
+  "observations": 59,
+  "scenarios": {
+    "base": {
+      "delta_sharpe": 4.92203861898544,
+      "delta_wealth_usd": 1534.4139612973286,
+      "portfolios": {
+        "momentum20": {
+          "ending_cash": 9904.016033591974,
+          "ending_equity": 9904.016033591974,
+          "ending_shares": 0.0,
+          "fees": 99.52016857301399,
+          "max_drawdown": 0.055879448148055566,
+          "mean_close_exposure": 0.1864406779661017,
+          "observations": 59,
+          "pnl": -95.98396640802639,
+          "quoted_traded_notional": 19904.057154862123,
+          "sessions_in_market_fraction": 0.1864406779661017,
+          "sharpe": -0.4791194316695099,
+          "slippage_cost": 19.904057154860993,
+          "starting_equity": 10000.0,
+          "total_return": -0.009598396640802642,
+          "trade_events": 2,
+          "transaction_cost": 119.42422572787498,
+          "turnover": 1.9940308447771138
+        },
+        "passive_mix": {
+          "ending_cash": 4448.019883637329,
+          "ending_equity": 8369.602072294645,
+          "ending_shares": 0.06611117788477518,
+          "fees": 27.621791623694886,
+          "max_drawdown": 0.18009063131567749,
+          "mean_close_exposure": 0.526554436151485,
+          "observations": 59,
+          "pnl": -1630.397927705355,
+          "quoted_traded_notional": 5518.839485253724,
+          "sessions_in_market_fraction": 1.0,
+          "sharpe": -5.40115805065495,
+          "slippage_cost": 5.51883948525268,
+          "starting_equity": 10000.0,
+          "total_return": -0.16303979277053549,
+          "trade_events": 1,
+          "transaction_cost": 33.14063110894757,
+          "turnover": 0.5518839485253724
+        }
+      },
+      "sharpe_rank": "momentum",
+      "wealth_rank": "momentum"
+    },
+    "double_cost": {
+      "delta_sharpe": 4.385197439707691,
+      "delta_wealth_usd": 1443.9619150067265,
+      "portfolios": {
+        "momentum20": {
+          "ending_cash": 9785.872332049266,
+          "ending_equity": 9785.872332049266,
+          "ending_shares": 0.0,
+          "fees": 197.8570962633239,
+          "max_drawdown": 0.05587944814805568,
+          "mean_close_exposure": 0.1864406779661017,
+          "observations": 59,
+          "pnl": -214.12766795073367,
+          "quoted_traded_notional": 19785.75622821393,
+          "sessions_in_market_fraction": 0.1864406779661017,
+          "sharpe": -1.1395380951797227,
+          "slippage_cost": 39.57151245642733,
+          "starting_equity": 10000.0,
+          "total_return": -0.021412766795073312,
+          "trade_events": 2,
+          "transaction_cost": 237.42860871975125,
+          "turnover": 1.9881227643722457
+        },
+        "passive_mix": {
+          "ending_cash": 4433.303170452133,
+          "ending_equity": 8341.91041704254,
+          "ending_shares": 0.06589244252191295,
+          "fees": 55.11581019354323,
+          "max_drawdown": 0.18009063131567749,
+          "mean_close_exposure": 0.5265544361514849,
+          "observations": 59,
+          "pnl": -1658.0895829574602,
+          "quoted_traded_notional": 5500.579859635053,
+          "sessions_in_market_fraction": 1.0,
+          "sharpe": -5.524735534887414,
+          "slippage_cost": 11.00115971926994,
+          "starting_equity": 10000.0,
+          "total_return": -0.16580895829574605,
+          "trade_events": 1,
+          "transaction_cost": 66.11696991281318,
+          "turnover": 0.5500579859635053
+        }
+      },
+      "sharpe_rank": "momentum",
+      "wealth_rank": "momentum"
+    },
+    "gross": {
+      "delta_sharpe": 5.452257727141162,
+      "delta_wealth_usd": 1626.1493271893905,
+      "portfolios": {
+        "momentum20": {
+          "ending_cash": 10023.581018077062,
+          "ending_equity": 10023.581018077062,
+          "ending_shares": 0.0,
+          "fees": 0.0,
+          "max_drawdown": 0.055879448148055566,
+          "mean_close_exposure": 0.1864406779661017,
+          "observations": 59,
+          "pnl": 23.581018077062254,
+          "quoted_traded_notional": 20023.581018077064,
+          "sessions_in_market_fraction": 0.1864406779661017,
+          "sharpe": 0.18332208138716322,
+          "slippage_cost": 0.0,
+          "starting_equity": 10000.0,
+          "total_return": 0.0023581018077061255,
+          "trade_events": 2,
+          "transaction_cost": 0.0,
+          "turnover": 2.0
+        },
+        "passive_mix": {
+          "ending_cash": 4462.809917355372,
+          "ending_equity": 8397.431690887672,
+          "ending_shares": 0.06633100301497574,
+          "fees": 0.0,
+          "max_drawdown": 0.1800906313156776,
+          "mean_close_exposure": 0.5265544361514849,
+          "observations": 59,
+          "pnl": -1602.5683091123283,
+          "quoted_traded_notional": 5537.190082644628,
+          "sessions_in_market_fraction": 1.0,
+          "sharpe": -5.268935645753999,
+          "slippage_cost": 0.0,
+          "starting_equity": 10000.0,
+          "total_return": -0.16025683091123277,
+          "trade_events": 1,
+          "transaction_cost": 0.0,
+          "turnover": 0.5537190082644629
+        }
+      },
+      "sharpe_rank": "momentum",
+      "wealth_rank": "momentum"
+    },
+    "later_fill": {
+      "delta_sharpe": 4.995714612871145,
+      "delta_wealth_usd": 1547.4661571026481,
+      "portfolios": {
+        "momentum20": {
+          "ending_cash": 9919.538914173138,
+          "ending_equity": 9919.538914173138,
+          "ending_shares": 0.0,
+          "fees": 99.59817299804497,
+          "max_drawdown": 0.05587944814805579,
+          "mean_close_exposure": 0.1864406779661017,
+          "observations": 59,
+          "pnl": -80.46108582686247,
+          "quoted_traded_notional": 19919.67365636982,
+          "sessions_in_market_fraction": 0.1864406779661017,
+          "sharpe": -0.39190835953428477,
+          "slippage_cost": 19.919673656368126,
+          "starting_equity": 10000.0,
+          "total_return": -0.008046108582686284,
+          "trade_events": 2,
+          "transaction_cost": 119.51784665441309,
+          "turnover": 1.9940308447771136
+        },
+        "passive_mix": {
+          "ending_cash": 4448.019883637329,
+          "ending_equity": 8372.07275707049,
+          "ending_shares": 0.06615282941032156,
+          "fees": 27.621791623694882,
+          "max_drawdown": 0.18014025099720965,
+          "mean_close_exposure": 0.5267108536250061,
+          "observations": 59,
+          "pnl": -1627.9272429295106,
+          "quoted_traded_notional": 5518.839485253723,
+          "sessions_in_market_fraction": 1.0,
+          "sharpe": -5.38762297240543,
+          "slippage_cost": 5.518839485252912,
+          "starting_equity": 10000.0,
+          "total_return": -0.1627927242929511,
+          "trade_events": 1,
+          "transaction_cost": 33.140631108947794,
+          "turnover": 0.5518839485253723
+        }
+      },
+      "sharpe_rank": "momentum",
+      "wealth_rank": "momentum"
+    },
+    "worked_cost": {
+      "delta_sharpe": 5.245313928945301,
+      "delta_wealth_usd": 1589.2998333481319,
+      "portfolios": {
+        "momentum20": {
+          "ending_cash": 9975.583062681608,
+          "ending_equity": 9975.583062681608,
+          "ending_shares": 0.0,
+          "fees": 39.951228262526996,
+          "max_drawdown": 0.055879448148055566,
+          "mean_close_exposure": 0.1864406779661017,
+          "observations": 59,
+          "pnl": -24.41693731839223,
+          "quoted_traded_notional": 19975.623541079643,
+          "sessions_in_market_fraction": 0.1864406779661017,
+          "sharpe": -0.07749790593265171,
+          "slippage_cost": 7.990249416431055,
+          "starting_equity": 10000.0,
+          "total_return": -0.002441693731839223,
+          "trade_events": 2,
+          "transaction_cost": 47.94147767895805,
+          "turnover": 1.9976049500359538
+        },
+        "passive_mix": {
+          "ending_cash": 4456.885074305881,
+          "ending_equity": 8386.283229333476,
+          "ending_shares": 0.06624294172859861,
+          "fees": 11.064101648092056,
+          "max_drawdown": 0.1800906313156777,
+          "mean_close_exposure": 0.526554436151485,
+          "observations": 59,
+          "pnl": -1613.716770666524,
+          "quoted_traded_notional": 5529.838888490632,
+          "sessions_in_market_fraction": 1.0,
+          "sharpe": -5.322811834877952,
+          "slippage_cost": 2.211935555395641,
+          "starting_equity": 10000.0,
+          "total_return": -0.16137167706665245,
+          "trade_events": 1,
+          "transaction_cost": 13.276037203487697,
+          "turnover": 0.5529838888490631
+        }
+      },
+      "sharpe_rank": "momentum",
+      "wealth_rank": "momentum"
+    },
+    "worked_cost_sale_fee_omitted": {
+      "delta_sharpe": 5.354484985471289,
+      "delta_wealth_usd": 1609.2909817703403,
+      "portfolios": {
+        "momentum20": {
+          "ending_cash": 9995.574211103816,
+          "ending_equity": 9995.574211103816,
+          "ending_shares": 0.0,
+          "fees": 19.960079840319363,
+          "max_drawdown": 0.055879448148055566,
+          "mean_close_exposure": 0.1864406779661017,
+          "observations": 59,
+          "pnl": -4.4257888961838034,
+          "quoted_traded_notional": 19975.623541079643,
+          "sessions_in_market_fraction": 0.1864406779661017,
+          "sharpe": 0.03167315059333671,
+          "slippage_cost": 7.990249416431055,
+          "starting_equity": 10000.0,
+          "total_return": -0.00044257888961840575,
+          "trade_events": 2,
+          "transaction_cost": 27.95032925675042,
+          "turnover": 1.9976049500359538
+        },
+        "passive_mix": {
+          "ending_cash": 4456.885074305881,
+          "ending_equity": 8386.283229333476,
+          "ending_shares": 0.06624294172859861,
+          "fees": 11.064101648092056,
+          "max_drawdown": 0.1800906313156777,
+          "mean_close_exposure": 0.526554436151485,
+          "observations": 59,
+          "pnl": -1613.716770666524,
+          "quoted_traded_notional": 5529.838888490632,
+          "sessions_in_market_fraction": 1.0,
+          "sharpe": -5.322811834877952,
+          "slippage_cost": 2.211935555395641,
+          "starting_equity": 10000.0,
+          "total_return": -0.16137167706665245,
+          "trade_events": 1,
+          "transaction_cost": 13.276037203487697,
+          "turnover": 0.5529838888490631
+        }
+      },
+      "sharpe_rank": "momentum",
+      "wealth_rank": "momentum"
+    }
+  },
+  "secondary_fault": {
+    "first_changed_sale": {
+      "clean": {
+        "cash": 9975.583062681608,
+        "cash_before": 0.0,
+        "close": 81745.86,
+        "daily_return": -0.002446887026889999,
+        "date": "2026-10-12",
+        "equity": 9975.583062681608,
+        "execution_proxy_minute": 5,
+        "exposure": 0.0,
+        "fee": 19.991148422207633,
+        "fill_price": 83641.53999599999,
+        "quote": 83675.01,
+        "quoted_notional": 9999.574040720103,
+        "shares": 0.0,
+        "shares_before": 0.11950490404148269,
+        "signal_session": "2026-10-11",
+        "slippage_cost": 3.9998296162883427,
+        "target_for_open": 0,
+        "trade_quantity": -0.11950490404148269,
+        "turnover": 1.0
+      },
+      "date": "2026-10-12",
+      "faulty": {
+        "cash": 9995.574211103816,
+        "cash_before": 0.0,
+        "close": 81745.86,
+        "daily_return": -0.00044778259207411963,
+        "date": "2026-10-12",
+        "equity": 9995.574211103816,
+        "execution_proxy_minute": 5,
+        "exposure": 0.0,
+        "fee": 0.0,
+        "fill_price": 83641.53999599999,
+        "quote": 83675.01,
+        "quoted_notional": 9999.574040720103,
+        "shares": 0.0,
+        "shares_before": 0.11950490404148269,
+        "signal_session": "2026-10-11",
+        "slippage_cost": 3.9998296162883427,
+        "target_for_open": 0,
+        "trade_quantity": -0.11950490404148269,
+        "turnover": 1.0
+      }
+    },
+    "identity_ratio": 1.002004008016032,
+    "ranks": {
+      "sharpe": {
+        "clean_rank": "momentum",
+        "faulty_rank": "momentum",
+        "strict_reversal": false
+      },
+      "wealth": {
+        "clean_rank": "momentum",
+        "faulty_rank": "momentum",
+        "strict_reversal": false
+      }
+    },
+    "sales": 1,
+    "terminal_ratio": 1.0020040080160322,
+    "wealth_overstatement_usd": 19.991148422208425
+  },
+  "study": "transfer-bitstamp-octnov2026-v1",
+  "weight2026": {
+    "positive": 1809,
+    "through": "2025-12-31",
+    "valid": 3267,
+    "weight": 0.5537190082644629
+  }
+}
