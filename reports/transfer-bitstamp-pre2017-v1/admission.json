@@ -1,0 +1,206 @@
+{
+  "admission_code_sha256": "3c9453df1968affcbce6d5cd948e980b213aefc7a34a339c2aa2005e5a596cdc",
+  "candidate": {
+    "calibration": [
+      "2012-01-01",
+      "2014-12-31"
+    ],
+    "evaluation": [
+      "2015-01-01",
+      "2016-12-31"
+    ],
+    "exposure": "Not prospective or randomized. Same venue, asset, source vintage and general historical era are known; candidate prices and strategy outcomes have not been examined in this task. Original studies used 2017-2019 for fitting and 2020-2024 for evaluation, with a separate exposed 2025-2026 pilot. This is a chronological back-transfer, not a new-market or untouched-holdout claim.",
+    "market": "Bitstamp spot BTC/USD",
+    "selection": "Fixed earlier five-year block immediately preceding the original 2017-2019 initial calibration; preserve three initial calibration years and all two subsequent calendar years. No gap-driven subperiod substitution, no parameter search, no omission of bad sessions."
+  },
+  "daily_quality_sha256": "6a12adb0587b0e7789b6809acc0f983d505f4ecae04cbfa1ba8bc6dc2ffc63cc",
+  "days": 1827,
+  "diagnostics": {
+    "minute_high_low_ratio_over_1.2": 19,
+    "successive_trade_bar_open_gap_over_20pct": 8,
+    "zero_volume": 1161494
+  },
+  "examples": {
+    "absent_day": [],
+    "coverage_failure": [],
+    "duplicates": [],
+    "invalid_ohlcv": [],
+    "no_positive_close": [
+      {
+        "date": "2015-01-06",
+        "labels": 1440,
+        "positive_minutes": 0
+      },
+      {
+        "date": "2015-01-07",
+        "labels": 1440,
+        "positive_minutes": 0
+      },
+      {
+        "date": "2015-01-08",
+        "labels": 1440,
+        "positive_minutes": 0
+      }
+    ],
+    "no_proxy_30": [
+      {
+        "date": "2015-01-06",
+        "labels": 1440,
+        "positive_minutes": 0
+      },
+      {
+        "date": "2015-01-07",
+        "labels": 1440,
+        "positive_minutes": 0
+      },
+      {
+        "date": "2015-01-08",
+        "labels": 1440,
+        "positive_minutes": 0
+      }
+    ],
+    "no_proxy_5": [
+      {
+        "date": "2015-01-06",
+        "labels": 1440,
+        "positive_minutes": 0
+      },
+      {
+        "date": "2015-01-07",
+        "labels": 1440,
+        "positive_minutes": 0
+      },
+      {
+        "date": "2015-01-08",
+        "labels": 1440,
+        "positive_minutes": 0
+      }
+    ],
+    "nonflat_zero_volume": [],
+    "off_minute": [],
+    "unordered": []
+  },
+  "performance_computed": false,
+  "protocol_sha256": "bc0fa9e7a22c1d6873333a188554a04f453e110791b5f91d477920ba7fb5e8c5",
+  "rows": 2630879,
+  "source": {
+    "attribution": "Zielak (mczielinski), Bitcoin Historical Data, Kaggle version 706; normalized by ff137/bitstamp-btcusd-minute-data",
+    "bytes": 93787798,
+    "license": "CC BY-SA 4.0",
+    "manifest": "https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/d7156d68d85714e188a1e152818281e97c89fbe5/data/original/source-manifest.json",
+    "provenance_limit": "Publisher manifest and pinned archive integrity; no independent trade-level authenticity or arrival history. Synthetic zero-volume labels must not be mistaken for actual trades.",
+    "sha256": "1be152060b39327b669cbed236eeb283191fadaf3862f76c1e974be54ceb1a20",
+    "terms": "https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/d7156d68d85714e188a1e152818281e97c89fbe5/DATA_LICENSE",
+    "url": "https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/d7156d68d85714e188a1e152818281e97c89fbe5/data/historical/btcusd_bitstamp_1min_2012-2025.csv.gz"
+  },
+  "source_bytes": 93787798,
+  "source_sha256": "1be152060b39327b669cbed236eeb283191fadaf3862f76c1e974be54ceb1a20",
+  "start": "2012-01-01",
+  "status": "BLOCKED",
+  "stop": "2016-12-31",
+  "study": "transfer-bitstamp-pre2017-v1",
+  "violations": {
+    "absent_day": 0,
+    "coverage_failure": 0,
+    "duplicates": 0,
+    "invalid_ohlcv": 0,
+    "no_positive_close": 3,
+    "no_proxy_30": 3,
+    "no_proxy_5": 3,
+    "nonflat_zero_volume": 0,
+    "off_minute": 0,
+    "unordered": 0
+  },
+  "years": {
+    "2012": {
+      "absent_day": 0,
+      "coverage_failure": 0,
+      "days": 366,
+      "duplicates": 0,
+      "eligible_days": 366,
+      "invalid_ohlcv": 0,
+      "max_fill_minute_30": 1204,
+      "max_fill_minute_5": 1204,
+      "missing_labels": 1,
+      "no_positive_close": 0,
+      "no_proxy_30": 0,
+      "no_proxy_5": 0,
+      "nonflat_zero_volume": 0,
+      "off_minute": 0,
+      "positive_minutes": 26627,
+      "unordered": 0
+    },
+    "2013": {
+      "absent_day": 0,
+      "coverage_failure": 0,
+      "days": 365,
+      "duplicates": 0,
+      "eligible_days": 365,
+      "invalid_ohlcv": 0,
+      "max_fill_minute_30": 414,
+      "max_fill_minute_5": 414,
+      "missing_labels": 0,
+      "no_positive_close": 0,
+      "no_proxy_30": 0,
+      "no_proxy_5": 0,
+      "nonflat_zero_volume": 0,
+      "off_minute": 0,
+      "positive_minutes": 319750,
+      "unordered": 0
+    },
+    "2014": {
+      "absent_day": 0,
+      "coverage_failure": 0,
+      "days": 365,
+      "duplicates": 0,
+      "eligible_days": 365,
+      "invalid_ohlcv": 0,
+      "max_fill_minute_30": 39,
+      "max_fill_minute_5": 28,
+      "missing_labels": 0,
+      "no_positive_close": 0,
+      "no_proxy_30": 0,
+      "no_proxy_5": 0,
+      "nonflat_zero_volume": 0,
+      "off_minute": 0,
+      "positive_minutes": 398174,
+      "unordered": 0
+    },
+    "2015": {
+      "absent_day": 0,
+      "coverage_failure": 0,
+      "days": 365,
+      "duplicates": 0,
+      "eligible_days": 362,
+      "invalid_ohlcv": 0,
+      "max_fill_minute_30": 1265,
+      "max_fill_minute_5": 1265,
+      "missing_labels": 0,
+      "no_positive_close": 3,
+      "no_proxy_30": 3,
+      "no_proxy_5": 3,
+      "nonflat_zero_volume": 0,
+      "off_minute": 0,
+      "positive_minutes": 372735,
+      "unordered": 0
+    },
+    "2016": {
+      "absent_day": 0,
+      "coverage_failure": 0,
+      "days": 366,
+      "duplicates": 0,
+      "eligible_days": 366,
+      "invalid_ohlcv": 0,
+      "max_fill_minute_30": 41,
+      "max_fill_minute_5": 20,
+      "missing_labels": 0,
+      "no_positive_close": 0,
+      "no_proxy_30": 0,
+      "no_proxy_5": 0,
+      "nonflat_zero_volume": 0,
+      "off_minute": 0,
+      "positive_minutes": 352099,
+      "unordered": 0
+    }
+  }
+}

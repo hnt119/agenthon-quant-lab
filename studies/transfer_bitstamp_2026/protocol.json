@@ -1,0 +1,35 @@
+{
+  "study": "transfer-bitstamp-octnov2026-v1",
+  "parent_admission_protocol_commit": "5d2e4ed",
+  "fallback_reason": "Fixed pre2017 candidate blocked on three all-zero-volume evaluation days; no portfolio outcomes inspected. One fixed later-period fallback, not selection between observed performance results.",
+  "status_at_freeze": "Neither new-period price-return nor portfolio outcomes inspected; update file not downloaded",
+  "candidate": {
+    "market": "Bitstamp spot BTC/USD",
+    "evaluation": ["2026-10-01", "2026-11-28"],
+    "annual_weight_history": ["2017-01-01", "2025-12-31"],
+    "feature_history": ["2017-01-01", "2026-11-28"],
+    "exposure": "Fixed after original pilot ended 2026-09-30 and before prospective register first cycle. Retrospective same-asset same-venue transfer, not a new market, live observation or untouched holdout. Existing studies/protocols are inspected for overlap before analysis; public aggregate status counts do not establish ignorance of market history. Future data vintage is known.",
+    "overlap_rule": "If earlier quantitative studies in this repository evaluated these session closes, block the new-period claim and analysis pending coordinator review. Prior calibration history is deliberately reused, not counted as new observations."
+  },
+  "sources": [
+    {"kind":"historical_gzip", "url":"https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/d7156d68d85714e188a1e152818281e97c89fbe5/data/historical/btcusd_bitstamp_1min_2012-2025.csv.gz", "sha256":"1be152060b39327b669cbed236eeb283191fadaf3862f76c1e974be54ceb1a20", "bytes":93787798, "license":"CC BY-SA 4.0", "last_timestamp":1736208000},
+    {"kind":"updates_csv", "revision":"caba5c3966a578d42ccd2fb71a0d65af830b118a", "revision_utc":"2026-12-08T08:42:56Z", "url":"https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/caba5c3966a578d42ccd2fb71a0d65af830b118a/data/updates/btcusd_bitstamp_1min_latest.csv", "git_blob_sha1":"a949fbf4c9a148f92a4131b9ff4d7ee6f0ed094c", "bytes":56447671, "license":"CC BY 4.0", "first_timestamp":1736208060}
+  ],
+  "terms": "https://github.com/ff137/bitstamp-btcusd-minute-data/blob/caba5c3966a578d42ccd2fb71a0d65af830b118a/DATA_LICENSE",
+  "combined_license": "CC BY-SA 4.0; source bulk attribution Zielak (mczielinski), Bitcoin Historical Data, Kaggle v706; API updates attribution Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data. Preserve notices and report transformations.",
+  "admission": "Verify compressed SHA256 and update Git blob SHA1/bytes, source seam and schema before selected dates; apply same data-only audit to every day2017-01-01 through2026-11-28: >=99 percent minute-label coverage, finite positive valid OHLC, finite nonnegative volume, flat zero-volume candles, unique ordered integral minute labels, positive close and delayed positive-volume open at/after5/30 minutes. Retain every date; no forward fill, price-based exclusions or return inspection before admission. Confirm2017-2024 extracted CSV bytes equal original sessions.csv and2025-01-07 seam has no gap/overlap. Any required failure blocks performance and emits quality artifact.",
+  "analysis": {
+    "initial_usd":10000,
+    "arms":["momentum20","passive_mix"],
+    "momentum":"Fixed20-session prior completed-close rule, positive=>allBTC elsecash, no FFT. Previous-day warmup retained. Fractional spot, zero cash interest, continuous balances through59evaluation days, final close mark and no terminal liquidation.",
+    "passive":"Original expanding eligible positive-signal frequency2017-2025 fixes2026annual target. Clean cash account first allocates at first delayed quote on2026-10-01 to that fixed target; drift thereafter. This explicitly resets initial accounts at the transfer boundary, rather than importing January-September inventory. No within-period annual reset occurs. Quote-value post-cost allocation solved with both-side fees/slippage.",
+    "scenarios":{"gross":[5,0,0],"base":[5,50,10],"double_cost":[5,100,20],"later_fill":[30,50,10]},
+    "primary":"Base pooled net daily-return Sharpe(momentum)-Sharpe(passive), arithmeticmean/sampleSD*sqrt365, dayone relative10000, cashdays included.",
+    "secondary":"Ending markedUSD wealth difference, totalreturn, maxclose drawdown including initialcapital, fills, fees, slippage, meanclose exposure. All four fixed scenarios retained.",
+    "ranks":"Strict signs outsideSharpe1e-10 andwealthUSD1e-6; inclusive ties; zero variance/nonfinite undefined, never silently converted tozero.",
+    "interval":"Original conditional paired circular block bootstrap within evaluation sample:20sessions,4000draws,seed20261121, paired indices across arms, percentile2.5/97.5 forSharpe difference and totalreturn difference iffinite/nonzerovariance.59days is approximately3blocks, so this is a weak conditional descriptive uncertainty summary, no calibrated population or profitability claim. Retain undefined draws and suppress interval unless all4000draws aredefined.",
+    "independent":"Separate Decimal40 transaction reconstruction from admitted sessions with direct20-close signals and annualweight; no tradingengine or its verifier imports. Check every cash/unit/fee/markedwealth/return and materialmetric at rel3e-10 abs2e-8; synthetic mutation tests must detect charge,inventory and terminalsummary corruption.",
+    "implementation":"Reuse existing calculation primitives fromsrc/agenthon_quant/trading.py and existing rebalance primitive; study-local orchestration only. Do not alter canonical engine, earlier protocols or results.",
+    "run_limit":"One successful complete deterministic performance run after admission, with allscenarios andbootstrap computed together; rerun only for genuine implementation errors documented before interpretation. No alternate dates,lookback,costsearch,models,paidservices,SPY or publication."
+  }
+}

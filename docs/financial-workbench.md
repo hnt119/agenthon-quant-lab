@@ -2,6 +2,21 @@
 
 A dated input snapshot and a protocol freeze precede a historical run. An independent replay checks the saved decisions and ledgers before the existing offline dashboard can render them. The original BTC audit and the controlled-model study keep their own identities. [BTC research report](../reports/btc-financial-v1/README.md) · [Reproduction and source rights](../experiments/btc-financial-v1/README.md)
 
+## How a financial claim is checked
+
+A financial specification fixes the signal cutoff, execution price, fees, position rule, comparator and measurement period. A program can then produce an inspectable ledger. In the agent studies, the candidate may come from a model; in the market studies it comes from the deterministic strategy implementation. The checker consumes the contract and **data rows**. Checking a supplied ledger never runs the program that wrote it.
+
+| Step | Input and output | Evidence for the distinction |
+| --- | --- | --- |
+| Implement the contract | A candidate turns dated inputs into trades, cash, holdings and close valuations. A simple deterministic alternative can reconstruct rules when the specification fits its supported vocabulary. | On eight public synthetic paths with three declarations each, deterministic reconstruction repaired 15 faulty books and preserved nine correct ones. It abstained on four additional unsupported contracts. [Method and scope](../reports/deterministic-repair-reference-v1/README.md) |
+| Check the book | The [supplied-ledger checker](../studies/ledger_review/README.md) compares a candidate with a separate [40-digit Decimal account](../studies/dated_discrepancy/finance.py). It checks coverage, execution chronology, fees and positions as well as final metrics. | A $1,000 interim valuation error left trade dates, terminal wealth and both rankings intact. The checker located the first wrong date and abstained. [Inputs and receipts](../reports/ledger-review-v1/README.md) |
+| Derive and check the claim | After reconciliation, compare net Sharpe and ending wealth separately. An agent's written claim is graded against the independently reconstructed public path. | In one development pair the public active account had higher Sharpe and passive had more wealth. Both repaired programs passed, yet one claim incorrectly named passive for both. [Scoring and baselines](../reports/dated-discrepancy-v2-development/README.md) |
+| Interpret the strategy | Compare the verified result with a costed alternative and inspect exposure, sample length and uncertainty. This step asks whether a finding generalizes. | In a falling 59-session sample, daily momentum held less BTC and lost less than passive. In 457 of 4,000 paired resamples a Sharpe contrast was undefined. [Transfer protocol, results and limits](../reports/transfer-bitstamp-octnov2026-v1/README.md) |
+
+For your own ledger, the supported domain is one fractional spot asset, an all-in/cash active rule and a scheduled passive target with zero cash interest. Each market study has its own protocol and native inputs. The verifier below for the multi-year BTC study also handles its FFT decisions and delayed minute proxies. Broader market accounting and further agent comparisons are future research. The [prospective paper register](../observations/README.md) has its own fixed observation schedule.
+
+## Historical BTC study components
+
 | Responsibility | Implementation |
 |---|---|
 | Qualify source data | [Extractor](../scripts/extract_btc_research.py) checks the pinned compressed archive and builds one UTC session per date with two delayed opening prices. [Source manifest](../experiments/btc-financial-v1/source.json) records the upstream terms and observed quality. |

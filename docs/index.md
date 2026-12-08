@@ -2,6 +2,8 @@
 
 For a five-minute introduction to both research tracks, visit the [project walkthrough](https://hnt119.github.io/projects/quant-finance-agents/) or [read the findings on GitHub](../README.md). Choose the reproduction route for the result you want to check.
 
+For the current source workflows, start with the [research synthesis and replay](../reports/independent-research-v1/README.md), the [guide to checking your own ledger](../studies/ledger_review/README.md), or the [architecture from specification to investment claim](financial-workbench.md#how-a-financial-claim-is-checked). The [first-reader assessment](../reports/research-usability-v1/README.md) records which routes worked and what the reviewers had to correct. The published v0.5.0 installation below reproduces the four historical BTC studies.
+
 ## Financial software reliability
 
 From a Python 3.12 source checkout, [recompute the complete-workflow comparison](../reports/financial-source-workflows-v3/README.md#reproduce-the-corrected-result), [check the revision of a model’s own failed proposal](../reports/failed-proposal-feedback-v1/README.md#reproduce-the-result-offline), or [rebuild the comparison on 36 authored failures](../reports/authored-failure-feedback-v1/README.md#evidence-and-offline-reproduction). The public checkers recalculate from saved observations. Re-executing submitted programs also requires the registered Docker image. None of these steps calls a model.

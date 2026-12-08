@@ -1,0 +1,122 @@
+{
+  "checks": {
+    "btc_cli_final": {
+      "byte_identical_artifacts": 8,
+      "exit": 0
+    },
+    "btc_cli_initial": {
+      "byte_identical_artifacts": 8,
+      "exit": 0
+    },
+    "btc_verify": {
+      "exit": 0,
+      "portfolio_date_records": 36540,
+      "summaries": 120
+    },
+    "clean_ledger": {
+      "exit": 0,
+      "leaders": {
+        "sharpe": "passive",
+        "wealth": "passive"
+      },
+      "rows": 28
+    },
+    "corrected_workflow_scoring": {
+      "absent_final": 1,
+      "accepted": 91,
+      "eligible": 95,
+      "exit": 0,
+      "interface_rejections": 4,
+      "scheduled": 96
+    },
+    "documented_clock_and_no_trade_rows": {
+      "no_trade_rows": 21,
+      "rows": 28,
+      "status": "passed",
+      "trade_rows": 7
+    },
+    "equivalent_offset_timestamp_instead_of_literal_z": {
+      "conclusion": "abstained",
+      "exit": 1,
+      "first_field": "decision_time"
+    },
+    "existing_output": {
+      "exit": 2
+    },
+    "fresh_output": {
+      "exit": 0
+    },
+    "ledger_original_demonstrations": {
+      "byte_identical_artifacts": 10,
+      "exit": 0
+    },
+    "missing_output_parent": {
+      "exit": 2
+    },
+    "principal_exhibit_comparison": {
+      "exit": 0,
+      "status": "byte-identical"
+    },
+    "readme_checker_exact_command": {
+      "account": "active",
+      "conclusion": "abstained",
+      "correct": 8682.681693961888,
+      "date": "2025-01-09",
+      "exit": 1,
+      "expected": true,
+      "field": "equity",
+      "observed": 9682.681693961888
+    },
+    "synthesis_final_documentation": {
+      "byte_identical_artifacts": 21,
+      "exit": 0
+    },
+    "synthesis_fresh_environment": {
+      "byte_identical_artifacts": 21,
+      "exit": 0
+    },
+    "synthesis_initial": {
+      "byte_identical_artifacts": 21,
+      "exit": 0
+    },
+    "zero_instead_of_null_no_trade_fill": {
+      "conclusion": "abstained",
+      "exit": 1,
+      "first_field": "fill"
+    }
+  },
+  "environment": {
+    "installation": "fresh checkout-local editable source",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.1",
+    "python": "3.12.7",
+    "scipy": "1.18.1"
+  },
+  "final_documentation_revision": "db5fe9f4e8d6dbab34b68a1ee2f1e6f841be6710",
+  "final_navigation": "three task paths completed; no task-blocking issue observed",
+  "initial_difficulties": [
+    "restricted package-index connectivity blocked initial setup",
+    "new supplied-ledger tool was indirect from README",
+    "earlier agent replay pin could be confused with newer source workflow"
+  ],
+  "initial_revision": "0800d693350c74cad524302d86ad589accda78d5",
+  "not_assessed": [
+    "human usefulness",
+    "anonymous clone or source-download availability",
+    "published-wheel installation",
+    "other platforms",
+    "browser presentation",
+    "private path reexecution",
+    "provider response authenticity",
+    "future investment performance"
+  ],
+  "private_cases_read": 0,
+  "real_model_requests": 0,
+  "review_kind": "independent agent-simulated first reader",
+  "schema": "quant-lab-first-reader/1",
+  "setup": {
+    "doctor_exit": 0,
+    "initial_exit": 2,
+    "unchanged_public_index_retry_exit": 0
+  }
+}
