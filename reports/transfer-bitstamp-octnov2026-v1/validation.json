@@ -10,11 +10,17 @@
     },
     "extra_independent_stdlib": {
       "bootstrap_starts_sha256": "90bf5786cc3a4e19b1d0677fd7fa60b289a4443be04d4f5eb5684ed2050d2f0f",
-      "portable_cli_recheck": "PASS; identical numerical evidence, source paths canonicalized to repository-relative location",
-      "receipt_sha256": "ccdcef4c118c7e902fe09026731c6e73ed000fa201def3196f67a2afeebc4fc8",
+      "portable_cli_recheck": "PASS;14,325bindings; stable result/<filename> identity inside/outsidecheckout; optimizedPython refused",
+      "receipt_sha256": "9c6d52b6c03b430c6f29ff7c86968d478e24d88e316e3181b8d15b39a406084c",
       "scalar_checks": 14325,
       "status": "PASS",
-      "verifier_sha256": "0a5494f4ad3ec39c8cf1c5370ad2755fd1c659d36c93df4c09bd5d26cb84d03f"
+      "verifier_sha256": "f8c9a1b5d936ec196e195ade1df79b14ccb103634d4c219a6eb1e6e51752cc92"
+    },
+    "final_focused_tests": {
+      "covers": "Both categorical ranks, sourcequote/close/proxy-minute corruption; result-location identity; optimization refusal for both portable checkers; previous13admission/accounting tests",
+      "log_sha256": "95d9090c17b452dc7ae6da5a32882e40cfd43fb2ac689e44122fa555295741f3",
+      "result": "OK",
+      "tests": 18
     },
     "independent_decimal": {
       "checked_fields": 11544,

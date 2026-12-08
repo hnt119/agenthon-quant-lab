@@ -1,4 +1,7 @@
 """Data-only audit of the three rejected 2015 dates. No portfolio computation."""
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; optimized Python is refused")
+
 import argparse,csv,gzip,json,hashlib,math
 from datetime import datetime,timezone
 from pathlib import Path

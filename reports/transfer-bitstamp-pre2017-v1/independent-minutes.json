@@ -37,5 +37,5 @@
   "passed": true,
   "scope": "Raw-minute data quality only on three rejected dates; no strategy outcomes.",
   "source_sha256": "1be152060b39327b669cbed236eeb283191fadaf3862f76c1e974be54ceb1a20",
-  "verifier_sha256": "72ea3d4fe4a9c6447437e754b48408e34e01e93c02e12658bc3fef46b1204f41"
+  "verifier_sha256": "9511a3f073953df092631bc60f9ffae9eddd21ca78184df812385ad5d8a37d4f"
 }
