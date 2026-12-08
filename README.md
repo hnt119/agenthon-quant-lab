@@ -84,6 +84,8 @@ Open `runs/momentum/report.md` for the results and `runs/momentum/dashboard.html
 
 ## Reproduce a finding
 
+**Independent research.** One missing $25.40 sale fee left too much cash to reinvest. Across 94 sales the error overstated terminal wealth by $16,057.83 at the worked cost setting. Inspect the first incorrect entry, see where it changes the strategy ranking, and reproduce the result offline. [Financial study and reviewer walkthrough](reports/sale-fee-sensitivity-v1/README.md) · [Dated-feedback agent pilot](https://github.com/hnt119/agenthon-quant-lab/blob/a9280ec050d72dd5a3fa72dfb186b62188e61e99/reports/dated-discrepancy-v1/README.md)
+
 **From the installed package**, reproduce the three follow-ups offline. Open `README.md` in each output folder for the figure, comparison and verification record.
 
 ```sh
