@@ -121,3 +121,8 @@ jobs:
           .venv/bin/python -B scripts/authored_feedback_exhibit.py "$report" --output runs/authored-exhibit.json
           cmp "$report/public.json" runs/authored-exhibit.json
           .venv/bin/python -B -m unittest discover -s tests -p 'test_authored_feedback_exhibit.py'
+      - name: Qualify paired discrepancy scoring and reproduce the offline fixture
+        run: |
+          .venv/bin/python -B -m unittest discover -s tests -p 'test_dated_*.py'
+          .venv/bin/python -B -m studies.dated_discrepancy.rehearsal --out runs/dated-rehearsal.json
+          cmp reports/dated-discrepancy-v1/rehearsal.json runs/dated-rehearsal.json

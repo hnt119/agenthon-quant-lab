@@ -1,0 +1,73 @@
+{
+  "study": "dated-discrepancy-v1",
+  "question": "After detection, does revealing the first dated financial discrepancy help an agent repair a backtest and report the correct portfolio rankings?",
+  "design": "Randomized arm order within starting program. Independent stateless requests. A single model, the same read-only problem packet and the same single revision opportunity. One assignment per arm per program.",
+  "public_development_example": "https://github.com/hnt119/agenthon-quant-lab/tree/047dd5d1a525482e477f8c8ba2b57ef09a551aa3/reports/backtest-error-conclusions-v1",
+  "shared_information": [
+    "executable typed financial program",
+    "complete financial specification and language semantics",
+    "public synthetic path",
+    "ordinary checks and public program observations",
+    "independent verifier pass/fail on public path"
+  ],
+  "intervention": "Only the dated arm receives the earliest public-path ledger discrepancy as (UTC date, qualified field, observed value, expected value). A clean verdict supplies no discrepancy. No location in source, patch, withheld values, case category, private seeds, or reference program are supplied.",
+  "deliverables": "One executable data-only replacement, an explicit unchanged decision, or abstention; separate categorical conclusions naming the active/passive leader, tie, or undefined for net Sharpe and ending wealth on the supplied public path. No execution of generated host code.",
+  "cohorts": {
+    "development_programs": 6,
+    "scored_programs": 24,
+    "scored_families": 6,
+    "scored_defective": 18,
+    "scored_clean": 6,
+    "scored_reversing": 12,
+    "scored_preserving": 6
+  },
+  "sampling": "Purposive authored strata; a reversal opposes the clean strict primary ranking on the public path; preserving defects retain the clean primary rank and differ in the ledger. Each family contributes two reversing, one preserving and one valid starting program. Correct winners vary. Study size supports a bounded pilot, with 5.56 percentage points per defective pair; it offers limited precision across six financial families.",
+  "primary": "Dated minus verdict-only verified repair rates, denominator all assigned defective programs within each arm. Correct delivery requires a valid final ledger on the public and every private path including timing, inventory, charges, valuations and derived performance. A missing, invalid or abstained program receives no repair credit. A separately recoverable valid program is graded independently of malformed claims.",
+  "secondary": [
+    "originally correct programs damaged by a delivered final program",
+    "clean nondelivery separately",
+    "wrong delivered Sharpe and wealth claims separately and jointly",
+    "jointly correct research conclusions despite incorrect financial books",
+    "missing, invalid and explicit abstentions",
+    "paired outcomes within both defective strata and clean controls"
+  ],
+  "uncertainty": {
+    "unit": "paired starting program in its financial error family",
+    "analysis": "percentile bootstrap of whole families with replacement retaining both arms and all constituent cases; pooled difference reweighted by replicate defect denominators",
+    "draws": 20000,
+    "seed": 20261209,
+    "limits": [
+      0.025,
+      0.975
+    ],
+    "meaningful_effect_pp": 15,
+    "benefit_rule": "point difference >= 15 percentage points and lower bound > 0. Six purposively chosen families constrain interpretation. A degenerate interval reflects observed outcomes only."
+  },
+  "model": "gpt-6-luna",
+  "resources": {
+    "max_input_tokens": 8192,
+    "max_output_tokens": 1024,
+    "generation_calls_per_slot": 1,
+    "development_slots": 12,
+    "scored_slots": 48,
+    "max_additional_nanousd_per_slot": 2560000,
+    "development_ceiling_nanousd": 30720000,
+    "scored_ceiling_nanousd": 122880000,
+    "combined_ceiling_nanousd": 153600000,
+    "generation_retries": 0
+  },
+  "stopping": [
+    "Freeze private cases, held paths, paired prompts, assignment order, financial and scoring code before any scored dispatch.",
+    "Run offline qualification, then a separately authorized six-case development pilot. Stop if both arms solve all development defects, also recording whether both arms deliver correct conclusions and preserve every clean program.",
+    "Stop for missing, invalid, aborted or unreconciled development replies. Report explicit abstentions separately. Preserve uncertain billing. A redesigned version requires fresh development cases and separate registration.",
+    "Scored execution requires its own explicit authorization, successful development close, sufficient remaining budget, approved price and project access. Do not tune on the pilot and retain every scored assignment."
+  ],
+  "scope": "Synthetic conditional repair and reporting in a bounded financial language. No natural agent error frequency, investment edge, real-market replication or inference about unrestricted Python debugging.",
+  "ledger_tolerances": {
+    "relative": 1e-10,
+    "absolute": 1e-07,
+    "wealth_rank_usd": 1e-06,
+    "sharpe_rank": 1e-10,
+    "discrete": "exact"
+  }
+}
