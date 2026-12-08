@@ -3,6 +3,9 @@
 No producer, engine, Decimal checker or research package imports. NumPy is used
 outside this verifier solely to materialize the exact frozen RNG index starts.
 """
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; optimized Python is refused")
+
 import argparse
 import csv
 import hashlib
@@ -18,6 +21,11 @@ checks=0
 
 def load(path):return json.loads(path.read_bytes())
 def hashed(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def evidence_name(path):
+    # Result identity stays stable whether the result folder is inside or outside checkout.
+    if path.is_relative_to(RESULT):
+        return 'result/'+path.relative_to(RESULT).as_posix()
+    return path.relative_to(ROOT).as_posix()
 def close(actual,expected,label):
     global checks
     checks+=1
@@ -188,7 +196,7 @@ def main():
         earlier.append(dict(path=str(p.relative_to(ROOT)),sha256=hashed(p),evaluation_end=end,overlap_sessions=0))
     evidence=[session_path,session_path.with_name('admission.json'),original,ROOT/'studies/transfer_bitstamp_2026/protocol.json',ROOT/'studies/transfer_bitstamp_2026/worked-cost-addendum.json',trial_dir/'daily-quality.csv',trial_dir/'admission.json',ROOT/'experiments/btc-momentum-pilot/protocol.json',ROOT/'observations/protocol.json']+[RESULT/n for n in ('summary.json','ledger.json','verification.json','table.csv')]
     receipt=dict(passed=True,stdlib_only_verifier=True,imported_producer_or_decimal_checker=False,checked_scalar_bindings=checks,
-                 source_hashes={(p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else 'result/'+p.relative_to(RESULT).as_posix()):hashed(p) for p in evidence},verifier_sha256=hashed(Path(__file__)),
+                 source_hashes={evidence_name(p):hashed(p) for p in evidence},verifier_sha256=hashed(Path(__file__)),
                  original_private_verifier_sha256='4d48c782837424f52a4ae66bdc137b621c6fc496c4badfdc9c41cd19df9fd6d8',
                  original_private_receipt_sha256='89f352d727759f9f672b4396baf5d94eda569d97e0bf8f83e238cee027de949a',
                  annual_target=dict(positive=sum(eligible),eligible=len(eligible),weight=weight,first_quote_post_cost_weight=open_weight,first_passive=first_passive),

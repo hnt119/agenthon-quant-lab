@@ -5,8 +5,8 @@
       "sha256": "90bf5786cc3a4e19b1d0677fd7fa60b289a4443be04d4f5eb5684ed2050d2f0f"
     },
     "independent-stdlib.json": {
-      "bytes": 19315,
-      "sha256": "ccdcef4c118c7e902fe09026731c6e73ed000fa201def3196f67a2afeebc4fc8"
+      "bytes": 19183,
+      "sha256": "9c6d52b6c03b430c6f29ff7c86968d478e24d88e316e3181b8d15b39a406084c"
     },
     "ledger.json": {
       "bytes": 447649,
@@ -21,8 +21,8 @@
       "sha256": "ba07b41cc9775bb96e1fd88632b7ef85a967fdaab74b09e21645acc7ff13a0a3"
     },
     "validation.json": {
-      "bytes": 2473,
-      "sha256": "37d23f3431bf128c9956d25b29f7d60c96970255ea67b59e65fe297876bf5d8c"
+      "bytes": 2843,
+      "sha256": "5e8c14104c0b2f53d8dd99bb52224c5684cbac293dd5c40f037864402ab0caab"
     },
     "verification.json": {
       "bytes": 1991,

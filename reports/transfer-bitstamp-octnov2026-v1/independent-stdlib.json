@@ -786,15 +786,15 @@
     "experiments/transfer-bitstamp-octnov2026-v1/admission.json": "25f6f9f20af45d0d5257ea4e9b925ddf99fbf97d859afdfe4fd2ec71a564d92e",
     "experiments/transfer-bitstamp-octnov2026-v1/sessions.csv": "cea8ba0b560ee615ac0c7fba21cb85816c82430dd84736bfa9abad01e660c942",
     "observations/protocol.json": "74b804cd31cb399928afe9b1ee9bf237d0f8ae81037a4cf85a30faabf2b600ed",
-    "reports/transfer-bitstamp-octnov2026-v1/ledger.json": "9ef429b81ee4abd7d0751e5ab69706710ec50aa20de4c065c3ba3c6f9fde0cae",
-    "reports/transfer-bitstamp-octnov2026-v1/summary.json": "00caf33d03601d91ea3de11b2b105bd93130dc30de6a978e9cdfc917a9f77dfd",
-    "reports/transfer-bitstamp-octnov2026-v1/table.csv": "ba07b41cc9775bb96e1fd88632b7ef85a967fdaab74b09e21645acc7ff13a0a3",
-    "reports/transfer-bitstamp-octnov2026-v1/verification.json": "dc3128b9336ffd22d97419ece69676f94a70fbeffb52a27fd30689500c09e40b",
     "reports/transfer-bitstamp-pre2017-v1/admission.json": "8b5c173fad334bf8ab72fca9a05b40430267ca0f129ce3dbc41fd2175ad4c118",
     "reports/transfer-bitstamp-pre2017-v1/daily-quality.csv": "6a12adb0587b0e7789b6809acc0f983d505f4ecae04cbfa1ba8bc6dc2ffc63cc",
+    "result/ledger.json": "9ef429b81ee4abd7d0751e5ab69706710ec50aa20de4c065c3ba3c6f9fde0cae",
+    "result/summary.json": "00caf33d03601d91ea3de11b2b105bd93130dc30de6a978e9cdfc917a9f77dfd",
+    "result/table.csv": "ba07b41cc9775bb96e1fd88632b7ef85a967fdaab74b09e21645acc7ff13a0a3",
+    "result/verification.json": "dc3128b9336ffd22d97419ece69676f94a70fbeffb52a27fd30689500c09e40b",
     "studies/transfer_bitstamp_2026/protocol.json": "6e046aa5ba9c76e912d78e444c89d3ff7d8b167e2caf195adca6b516bf35b18e",
     "studies/transfer_bitstamp_2026/worked-cost-addendum.json": "8782b040b78b2bc03874359e1cb0d34322a2eff92a4649a4735ba04fbddf2553"
   },
   "stdlib_only_verifier": true,
-  "verifier_sha256": "0a5494f4ad3ec39c8cf1c5370ad2755fd1c659d36c93df4c09bd5d26cb84d03f"
+  "verifier_sha256": "f8c9a1b5d936ec196e195ade1df79b14ccb103634d4c219a6eb1e6e51752cc92"
 }
