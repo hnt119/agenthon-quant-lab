@@ -40,6 +40,8 @@ def review(contract, ledger):
     optional = {"synthetic", "id", "comparison", "fee_basis", "fee_sides"}
     if not required <= set(contract) or set(contract) - required - optional:
         raise ValueError("Contract requires the documented fields and no unsupported accounting assumptions")
+    if not isinstance(contract["bars"], list) or any(not isinstance(row, dict) or set(row) != {"date", "open", "close"} for row in contract["bars"]):
+        raise ValueError("Each contract bar requires exactly date, open and close; unsupported price-side assumptions are rejected")
     # Validate stated inputs and accounting assumptions before examining answers.
     try:
         reference = finance.independent(contract)
@@ -48,6 +50,7 @@ def review(contract, ledger):
     if any(type(value) in (int, float) and not math.isfinite(value) for row in reference for value in row.values()):
         raise ValueError("Contract arithmetic is outside finite supported bounds")
     expected = {(r["date"], r["arm"]): r for r in reference}
+    source_ledger = ledger
     issues, lookup = [], {}
     malformed = False
     def issue(day, arm, field, observed, correct, *, present=True):
@@ -132,7 +135,7 @@ def review(contract, ledger):
                               len(field_order) if i["field"].startswith("metrics") else field_order.get(i["field"], -1)))
     return dict(schema=SCHEMA, verdict="failed" if issues else "passed",
                 first_discrepancy=issues[0] if issues else None, mismatching_fields=len(issues),
-                coverage=dict(expected_rows=len(reference), supplied_rows=len(ledger),
+                coverage=dict(expected_rows=len(reference), supplied_rows=len(source_ledger) if isinstance(source_ledger, list) else None,
                               aligned_rows=sum(key in expected for key in lookup), valid=not malformed),
                 financial_conclusion=dict(status="abstained" if issues else "reconciled",
                     leaders=None if issues else observed_winners,
@@ -153,5 +156,5 @@ def review(contract, ledger):
                            contract=finance.contract_text(contract),
                            limits="Checks only supplied prices, calendar and declared contract. Does not establish data authenticity, executable-code correctness on other inputs, or future profitability.",
                            ranking="Observed leaders are implied by submitted daily returns and terminal equity, even when those fields fail accounting checks."),
-                inputs=dict(contract_sha256=digest(contract), ledger_sha256=digest(ledger)),
+                inputs=dict(contract_sha256=digest(contract), ledger_sha256=digest(source_ledger)),
                 implementation=implementation())

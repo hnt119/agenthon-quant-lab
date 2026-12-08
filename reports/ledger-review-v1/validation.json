@@ -1,11 +1,29 @@
 {
   "focused": {
     "command": "PYTHONPATH=src:. python -m unittest tests.test_candidate_ledger tests.test_dated_finance tests.test_dated_scoring -v",
+    "log_sha256": "008e308ec727daff52eaa308cc7ac5f65f6321cc9fd21b31af13c7f30ac76768",
+    "scope": "Final source, including invalid-ledger identity and strict contract-bar schema regression checks",
     "status": "passed",
-    "tests": 25
+    "tests": 26
   },
   "full_suite": {
-    "status": "running; final evidence will follow"
+    "command": "PYTHONPATH=src:. python -m unittest discover -s tests -v",
+    "interpreter": "Python 3.12.7 with declared NumPy/SciPy",
+    "log_sha256": "a5c73e0ca9fed9f672eaa9573c335c278405e12bacf0ee0caf8946f14600de49",
+    "seconds": 150.08,
+    "skipped": 1,
+    "status": "passed",
+    "tests": 622,
+    "workflow_source_snapshot": "9717e3b4e26bfd0024d67e590fdf5954c099869d; followed by final-source 26-test focused rerun for two input-validation guards"
+  },
+  "initial_environment_attempt": {
+    "errors": 21,
+    "failures": 5,
+    "scope": "Unconfigured system Python; superseded by configured full-suite pass",
+    "seconds": 114.578,
+    "skipped": 5,
+    "status": "failed_due_to_missing_numpy_and_scipy",
+    "tests": 521
   },
   "no_live_provider_calls": true,
   "python": "3.12.7",

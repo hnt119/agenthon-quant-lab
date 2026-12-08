@@ -28,7 +28,7 @@
   "implementation": {
     "src/agenthon_quant/trading.py": "993490fa3632d913af07e85b16008dee55fa2656d78ad9bf2f6a6bdbcde9657b",
     "studies/dated_discrepancy/finance.py": "7daad00121a746b2833a1d1f4e57c70682b9752e507144eb6cfbd69cef29d655",
-    "studies/ledger_review/checker.py": "2cf3bbb6ab873e12923be9ecdf767c60e178e1ac59e3d354221d02a398a2a0a7"
+    "studies/ledger_review/checker.py": "a6be898adcd483738affb40465cd8b5e7b66471e54c6dcaea3a6eeb4f7d1c2dd"
   },
   "inputs": {
     "contract_sha256": "2326ea393ccac65184bdb2a1dca94905486da32ed39bbcdfbaa5cc0177697df2",

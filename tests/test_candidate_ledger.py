@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from studies.dated_discrepancy import finance
-from studies.ledger_review.checker import review
+from studies.ledger_review.checker import digest, review
 from studies.ledger_review.demonstrate import examples
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +73,12 @@ class CandidateLedgerTests(unittest.TestCase):
                 self.assertEqual(result["verdict"], "failed")
                 self.assertFalse(result["coverage"]["valid"])
 
+    def test_invalid_top_level_book_abstains_and_retains_original_input_identity(self):
+        result = review(self.contract, {"unexpected": "object instead of rows"})
+        self.assertEqual(result["financial_conclusion"]["status"], "abstained")
+        self.assertIsNone(result["coverage"]["supplied_rows"])
+        self.assertEqual(result["inputs"]["ledger_sha256"], digest({"unexpected": "object instead of rows"}))
+
     def test_missing_field_and_wrong_type_cannot_pass(self):
         for field in ("fill", "equity", "information_time"):
             candidate = deepcopy(self.ledgers["clean"])
@@ -93,6 +99,10 @@ class CandidateLedgerTests(unittest.TestCase):
         self.assertEqual(result["acceptance"]["absolute_tolerance"], 1e-7)
         with self.assertRaises(ValueError):
             review(dict(self.contract, cash_interest=.1), candidate)
+        dividends = deepcopy(self.contract)
+        dividends["bars"][0]["dividend"] = 10
+        with self.assertRaises(ValueError):
+            review(dividends, candidate)
 
     def test_frozen_public_examples_reproduce_to_a_new_directory(self):
         with tempfile.TemporaryDirectory() as tmp:
