@@ -2,7 +2,7 @@
 
 **How can we trust AI-generated financial software and the investment decisions derived from it?**
 
-[GitHub repository](https://github.com/hnt119/agenthon-quant-lab) · [Interactive portfolio walkthrough](https://hnt119.github.io/projects/quant-finance-agents/) · [Install the Python toolkit](#quickstart)
+[Research synthesis](reports/independent-research-v1/README.md) · [Check a candidate ledger](studies/ledger_review/README.md) · [Interactive portfolio walkthrough](https://hnt119.github.io/projects/quant-finance-agents/) · [Install the Python toolkit](#quickstart)
 
 <a id="agenthon-development"></a>
 <a id="check-the-calculation"></a>
@@ -10,17 +10,27 @@
 **Agenthon 2026 · Four Sigma (Team 166)**<br>
 Top 5 final score (distinct scores) · Top 10 development score (team-reported)
 
-Our team built a coding agent for quantitative finance. In one local trial its repaired program produced all five requested files, yet failed 13 of 35 financial checks on trade accounting.
+Our team built a coding agent for quantitative finance. An offline regrade of four original Black–Scholes outputs reproduced all 39 local checks. In a separate trial, a repaired program delivered all five requested files but failed 13 of 35 financial checks. Those observations motivated me to preserve the inputs to each result and reconstruct the accounts independently.
 
 I’m Yixuan Huang. I contributed the Docker agent baseline with tested repair and output isolation, and diagnostics for model responses. After the competition I built Quant Lab to reconstruct the accounting independently, compare repair methods on the same programs, and test investment rules with the cost of implementing them included. [Competition scores and individual contributions](docs/attribution.md) · [Competition evidence](docs/agenthon-architecture.md#three-decisions-from-the-archive)
 
-## Two findings to start with
+<a id="two-findings-to-start-with"></a>
 
-**Financial software.** Does seeing the failing output help an agent make a repair? On 36 short programs, a failure notice with the expected answers yielded 35 correct deliveries. Adding the actual failing outputs yielded 36. Both repairs passed on every pair where both edits could be applied. [Repair comparison](reports/authored-failure-feedback-v1/README.md)
+## Three ways to use the research
 
-**Investment research.** Does daily momentum justify trading BTC? From $10,000, it finished at $39,414 after simulated costs. An annually adjusted passive BTC/cash account finished at $70,715. Both the predictive and risk-adjusted comparisons remained inconclusive. [Investment study](reports/btc-financial-v1/README.md)
+| Question | What you can inspect and reproduce |
+| --- | --- |
+| Does BTC momentum beat an executable passive allocation? | At base costs, passive led over 2020–2024. On 59 later sessions, momentum lost less while holding much less BTC. Compare timing, exposure and uncertainty in the [original study](reports/btc-financial-v1/README.md) and [later-period transfer](reports/transfer-bitstamp-octnov2026-v1/README.md). |
+| Does my ledger implement its contract? | Supply two JSON files. The [candidate-ledger checker](studies/ledger_review/README.md) reconstructs the accounts, identifies the earliest incorrect entry and withholds the investment ranking until the books reconcile. |
+| Does independent feedback help an agent repair a backtest? | On the one completed development pair, both programs passed four price paths. One reply still named the wrong Sharpe leader. [Reproduce the scoring, compare no-call alternatives and inspect the stopping rule](reports/dated-discrepancy-v2-development/README.md). |
 
-**Research follow-up.** Two model replies repaired the same ledger and disagreed about the Sharpe winner. A separate 59-session Bitstamp transfer shows how the same accounting error can leave the ranking intact. [Independent checks, later market results and offline reproduction](reports/independent-research-v1/README.md)
+**Try the checker.** From the repository root in the [research source ZIP](https://github.com/hnt119/agenthon-quant-lab/archive/0800d693350c74cad524302d86ad589accda78d5.zip), with Python 3.12+, run the following on the supplied example. It intentionally exits 1. On January 9 the active account reports $9,682.68 in equity; its cash and holdings support $8,682.68. The error leaves the final rankings intact. The receipt identifies the date and field and abstains from delivering those rankings.
+
+```sh
+python3.12 scripts/check_candidate_ledger.py --contract reports/ledger-review-v1/examples/contract.json --ledger reports/ledger-review-v1/examples/material_valuation_same_ranking.ledger.json
+```
+
+Use `clean.ledger.json` from the same folder to see a reconciled result. To check your own book, supply daily spot prices, a completed-close rule, a passive allocation calendar and both accounts’ dated rows. [Input format and supported conventions](studies/ledger_review/README.md#supported-contract) · [How implementations, independent checks and claims fit together](docs/financial-workbench.md#how-a-financial-claim-is-checked) · [Synthesis and offline replay](reports/independent-research-v1/README.md)
 
 <a id="controlled-financial-debugging"></a>
 <a id="test-the-repair"></a>
@@ -96,7 +106,7 @@ quant-lab btc-weekly-cadence --out runs/weekly
 quant-lab btc-weekly-allocation --out runs/allocation
 ```
 
-**For the agent studies**, get the source at the revision containing all three completed comparisons. Run the linked Python 3.12 commands from the repository root.
+**For the three earlier agent comparisons below**, get their archived source revision. For the later dated-feedback study and the candidate-ledger checker, use the source checkout linked in the research synthesis. Run the linked Python 3.12 commands from the repository root.
 
 ```sh
 git clone https://github.com/hnt119/agenthon-quant-lab.git

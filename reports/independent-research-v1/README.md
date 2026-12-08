@@ -47,12 +47,16 @@ Momentum held BTC on 11 of 59 closing dates. Lower exposure during a decline hel
 
 The original Decimal transfer check reconstructs balances, trades and numerical metrics. A second standard-library checker reads the recorded execution timestamps, quotes and close marks against admitted data, and recomputes both categorical leaders. Both checks run during reproduction. [Independent market readback](../transfer-bitstamp-octnov2026-v1/independent-stdlib.json)
 
-These are source-checkout workflows. From the review revision, use the repository's Python 3.12 setup once to install the numerical dependencies. The replay itself uses the bundled session data and public sanitized evidence and needs no credentials or network access. Give it a fresh output directory.
+The 21-artifact replay is available from the [pinned research source ZIP](https://github.com/hnt119/agenthon-quant-lab/archive/0800d693350c74cad524302d86ad589accda78d5.zip). Extract it and open a terminal in the extracted repository root. That revision also contains the supplied-ledger checker. The later usability assessment has its own fixture and source link. The PyPI v0.5.0 commands cover the earlier four BTC studies.
+
+Set up Python 3.12 once with access to the pinned dependencies, then run the replay to a **new** output directory. With an existing environment containing the repository's pinned NumPy and SciPy, its Python interpreter can run the second command directly in place of `.venv/bin/python`. Only setup requires package access. The replay reads bundled sessions and public scoring evidence offline.
 
 ```sh
 python3.12 scripts/setup.py
 .venv/bin/python -B scripts/reproduce_independent_research.py --out runs/independent-research-fresh
 ```
+
+Open `runs/independent-research-fresh/reproduction.json` to inspect each comparison. The later portfolio metrics are in `market/summary.json`; `receipt.json` and `mechanical-reporting-check.json` separate verified repairs from written rankings.
 
 The command regenerates the public model-scoring arithmetic, deterministic repair reference, candidate-ledger checks, six paired later-period scenarios and the [article data](public.json). Its reproduction receipt records byte identity separately from numerical agreement under the transfer protocol. Withheld model submissions and price paths remain private. The [method-specific replay](../dated-discrepancy-v2-development/README.md#offline-reproduction-and-its-limits) states what an independent public reader can check.
 
