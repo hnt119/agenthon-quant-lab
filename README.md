@@ -20,6 +20,8 @@ I’m Yixuan Huang. I contributed the Docker agent baseline with tested repair a
 
 **Investment research.** Does daily momentum justify trading BTC? From $10,000, it finished at $39,414 after simulated costs. An annually adjusted passive BTC/cash account finished at $70,715. Both the predictive and risk-adjusted comparisons remained inconclusive. [Investment study](reports/btc-financial-v1/README.md)
 
+**Research follow-up.** Two model replies repaired the same ledger and disagreed about the Sharpe winner. A separate 59-session Bitstamp transfer shows how the same accounting error can leave the ranking intact. [Independent checks, later market results and offline reproduction](reports/independent-research-v1/README.md)
+
 <a id="controlled-financial-debugging"></a>
 <a id="test-the-repair"></a>
 

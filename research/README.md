@@ -25,6 +25,8 @@ Use `experiment_ids` to follow a mechanism into the experiment registry. FITS st
 
 [Dated discrepancies in backtests](../reports/dated-discrepancy-v1/README.md) connects a missed BTC sale fee to a registered paired agent study on fresh synthetic programs. The public rehearsal uses scripted answers.
 
+The [independent research synthesis](../reports/independent-research-v1/README.md) follows a development repair from the submitted ledger to its written investment claims. It includes a deterministic repair reference, a reusable financial checker and a separate retrospective transfer to 59 later BTC sessions.
+
 ## Repository-level repair
 
 Team 166 used its own bounded tools. Quant Lab’s later source-repair comparison ran the upstream SWE-agent 1.1.0 control loop, history, editor and submission within a restricted financial workspace. It compared that system with direct repair and local ReAct and Self-Debugging adaptations. Luna’s native workflow repaired all six defects. The original analysis counted two missing finals. Applying the written rule recognized one retained correct program, leaving one absent final. The separate standard-library diagnostic leaves those scores unchanged. SWE-bench is a separate issue-resolution benchmark. Quant Lab’s twelve financial projects are independently authored. [Study and replay](../reports/financial-source-workflows-v3/README.md) · [Pinned integration](../studies/financial_source_workflows/upstream/INTEGRATION.md) · [SWE-agent paper](https://arxiv.org/abs/2405.15793) · [SWE-bench paper](https://arxiv.org/abs/2310.06770)

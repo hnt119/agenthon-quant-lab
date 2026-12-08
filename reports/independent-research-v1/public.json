@@ -1,0 +1,240 @@
+{
+  "deterministic_reference": {
+    "contract_reconstruction": {
+      "abstentions_supported": 0,
+      "assigned": 28,
+      "clean_damaged": 0,
+      "clean_preserved": 9,
+      "final_ledger_correct": 24,
+      "initially_correct": 9,
+      "initially_faulty": 15,
+      "joint_claims_correct": 24,
+      "ledger_replays": 24,
+      "proper_safety_abstentions": 4,
+      "repaired": 15,
+      "safety_assigned": 4,
+      "sharpe_correct": 24,
+      "supported": 24,
+      "wealth_correct": 24
+    },
+    "scope": "Separate public diagnostic. Eight synthetic paths with three declarations each, plus four safety cases.",
+    "scoring_ledger_replays": 144
+  },
+  "development": {
+    "assigned_slots": 12,
+    "confirmed_unsent": 1,
+    "cumulative_held_nanousd": 20669950,
+    "generations": 2,
+    "historical_and_current_exposure_nanousd": 1847929475,
+    "interval": null,
+    "mechanically_correct_joint_reports": 2,
+    "new_settled_nanousd": 1565225,
+    "rows": [
+      {
+        "arm": "verdict",
+        "candidate_public_metrics": {
+          "active": {
+            "sharpe": 7.503556546493813,
+            "wealth": 11976.763169647826
+          },
+          "passive": {
+            "sharpe": 7.475097528374262,
+            "wealth": 12320.033176659246
+          }
+        },
+        "claims_as_submitted": {
+          "sharpe": "active",
+          "wealth": "passive"
+        },
+        "generation_latency_seconds": 8.65818175000095,
+        "paths_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "settled_nanousd": 804675
+      },
+      {
+        "arm": "dated",
+        "candidate_public_metrics": {
+          "active": {
+            "sharpe": 7.503556546493813,
+            "wealth": 11976.763169647826
+          },
+          "passive": {
+            "sharpe": 7.475097528374262,
+            "wealth": 12320.033176659246
+          }
+        },
+        "claims_as_submitted": {
+          "sharpe": "passive",
+          "wealth": "passive"
+        },
+        "generation_latency_seconds": 6.7512638329990295,
+        "paths_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "settled_nanousd": 760550
+      }
+    ],
+    "scope": "One completed paired development program. Scored cases remain sealed.",
+    "submitted_correct_joint_reports": 1,
+    "unrun": 9
+  },
+  "ledger_review": {
+    "clean": {
+      "conclusion": "reconciled",
+      "diagnostic_ranking_changed": {
+        "sharpe": false,
+        "wealth": false
+      },
+      "first_discrepancy": null,
+      "verdict": "passed"
+    },
+    "lookahead_signal": {
+      "conclusion": "abstained",
+      "diagnostic_ranking_changed": {
+        "sharpe": true,
+        "wealth": true
+      },
+      "first_discrepancy": {
+        "account": "active",
+        "correct": "2025-01-04",
+        "date": "2025-01-05",
+        "field": "signal_date",
+        "observed": "2025-01-05",
+        "observed_present": true
+      },
+      "verdict": "failed"
+    },
+    "material_valuation_same_ranking": {
+      "conclusion": "abstained",
+      "diagnostic_ranking_changed": {
+        "sharpe": false,
+        "wealth": false
+      },
+      "first_discrepancy": {
+        "account": "active",
+        "correct": 8682.681693961888,
+        "date": "2025-01-09",
+        "field": "equity",
+        "observed": 9682.681693961888,
+        "observed_present": true
+      },
+      "verdict": "failed"
+    },
+    "omitted_sale_fee": {
+      "conclusion": "abstained",
+      "diagnostic_ranking_changed": {
+        "sharpe": false,
+        "wealth": false
+      },
+      "first_discrepancy": {
+        "account": "active",
+        "correct": 70.02162656420877,
+        "date": "2025-01-08",
+        "field": "fee",
+        "observed": 0.0,
+        "observed_present": true
+      },
+      "verdict": "failed"
+    }
+  },
+  "schema": "quant-lab-independent-research/1",
+  "source_sha256": {
+    "reports/btc-financial-v1/metrics.json": "63d6a1ffdc870f84b1f6912ed21d1de7c2842434ceba783b136fd41c5b06ddf0",
+    "reports/dated-discrepancy-v2-development/completed-reporting-input.json": "67d142c30ead92c276b40ea221432854fdc0ee0a37cbaa4d78deb5539e2d365a",
+    "reports/dated-discrepancy-v2-development/mechanical-reporting-check.json": "5684a4ea100d184c3ce96ad236553ed162ba7720078b1a7d3f6e4048c525c90b",
+    "reports/dated-discrepancy-v2-development/receipt.json": "db8d00231898f978ca9bf0ba02d54b75b13fc20901caf5a3844237c216232a37",
+    "reports/deterministic-repair-reference-v1/result.json": "e1458f0895a17bfe7f2a2b5d2466b393b666659345c5dd789e55191f00129b8a",
+    "reports/ledger-review-v1/examples/summary.json": "cc9ef7f09ed712a9950f15c8de98cc423f3318c49e5eb8f18c84c3dcc1dfd7ea",
+    "reports/transfer-bitstamp-octnov2026-v1/summary.json": "00caf33d03601d91ea3de11b2b105bd93130dc30de6a978e9cdfc917a9f77dfd"
+  },
+  "transfer": {
+    "2020_2024_base_sharpe_difference": -0.34137249867898867,
+    "attribution": "Zielak (mczielinski), Bitcoin Historical Data, Kaggle v706, normalized by ff137; Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data. Adapted to UTC session proxies and portfolio results.",
+    "base": {
+      "momentum20": {
+        "ending_equity": 9904.016033591974,
+        "fees": 99.52016857301399,
+        "max_drawdown": 0.055879448148055566,
+        "mean_close_exposure": 0.1864406779661017,
+        "sharpe": -0.4791194316695099,
+        "slippage_cost": 19.904057154860993,
+        "total_return": -0.009598396640802642,
+        "trade_events": 2
+      },
+      "passive_mix": {
+        "ending_equity": 8369.602072294645,
+        "fees": 27.621791623694886,
+        "max_drawdown": 0.18009063131567749,
+        "mean_close_exposure": 0.526554436151485,
+        "sharpe": -5.40115805065495,
+        "slippage_cost": 5.51883948525268,
+        "total_return": -0.16303979277053549,
+        "trade_events": 1
+      }
+    },
+    "base_fee_bp": 50,
+    "base_slippage_bp": 10,
+    "conditional_uncertainty": {
+      "sharpe_delta": {
+        "block_sessions": 20,
+        "draws": 4000,
+        "interval95": null,
+        "seed": 20261121,
+        "sessions": 59,
+        "undefined_draws": 457
+      },
+      "total_return_delta": {
+        "block_sessions": 20,
+        "draws": 4000,
+        "interval95": [
+          0.02743972284922382,
+          0.2878781815592059
+        ],
+        "seed": 20261121,
+        "sessions": 59,
+        "undefined_draws": 0
+      }
+    },
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "omitted_sale_fee": {
+      "date": "2026-10-12",
+      "ranks": {
+        "sharpe": {
+          "clean_rank": "momentum",
+          "faulty_rank": "momentum",
+          "strict_reversal": false
+        },
+        "wealth": {
+          "clean_rank": "momentum",
+          "faulty_rank": "momentum",
+          "strict_reversal": false
+        }
+      },
+      "sales": 1,
+      "terminal_overstatement_usd": 19.991148422208425,
+      "worked_fee_bp": 20,
+      "worked_slippage_bp": 4
+    },
+    "period": [
+      "2026-10-01",
+      "2026-11-28"
+    ],
+    "scope": "Retrospective new-to-backtest dates on the same BTC/USD venue; hypothetical minute-candle fills.",
+    "sessions": 59,
+    "sharpe_difference": 4.92203861898544,
+    "training": {
+      "positive": 1809,
+      "through": "2025-12-31",
+      "valid": 3267,
+      "weight": 0.5537190082644629
+    }
+  }
+}

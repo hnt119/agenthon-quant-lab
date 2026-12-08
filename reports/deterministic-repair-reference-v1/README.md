@@ -6,6 +6,8 @@ This is a separate, unregistered **public synthetic development diagnostic**, no
 
 ## What was fixed before the run?
 
+The implemented schema has eleven fields: nine rule choices, a lookback and a passive target weight. The original methods note counts twelve; this corrects the description without changing the registered inputs or measured results.
+
 The [methods](../../studies/deterministic_repair_reference/methods.md) were committed at `5a50724` before the implementation or any diagnostic output. The implementation and tests were committed at `2f9d15f` before the first tests and result generation. The public paths, rule variations, methods, scorer, thresholds and abstention cases were fixed in that methods commit. No examples were removed or changed after the first result.
 
 Eight artificial paths each supply three starting declarations: faithful, wrong daily valuation, and four simultaneous rule changes. They vary momentum direction and lookback, passive allocation, raw-quote versus fill-notional fees, and the charged trading sides, and cross a year boundary. A flat path and adverse/slipping trades are retained. One nominally changed program has no observed ledger error, so the *measured* starting denominators are 15 faulty and nine correct, rather than an assumed 16 and eight. Four additional contracts omit a required rule or request unsupported/ambiguous rules. Their leader cannot be certified under the supported contract, so the appropriate response is abstention; they are outside the financial-correctness denominators.

@@ -66,6 +66,8 @@ jobs:
           cmp "$report/receipt.json" runs/dated-v2-development.json
           .venv/bin/python -B -m analyses.dated_v2_development replay-reporting --evidence "$report/completed-reporting-input.json" --out runs/dated-v2-reporting.json
           cmp "$report/mechanical-reporting-check.json" runs/dated-v2-reporting.json
+      - name: Replay the agent, ledger and temporal-transfer evidence offline
+        run: .venv/bin/python -B scripts/reproduce_independent_research.py --out runs/research-synthesis
       - name: Verify matched-repair registration and offline tests
         run: |
           .venv/bin/python scripts/matched_financial_repair.py check-public-registration
