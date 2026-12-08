@@ -97,6 +97,10 @@ thresholds. Ties in rankings retain the original thresholds: `1e-10` Sharpe and
 `$1e-6` wealth; zero-variance Sharpe is undefined. All supplied fields are checked,
 including intermediate accounting that may leave the final ranking unchanged.
 
+## Check a ledger written from the specification
+
+An independent reviewer wrote a second spot book from the schema using 18 bp sell-side fees and a 35% passive target. Its first three submissions exposed timestamp ambiguities; all are retained. After correcting only timestamps, all 16 rows reconciled. A planned $2.50 cash transcription error then caused exactly one dated failure and an abstention. [Try the independently authored contract and see each receipt](../../reports/ledger-review-usability-v1/README.md)
+
 ## Reproduce the public demonstrations
 
 Choose a fresh output directory. To reproduce and hash-check all ten frozen

@@ -20,7 +20,6 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True)
     out = parser.parse_args().output.resolve()
-    out.mkdir(parents=True, exist_ok=False)
     subprocess.run([sys.executable, str(HERE/'build_candidate.py'), '--output', str(out)], check=True)
     results = []
     for name, expected_exit, expected_count in CASES:
@@ -31,22 +30,24 @@ def main():
         if proc.returncode != expected_exit:
             raise RuntimeError(f'{name}: unexpected exit {proc.returncode}: {proc.stderr}')
         receipt = json.loads((out/(name+'.review.json')).read_text())
-        assert receipt['mismatching_fields'] == expected_count, name
-        assert receipt['coverage'] == dict(aligned_rows=16, expected_rows=16,
-                                           supplied_rows=16, valid=True), name
-        assert receipt['financial_conclusion']['status'] == ('reconciled' if expected_exit==0 else 'abstained')
+        expected_coverage = dict(aligned_rows=16, expected_rows=16, supplied_rows=16, valid=True)
+        expected_status = 'reconciled' if expected_exit == 0 else 'abstained'
+        if (receipt['mismatching_fields'] != expected_count or
+                receipt['coverage'] != expected_coverage or
+                receipt['financial_conclusion']['status'] != expected_status):
+            raise ValueError(f'{name}: unexpected coverage or financial verdict')
         results.append(dict(case=name, exit=proc.returncode, verdict=receipt['verdict'],
                             mismatching_fields=receipt['mismatching_fields']))
     fault = json.loads((out/'transcription-fault.review.json').read_text())
-    assert fault['first_discrepancy'] == dict(account='active', correct=0.0,
-        date='2026-02-08', field='cash', observed=2.5, observed_present=True)
-    assert fault['financial_conclusion']['leaders'] is None
-    # Every replay input and receipt must match the retained first-run bytes.
-    hashes = {}
-    for file in sorted(out.glob('*.json')):
-        original = HERE/file.name
-        assert file.read_bytes() == original.read_bytes(), f'byte mismatch: {file.name}'
-        hashes[file.name] = hashlib.sha256(file.read_bytes()).hexdigest()
+    discrepancy = dict(account='active', correct=0.0, date='2026-02-08',
+                       field='cash', observed=2.5, observed_present=True)
+    if fault['first_discrepancy'] != discrepancy or fault['financial_conclusion']['leaders'] is not None:
+        raise ValueError('Expected a dated cash discrepancy and an abstention')
+    files = {file.name: file for file in out.glob('*.json')}
+    frozen = json.loads((HERE/'reproduction.json').read_text())['sha256']
+    hashes = {name: hashlib.sha256(file.read_bytes()).hexdigest() for name, file in sorted(files.items())}
+    if hashes != frozen or any(file.read_bytes() != (HERE/name).read_bytes() for name, file in files.items()):
+        raise ValueError('Replayed inputs or receipts differ from the retained evidence')
     print(json.dumps(dict(source_revision='0800d693350c74cad524302d86ad589accda78d5',
                          python=sys.version.split()[0], cases=results,
                          byte_identical_files=len(hashes), sha256=hashes), indent=2))

@@ -2,7 +2,7 @@
 
 An **independent agent reviewer, not a human**, authored one synthetic contract
 and its bookkeeping from the public contract/schema. This is an integration and
-usability check, not financial evidence or a model experiment. Base source:
+usability check, not financial evidence or a model experiment. Checker revision at first use:
 `0800d693350c74cad524302d86ad589accda78d5`.
 
 The fixed contract starts each account with $12,500, uses twelve invented rising
@@ -59,10 +59,11 @@ accept a ledger; it says nothing about market profitability.
    `--output` is used. This behavior is consistent with the guide; users must open
    that receipt to diagnose the problem. No tool-source fix was attempted.
 
+The [current input guide](../../studies/ledger_review/README.md#candidate-rows-and-acceptance) now specifies the literal UTC format and both decision clocks, including passive drift days. The [post-cost target equation](../../studies/ledger_review/README.md#supported-contract) specifies the valuation convention.
+
 ## Rerun
 
-Use the source revision above and Python 3.12 or later. From repository root,
-choose a new output directory:
+Use Python 3.12+ and a checkout containing this fixture. From the repository root, choose a new output directory:
 
 ```sh
 python3 reports/ledger-review-usability-v1/reproduce.py --output /tmp/ledger-usability-FRESH
@@ -79,10 +80,7 @@ To inspect the clean or intentionally wrong book directly, use respectively
 `candidate.json` or `transcription-fault.json` with `contract.json` and the
 README's `scripts/check_candidate_ledger.py` command. Fault exit 1 is expected.
 
-No production files, research corpus, private roster, API, paid service, external
-publication or other exercise was used. No model inference was run. No full
-repository suite was run: the change is only this independent fixture and note;
-the actual public checker was exercised five times and replayed five times.
+The candidate author used no toolkit calculation imports. The separate review ran the public checker on all five submissions, then replayed all five. No provider requests or private grading cases were used.
 Passing here establishes only agreement for this supplied supported contract.
 It does not authenticate prices or prove correctness on other inputs. Exact-byte
 replay on other Python/platform combinations remains unverified.

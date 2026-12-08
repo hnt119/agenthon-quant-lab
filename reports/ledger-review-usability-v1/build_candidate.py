@@ -1,7 +1,6 @@
 """Independent synthetic spot bookkeeping from the public contract prose only.
 
-Uses Python's Decimal, not Quant Lab calculations. Outputs go beside this file
-or into a supplied new directory. All prices and assumptions are synthetic.
+Uses Python's Decimal, not Quant Lab calculations. Outputs go into a supplied new directory. All prices and assumptions are synthetic.
 """
 import argparse
 import copy
@@ -17,7 +16,7 @@ def write(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False) + '\n')
 
 def make(out):
-    out.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=False)
     bars = []
     for i in range(12):
         bars.append({'date': str(date(2026, 2, 1) + timedelta(days=i)),
@@ -91,5 +90,5 @@ def make(out):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--output', type=Path, default=Path(__file__).parent)
+    parser.add_argument('--output', type=Path, required=True)
     make(parser.parse_args().output)

@@ -12,7 +12,7 @@ Top 5 final score (distinct scores) · Top 10 development score (team-reported)
 
 Our team built a coding agent for quantitative finance. An offline regrade of four original Black–Scholes outputs reproduced all 39 local checks. In a separate trial, a repaired program delivered all five requested files but failed 13 of 35 financial checks. Those observations motivated me to preserve the inputs to each result and reconstruct the accounts independently.
 
-I’m Yixuan Huang. I contributed the Docker agent baseline with tested repair and output isolation, and diagnostics for model responses. After the competition I built Quant Lab to reconstruct the accounting independently, compare repair methods on the same programs, and test investment rules with the cost of implementing them included. [Competition scores and individual contributions](docs/attribution.md) · [Competition evidence](docs/agenthon-architecture.md#three-decisions-from-the-archive)
+I’m Yixuan Huang. I contributed the Docker agent baseline with tested repair and output isolation, and diagnostics for model responses. I built Quant Lab as an independent follow-up to reconstruct the accounting independently, compare repair methods on the same programs, and test investment rules with the cost of implementing them included. [Competition scores and individual contributions](docs/attribution.md) · [Competition evidence](docs/agenthon-architecture.md#three-decisions-from-the-archive)
 
 <a id="two-findings-to-start-with"></a>
 
@@ -30,7 +30,7 @@ I’m Yixuan Huang. I contributed the Docker agent baseline with tested repair a
 python3.12 scripts/check_candidate_ledger.py --contract reports/ledger-review-v1/examples/contract.json --ledger reports/ledger-review-v1/examples/material_valuation_same_ranking.ledger.json
 ```
 
-Use `clean.ledger.json` from the same folder to see a reconciled result. To check your own book, supply daily spot prices, a completed-close rule, a passive allocation calendar and both accounts’ dated rows. [Input format and supported conventions](studies/ledger_review/README.md#supported-contract) · [How implementations, independent checks and claims fit together](docs/financial-workbench.md#how-a-financial-claim-is-checked) · [Synthesis and offline replay](reports/independent-research-v1/README.md)
+Use `clean.ledger.json` from the same folder to see a reconciled result. To check your own book, supply daily spot prices, a completed-close rule, a passive allocation calendar and both accounts’ dated rows. [Input format and supported conventions](studies/ledger_review/README.md#supported-contract) · [Independently authored ledger and $2.50 discrepancy](reports/ledger-review-usability-v1/README.md) · [How implementations, independent checks and claims fit together](docs/financial-workbench.md#how-a-financial-claim-is-checked) · [Synthesis and offline replay](reports/independent-research-v1/README.md)
 
 <a id="controlled-financial-debugging"></a>
 <a id="test-the-repair"></a>

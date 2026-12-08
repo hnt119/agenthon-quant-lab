@@ -2,7 +2,7 @@
 
 For a five-minute introduction to both research tracks, visit the [project walkthrough](https://hnt119.github.io/projects/quant-finance-agents/) or [read the findings on GitHub](../README.md). Choose the reproduction route for the result you want to check.
 
-For the current source workflows, start with the [research synthesis and replay](../reports/independent-research-v1/README.md), the [guide to checking your own ledger](../studies/ledger_review/README.md), or the [architecture from specification to investment claim](financial-workbench.md#how-a-financial-claim-is-checked). The published v0.5.0 installation below reproduces the four historical BTC studies.
+For the current source workflows, start with the [research synthesis and replay](../reports/independent-research-v1/README.md), the [guide to checking your own ledger](../studies/ledger_review/README.md), or the [architecture from specification to investment claim](financial-workbench.md#how-a-financial-claim-is-checked). The [first-reader assessment](../reports/research-usability-v1/README.md) records which routes worked and what the reviewers had to correct. The published v0.5.0 installation below reproduces the four historical BTC studies.
 
 ## Financial software reliability
 
