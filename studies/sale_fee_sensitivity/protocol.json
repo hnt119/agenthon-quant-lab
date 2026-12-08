@@ -1,0 +1,49 @@
+{
+  "study": "sale-fee-sensitivity-v1",
+  "base_commit": "047dd5d1a525482e477f8c8ba2b57ef09a551aa3",
+  "question": "On the original 41 cost settings, where does omitting momentum sell fees change the net Sharpe or terminal-wealth winner against executable passive BTC/cash?",
+  "scope": "Descriptive retrospective sensitivity only; no tuning, new strategy, holdout, inference, models or spending. PR23 fault scope unchanged.",
+  "inputs_sha256": {
+    "studies/backtest_errors/protocol.json": "d7f7908418517550f75674f3aae8059fd419d94b6f7e81f617219af35fe2bb38",
+    "reports/btc-cost-break-even-v1/grid.json": "6607f91be9926c207b4540c33b2ecde108985f22264faa7b43dc3652a6b4adf7",
+    "experiments/btc-financial-v1/sessions.csv": "bae8d340002f8a3d5896fe632749d830e50a5108be49ae5f717610b991382315",
+    "reports/backtest-error-conclusions-v1/cases.csv": "aa1977c20fd65917ed8deba17114261ae004f40384407bc4bc2bca6af1f4e2ac",
+    "reports/backtest-error-conclusions-v1/first-events.json": "ebb7a642f93439d8123f6b7b45db7190022b127566dc31057f423a7dc4bf4fad"
+  },
+  "grid": {
+    "lambda": "i/20, i=0..40 inclusive",
+    "fee_bps": "50*lambda",
+    "adverse_slippage_bps": "10*lambda",
+    "refinement": "None. Report adjacent sampled sign brackets only; no continuous-root or monotonicity claim."
+  },
+  "fault": "Momentum sales only: omit proportional fee in charge and proceeds. Normal buy fees and adverse slippage retained. Carry all resulting cash and units. Passive comparator remains clean at every cost.",
+  "accounts": "Use PR23 books and Decimal reconstruction with its frozen 2020-2024 sample, 20-session prior-close momentum and annual expanding-prior-signal passive BTC/cash; initial $10000, zero cash interest, fractional BTC, no terminal liquidation.",
+  "metrics": "Net daily-return arithmetic mean / sample SD * sqrt(365), day one relative to initial capital; terminal marked USD wealth. Compare momentum minus passive separately in clean and faulty books.",
+  "rules": {
+    "sharpe_epsilon": 1e-10,
+    "wealth_epsilon_usd": 1e-06,
+    "ranking": "momentum above epsilon, passive below minus epsilon, tie inclusive; undefined for missing/nonfinite including zero variance. Strict reversal requires opposite strict winners; report ties/undefined separately.",
+    "comparison_rel": 2e-12,
+    "comparison_abs": 1e-10,
+    "financial_rel": 3e-10,
+    "financial_abs": 2e-08
+  },
+  "checks": [
+    "Hash admission and original input pipeline",
+    "Reconstruct clean and faulty momentum and passive transaction books for all 41 settings",
+    "Compare all clean pooled/year summaries for both arms to every original published grid row before interpretation",
+    "Existing cost replay accepts all clean books; faulty books fail positive-cost sale checks and pass at zero",
+    "Independent Decimal transaction and all-metric replay for all settings, including every adjacent winner boundary",
+    "Zero-cost exact clean/fault identity; unchanged passive books and decision signatures at each cost",
+    "Reproduce published lambda=.4 first-sale fee, resulting cash, wealth overstatement and Sharpe reversal",
+    "Mutation tests reject sale-fee charge/proceeds and summary changes"
+  ],
+  "outputs": [
+    "grid.json (all clean/fault portfolios and ranks)",
+    "grid.csv (small public full grid)",
+    "comparison.svg (both ranking contrasts)",
+    "verification.json (inputs/code/output identity and checks)",
+    "README.md (reader-facing report)"
+  ],
+  "license": "CC BY-SA 4.0 derived Bitstamp BTC/USD data; preserve DATA-NOTICES.md attribution."
+}
