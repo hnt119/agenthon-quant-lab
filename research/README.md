@@ -6,6 +6,8 @@ The Agent Workflow Lab connects each of the twelve primary papers to an implemen
 
 [Start with the five-year BTC research example](../examples/btc-study/README.md).
 
+Quant Lab’s first independent research study follows three authored backtest errors from the first wrong entry to the resulting portfolio ranking. [When do backtest errors change an investment conclusion?](../reports/backtest-error-conclusions-v1/README.md)
+
 
 [`papers.json`](papers.json) is the canonical selected reading list: twelve primary-source records with original short summaries, relevance, limitations and decisions. Titles, authors and dates were checked against linked arXiv or proceedings metadata on 14 November 2026. Summaries use the primary abstracts; this is not a new systematic literature review or a reproduction of the papers.
 

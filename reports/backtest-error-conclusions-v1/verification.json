@@ -1,0 +1,204 @@
+{
+  "cases": {
+    "cash_restart": {
+      "archived_decision_signatures": {
+        "actual": "2021-01-01T00:05:00Z",
+        "arm": "momentum20",
+        "detail": "Decisions or timing differ from the original base ledger",
+        "expected": null,
+        "field": "execution_time",
+        "first_failure_date": "2021-01-01",
+        "status": "failed"
+      },
+      "clean_frozen_grid": null,
+      "declared_mechanism_daily_replay": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "declared_mechanism_portfolio_replay": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "existing_cost_verifier": {
+        "detail": "Independent verification failed: momentum20 2021-01-01 execution_time ('2021-01-01T00:05:00Z' vs None)",
+        "error": "Independent verification failed: momentum20 2021-01-01 execution_time ('2021-01-01T00:05:00Z' vs None)",
+        "first_failure_date": "2021-01-01",
+        "status": "failed"
+      },
+      "independent_clean_contract": {
+        "actual": 40255.86042348035,
+        "arm": "momentum20",
+        "candidate": 40255.86042348035,
+        "date": "2021-01-01",
+        "expected": 0.0,
+        "field": "before_cash",
+        "independent_count": 732,
+        "reason": "clean contract mismatch: before_cash",
+        "reference": 0.0,
+        "status": "failed"
+      },
+      "ordinary_completion": {
+        "finite_values": true,
+        "status": "completed",
+        "undefined_metrics": []
+      }
+    },
+    "clean": {
+      "archived_decision_signatures": {
+        "decision_rows_matched": 3654,
+        "status": "passed"
+      },
+      "clean_frozen_grid": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "declared_mechanism_daily_replay": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "declared_mechanism_portfolio_replay": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "existing_cost_verifier": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "independent_clean_contract": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "ordinary_completion": {
+        "finite_values": true,
+        "status": "completed",
+        "undefined_metrics": []
+      }
+    },
+    "future_close": {
+      "archived_decision_signatures": {
+        "actual": "2020-01-01",
+        "arm": "momentum20",
+        "detail": "Decisions or timing differ from the original base ledger",
+        "expected": "2019-12-31",
+        "field": "signal_session",
+        "first_failure_date": "2020-01-01",
+        "status": "failed"
+      },
+      "clean_frozen_grid": null,
+      "declared_mechanism_daily_replay": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "declared_mechanism_portfolio_replay": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "existing_cost_verifier": {
+        "detail": "Independent verification failed: momentum20 2020-01-01 signal_session ('2020-01-01' vs '2019-12-31')",
+        "error": "Independent verification failed: momentum20 2020-01-01 signal_session ('2020-01-01' vs '2019-12-31')",
+        "first_failure_date": "2020-01-01",
+        "status": "failed"
+      },
+      "independent_clean_contract": {
+        "actual": "2020-01-01",
+        "arm": "momentum20",
+        "candidate": "2020-01-01",
+        "date": "2020-01-01",
+        "expected": "2019-12-31",
+        "field": "signal_session",
+        "independent_count": 0,
+        "reason": "clean contract mismatch: signal_session",
+        "reference": "2019-12-31",
+        "status": "failed"
+      },
+      "ordinary_completion": {
+        "finite_values": true,
+        "status": "completed",
+        "undefined_metrics": []
+      }
+    },
+    "sale_fee_omitted": {
+      "archived_decision_signatures": {
+        "decision_rows_matched": 3654,
+        "status": "passed"
+      },
+      "clean_frozen_grid": null,
+      "declared_mechanism_daily_replay": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "declared_mechanism_portfolio_replay": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "existing_cost_verifier": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 25.396698094056106)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 25.396698094056106)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "independent_clean_contract": {
+        "actual": 0.0,
+        "arm": "momentum20",
+        "candidate": 0.0,
+        "date": "2020-02-26",
+        "expected": 25.396698094056102,
+        "field": "fee",
+        "independent_count": 112,
+        "reason": "clean contract mismatch: fee",
+        "reference": 25.396698094056102,
+        "status": "failed"
+      },
+      "ordinary_completion": {
+        "finite_values": true,
+        "status": "completed",
+        "undefined_metrics": []
+      }
+    }
+  },
+  "inputs_sha256": {
+    "experiments/btc-financial-v1/protocol.json": "6f22762575c834217b528961f2cd7804b4a0f99150d02adc5a6f0e25d726a6a5",
+    "experiments/btc-financial-v1/sessions.csv": "bae8d340002f8a3d5896fe632749d830e50a5108be49ae5f717610b991382315",
+    "experiments/btc-financial-v1/source.json": "493e714e7d4895bff71da4add745dc9635ed6a03a09a6344613b4fa64436572c",
+    "reports/btc-cost-break-even-v1/grid.json": "6607f91be9926c207b4540c33b2ecde108985f22264faa7b43dc3652a6b4adf7",
+    "reports/btc-cost-break-even-v1/protocol.json": "02ace6a5531f2a0debd68a929a82e63137b6e04d5ee6e42b45e0ad9b78b3d3b3",
+    "reports/btc-financial-v1/run.json": "89ae5b7c13d4dfd581182a714953b59c76c7f1c6779d9bb4706c9950da3f0317"
+  },
+  "outputs_sha256": {
+    "cases.csv": "aa1977c20fd65917ed8deba17114261ae004f40384407bc4bc2bca6af1f4e2ac",
+    "comparison.svg": "10284be1dfa56d6702bceff198d5ec19574de34be47d084f5ffed4129688d4cf",
+    "first-events.json": "ebb7a642f93439d8123f6b7b45db7190022b127566dc31057f423a7dc4bf4fad"
+  },
+  "protocol_commit": "ec67f3d585fe26f0151a3948aa7eeea0b3cce510",
+  "protocol_sha256": "d7f7908418517550f75674f3aae8059fd419d94b6f7e81f617219af35fe2bb38",
+  "study": "backtest-error-conclusions-v1",
+  "study_code_sha256": {
+    "scripts/backtest_errors.py": "7f5c271ca780b13579dc48ce458a4d8dcbe6c845ab0ca80688f803a2cbedfac7",
+    "studies/backtest_errors/books.py": "6fdd11c8a39fd6673cb7d3e519895b4af5979b6c08004dc98000084ed772008d",
+    "studies/backtest_errors/figure.py": "0f33919d7c5a2667e28a49bf8c19d4d8266ad88c549e7c97d6cd45ce1169b3b0",
+    "studies/backtest_errors/independent.py": "91db9c134dcea27253527cf1d8a67a4258705cf7c6317d4157d9e783e9717887",
+    "studies/backtest_errors/run.py": "1e110ffb1596e8048bc26ba8b1454cf3c9ce009eda66d2514cf39e1b78cd3a03",
+    "studies/backtest_errors/summary.py": "7247a86cc45725106f3e019ac1344fbad67d537a174215f3223034faa525b819"
+  }
+}
