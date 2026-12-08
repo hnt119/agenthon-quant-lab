@@ -2032,6 +2032,6 @@
     "studies/backtest_errors/independent.py": "91db9c134dcea27253527cf1d8a67a4258705cf7c6317d4157d9e783e9717887",
     "studies/backtest_errors/run.py": "1e110ffb1596e8048bc26ba8b1454cf3c9ce009eda66d2514cf39e1b78cd3a03",
     "studies/backtest_errors/summary.py": "7247a86cc45725106f3e019ac1344fbad67d537a174215f3223034faa525b819",
-    "studies/sale_fee_sensitivity/run.py": "a7e164b999a4062f7215cd47997cf39743c97cb2d82aa9b3df75c6457b1f244f"
+    "studies/sale_fee_sensitivity/run.py": "97cdcfa35aeba4ebc62f64bae1ccf9a7a99f29a618cf19b4710d580582352250"
   }
 }

@@ -148,6 +148,20 @@ def figure(grid):
     return '\n'.join(out)+'\n'
 
 
+def summarize_ranks(grid):
+    summary = dict(boundaries=boundaries(grid))
+    for criterion in ('sharpe', 'wealth'):
+        rank = criterion + '_rank'
+        summary[criterion + '_reversals'] = [
+            row['lambda'] for row in grid if row['faulty'][rank + '_change'] == 'reversal'
+        ]
+        summary[criterion + '_ties_or_undefined'] = [
+            row['lambda'] for row in grid
+            if any(row[book][rank] in ('tie', 'undefined') for book in ('clean', 'faulty'))
+        ]
+    return summary
+
+
 def run(out, check=None):
     out = Path(out)
     if out.exists():
@@ -161,10 +175,7 @@ def run(out, check=None):
         writer.writeheader(); writer.writerows(table)
     (out/'comparison.svg').write_text(figure(grid))
     write_json(out/'first-sale.json',event)
-    summary = dict(boundaries=boundaries(grid))
-    for criterion in ('sharpe','wealth'):
-        summary[criterion+'_reversals']=[r['lambda'] for r in grid if r['faulty'][criterion+'_rank_change']=='reversal']
-        summary[criterion+'_ties_or_undefined']=[r['lambda'] for r in grid if r['faulty'][criterion+'_rank_change'] in ('undefined','to_or_from_tie')]
+    summary = summarize_ranks(grid)
     write_json(out/'summary.json',summary)
     sources = sorted({* (ROOT/'studies/backtest_errors').glob('*.py'), * (ROOT/'studies/sale_fee_sensitivity').glob('*.py'), * (ROOT/'src/agenthon_financial').glob('*.py'), * (ROOT/'src/agenthon_quant').glob('*.py'), ROOT/'scripts/sale_fee_sensitivity.py'})
     outputs = ['grid.json','grid.csv','comparison.svg','first-sale.json','summary.json']

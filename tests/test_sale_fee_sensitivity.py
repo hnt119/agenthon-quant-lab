@@ -1,11 +1,12 @@
 """Independent book checks at sampled boundaries and fault-specific mutations."""
 from copy import deepcopy
+import csv
 import json
 from unittest import TestCase
 
 from studies.backtest_errors import books, independent
 from studies.backtest_errors.summary import ranking, rank_change
-from studies.sale_fee_sensitivity.run import boundaries, compact, PROTOCOL, PROTOCOL_SHA, sha
+from studies.sale_fee_sensitivity.run import boundaries, compact, summarize_ranks, PROTOCOL, PROTOCOL_SHA, sha
 
 
 class SaleFeeSensitivityTests(TestCase):
@@ -76,3 +77,29 @@ class SaleFeeSensitivityTests(TestCase):
         self.assertEqual(rank_change('undefined','momentum'),'undefined')
         self.assertEqual(rank_change('passive','momentum'),'reversal')
         self.assertEqual(boundaries(self.grid),{'clean_sharpe':[[.3,.35]],'clean_wealth':[[.45,.5]],'faulty_sharpe':[[.5,.55]],'faulty_wealth':[[.8,.85]]})
+
+    def test_joint_tie_is_reported_even_when_ranking_is_unchanged(self):
+        row = deepcopy(self.grid[0])
+        row['clean']['sharpe_rank'] = row['faulty']['sharpe_rank'] = 'tie'
+        row['faulty']['sharpe_rank_change'] = 'unchanged'
+        result = summarize_ranks([row])
+        self.assertEqual(result['sharpe_ties_or_undefined'], [0.0])
+        self.assertEqual(result['sharpe_reversals'], [])
+
+    def test_reinvestment_identity_from_prior_closes(self):
+        with (books.ROOT/'experiments/btc-financial-v1/sessions.csv').open() as stream:
+            bars = list(csv.DictReader(stream))
+        closes = [float(bar['close']) for bar in bars]
+        invested = False
+        exits = 0
+        for i, bar in enumerate(bars):
+            if '2020-01-01' <= bar['date'] <= '2024-12-31':
+                target = closes[i-1] > closes[i-21]
+                exits += invested and not target
+                invested = target
+        self.assertEqual(exits, 94)
+        for row in self.grid:
+            clean = row['clean']['momentum_ending_equity']
+            faulty = row['faulty']['momentum_ending_equity']
+            ratio = (1 - row['fee_bps'] / 10_000) ** -exits
+            self.assertAlmostEqual(faulty / clean, ratio, places=12)
