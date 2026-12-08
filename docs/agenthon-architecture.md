@@ -15,6 +15,12 @@ The Team 166 competition agent generated programs, ran them within an externally
 
 These records trace the move from Team 166’s generated programs to deterministic research software. In the BTC study, the signal, delayed fill and cash movement are all inspectable. A separate implementation replays them. The optional skill invokes that software, and the portfolio selects published observations. [Financial workbench](financial-workbench.md) · [BTC verification receipt](../reports/btc-financial-v1/verification.json)
 
+## Two local results that shaped the independent studies
+
+On 13 October 2026, Four Sigma’s R29 agent delivered four outputs for the regular Black–Scholes/Greeks/PDE task in one generation and one execution. Its local grade was 1.0. On 4 December an offline regrade of those same four files reproduced all 39 passes, with identical file hashes before and after. That is the model for the BTC study’s frozen inputs, outputs and independent replay. The original files and grading receipts remain private. [R29 local roster](../research/process/agenthon-comparisons.md#direct-generation-and-repair) · [Team and individual attribution](attribution.md)
+
+A separate September Bollinger trial recovered from a runtime error and wrote all five required files. The subsequent local financial grade was 22 passed and 13 failed. The trade sequence exposed entries signalled while a position was still held. The original generated code is unavailable, so the archived diagnosis stops at the observed transactions. That case motivated checking a dated ledger entry and grading the repaired book separately from the investment claim. The two local tasks had different requirements and provide no before/after estimate of agent improvement. [Archived diagnostic trial](../experiments/experiments.json) · [Paired development study](../reports/dated-discrepancy-v1/README.md#what-the-development-pilot-measured)
+
 ## Evolution and evidence
 
 | Stage | Mechanism and evidence | What carries forward |

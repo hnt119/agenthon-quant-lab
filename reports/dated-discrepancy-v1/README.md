@@ -8,6 +8,22 @@ On 26 February 2020 at 00:05 UTC, two versions of the momentum backtest sold 1.3
 
 The trade-date check accepted every decision and execution timestamp. It never compared sale proceeds. Each omitted fee left extra cash available for the next purchase. On the previously examined 2020–2024 BTC/USD history, momentum’s ending wealth rose from $77,551.28 to $93,609.11, an overstatement of $16,057.83. Momentum finished wealthier than passive BTC/cash in both accounts. Their net Sharpe difference changed from −0.0459 to +0.0371, reversing the primary ranking. This example belongs to PR #23 and is excluded from both model stages. [First sale and ledger entries](https://github.com/hnt119/agenthon-quant-lab/blob/047dd5d1a525482e477f8c8ba2b57ef09a551aa3/reports/backtest-error-conclusions-v1/first-events.json) · [Full case table and data attribution](https://github.com/hnt119/agenthon-quant-lab/tree/047dd5d1a525482e477f8c8ba2b57ef09a551aa3/reports/backtest-error-conclusions-v1)
 
+## What the development pilot measured
+
+Both methods repaired the same two defective backtests for which both revisions were delivered. Getting the books right still left a second job. Verdict alone named both portfolio winners correctly on both repairs. With a dated discrepancy, neither repair correctly named the net-Sharpe winner, and one correctly named the ending-wealth winner.
+
+| Development outcome | Verdict alone | Verdict + dated discrepancy |
+|---|---:|---:|
+| Verified repairs / all assigned defects | 2/5 | 2/5 |
+| Correct Sharpe / delivered claims | 2/2 | 0/2 |
+| Correct ending wealth / delivered claims | 2/2 | 1/2 |
+| Delivered clean programs / assigned clean | 0/1 | 0/1 |
+| Incomplete replies / never dispatched | 1 / 3 | 0 / 4 |
+
+The fifth request reached the registered 1,024-output-token ceiling and supplied no complete revision. The frozen stop rule ended development after four deliveries on two paired programs. Seven assignments never reached the provider. The 24 scored programs received zero revisions. The benefit criterion and clean-program preservation remain unmeasured. Two pairs cannot establish whether the additional information helped or hurt. A reviewer can check the financial ledger and the written ranking as separate deliverables.
+
+[Development counts and reconciled usage](development.json) · [Operator and offline replay guide](../../studies/dated_discrepancy/README.md)
+
 ## The comparison
 
 | Given to the agent | Verdict | Verdict + dated discrepancy |
@@ -34,6 +50,6 @@ PYTHONPATH=src:. python3.12 -B -m studies.dated_discrepancy.rehearsal --out /tmp
 cmp /tmp/dated-discrepancy-rehearsal.json reports/dated-discrepancy-v1/rehearsal.json
 ```
 
-The rehearsal exercises repair, clean damage, abstention, partial or invalid delivery, missing replies, and correct rankings from an incorrect ledger. It measures the evaluator’s behavior with known inputs. Empirical evidence about the agent begins with the separately authorized development pilot. Its cap is $0.03072 for 12 generation requests. If both arms repair every development defect, the programme stops even if either arm misreports a ranking. A scored run would require a qualified development close and its own authorization. [Operator guide and stage status](../../studies/dated_discrepancy/README.md)
+The rehearsal exercises repair, clean damage, abstention, partial or invalid delivery, missing replies, and correct rankings from an incorrect ledger. It measures the evaluator’s behavior with known inputs. The live development pilot stopped on an incomplete reply under its $0.03072 cap. The scored comparison remains unrun. [Operator guide and stage status](../../studies/dated_discrepancy/README.md)
 
 The historical BTC example adapts the Bitstamp extract from Zielak (mczielinski), normalized by ff137, under CC BY-SA 4.0. [Source and redistribution notice](../../DATA-NOTICES.md)

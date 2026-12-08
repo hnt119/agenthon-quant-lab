@@ -1,24 +1,26 @@
 # Operator guide · dated financial discrepancy study
 
-The six development programs and 24 scored programs have been registered. At registration, 120 public/withheld paths passed an independent clean-program replay. There are zero live model observations. The owner authorized the development pilot up to $0.03072. On 9 December 2026 (Singapore time), the read-only project model lookup returned HTTP 401 `invalid_api_key`. No input-count or generation request was sent. The scored stage has no spending authorization. [Research question and public rehearsal](../../reports/dated-discrepancy-v1/README.md) · [Qualification](../../reports/dated-discrepancy-v1/qualification.json)
+Development closed on 9 December 2026 Singapore time. The operator's configured project returned four complete revisions and one incomplete response. The incomplete response triggered the registered stop. The scored stage was conditional on a qualifying development close and is ineligible. The read-only HTTP 401 in the [pre-launch qualification](../../reports/dated-discrepancy-v1/qualification.json) predates this run. [Findings](../../reports/dated-discrepancy-v1/README.md#what-the-development-pilot-measured) · [Aggregate receipt](../../reports/dated-discrepancy-v1/development.json)
+
+## Recheck the closed pilot
+
+Only the committed aggregate and public rehearsal are available in a public checkout. To regrade the original replies, the custodian can run these offline commands separately with the original private development receipts and registered bundle. The audit selects only development programs and emits aggregate results. Choose a fresh output filename.
+
+```sh
+PYTHONPATH=src:. python3.12 -B scripts/audit_dated_development.py --out /tmp/dated-development-audit.json
+```
+
+```sh
+cmp /tmp/dated-development-audit.json reports/dated-discrepancy-v1/development.json
+```
+
+The five provider responses reconciled to $0.004438375 at list prices, including the incomplete response. The stage has $0 outstanding. Historical and current settled amounts sum to $1.825694300 with $0.020669950 in prior unresolved reservations, for $1.846364250 cumulative recorded exposure. Invoice amounts are unavailable.
 
 ## Registered development run
 
 The first terminal attempt stopped when the CLI omitted two arguments to the launcher. It created no development ledger, reservation or provider request. The corrected registration changes only the launcher file hash. The private corpus, protocol, all 60 request hashes and their order match the [original registration](https://github.com/hnt119/agenthon-quant-lab/blob/79d31fe074f6f9eb54a9d92760874bc0f01c765d/studies/dated_discrepancy/registration.json). A command-line regression test uses public fixtures and mock replies to complete and score 12 revisions and check that a second launch is refused.
 
-Use the review branch on the machine holding the original private custody bundle. From the repository root, set `OPENAI_PROJECT_ID` and `OPENAI_API_KEY` in your own terminal for the same project. The first command verifies the full frozen roster offline. The second rechecks prices, access and the historical ledgers before claiming the development stage. Give the launcher time to finish. If it stops, inspect its receipts.
-
-```sh
-export PYTHONPATH=src:.
-python3.12 -B -m studies.dated_discrepancy.campaign check --registration-sha256 13226a41381844d01bdbc00ef22cc72387f28764a010489f253b0f3e196ff0b9
-python3.12 -B -m studies.dated_discrepancy.campaign run --stage development --authorize-usd 0.03072 --registration-sha256 13226a41381844d01bdbc00ef22cc72387f28764a010489f253b0f3e196ff0b9
-```
-
-After the pilot, this read-only command reconstructs each grade and charge from the private receipts. Choose a fresh private output file.
-
-```sh
-PYTHONPATH=src:. python3.12 -B -m studies.dated_discrepancy.campaign score --stage development --registration-sha256 13226a41381844d01bdbc00ef22cc72387f28764a010489f253b0f3e196ff0b9 --out "$HOME/dated-development-private.json"
-```
+The archived [launch instructions and registration](https://github.com/hnt119/agenthon-quant-lab/tree/77a79aa65450bf8df6408d28d119e7d5f3ff8977/studies/dated_discrepancy) identify the original source and operator command. The stage has closed.
 
 Raw provider evidence and grading records belong under the user's private research directory. The public registration commits to the programs, paths and request bodies by hash. It discloses aggregate coverage and assignment order. The public corpus generator and deterministic rehearsal can be exercised in a fresh checkout. Reproducing the *exact* sealed corpus requires its private seed or original bundle.
 
