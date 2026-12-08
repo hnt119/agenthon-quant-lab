@@ -26,5 +26,20 @@
     "source_checks": "passed: valid XML, four curves with 41 points each; full underlying values in CSV",
     "rendered_visual_inspection": "NOT_RUN: local thumbnail tool initialisation failed, HTTP binding denied and CUA file URL policy rejected access"
   },
-  "source_and_output_hash_readback": "passed"
+  "source_and_output_hash_readback": "passed",
+  "initial_validation_revision": "16ace0421240c0f2d0b74f3982578dc292fafca2",
+  "integration": {
+    "source_revision": "6ec1f55551c85caef40960e989ec2f73625c607d",
+    "reference_environment": "CPython 3.12.7, macOS arm64, fresh environment with the three pinned wheels installed from local cache",
+    "headline_replay": "Fresh output directory. All five public numerical and figure files matched their reference bytes. No project credentials or network access were used for the calculation.",
+    "additional_check": "Derived 94 full sales from completed closes. At all 41 cost settings the ratio of faulty to correct terminal momentum wealth matched (1 - fee_rate) raised to minus the number of sales.",
+    "independent_spot_account": "A separate spot-account calculation from sessions.csv compared 492 pooled clean and faulty values and 246 original clean comparisons. All four sampled crossing brackets agreed. Maximum absolute deviations for the 492 fields were 1.29e-9 USD and 6.33e-15 Sharpe (rounded up).",
+    "figure": "Independently rasterized and visually inspected the full 900 by 660 canonical SVG. Text, legend and both panels were visible.",
+    "suite": {
+      "run": 534,
+      "passed": 533,
+      "skipped": 1,
+      "focused_passed": 6
+    }
+  }
 }
