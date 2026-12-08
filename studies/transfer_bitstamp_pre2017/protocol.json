@@ -1,0 +1,43 @@
+{
+  "study": "transfer-bitstamp-pre2017-v1",
+  "base_commit": "af2c8b6fc12ede72f01b66ad4b8b6751922e6f7f",
+  "status_at_freeze": "Admission and deterministic transfer protocol; no candidate-period portfolio outcomes inspected",
+  "question": "Do the unchanged executable daily BTC momentum and annual passive BTC/cash definitions transfer to earlier previously unevaluated history?",
+  "candidate": {
+    "market": "Bitstamp spot BTC/USD",
+    "calibration": ["2012-01-01", "2014-12-31"],
+    "evaluation": ["2015-01-01", "2016-12-31"],
+    "selection": "Fixed earlier five-year block immediately preceding the original 2017-2019 initial calibration; preserve three initial calibration years and all two subsequent calendar years. No gap-driven subperiod substitution, no parameter search, no omission of bad sessions.",
+    "exposure": "Not prospective or randomized. Same venue, asset, source vintage and general historical era are known; candidate prices and strategy outcomes have not been examined in this task. Original studies used 2017-2019 for fitting and 2020-2024 for evaluation, with a separate exposed 2025-2026 pilot. This is a chronological back-transfer, not a new-market or untouched-holdout claim."
+  },
+  "source": {
+    "url": "https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/d7156d68d85714e188a1e152818281e97c89fbe5/data/historical/btcusd_bitstamp_1min_2012-2025.csv.gz",
+    "sha256": "1be152060b39327b669cbed236eeb283191fadaf3862f76c1e974be54ceb1a20",
+    "bytes": 93787798,
+    "terms": "https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/d7156d68d85714e188a1e152818281e97c89fbe5/DATA_LICENSE",
+    "manifest": "https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/d7156d68d85714e188a1e152818281e97c89fbe5/data/original/source-manifest.json",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Zielak (mczielinski), Bitcoin Historical Data, Kaggle version 706; normalized by ff137/bitstamp-btcusd-minute-data",
+    "provenance_limit": "Publisher manifest and pinned archive integrity; no independent trade-level authenticity or arrival history. Synthetic zero-volume labels must not be mistaken for actual trades."
+  },
+  "admission": {
+    "before_performance": true,
+    "archive": "Exact compressed bytes and SHA, schema timestamp/open/high/low/close/volume, UTC integral minute timestamps, strict time order and no duplicate labels in candidate block.",
+    "minute_values": "Positive finite OHLC, finite nonnegative BTC volume, low <= min(open,close) <= max(open,close) <= high; zero-volume candles flat. Record all failures.",
+    "sessions": "Every UTC day 2012-01-01 through 2016-12-31 must have >=99 percent of 1440 minute labels, positive-volume open and close, first positive-volume minute open at or after 00:05 and at or after 00:30. No whole-day or missing-minute forward filling. Require adjacent positive closes for fixed 20-session signals.",
+    "diagnostics": "Report per-year missing labels, bad/duplicate/out-of-order/nonflat-zero-volume rows, absent days, deficient coverage days, absent delayed proxies, actual maximum proxy minute, >20 percent minute range and successive positive trade-open gaps. Diagnostic extremes are disclosed, never performance-selected exclusions.",
+    "failure": "Any required violation blocks all portfolio analysis for this fixed candidate. Save reusable quality artifact and exact reasons; no strategy result or confidence interval. Do not relax gates to manufacture a new evaluation period."
+  },
+  "analysis_if_admitted": {
+    "initial_usd": 10000,
+    "momentum": "Fixed 20-session completed-close rule, strictly positive => all BTC else cash, decision next UTC midnight; first positive-volume minute open >=00:05 UTC; continuous fractional spot units and cash across calendar folds; zero interest, no terminal liquidation.",
+    "passive": "Annual January 1 post-cost BTC weight equals fraction of eligible positive momentum signals observed strictly before that year, starting with fixed 2012-2014 calibration. Drift between annual fills. Solve target at quoted mark with adverse execution and both-side proportional fees.",
+    "scenarios": {"gross": [5,0,0], "base": [5,50,10], "double_cost": [5,100,20], "later_fill": [30,50,10]},
+    "primary": "Pooled net daily-return Sharpe(momentum) minus Sharpe(passive), sample SD and sqrt(365), include cash days and day one versus initial capital.",
+    "secondary": "Terminal marked USD wealth difference, return, maximum daily-close drawdown, fees, slippage, fill count and exposure; retain each calendar fold.",
+    "uncertainty": "If finite returns and nonzero variance, original conditional paired circular within-year block bootstrap: block20, draws4000, seed20261121, percentile95, no refit. Two-year retrospective conditional interval only; no new-market generalization.",
+    "independent_check": "Separate direct session/transaction reconstruction from CSV without importing trading engine; compare cash, units, quote side, charge, final wealth and daily-return statistics. Reject mismatches at original financial relative3e-10 absolute2e-8 tolerances.",
+    "prohibited": "No FFT fitting, lookback changes, cost selection, SPY, model cases, provider requests, live trading, paid service, private data or publication."
+  },
+  "fallback": "If primary data admission fails, return substantiated source/data-quality blocker and reusable admission code/test/report. Other markets require separately substantiated redistribution rights and a separate protocol before any outcome computation."
+}
