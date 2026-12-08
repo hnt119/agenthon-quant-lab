@@ -1,0 +1,22 @@
+{
+  "actual_invoice_paid_usd": null,
+  "baseline_receipt_sha256": "fd9f831c39a8c6d1f13a8c042f7700c684637a02c73562c6893a5dbd6058c389",
+  "inventory_sha256": "af904f0e99f1d68d6362ad0ff6b6682187207039e058526b3d7c1e502dcadfa4",
+  "limitations": [
+    "Canonical local exposure only; unrelated remote or unlogged spend is not observable.",
+    "Historical holds remain included once; invoice payment is unknown."
+  ],
+  "passed": true,
+  "prior_held_nanousd": 20669950,
+  "prior_independent_billing_sha256": "e4ab79388b4bf396c38816ae7b43aa703122b2e709ae588209689691842be639",
+  "prior_inventory_sha256": "443c912091147f1b3c12e2ad4d39c154121a6ac7bc512dc34b658a4b76bc742f",
+  "project_sha256": "7a8439b2bf76782bb390ef895e2ed1d9e0eca9b599580702dc35cdadfc94e398",
+  "schema": "dated-discrepancy-v2-prior-exposure/v1",
+  "total_exposure_nanousd": 1846364250,
+  "v1_closure_sha256": "70ee33ff33586a3c639e35ec75e63838814985a64cb5bf989110e83b363e3da0",
+  "v1_held_nanousd": 0,
+  "v1_ledger_sha256": "53db9bb40b57f168ae42f54f48baa64a2a7eee82877eae3dd52b48a3bd2ef79c",
+  "v1_registration_sha256": "13226a41381844d01bdbc00ef22cc72387f28764a010489f253b0f3e196ff0b9",
+  "v1_rows_reconciled": 5,
+  "v1_settled_nanousd": 4438375
+}

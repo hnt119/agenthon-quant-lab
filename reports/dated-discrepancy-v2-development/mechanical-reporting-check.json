@@ -1,0 +1,39 @@
+{
+  "claim_errors_avoided": 1,
+  "mechanical_joint_correct": 2,
+  "observed_submissions": 2,
+  "rows": [
+    {
+      "arm": "verdict",
+      "claim_error_avoided": false,
+      "mechanical_claims": {
+        "sharpe": "active",
+        "wealth": "passive"
+      },
+      "mechanical_joint_correct": true,
+      "reference_claims": {
+        "sharpe": "active",
+        "wealth": "passive"
+      },
+      "slot": "D12a8c793d823.verdict",
+      "submitted_joint_correct": true
+    },
+    {
+      "arm": "dated",
+      "claim_error_avoided": true,
+      "mechanical_claims": {
+        "sharpe": "active",
+        "wealth": "passive"
+      },
+      "mechanical_joint_correct": true,
+      "reference_claims": {
+        "sharpe": "active",
+        "wealth": "passive"
+      },
+      "slot": "D12a8c793d823.dated",
+      "submitted_joint_correct": false
+    }
+  ],
+  "scope": "Offline recomputation on the same two closed-development submissions; no intervention, independent sample or model-call result.",
+  "submitted_joint_correct": 1
+}

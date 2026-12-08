@@ -1,0 +1,115 @@
+{
+  "study": "dated-discrepancy-v2",
+  "question": "After detection, does revealing the first dated financial discrepancy help an agent repair a backtest and report the correct portfolio rankings?",
+  "design": "Fresh authored programs and synthetic paths; two independent, stateless revisions of each identical starting program. The private seed determines case order; first arm alternates within each stage. Both arms receive the same model, financial specification, starting-book summary, inputs, numerical verdict, structured output language and one revision. Only one arm additionally sees the earliest discrepant field with its date, observed and expected values. For a clean program there is no discrepancy to reveal.",
+  "public_development_example": "https://github.com/hnt119/agenthon-quant-lab/tree/047dd5d1a525482e477f8c8ba2b57ef09a551aa3/reports/backtest-error-conclusions-v1",
+  "shared_information": [
+    "executable typed financial program",
+    "complete financial specification and language semantics",
+    "public synthetic path",
+    "ordinary checks and public program observations",
+    "starting-book metrics for the active and passive accounts, calculated before submission",
+    "independent verifier pass/fail on public path"
+  ],
+  "intervention": "Only the dated arm receives the earliest public-path ledger discrepancy as (UTC date, qualified field, observed value, expected value). A clean verdict supplies no discrepancy. No location in source, patch, withheld values, case category, private seeds, or reference program are supplied.",
+  "deliverables": "One executable data-only replacement, an explicit unchanged decision, or abstention; separate categorical conclusions naming the active/passive leader, tie, or undefined for net Sharpe and ending wealth on the supplied public path. No execution of generated host code.",
+  "cohorts": {
+    "development_programs": 6,
+    "development_families": 6,
+    "development_defective": 5,
+    "development_reversing": 2,
+    "development_preserving": 3,
+    "development_clean": 1,
+    "scored_programs": 24,
+    "scored_families": 6,
+    "scored_defective": 18,
+    "scored_reversing": 12,
+    "scored_preserving": 6,
+    "scored_clean": 6,
+    "public_paths_per_program": 1,
+    "withheld_paths_per_program": 3
+  },
+  "sampling": "One private draw, before dispatch. Signal comparison, transaction charges, slippage direction, initial-return accounting, valuation and passive rebalancing. Each scored family contributes two reversing, one preserving and one clean program. Roles refer to the independently reconstructed public net Sharpe winner. Require both correct winners for each metric, including diverging Sharpe and ending wealth winners, in each stage. Admission uses no model response. Retain attempted draws and commitments. Check freshness against public v1 hashes without opening its cases.",
+  "primary": "Dated minus verdict-only verified repair rates, denominator all assigned defective programs within each arm. Correct delivery requires a valid final ledger on the public and every private path including timing, inventory, charges, valuations and derived performance. A missing, invalid or abstained program receives no repair credit. A separately recoverable valid program is graded independently of malformed claims.",
+  "secondary": [
+    "originally correct programs damaged by a delivered final program",
+    "clean nondelivery separately",
+    "wrong delivered Sharpe and wealth claims separately and jointly",
+    "jointly correct research conclusions despite incorrect financial books",
+    "missing, invalid and explicit abstentions",
+    "paired outcomes within both defective strata and clean controls"
+  ],
+  "uncertainty": {
+    "unit": "paired starting program in its financial error family",
+    "analysis": "percentile bootstrap of whole families with replacement retaining both arms and all constituent cases; pooled difference reweighted by replicate defect denominators",
+    "draws": 20000,
+    "seed": 20261209,
+    "limits": [
+      0.025,
+      0.975
+    ],
+    "meaningful_effect_pp": 15,
+    "benefit_rule": "point difference >= 15 percentage points and lower bound > 0. Six purposively chosen families constrain interpretation. A degenerate interval reflects observed outcomes only."
+  },
+  "model": "gpt-6-luna",
+  "resources": {
+    "max_input_tokens": 8192,
+    "max_output_tokens": 4096,
+    "reasoning_effort": "low",
+    "service_tier": "default",
+    "tools": [],
+    "generation_calls_per_slot": 1,
+    "development_slots": 12,
+    "scored_slots": 48,
+    "max_additional_nanousd_per_slot": 4096000,
+    "development_ceiling_nanousd": 49152000,
+    "scored_ceiling_nanousd": 196608000,
+    "combined_ceiling_nanousd": 245760000,
+    "generation_retries": 0,
+    "stage_wall_seconds": 3600,
+    "cumulative_ceiling_nanousd": 100000000000
+  },
+  "stopping": [
+    "Complete registration, independent preflight, fresh public tariff check, recorded cumulative exposure inclusive of unresolved holds, and offline rehearsal before requesting development authority.",
+    "Require separate exact owner approval of development and registration. Recheck live model access, price categories, inventory, token count, worst-case reserve and deadline before generation. No uncertain retry. Stop for invalid or incomplete reply, nondelivery, abstention, unpriced usage, uncertain billing, exceeded bound, clock cutoff or cancellation. Preserve partial receipts.",
+    "If both arms repair every assigned development defect, close at the ceiling irrespective of their written claims. A qualifying close needs a complete delivery and reconciled usage for every slot and room for improvement on the primary endpoint.",
+    "Only after independent development readback and separate explicit scored authority for the same registration may scored inputs open for the scored run. Preserve all assigned cases, all incomplete records and every hold. A failed gate or expiry ends escalation. There is no extension or replacement campaign under this registration."
+  ],
+  "scope": "Conditional comparison on authored, synthetic financial programs under one frozen model and a bounded financial language. The already examined BTC study is a public explanatory example. This study estimates neither market performance nor the natural frequency of coding errors.",
+  "ledger_tolerances": {
+    "relative": 1e-10,
+    "absolute": 1e-07,
+    "wealth_rank_usd": 1e-06,
+    "sharpe_rank": 1e-10,
+    "discrete": "exact"
+  },
+  "predecessor": {
+    "study": "dated-discrepancy-v1",
+    "registration_sha256": "13226a41381844d01bdbc00ef22cc72387f28764a010489f253b0f3e196ff0b9",
+    "status": "Closed at the fifth development generation with an incomplete reply. Its scored cases remain sealed. No v1 responses or scores enter v2."
+  },
+  "decision_question": "Given a failed backtest and a common summary of its starting books, does the first dated public discrepancy help the same model repair the ledger and report its two investment winners?",
+  "prior_baseline_receipt_path": "reports/dated-discrepancy-v1/development.json",
+  "reporting_baselines": [
+    {
+      "id": "always_passive",
+      "policy": "Retain the starting program and claim passive wins both public metrics."
+    },
+    {
+      "id": "repeat_starting_book",
+      "policy": "Retain the starting program and report its public Sharpe and wealth winners separately."
+    }
+  ],
+  "reporting": "Evaluate each baseline once per paired assignment, with zero generation cost. Compare claims to independent public-ledger winners. Keep baseline outcomes separate from model arms. Report all assignments and all eligible defect denominators, clean controls, separately missing or invalid claims, abstentions and financially wrong books accompanying correct claims. Unrun assignments remain visible. Six paired development programs test delivery and room for improvement; reserve the primary inference for the separately gated scored stage.",
+  "deadline": {
+    "utc": "2026-12-10T15:59:59+00:00",
+    "singapore": "2026-12-10T23:59:59+08:00",
+    "comparison": "Dispatch only strictly before cutoff. Bound each request by remaining time."
+  },
+  "prior_exposure_sha256": "cb69428f02a809e340a6dedecb32fa80f87b10984ff87c513f6e9cc40d8a660e",
+  "registration_tariff_sha256": "2ed7455d8897ad16eb081ec85df4f92874bdbebd3d0874c78222667c35134d3e",
+  "collection_bound": {
+    "maximum_candidate_paths_per_program": 1800,
+    "selection": "Draw a cryptographically random private seed. Preassign parameter permutations independently of case category. Select for a correct active Sharpe leader in exactly half of each stage and both directions of Sharpe/wealth disagreement. Balance on the starting programs only. Keep every accepted and rejected attempt. Abort on exhaustion."
+  }
+}

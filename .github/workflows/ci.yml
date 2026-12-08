@@ -58,6 +58,14 @@ jobs:
           .venv/bin/python -B -m unittest discover -s tests -p 'test_dated_*.py'
           .venv/bin/python -B -m studies.dated_discrepancy.rehearsal --out runs/dated-rehearsal.json
           cmp reports/dated-discrepancy-v1/rehearsal.json runs/dated-rehearsal.json
+      - name: Check the closed successor's public development evidence
+        run: |
+          report=reports/dated-discrepancy-v2-development
+          .venv/bin/python -B -m studies.dated_discrepancy_v2.qualification check-public
+          .venv/bin/python -B -m analyses.dated_v2_development replay-public --evidence "$report/evidence.json" --out runs/dated-v2-development.json
+          cmp "$report/receipt.json" runs/dated-v2-development.json
+          .venv/bin/python -B -m analyses.dated_v2_development replay-reporting --evidence "$report/completed-reporting-input.json" --out runs/dated-v2-reporting.json
+          cmp "$report/mechanical-reporting-check.json" runs/dated-v2-reporting.json
       - name: Verify matched-repair registration and offline tests
         run: |
           .venv/bin/python scripts/matched_financial_repair.py check-public-registration

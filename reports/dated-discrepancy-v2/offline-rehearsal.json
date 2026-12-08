@@ -1,0 +1,31 @@
+{
+  "evidence_kind": "offline CLI rehearsal with scripted public examples",
+  "fixture_transcript_sha256": "a08bc2c19391aac908cc22127a98e6200445f22db97b5be11e8b256aa865d7fa",
+  "mock_fixture_registration_sha256": "ae5fd319a2cbdf7e65557e0fce43a237cb082fc5d04e66b7f063ff335571b702",
+  "real_generation_calls": 0,
+  "real_spend_nanousd": 0,
+  "repeat_dispatch_blocked": true,
+  "stages": {
+    "development": {
+      "all_assigned_baseline_rows": {
+        "always_passive": 12,
+        "repeat_starting_book": 12
+      },
+      "both_arms_graded": true,
+      "mock_deliveries": 12,
+      "mock_held_nanousd": 0,
+      "paired_programs": 6
+    },
+    "scored": {
+      "all_assigned_baseline_rows": {
+        "always_passive": 48,
+        "repeat_starting_book": 48
+      },
+      "both_arms_graded": true,
+      "mock_deliveries": 48,
+      "mock_held_nanousd": 0,
+      "paired_programs": 24
+    }
+  },
+  "study_registration_sha256": "359612c35a5317644c2a403a2b19ba527b2acd202738473a3d4491e236d0e2af"
+}
