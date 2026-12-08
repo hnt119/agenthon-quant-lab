@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 880" width="1100" height="880" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">Backtest errors: momentum minus passive BTC/cash</title>
+<desc id="figure-description">Evaluation: 2020–2024; development: 2017–2019. Two separate linear, symmetric axes show net Sharpe difference and terminal wealth difference in US dollars. Positive favours momentum; negative favours passive. Displayed values are rounded to four decimals for Sharpe and the nearest dollar for wealth, with extra precision for near-zero differences. Exact values are in each row title. Differences may be too small to see at the panel scale. A hollow circle marks a protocol tie; undefined values have no mark. Each panel has its own scale. Authored faults affect momentum only; the passive comparator is unchanged. No inferential intervals.</desc>
+<rect width="1100" height="880" fill="#fffdf8"/>
+<g font-family="system-ui, sans-serif" fill="#25291f">
+<text x="30" y="40" font-size="25" font-weight="700">When backtest errors change the comparison</text>
+<text x="30" y="70" font-size="17">2020–2024 evaluation · 2017–2019 development · starting capital $10,000</text>
+<text x="30" y="98" font-size="17">Baseline costs per fill: 20 bp fee + 4 bp adverse slippage; authored faults affect momentum only.</text>
+<text x="30" y="126" font-size="16">Negative: passive ahead ← 0 → Positive: momentum ahead. Each panel uses its own linear scale.</text>
+<text x="30" y="175" font-size="22" font-weight="700">A · Net Sharpe difference (Sharpe; 4 decimals)</text>
+<text x="830" y="175" font-size="15">Rounded value / rank</text>
+<path d="M 510 193 V 381" stroke="#55594e" stroke-width="1.5"/>
+<text x="30" y="223" font-size="17">Clean reference</text>
+<path d="M 250 218 H 770" stroke="#dddcd4"/>
+<rect x="503.619198" y="210" width="6.380802" height="16" fill="#526344"/>
+<path d="M 503.619198 208 V 228" stroke="#25291f" stroke-width="2"/>
+<text x="830" y="223" font-size="15"><title>Clean reference: delta_sharpe = -0.04587041730768071; -0.0459 · passive</title>-0.0459 · passive</text>
+<text x="30" y="266" font-size="17">Future closing signal</text>
+<path d="M 250 261 H 770" stroke="#dddcd4"/>
+<rect x="510.000000" y="253" width="260.000000" height="16" fill="#526344"/>
+<path d="M 770.000000 251 V 271" stroke="#25291f" stroke-width="2"/>
+<text x="830" y="266" font-size="15"><title>Future closing signal: delta_sharpe = +1.8690923513626583; +1.8691 · momentum</title>+1.8691 · momentum</text>
+<text x="30" y="309" font-size="17">Sale fee omitted</text>
+<path d="M 250 304 H 770" stroke="#dddcd4"/>
+<rect x="510.000000" y="296" width="5.155638" height="16" fill="#526344"/>
+<path d="M 515.155638 294 V 314" stroke="#25291f" stroke-width="2"/>
+<text x="830" y="309" font-size="15"><title>Sale fee omitted: delta_sharpe = +0.03706293441805708; +0.0371 · momentum</title>+0.0371 · momentum</text>
+<text x="30" y="352" font-size="17">Cash restart each year</text>
+<path d="M 250 347 H 770" stroke="#dddcd4"/>
+<rect x="503.441978" y="339" width="6.558022" height="16" fill="#526344"/>
+<path d="M 503.441978 337 V 357" stroke="#25291f" stroke-width="2"/>
+<text x="830" y="352" font-size="15"><title>Cash restart each year: delta_sharpe = -0.04714441672902181; -0.0471 · passive</title>-0.0471 · passive</text>
+<text x="250" y="396" text-anchor="middle" font-size="14">-1.8691</text>
+<text x="510" y="396" text-anchor="middle" font-size="14">+0.0000</text>
+<text x="770" y="396" text-anchor="middle" font-size="14">+1.8691</text>
+<text x="30" y="465" font-size="22" font-weight="700">B · Terminal wealth difference (USD; nearest dollar)</text>
+<text x="830" y="465" font-size="15">Rounded value / rank</text>
+<path d="M 510 483 V 671" stroke="#55594e" stroke-width="1.5"/>
+<text x="30" y="513" font-size="17">Clean reference</text>
+<path d="M 250 508 H 770" stroke="#dddcd4"/>
+<rect x="510.000000" y="500" width="0.311418" height="16" fill="#526344"/>
+<path d="M 510.311418 498 V 518" stroke="#25291f" stroke-width="2"/>
+<text x="830" y="513" font-size="15"><title>Clean reference: delta_wealth_usd = +6497.189987570149; +$6,497 · momentum</title>+$6,497 · momentum</text>
+<text x="30" y="556" font-size="17">Future closing signal</text>
+<path d="M 250 551 H 770" stroke="#dddcd4"/>
+<rect x="510.000000" y="543" width="260.000000" height="16" fill="#526344"/>
+<path d="M 770.000000 541 V 561" stroke="#25291f" stroke-width="2"/>
+<text x="830" y="556" font-size="15"><title>Future closing signal: delta_wealth_usd = +5424437.512206893; +$5,424,438 · momentum</title>+$5,424,438 · momentum</text>
+<text x="30" y="599" font-size="17">Sale fee omitted</text>
+<path d="M 250 594 H 770" stroke="#dddcd4"/>
+<rect x="510.000000" y="586" width="1.081090" height="16" fill="#526344"/>
+<path d="M 511.081090 584 V 604" stroke="#25291f" stroke-width="2"/>
+<text x="830" y="599" font-size="15"><title>Sale fee omitted: delta_wealth_usd = +22555.01500660983; +$22,555 · momentum</title>+$22,555 · momentum</text>
+<text x="30" y="642" font-size="17">Cash restart each year</text>
+<path d="M 250 637 H 770" stroke="#dddcd4"/>
+<rect x="510.000000" y="629" width="0.300414" height="16" fill="#526344"/>
+<path d="M 510.300414 627 V 647" stroke="#25291f" stroke-width="2"/>
+<text x="830" y="642" font-size="15"><title>Cash restart each year: delta_wealth_usd = +6267.596146131633; +$6,268 · momentum</title>+$6,268 · momentum</text>
+<text x="250" y="686" text-anchor="middle" font-size="14">−$5,424,438</text>
+<text x="510" y="686" text-anchor="middle" font-size="14">$0</text>
+<text x="770" y="686" text-anchor="middle" font-size="14">+$5,424,438</text>
+<text x="30" y="749" font-size="16">Bars retain true proportions; small differences may be invisible. Labels are rounded; exact supplied values are in row titles and the canonical CSV.</text>
+<text x="30" y="777" font-size="16">Hollow circle: tie (|Sharpe difference| ≤ 1e−10; |wealth difference| ≤ $1e−6). Undefined: no bar or rank.</text>
+<text x="30" y="805" font-size="16">Deterministic authored faults on previously examined history; no new-market or model observations.</text>
+<a href="https://creativecommons.org/licenses/by-sa/4.0/"><text x="30" y="838" font-size="14" text-decoration="underline">CC BY-SA 4.0 · Derived from Zielak (mczielinski), Bitcoin Historical Data, Kaggle v706;</text></a>
+<text x="30" y="861" font-size="14">normalized by ff137. See DATA-NOTICES.md for source attribution and adaptations.</text>
+</g></svg>

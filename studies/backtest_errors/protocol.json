@@ -1,0 +1,88 @@
+{
+  "study": "backtest-error-conclusions-v1",
+  "version": 1,
+  "base_commit": "e94cefcac2561d2424592b45bab482d225a9abb5",
+  "question": "When do backtest errors change the investment conclusion for daily BTC momentum versus executable passive BTC/cash?",
+  "scope": "Deterministic authored faults. Previously examined Bitstamp spot BTC/USD history. No agent or independent-market observations.",
+  "inputs_sha256": {
+    "experiments/btc-financial-v1/protocol.json": "6f22762575c834217b528961f2cd7804b4a0f99150d02adc5a6f0e25d726a6a5",
+    "experiments/btc-financial-v1/sessions.csv": "bae8d340002f8a3d5896fe632749d830e50a5108be49ae5f717610b991382315",
+    "experiments/btc-financial-v1/source.json": "493e714e7d4895bff71da4add745dc9635ed6a03a09a6344613b4fa64436572c",
+    "reports/btc-financial-v1/run.json": "89ae5b7c13d4dfd581182a714953b59c76c7f1c6779d9bb4706c9950da3f0317",
+    "reports/btc-cost-break-even-v1/protocol.json": "02ace6a5531f2a0debd68a929a82e63137b6e04d5ee6e42b45e0ad9b78b3d3b3",
+    "reports/btc-cost-break-even-v1/grid.json": "6607f91be9926c207b4540c33b2ecde108985f22264faa7b43dc3652a6b4adf7"
+  },
+  "development": [
+    "2017-01-01",
+    "2019-12-31"
+  ],
+  "evaluation": [
+    "2020-01-01",
+    "2024-12-31"
+  ],
+  "cost": {
+    "lambda": 0.4,
+    "fee_bps": 20,
+    "adverse_slippage_bps": 4,
+    "rationale": "Previously published worked example where dollars and risk-adjusted return rank the accounts differently. A single cost setting, selected before observing error effects."
+  },
+  "accounts": {
+    "initial_usd": 10000,
+    "interest": 0,
+    "momentum": "All BTC if prior completed UTC close exceeds the close 20 sessions before it; otherwise cash. First positive-volume minute open at/after 00:05 UTC. Final mark at close, no liquidation.",
+    "passive": "Identical valid comparator for all cases. Once each January 1 set BTC weight from frequency of positive eligible momentum signals strictly before the year, then let it drift. Pay both costs. Continuous balances."
+  },
+  "cases": [
+    {
+      "id": "clean",
+      "mechanism": "Unchanged source engine and pipeline; identical costs on both sides, continuous positions."
+    },
+    {
+      "id": "future_close",
+      "mechanism": "Use the execution session closing signal at its earlier 00:05 proxy, instead of the previous completed close. Record the true signal session and its next-midnight availability, while the scheduled decision and execution proxy remain unchanged. This emulates a same-date join."
+    },
+    {
+      "id": "sale_fee_omitted",
+      "mechanism": "On a momentum sale only, set the proportional fee to zero in both recorded charge and proceeds. Retain adverse slippage and normal buy fees. Emulates a missing sell-side fee debit."
+    },
+    {
+      "id": "cash_restart",
+      "mechanism": "On each January 1 after 2020, initialise that fold with cash equal to the previous closing equity and zero BTC, prior to the normal decision. No liquidation trade or friction for the implicit conversion. If already in cash this boundary has no effect. Emulates carrying NAV but forgetting inventory."
+    }
+  ],
+  "injection": "One fault at a time, momentum account only. Preserve the frozen comparator and entire 1827-day sample. Charge normal costs on actual orders. Retain all four cases.",
+  "metrics": {
+    "primary": "Pooled momentum net Sharpe minus passive net Sharpe on daily close-to-close wealth returns, day one relative to initial capital. Arithmetic mean / sample SD times sqrt(365); zero interest, include cash days.",
+    "secondary": "Momentum minus passive marked terminal wealth (USD).",
+    "diagnostics": [
+      "fills (nonzero quantities only)",
+      "mean BTC weight at close",
+      "max daily-close peak-to-trough drawdown incl. initial capital",
+      "fees and adverse slippage",
+      "turnover"
+    ]
+  },
+  "rules": {
+    "rank": "Momentum above +epsilon, passive below -epsilon, tie within inclusive bounds; undefined for missing/nonfinite metric (including zero sample variance for Sharpe). Reversal only opposite strict signs; changes involving ties and undefined are reported separately.",
+    "sharpe_rank_epsilon": 1e-10,
+    "wealth_rank_epsilon_usd": 1e-06,
+    "financial_checks": {
+      "relative": 3e-10,
+      "absolute": 2e-08,
+      "discrete": "exact"
+    },
+    "frozen_grid_comparison": {
+      "relative": 2e-12,
+      "absolute": 1e-10,
+      "scope": "All pooled and calendar-year fields for both clean arms at the saved 0.40 row; identical discrete values; compare before interpreting effects."
+    }
+  },
+  "verification_order": [
+    "Existing admission checks on the reference inputs and archived output identities; existing summary generation and finite/defined-value checks on each candidate. Report ordinary completion separately from semantic verification.",
+    "Run the actual existing cost-study financial replay (verify_cost_books) on each candidate, anchored to unmodified features, rates, weights and market data. Capture its first failure and clean acceptance.",
+    "Separate independent calculation directly from CSV closes/quotes, prior positions and fee schedule. Audit each date in UTC order: signal availability and target; carry of opening balances; fill side/quote and transaction charge; ending cash, units and marked equity; then summary. Verify the passive path as well as momentum; independently replay each authored rule and all material metrics to check the measurement."
+  ],
+  "event_reporting": "Record earliest invalid information, transaction or balance even if targets match, plus first changed financial action or balance versus clean. Record both books at the date, before/after cash and units, signal and quote times, fill quantity/price, fee, exposure and close wealth. If no divergence, record null.",
+  "reporting": "Lead with the error giving the largest absolute change in the primary Sharpe contrast; case order breaks exact ties. Report the clean and all three authored rows, both ranks, uncertainties separately. No inferential interval, tuning, alternate costs, new data, live models or cross-market claims.",
+  "licence": "Derived BTC results adapt Zielak (mczielinski), Bitcoin Historical Data (Kaggle v706), normalized by ff137, under CC BY-SA 4.0. See DATA-NOTICES.md."
+}
