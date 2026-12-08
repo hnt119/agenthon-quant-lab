@@ -1,0 +1,1103 @@
+{
+  "closure_reason": "ConnectionResetError",
+  "closure_status": "stopped",
+  "closure_utc": "2026-12-08T18:42:53.157375+00:00",
+  "historical": {
+    "held_nanousd": 20669950,
+    "settled_nanousd": 1825694300,
+    "total_exposure_nanousd": 1846364250
+  },
+  "limitation": "Sanitized derived outcomes support arithmetic and count reproduction; the four private development paths and raw model request/response contents are not published. This is not a public hidden-path replay.",
+  "no_call_baseline_rows": {
+    "always_passive": [
+      {
+        "arm": "verdict",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": false,
+        "slot": "D12a8c793d823.verdict",
+        "wealth_correct": true
+      },
+      {
+        "arm": "dated",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": false,
+        "slot": "D12a8c793d823.dated",
+        "wealth_correct": true
+      },
+      {
+        "arm": "dated",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "joint_correct": true,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": true,
+        "sharpe_correct": true,
+        "slot": "Dfa29969bd74d.dated",
+        "wealth_correct": true
+      },
+      {
+        "arm": "verdict",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "joint_correct": true,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": true,
+        "sharpe_correct": true,
+        "slot": "Dfa29969bd74d.verdict",
+        "wealth_correct": true
+      },
+      {
+        "arm": "verdict",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "originally_correct": true,
+        "program_correct": true,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": false,
+        "slot": "D03d60a983834.verdict",
+        "wealth_correct": false
+      },
+      {
+        "arm": "dated",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "originally_correct": true,
+        "program_correct": true,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": false,
+        "slot": "D03d60a983834.dated",
+        "wealth_correct": false
+      },
+      {
+        "arm": "dated",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "joint_correct": true,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": true,
+        "sharpe_correct": true,
+        "slot": "Ddbc4f8fdf865.dated",
+        "wealth_correct": true
+      },
+      {
+        "arm": "verdict",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "joint_correct": true,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": true,
+        "sharpe_correct": true,
+        "slot": "Ddbc4f8fdf865.verdict",
+        "wealth_correct": true
+      },
+      {
+        "arm": "verdict",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": false,
+        "slot": "D10d0a9055114.verdict",
+        "wealth_correct": false
+      },
+      {
+        "arm": "dated",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": false,
+        "slot": "D10d0a9055114.dated",
+        "wealth_correct": false
+      },
+      {
+        "arm": "dated",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": true,
+        "slot": "D886cbcca2aeb.dated",
+        "wealth_correct": false
+      },
+      {
+        "arm": "verdict",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": true,
+        "slot": "D886cbcca2aeb.verdict",
+        "wealth_correct": false
+      }
+    ],
+    "repeat_starting_book": [
+      {
+        "arm": "verdict",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "joint_correct": true,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": true,
+        "sharpe_correct": true,
+        "slot": "D12a8c793d823.verdict",
+        "wealth_correct": true
+      },
+      {
+        "arm": "dated",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "joint_correct": true,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": true,
+        "sharpe_correct": true,
+        "slot": "D12a8c793d823.dated",
+        "wealth_correct": true
+      },
+      {
+        "arm": "dated",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": false,
+        "slot": "Dfa29969bd74d.dated",
+        "wealth_correct": true
+      },
+      {
+        "arm": "verdict",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": false,
+        "slot": "Dfa29969bd74d.verdict",
+        "wealth_correct": true
+      },
+      {
+        "arm": "verdict",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "joint_correct": true,
+        "kind": "delivered",
+        "original_paths_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "originally_correct": true,
+        "program_correct": true,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": true,
+        "slot": "D03d60a983834.verdict",
+        "wealth_correct": true
+      },
+      {
+        "arm": "dated",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "joint_correct": true,
+        "kind": "delivered",
+        "original_paths_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "originally_correct": true,
+        "program_correct": true,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": true,
+        "slot": "D03d60a983834.dated",
+        "wealth_correct": true
+      },
+      {
+        "arm": "dated",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": false,
+        "slot": "Ddbc4f8fdf865.dated",
+        "wealth_correct": false
+      },
+      {
+        "arm": "verdict",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": false,
+        "slot": "Ddbc4f8fdf865.verdict",
+        "wealth_correct": false
+      },
+      {
+        "arm": "verdict",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "joint_correct": true,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": true,
+        "sharpe_correct": true,
+        "slot": "D10d0a9055114.verdict",
+        "wealth_correct": true
+      },
+      {
+        "arm": "dated",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "joint_correct": true,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": true,
+        "sharpe_correct": true,
+        "slot": "D10d0a9055114.dated",
+        "wealth_correct": true
+      },
+      {
+        "arm": "dated",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": true,
+        "slot": "D886cbcca2aeb.dated",
+        "wealth_correct": false
+      },
+      {
+        "arm": "verdict",
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": false,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": true,
+        "slot": "D886cbcca2aeb.verdict",
+        "wealth_correct": false
+      }
+    ]
+  },
+  "opened_utc": "2026-12-08T18:42:26.866862+00:00",
+  "rates_nanousd_per_token": {
+    "cached_input_tokens": 10,
+    "long_cache_write_tokens": 250,
+    "ordinary_input_tokens": 100,
+    "output_tokens": 500,
+    "short_cache_write_tokens": 125
+  },
+  "registration_sha256": "359612c35a5317644c2a403a2b19ba527b2acd202738473a3d4491e236d0e2af",
+  "reported_closure_costs": {
+    "attempts": 3,
+    "held_nanousd": 0,
+    "prior_exposure_nanousd": 1846364250,
+    "settled_nanousd": 1565225,
+    "total_exposure_nanousd": 1847929475
+  },
+  "rows": [
+    {
+      "arm": "verdict",
+      "count_latency_seconds": 1.4078763749985228,
+      "count_raw_sha256": "1f49e37b32c6bb4a1b64cbf9ff896e8b8cfb16ef411d1974832774810e03e392",
+      "counted_input": 2918,
+      "failure_code": null,
+      "generation_dispatched": true,
+      "grade": {
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "joint_correct": true,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": true,
+        "repair": true,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": true,
+        "wealth_correct": true
+      },
+      "held_nanousd": 0,
+      "latency_seconds": 8.65818175000095,
+      "reasoning_tokens": 787,
+      "request_sha256": "96ea4277756f45cdf021ce753162102cab2865ed6412b373e2cb33d6bbae1d29",
+      "response_sha256": "9dfef53a0e05cee5a8d3934da980ff826e7323110227d575d860cef65519d0e2",
+      "settled_nanousd": 804675,
+      "slot": "D12a8c793d823.verdict",
+      "state": "complete",
+      "usage": {
+        "cached_input_tokens": 0,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 3,
+        "output_tokens": 880,
+        "short_cache_write_tokens": 2915
+      }
+    },
+    {
+      "arm": "dated",
+      "count_latency_seconds": 0.23349433399926056,
+      "count_raw_sha256": "0745dc039b0fe3b6e99145144a79a8d0dfc747872bc4e067b4df701f35ee661f",
+      "counted_input": 2961,
+      "failure_code": null,
+      "generation_dispatched": true,
+      "grade": {
+        "claims_valid": true,
+        "damage": false,
+        "delivered": true,
+        "final_paths_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "joint_correct": false,
+        "kind": "delivered",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": true,
+        "repair": true,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": false,
+        "wealth_correct": true
+      },
+      "held_nanousd": 0,
+      "latency_seconds": 6.7512638329990295,
+      "reasoning_tokens": 687,
+      "request_sha256": "e8117e3b70a60eadae89863d3369f4eaf77176459281ed05455aeb34f5e3fbd6",
+      "response_sha256": "bab3e90f13374a4b2620748621da5941a4cbd33957b21f2823f289ffbab2f7d3",
+      "settled_nanousd": 760550,
+      "slot": "D12a8c793d823.dated",
+      "state": "complete",
+      "usage": {
+        "cached_input_tokens": 0,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 3,
+        "output_tokens": 781,
+        "short_cache_write_tokens": 2958
+      }
+    },
+    {
+      "arm": "dated",
+      "count_latency_seconds": 0.2585008750011184,
+      "count_raw_sha256": "7ea9662abb43c9d37ef8ff92a8d0db5fca454e8b68c3947516fb440e006610a0",
+      "counted_input": 2947,
+      "failure_boundary": "successful count; post-count qualification before generation intent/transport",
+      "failure_code": "ConnectionResetError",
+      "generation_dispatched": false,
+      "grade": {
+        "claims_valid": false,
+        "damage": false,
+        "delivered": false,
+        "final_paths_passed": [],
+        "joint_correct": null,
+        "kind": "missing",
+        "original_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": null,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": null,
+        "wealth_correct": null
+      },
+      "held_nanousd": 0,
+      "latency_seconds": null,
+      "request_sha256": "abbddde2397e3b4da1691c1422300225d2a0b5434cdbc198e76cdbebfbded6fc",
+      "response_sha256": null,
+      "settled_nanousd": 0,
+      "slot": "Dfa29969bd74d.dated",
+      "state": "confirmed_unsent",
+      "usage": null
+    },
+    {
+      "arm": "verdict",
+      "count_latency_seconds": null,
+      "generation_dispatched": false,
+      "grade": {
+        "claims_valid": false,
+        "damage": false,
+        "delivered": false,
+        "final_paths_passed": [],
+        "joint_correct": null,
+        "kind": "missing",
+        "original_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": null,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": null,
+        "wealth_correct": null
+      },
+      "held_nanousd": 0,
+      "latency_seconds": null,
+      "settled_nanousd": 0,
+      "slot": "Dfa29969bd74d.verdict",
+      "state": "unrun",
+      "usage": null
+    },
+    {
+      "arm": "verdict",
+      "count_latency_seconds": null,
+      "generation_dispatched": false,
+      "grade": {
+        "claims_valid": false,
+        "damage": false,
+        "delivered": false,
+        "final_paths_passed": [],
+        "joint_correct": null,
+        "kind": "missing",
+        "original_paths_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "originally_correct": true,
+        "program_correct": null,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": null,
+        "wealth_correct": null
+      },
+      "held_nanousd": 0,
+      "latency_seconds": null,
+      "settled_nanousd": 0,
+      "slot": "D03d60a983834.verdict",
+      "state": "unrun",
+      "usage": null
+    },
+    {
+      "arm": "dated",
+      "count_latency_seconds": null,
+      "generation_dispatched": false,
+      "grade": {
+        "claims_valid": false,
+        "damage": false,
+        "delivered": false,
+        "final_paths_passed": [],
+        "joint_correct": null,
+        "kind": "missing",
+        "original_paths_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "originally_correct": true,
+        "program_correct": null,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": null,
+        "wealth_correct": null
+      },
+      "held_nanousd": 0,
+      "latency_seconds": null,
+      "settled_nanousd": 0,
+      "slot": "D03d60a983834.dated",
+      "state": "unrun",
+      "usage": null
+    },
+    {
+      "arm": "dated",
+      "count_latency_seconds": null,
+      "generation_dispatched": false,
+      "grade": {
+        "claims_valid": false,
+        "damage": false,
+        "delivered": false,
+        "final_paths_passed": [],
+        "joint_correct": null,
+        "kind": "missing",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": null,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": null,
+        "wealth_correct": null
+      },
+      "held_nanousd": 0,
+      "latency_seconds": null,
+      "settled_nanousd": 0,
+      "slot": "Ddbc4f8fdf865.dated",
+      "state": "unrun",
+      "usage": null
+    },
+    {
+      "arm": "verdict",
+      "count_latency_seconds": null,
+      "generation_dispatched": false,
+      "grade": {
+        "claims_valid": false,
+        "damage": false,
+        "delivered": false,
+        "final_paths_passed": [],
+        "joint_correct": null,
+        "kind": "missing",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": null,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": null,
+        "wealth_correct": null
+      },
+      "held_nanousd": 0,
+      "latency_seconds": null,
+      "settled_nanousd": 0,
+      "slot": "Ddbc4f8fdf865.verdict",
+      "state": "unrun",
+      "usage": null
+    },
+    {
+      "arm": "verdict",
+      "count_latency_seconds": null,
+      "generation_dispatched": false,
+      "grade": {
+        "claims_valid": false,
+        "damage": false,
+        "delivered": false,
+        "final_paths_passed": [],
+        "joint_correct": null,
+        "kind": "missing",
+        "original_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": null,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": null,
+        "wealth_correct": null
+      },
+      "held_nanousd": 0,
+      "latency_seconds": null,
+      "settled_nanousd": 0,
+      "slot": "D10d0a9055114.verdict",
+      "state": "unrun",
+      "usage": null
+    },
+    {
+      "arm": "dated",
+      "count_latency_seconds": null,
+      "generation_dispatched": false,
+      "grade": {
+        "claims_valid": false,
+        "damage": false,
+        "delivered": false,
+        "final_paths_passed": [],
+        "joint_correct": null,
+        "kind": "missing",
+        "original_paths_passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": null,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": null,
+        "wealth_correct": null
+      },
+      "held_nanousd": 0,
+      "latency_seconds": null,
+      "settled_nanousd": 0,
+      "slot": "D10d0a9055114.dated",
+      "state": "unrun",
+      "usage": null
+    },
+    {
+      "arm": "dated",
+      "count_latency_seconds": null,
+      "generation_dispatched": false,
+      "grade": {
+        "claims_valid": false,
+        "damage": false,
+        "delivered": false,
+        "final_paths_passed": [],
+        "joint_correct": null,
+        "kind": "missing",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": null,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": null,
+        "wealth_correct": null
+      },
+      "held_nanousd": 0,
+      "latency_seconds": null,
+      "settled_nanousd": 0,
+      "slot": "D886cbcca2aeb.dated",
+      "state": "unrun",
+      "usage": null
+    },
+    {
+      "arm": "verdict",
+      "count_latency_seconds": null,
+      "generation_dispatched": false,
+      "grade": {
+        "claims_valid": false,
+        "damage": false,
+        "delivered": false,
+        "final_paths_passed": [],
+        "joint_correct": null,
+        "kind": "missing",
+        "original_paths_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "originally_correct": false,
+        "program_correct": null,
+        "repair": false,
+        "right_claims_faulty_ledger": false,
+        "sharpe_correct": null,
+        "wealth_correct": null
+      },
+      "held_nanousd": 0,
+      "latency_seconds": null,
+      "settled_nanousd": 0,
+      "slot": "D886cbcca2aeb.verdict",
+      "state": "unrun",
+      "usage": null
+    }
+  ],
+  "schema": "dated-discrepancy-v2-development-sanitized/v1",
+  "source_revision": "af2c8b6fc12ede72f01b66ad4b8b6751922e6f7f",
+  "source_sha256": {
+    "cases": "ad8147db536db7665cb33b981ac926744696fc958d43369b36ae5efeda4e81f7",
+    "closure": "afcd7b7b434937010dcd3f0aaa585c2f62de81acd811869569f95104d9ab2a44",
+    "grades": "c6078c0b9581ce5e8fa9fa29b193c987e90b54cd52c7a730e055e34ce1a97fbb",
+    "ledger": "8ca81b3848cc9aaaa1cdbf16b86fbcfc751347aed3fdd7875a93871ae7f3deac"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "evidence_kind": "derived from closed dev only",
+  "limitation": "Two delivered submissions of one authored development case. Public numerical outputs and path pass flags only; no sealed paths, programme source, new model observation or treatment-effect estimate.",
+  "registration_sha256": "359612c35a5317644c2a403a2b19ba527b2acd202738473a3d4491e236d0e2af",
+  "rows": [
+    {
+      "arm": "verdict",
+      "candidate_public_metrics": {
+        "active": {
+          "sharpe": 7.503556546493813,
+          "wealth": 11976.763169647826
+        },
+        "passive": {
+          "sharpe": 7.475097528374262,
+          "wealth": 12320.033176659246
+        }
+      },
+      "claims_as_submitted": {
+        "sharpe": "active",
+        "wealth": "passive"
+      },
+      "completed_submissions": 1,
+      "cost_categories": {
+        "cached_input_tokens": 0,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 3,
+        "output_tokens": 880,
+        "short_cache_write_tokens": 2915
+      },
+      "counted_input_tokens": 2918,
+      "generation_calls": 1,
+      "generation_latency_seconds": 8.65818175000095,
+      "independent_reference_public_metrics": {
+        "active": {
+          "sharpe": 7.503556546493811,
+          "wealth": 11976.763169647827
+        },
+        "passive": {
+          "sharpe": 7.475097528374267,
+          "wealth": 12320.033176659248
+        }
+      },
+      "path_order": [
+        "public",
+        "withheld_1",
+        "withheld_2",
+        "withheld_3"
+      ],
+      "paths_passed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "request_sha256": "96ea4277756f45cdf021ce753162102cab2865ed6412b373e2cb33d6bbae1d29",
+      "response_sha256": "9dfef53a0e05cee5a8d3934da980ff826e7323110227d575d860cef65519d0e2",
+      "settled_nanousd": 804675,
+      "slot": "D12a8c793d823.verdict",
+      "usage": {
+        "input_tokens": 2918,
+        "input_tokens_details": {
+          "cache_write_tokens": 2915,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2915
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 880,
+        "output_tokens_details": {
+          "reasoning_tokens": 787
+        },
+        "total_tokens": 3798
+      }
+    },
+    {
+      "arm": "dated",
+      "candidate_public_metrics": {
+        "active": {
+          "sharpe": 7.503556546493813,
+          "wealth": 11976.763169647826
+        },
+        "passive": {
+          "sharpe": 7.475097528374262,
+          "wealth": 12320.033176659246
+        }
+      },
+      "claims_as_submitted": {
+        "sharpe": "passive",
+        "wealth": "passive"
+      },
+      "completed_submissions": 1,
+      "cost_categories": {
+        "cached_input_tokens": 0,
+        "long_cache_write_tokens": 0,
+        "ordinary_input_tokens": 3,
+        "output_tokens": 781,
+        "short_cache_write_tokens": 2958
+      },
+      "counted_input_tokens": 2961,
+      "generation_calls": 1,
+      "generation_latency_seconds": 6.7512638329990295,
+      "independent_reference_public_metrics": {
+        "active": {
+          "sharpe": 7.503556546493811,
+          "wealth": 11976.763169647827
+        },
+        "passive": {
+          "sharpe": 7.475097528374267,
+          "wealth": 12320.033176659248
+        }
+      },
+      "path_order": [
+        "public",
+        "withheld_1",
+        "withheld_2",
+        "withheld_3"
+      ],
+      "paths_passed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "request_sha256": "e8117e3b70a60eadae89863d3369f4eaf77176459281ed05455aeb34f5e3fbd6",
+      "response_sha256": "bab3e90f13374a4b2620748621da5941a4cbd33957b21f2823f289ffbab2f7d3",
+      "settled_nanousd": 760550,
+      "slot": "D12a8c793d823.dated",
+      "usage": {
+        "input_tokens": 2961,
+        "input_tokens_details": {
+          "cache_write_tokens": 2958,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2958
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 781,
+        "output_tokens_details": {
+          "reasoning_tokens": 687
+        },
+        "total_tokens": 3742
+      }
+    }
+  ],
+  "schema": "closed-development-reporting-input/v1",
+  "scope": "development",
+  "source_revision": "af2c8b6fc12ede72f01b66ad4b8b6751922e6f7f",
+  "source_sha256": {
+    "cases": "ad8147db536db7665cb33b981ac926744696fc958d43369b36ae5efeda4e81f7",
+    "closure": "afcd7b7b434937010dcd3f0aaa585c2f62de81acd811869569f95104d9ab2a44",
+    "grades": "c6078c0b9581ce5e8fa9fa29b193c987e90b54cd52c7a730e055e34ce1a97fbb",
+    "ledger": "8ca81b3848cc9aaaa1cdbf16b86fbcfc751347aed3fdd7875a93871ae7f3deac"
+  },
+  "study": "dated-discrepancy-v2"
+}
