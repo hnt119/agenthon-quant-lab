@@ -1,0 +1,71 @@
+{
+  "access": {
+    "code": "invalid_api_key",
+    "http_status": 401,
+    "operation": "read-only model lookup",
+    "paid_requests": 0,
+    "status": "blocked"
+  },
+  "authorisation_at_qualification": {
+    "development_cap_usd": "0.03072",
+    "development_generation_max": 12,
+    "scored_authorized": false
+  },
+  "model_observations": 0,
+  "pricing": {
+    "component_url": "https://developers.openai.com/_astro/pricing.DhzhvF2A.js?dpl=dpl_3vvZLzpYwiYoAoqGU3UzNP2L9KnK",
+    "context": "short",
+    "count_price_basis": "Frozen free input-count endpoint; not a generation-token tariff.",
+    "currency": "USD",
+    "expires_at": "2026-12-08T21:17:02.857098+00:00",
+    "independently_verified": true,
+    "model": "gpt-6-luna",
+    "rates": {
+      "cached_input_nanousd_per_token": 10,
+      "input_count_nanousd_per_request": 0,
+      "long_cache_write_nanousd_per_token": 250,
+      "ordinary_input_nanousd_per_token": 100,
+      "output_nanousd_per_token": 500,
+      "short_cache_write_nanousd_per_token": 125
+    },
+    "schema": "authored-feedback-fresh-tariff/v1",
+    "service_tier": "default",
+    "source_sha256": "25bd88ca385603f2874291fae0b534a65b053ec8835a25cd776921718df5d625",
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "sources": [
+      {
+        "sha256": "25bd88ca385603f2874291fae0b534a65b053ec8835a25cd776921718df5d625",
+        "url": "https://developers.openai.com/api/docs/pricing"
+      },
+      {
+        "sha256": "3bf074215fa8961c63da7695e9f05aff5d0698ca388c9f9ff0de66bdcbbc4fde",
+        "url": "https://developers.openai.com/_astro/pricing.DhzhvF2A.js?dpl=dpl_3vvZLzpYwiYoAoqGU3UzNP2L9KnK"
+      }
+    ],
+    "tier": "standard",
+    "unknown_premiums": [],
+    "verified_at": "2026-12-08T17:17:02.857098+00:00"
+  },
+  "prior_local_spend": {
+    "historical_held_nanousd": 20669950,
+    "inventory_sha256": "443c912091147f1b3c12e2ad4d39c154121a6ac7bc512dc34b658a4b76bc742f",
+    "passed": true,
+    "total_exposure_nanousd": 1841925875,
+    "unaccounted_local_live_ledgers": 0
+  },
+  "qualifying_witness_paths": 120,
+  "registered_case_counts": {
+    "development": {
+      "clean": 1,
+      "preserving_defect": 3,
+      "reversing_defect": 2
+    },
+    "scored": {
+      "clean": 6,
+      "preserving_defect": 6,
+      "reversing_defect": 12
+    }
+  },
+  "source_budget_note": "Local recorded list-price exposure, including held reservations. Invoice total unavailable.",
+  "study": "dated-discrepancy-v1"
+}
