@@ -125,3 +125,7 @@ jobs:
         run: |
           .venv/bin/python -m unittest discover -s tests -p 'test_backtest_error_*.py'
           .venv/bin/python scripts/backtest_errors.py --out runs/backtest-errors-ci --check reports/backtest-error-conclusions-v1/cases.csv
+      - name: Rebuild the full sell-fee grid and check the sampled ranking boundaries
+        run: |
+          .venv/bin/python -B -m unittest discover -s tests -p 'test_sale_fee_sensitivity.py'
+          .venv/bin/python -B scripts/sale_fee_sensitivity.py --out runs/sale-fee-review --check reports/sale-fee-sensitivity-v1

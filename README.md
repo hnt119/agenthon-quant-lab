@@ -14,6 +14,8 @@ Our team built a coding agent for quantitative finance. In one local trial its r
 
 I’m Yixuan Huang. I contributed the Docker agent baseline with tested repair and output isolation, and diagnostics for model responses. After the competition I built Quant Lab to reconstruct the accounting independently, compare repair methods on the same programs, and test investment rules with the cost of implementing them included. [Competition scores and individual contributions](docs/attribution.md) · [Competition evidence](docs/agenthon-architecture.md#three-decisions-from-the-archive)
 
+**Independent research.** One missing $25.40 sale fee left too much cash to reinvest. Across 94 sales the error overstated terminal wealth by $16,057.83 at the worked cost setting. Inspect the first incorrect entry, see where it changes the strategy ranking, and reproduce the result offline. [Financial study and reviewer walkthrough](reports/sale-fee-sensitivity-v1/README.md) · [Dated-feedback agent pilot](https://github.com/hnt119/agenthon-quant-lab/blob/a9280ec050d72dd5a3fa72dfb186b62188e61e99/reports/dated-discrepancy-v1/README.md)
+
 ## Two findings to start with
 
 **Financial software.** Does seeing the failing output help an agent make a repair? On 36 short programs, a failure notice with the expected answers yielded 35 correct deliveries. Adding the actual failing outputs yielded 36. Both repairs passed on every pair where both edits could be applied. [Repair comparison](reports/authored-failure-feedback-v1/README.md)

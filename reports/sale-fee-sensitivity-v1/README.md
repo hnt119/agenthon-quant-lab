@@ -1,6 +1,8 @@
 # Where a missed sale fee changes the winner
 
-Omitting momentum’s sell fees changes the net Sharpe winner at **4 of the original 41 cost settings** and the ending-wealth winner at **7 of 41**. At every reversal, the correct books favour executable passive BTC/cash, while the faulty momentum book appears to win. Both rankings reverse at λ = 0.50. These are descriptive results on previously examined 2020–2024 history, not new investment evidence.
+On 26 February 2020, both momentum backtests sold the same BTC at the same price. The correct book held **$12,672.95** after the sale. The other held **$12,698.35** because it omitted a **$25.40** fee. The trade-date check passed both books. Across 94 sales, the faulty account ended **$16,057.83** too high and reversed which strategy led on net Sharpe at the worked cost setting.
+
+**When would a researcher report the wrong winner?** Across the original cost grid, omitting sale fees favoured momentum over executable passive BTC/cash at **4 of 41 settings on net Sharpe** and **7 of 41 on ending wealth** where the correct books favoured passive. These are 41 assumptions applied to one previously examined BTC history.
 
 | Original sampled λ (inclusive, step 0.05) | Net Sharpe winner, clean → faulty | Ending-wealth winner, clean → faulty |
 | --- | --- | --- |
@@ -24,6 +26,8 @@ At the original worked λ = 0.40 (20 bp fee, 4 bp adverse slippage), the first a
 
 Those excess dollars can be spent on the next purchase. Repeated omitted sale fees and their subsequent compounding raise momentum’s final marked wealth from **$77,551.28 to $93,609.11**, an overstatement of **$16,057.83**. Passive ends at $71,054.09 in both comparisons. Thus ending wealth still favours momentum at this setting, while the net Sharpe difference changes from **−0.0458704173 to +0.0370629344** and reverses the Sharpe winner. The $16,057.83 is the effect of the full erroneous path, not the isolated first fee.
 
+**A check another quant can use.** At an exit, reconcile net cash received to quantity sold × fill price minus the sale fee. Then compute both rankings from the corrected daily account. With full-investment entries, full exits, proportional costs and the same signals here, each omitted sale fee scales capital available for the next trade by 1/(1 − fee rate). At 20 bp per sale the terminal ratio is 0.998⁻⁹⁴ ≈ 1.20706. This accounts for the repeated reinvestment effect. Sharpe requires the daily returns on the corrected wealth path.
+
 ## Sampled boundaries
 
 | Criterion | Last sampled momentum winner, clean | Next sampled passive winner, clean | Last sampled momentum winner, faulty | Next sampled passive winner, faulty |
@@ -35,14 +39,23 @@ These are **adjacent sampled brackets**, not exact continuous crossing estimates
 
 ## Reproduce offline
 
-Use a complete source checkout containing this study and the existing NumPy/SciPy environment (Python 3.12+ and the project’s pinned dependencies). No provider, API key, broker or model call is used.
+From the source checkout containing this study, use Python 3.12 and the versions in [requirements-verified.txt](../../requirements-verified.txt). The v0.5.0 package predates this command. After dependency installation, both the data and references are local. No API key is needed. Create a fresh environment if necessary:
 
 ```sh
-python scripts/sale_fee_sensitivity.py --out /tmp/sale-fee-fresh --check reports/sale-fee-sensitivity-v1
-PYTHONPATH=src:. python -m unittest discover -s tests -p 'test_sale_fee_sensitivity.py' -v
+python3.12 -m venv .venv
 ```
 
-Choose a new output directory. `--check` compares every byte of the numerical grid, CSV, summary, first sale and figure against the archived outputs. `verification.json` records the frozen input hashes, executed source-file hashes, all-grid verification and output hashes. Its receipt records the frozen protocol commit rather than a self-referential final commit. The source archive’s Git revision identifies the final implementation; source hashes bind the executed implementation.
+```sh
+.venv/bin/python -m pip install -r requirements-verified.txt
+```
+
+Regenerate the table, figure and earliest bad cash entry:
+
+```sh
+.venv/bin/python scripts/sale_fee_sensitivity.py --out runs/sale-fee-review --check reports/sale-fee-sensitivity-v1
+```
+
+Choose a new output directory. Open `first-sale.json` for the correct and faulty cash entries, `grid.csv` for both winners and `comparison.svg` for the two curves. `--check` compares every byte of the numerical grid, CSV, summary, first sale and figure against the archived outputs. `verification.json` records the frozen input hashes, executed source-file hashes, all-grid verification and output hashes. Its receipt records the frozen protocol commit rather than a self-referential final commit. The source archive’s Git revision identifies the final implementation; source hashes bind the executed implementation.
 
 The protocol was committed at `2f188b1717883cfd09886764e7daa39eb394afeb` before any new outcomes were computed, on PR #23 head `047dd5d1a525482e477f8c8ba2b57ef09a551aa3`. [Frozen protocol](../../studies/sale_fee_sensitivity/protocol.json).
 
@@ -57,3 +70,10 @@ The primary metric is pooled net daily-return Sharpe: arithmetic mean divided by
 This reuses the original daily 20-session momentum rule, prior-close decisions, five-minute execution proxies, annual passive BTC/cash allocations, continuous inventory, zero interest and no terminal liquidation. The cost grid remains λ = i/20 for i = 0,…,40, with fee 50λ bp and adverse slippage 10λ bp per fill. It is a single retrospective market history with minute fill proxies, no confidence interval, no strategy selection and no prospective observations. It demonstrates sensitivity to one accounting fault; it does not establish profitability, real execution quality or an agent’s ability to find or repair it.
 
 Derived BTC results adapt Zielak (mczielinski), *Bitcoin Historical Data* (Kaggle v706), normalized by ff137, under **CC BY-SA 4.0**. See [DATA-NOTICES.md](../../DATA-NOTICES.md).
+
+
+## How the two parts fit together
+
+Four Sigma’s recovered Black–Scholes outputs reproduced a local 39/39. A separate repaired backtest delivered five files but failed 13/35 financial checks. These observations motivated transaction-level verification. The historical calculations above show why a discrepancy can matter to a trading decision. A separate development pilot tested what happened when an agent also saw its date, field, observed and expected values. Both arms repaired the two completed pairs, but only verdict alone named both winners correctly in each. The fifth reply hit its output ceiling. The registered scored stage was never reached. [Verified Agenthon origins and attribution](https://github.com/hnt119/agenthon-quant-lab/blob/a9280ec050d72dd5a3fa72dfb186b62188e61e99/docs/agenthon-architecture.md#two-local-results-that-shaped-the-independent-studies) · [Synthetic pilot and private replay boundary](https://github.com/hnt119/agenthon-quant-lab/blob/a9280ec050d72dd5a3fa72dfb186b62188e61e99/reports/dated-discrepancy-v1/README.md#what-the-development-pilot-measured)
+
+The separate prospective observation register follows newly arriving prices for different accounts. It contributes no observations to this retrospective sensitivity or synthetic pilot. [Observation protocol](../../observations/README.md)
