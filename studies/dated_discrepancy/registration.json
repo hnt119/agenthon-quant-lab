@@ -859,7 +859,7 @@
     "studies/authored_failure_feedback/policy.py": "856da903b412a8b71a2ed34110860fba4a2dbc1f30796578142dbf16b336ec9f",
     "studies/authored_failure_feedback/pricing.py": "047478a6c770b098b50ed34196c456e0420dea2194fdaa0bc93bb8aaa60e0adb",
     "studies/authored_failure_feedback/risk.py": "ad5a8110b464e34f8bd31769acbc254d0f7beb0771c993ac7f3b28fbf03d3cd5",
-    "studies/dated_discrepancy/campaign.py": "98193c2139a7608e4b0122fff2cad4bcd07b535f22bd32b819737139bbc98d8d",
+    "studies/dated_discrepancy/campaign.py": "f7104fcf0f4f27eac52a71cb12a2865eb237b4dd0edd43be1c385e6895abcf35",
     "studies/dated_discrepancy/corpus.py": "69d999a5e603f3b66f9dd2045f61d5edd641cdd46b17107fb60fcd3675e066f1",
     "studies/dated_discrepancy/finance.py": "7daad00121a746b2833a1d1f4e57c70682b9752e507144eb6cfbd69cef29d655",
     "studies/dated_discrepancy/protocol.json": "e000e07f00148b4d73ffa39ae56ce9b562281ce88cdba25a27300a284bd2fbe6",

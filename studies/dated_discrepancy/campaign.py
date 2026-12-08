@@ -178,7 +178,7 @@ def main():
     elif args.command == "score":
         write_new(args.out, score_stage(args.stage, args.registration_sha256, cases, reg["assignments"]))
     else:
-        return launch(args)
+        return launch(args, reg, cases)
     return 0
 
 

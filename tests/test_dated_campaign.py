@@ -1,4 +1,9 @@
 """Rehearse the real wire → original receipt → independent ledger/scoring boundary."""
+from contextlib import redirect_stdout
+from functools import partial
+from io import StringIO
+import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +15,53 @@ from tests.test_dated_provider import AT, Transport, tariff, qualification, risk
 
 
 class JoinedStudyTest(unittest.TestCase):
+    def test_registered_development_run_from_cli_with_mock_transport(self):
+        fixtures = demonstration()
+        cases = [dict(fixtures[i % len(fixtures)], id=f"cli{i}", scope="development")
+                 for i in range(6)]
+        assignments = registry.make_assignments(cases)
+        wire = Transport()
+        rates = tariff()
+        mock_gateway = partial(provider.Gateway, transport=wire, clock=lambda: AT)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            corpus_path = root / "corpus.json"
+            registry.write_new(corpus_path, {"cases": cases})
+            registration = root / "registration.json"
+            registry.write_new(registration, dict(
+                study=registry.STUDY, implementation=registry.implementation(),
+                private_bundle_sha256=registry.file_hash(corpus_path), assignments=assignments))
+            key = registry.file_hash(registration)
+            argv = ["campaign", "run", "--stage", "development", "--authorize-usd", "0.03072",
+                    "--registration-sha256", key]
+            stage_dir = root / "live" / "development"
+
+            def score_mock(stage, digest, verified_cases, registered_assignments):
+                return campaign.grade_records(stage_dir / "gateway/calls.sqlite3", "offline_mock",
+                                              stage, digest, verified_cases, registered_assignments)
+
+            with (
+                patch.object(registry, "REGISTER", registration),
+                patch.object(registry, "CUSTODY", root),
+                patch.object(campaign, "VAULT", root),
+                patch.object(campaign, "spending", return_value=risk()),
+                patch.object(provider, "refresh", return_value=(rates, None)),
+                patch.object(provider, "check_access", return_value=qualification(rates)),
+                patch.object(provider, "Gateway", mock_gateway),
+                patch.object(campaign, "score_stage", side_effect=score_mock),
+                patch.object(os, "umask"), patch.object(sys, "argv", argv),
+                redirect_stdout(StringIO()),
+            ):
+                self.assertEqual(campaign.main(), 0)
+                self.assertEqual(registry.load(stage_dir / "closure.json")["status"], "complete")
+                grades = registry.load(stage_dir / "grades.json")
+                self.assertEqual(grades["registration_sha256"], key)
+                self.assertEqual(grades["model_dispatches"], 12)
+                self.assertEqual(grades["held_nanousd"], 0)
+                with self.assertRaisesRegex(ValueError, "Stage already claimed"):
+                    campaign.main()
+            self.assertEqual(wire.calls, ["count", "generate"] * 12)
+
     def test_two_matched_requests_end_to_end(self):
         case = demonstration()[1]
         case["scope"] = "development"
