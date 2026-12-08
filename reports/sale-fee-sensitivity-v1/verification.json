@@ -1,0 +1,2037 @@
+{
+  "checks": [
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.0,
+      "passive_exact_identity": true,
+      "zero_cost_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 3.1823682793629344)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 3.1823682793629344)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.05,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 6.362509886974642)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 6.362509886974642)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.1,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 9.540426586991636)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 9.540426586991636)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.15,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 12.716120141788975)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 12.716120141788975)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.2,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 15.889592311962454)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 15.889592311962454)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.25,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 19.0608448563309)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 19.0608448563309)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.3,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 22.2298795319383)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 22.2298795319383)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.35,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 25.396698094056106)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 25.396698094056106)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.4,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 28.56130229618539)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 28.56130229618539)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.45,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 31.72369389005913)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 31.72369389005913)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.5,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 34.88387462564426)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 34.88387462564426)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.55,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 38.04184625114414)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 38.04184625114414)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.6,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 41.19761051300044)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 41.19761051300044)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.65,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 44.351169155895654)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 44.351169155895654)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.7,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 47.50252392275504)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 47.50252392275504)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.75,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 50.651676554748946)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 50.651676554748946)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.8,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 53.79862879129495)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 53.79862879129495)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.85,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 56.94338237006015)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 56.94338237006015)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.9,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 60.08593902696314)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 60.08593902696314)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 0.95,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 63.22630049617643)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 63.22630049617643)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.0,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 66.36446851012836)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 66.36446851012836)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.05,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 69.50044479950553)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 69.50044479950553)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.1,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 72.63423109325488)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 72.63423109325488)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.15,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 75.76582911858573)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 75.76582911858573)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.2,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 78.8952406009721)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 78.8952406009721)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.25,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 82.02246726415478)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 82.02246726415478)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.3,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 85.14751083014362)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 85.14751083014362)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.35,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 88.27037301921946)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 88.27037301921946)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.4,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 91.39105554993645)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 91.39105554993645)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.45,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 94.50956013912418)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 94.50956013912418)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.5,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 97.6258885018898)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 97.6258885018898)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.55,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 100.7400423516201)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 100.7400423516201)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.6,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 103.85202339998378)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 103.85202339998378)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.65,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 106.96183335693344)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 106.96183335693344)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.7,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 110.06947393070786)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 110.06947393070786)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.75,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 113.17494682783385)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 113.17494682783385)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.8,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 116.27825375312892)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 116.27825375312892)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.85,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 119.3793964097027)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 119.3793964097027)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.9,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 122.4783764989597)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 122.4783764989597)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 1.95,
+      "passive_exact_identity": true
+    },
+    {
+      "clean_cost_replay": {
+        "fills": 193,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "clean_published_all_periods": {
+        "arms": [
+          "momentum20",
+          "passive_mix"
+        ],
+        "comparison": "original compare",
+        "period_summaries": 12,
+        "scope": "all pooled and annual fields",
+        "status": "passed"
+      },
+      "faulty_cost_replay": {
+        "detail": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 125.57519572060085)",
+        "error": "Independent verification failed: momentum20 2020-02-26 fee (0.0 vs 125.57519572060085)",
+        "first_failure_date": "2020-02-26",
+        "status": "failed"
+      },
+      "faulty_decimal_daily": {
+        "independent_count": 3654,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "faulty_decimal_metrics": {
+        "independent_count": 12,
+        "period_summaries": 12,
+        "portfolio_sessions": 3654,
+        "status": "passed"
+      },
+      "lambda": 2.0,
+      "passive_exact_identity": true
+    }
+  ],
+  "inputs_sha256": {
+    "experiments/btc-financial-v1/sessions.csv": "bae8d340002f8a3d5896fe632749d830e50a5108be49ae5f717610b991382315",
+    "reports/backtest-error-conclusions-v1/cases.csv": "aa1977c20fd65917ed8deba17114261ae004f40384407bc4bc2bca6af1f4e2ac",
+    "reports/backtest-error-conclusions-v1/first-events.json": "ebb7a642f93439d8123f6b7b45db7190022b127566dc31057f423a7dc4bf4fad",
+    "reports/btc-cost-break-even-v1/grid.json": "6607f91be9926c207b4540c33b2ecde108985f22264faa7b43dc3652a6b4adf7",
+    "studies/backtest_errors/protocol.json": "d7f7908418517550f75674f3aae8059fd419d94b6f7e81f617219af35fe2bb38"
+  },
+  "outputs_sha256": {
+    "comparison.svg": "49c4ec1065e2d98ccaeef60d3b35d42a07f892a4c44afbda865956df0c6ced92",
+    "first-sale.json": "0ecad045823daaf8ea8ce00fce834a8f5544863c264bb4caaa8d4e72754bd98c",
+    "grid.csv": "6815790b43f6582923d6311bb044025b286dd952025cae1e8f289e145250492c",
+    "grid.json": "7858d9793cd17a2021daf9771f76150a6037a6faefd26cd812073bda66fe54b2",
+    "summary.json": "ed432653aec9d4b5209e610cce7f8aeb95e8646e17388e69df7edf0e9f84dbd1"
+  },
+  "protocol_commit": "2f188b1",
+  "protocol_sha256": "098e3473b8ebcf3d98c1dfe08fd38af89c360b6f06000886e4f00754df8e9039",
+  "study": "sale-fee-sensitivity-v1",
+  "study_code_sha256": {
+    "scripts/sale_fee_sensitivity.py": "e5ec4024c34d8ad219306cbe1902a1521d15d0e68d0f389c618c2870de30ee3e",
+    "src/agenthon_financial/__init__.py": "a455b0ee92e14ce38f732bf50789e805fa51cebfced1ad6e3feaaec96b0822a2",
+    "src/agenthon_financial/allocation_analysis.py": "d6637e412039dcbaa1b52bc6d85a25998fcec20c4c00bb8c07cb341bb98e2a07",
+    "src/agenthon_financial/allocation_books.py": "714c63986da339c5d45953b47e9115f67b239630b738563cc7626ebcdc9cdddd",
+    "src/agenthon_financial/allocation_report.py": "a9bb9ec465d30cc5b510f0f767eb7198438d167108b7a95b8f2f3bd9041dbf75",
+    "src/agenthon_financial/allocation_run.py": "106b3112d88e1cdbd698b021fe287a1565b90770eeefbfa7fe029b5fd7366d79",
+    "src/agenthon_financial/allocation_verify.py": "5ac46fd31ca33aec6667dfba43cbd9af1d4165e3236664afd0c9423a040ba11f",
+    "src/agenthon_financial/analysis.py": "6d1eba7e359e930ebb8d4e61843d2365fc6b646db90f42ddb2a8d19a2b03ab90",
+    "src/agenthon_financial/compatibility.py": "5b673e53471dbf50121dc393d2a948ac4066bd2b8d162f901b97be2b4e77b8aa",
+    "src/agenthon_financial/cost_books.py": "1a9bce912cf25d51a6a01c781375a25837c0bc66afea6038fd4756aa117341cf",
+    "src/agenthon_financial/cost_crossings.py": "3daa7bd8bd832000cdedb4e3aac705a1a76704f391452031f55a9f4485d942d5",
+    "src/agenthon_financial/cost_report.py": "4d99b078db91b4087b19a0025e9930f0c3e39454d8ba68b5008640a07e974255",
+    "src/agenthon_financial/cost_run.py": "cbe3ae76d157dd17c2e903046959519b5495f5634ff1f81d69ac5990a46bc4a7",
+    "src/agenthon_financial/cost_verify.py": "20fd6f92d8117414d691510bbcfbecc9c9f4c63bc54529e19cfeaec310ba8723",
+    "src/agenthon_financial/observe.py": "35cb99803f50f90f0baa508a1e7d750e7dc873837acd6400a3b384e980dbbd10",
+    "src/agenthon_financial/reader.py": "54bfa704b9161631923b4f4d4e6c8a337fb29c2dddae3f31bad147a895247264",
+    "src/agenthon_financial/reproduce.py": "e4fff560b04a2b5bfb0fe25fe40e9c7f20435d4b2d30c88e62945297d3c80ca5",
+    "src/agenthon_financial/run.py": "567e7637a311dd58ac62e71582865498c59afa7904c206a25dc0348386a2bee1",
+    "src/agenthon_financial/study.py": "6e304a15b6029759a397ad25826dd915e67ea9fe4418d4a5567bcae40013f65e",
+    "src/agenthon_financial/verify.py": "8c6887e077ea5832291cfcb82e40ab7e3db9afe5d60fd2af66062b5a2837b2a2",
+    "src/agenthon_financial/view.py": "82fba0fbaa9db6ebed63d8555ed7c9422fb9055b33e2d463cab667a926434dd0",
+    "src/agenthon_financial/weekly_books.py": "297998257c0d6f098c117f517dfb3f78da034607e1e10368ca4285d821ecb086",
+    "src/agenthon_financial/weekly_report.py": "44d619d4c0971bfe778ded928c2ab65c6ec539c57378c37a24a1945d68992a58",
+    "src/agenthon_financial/weekly_run.py": "c0019579ab34cbe7079864064ea0e6e6a6edb49a50d7732f611296f5b9fe19c8",
+    "src/agenthon_financial/weekly_verify.py": "9a28878905054d0658554f1875956d6d34f639b1b13c456390ffeda8b9a3399b",
+    "src/agenthon_quant/__init__.py": "f917e9dcbb085d2b5c0268782f0fff99ac2f2bbffdd8283a64a1eff6776be8bf",
+    "src/agenthon_quant/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "src/agenthon_quant/archive.py": "47a67e4a140f551c004f4410ddc20909e189c61fa07ac47e47ec8cc3c7ae5eb6",
+    "src/agenthon_quant/assistance.py": "211f10610409e2cb8f2b560e42e7952deb5a7092c2e6ed81f71af3d2583ef0ef",
+    "src/agenthon_quant/cli.py": "17601f8fd5631825f82a36825012d5fbc6f3f761dc3856745610d34225bbd1fe",
+    "src/agenthon_quant/historical.py": "5049c54c0ba935763ecf3e1dcd2fd97c5763587ba37dc844a14b1e61e7a0faa8",
+    "src/agenthon_quant/historical_report.py": "fff69a69ac7b48224234756c827cba4387eb8c149ef7a8d8f34cbf7213c6bdb6",
+    "src/agenthon_quant/market_data.py": "edcefa12020ac3e6fcdfd7787c88bba757ccfb0169f5c3348c54c754367315c6",
+    "src/agenthon_quant/onboarding.py": "bb568149e32caad7066c93e40954a684bbccda6f5c0d701e3eb8b8f1f2bee03c",
+    "src/agenthon_quant/options.py": "42086aaa940089de2d86cf157083911a6a6b4a0477974ba035a3af6b6e1c7ae0",
+    "src/agenthon_quant/records.py": "17dc6864700bc43f8ae505306df50c1b2edd190d46db6fabe72aceb90f755498",
+    "src/agenthon_quant/resources.py": "f5efb9ee6410f21466a338e331398b52886cc51faf182523a448a7f3fd13a718",
+    "src/agenthon_quant/spectral.py": "a782e2332e0447e7583da4b51ff504830187ff611ff6faf740dd4bc310a4aa4d",
+    "src/agenthon_quant/trading.py": "993490fa3632d913af07e85b16008dee55fa2656d78ad9bf2f6a6bdbcde9657b",
+    "studies/backtest_errors/books.py": "6fdd11c8a39fd6673cb7d3e519895b4af5979b6c08004dc98000084ed772008d",
+    "studies/backtest_errors/figure.py": "0f33919d7c5a2667e28a49bf8c19d4d8266ad88c549e7c97d6cd45ce1169b3b0",
+    "studies/backtest_errors/independent.py": "91db9c134dcea27253527cf1d8a67a4258705cf7c6317d4157d9e783e9717887",
+    "studies/backtest_errors/run.py": "1e110ffb1596e8048bc26ba8b1454cf3c9ce009eda66d2514cf39e1b78cd3a03",
+    "studies/backtest_errors/summary.py": "7247a86cc45725106f3e019ac1344fbad67d537a174215f3223034faa525b819",
+    "studies/sale_fee_sensitivity/run.py": "a7e164b999a4062f7215cd47997cf39743c97cb2d82aa9b3df75c6457b1f244f"
+  }
+}
