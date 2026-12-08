@@ -79,6 +79,10 @@ def reconstruct(repo, root=None):
     closure = root/"dated-discrepancy-v1/live/development/closure.json"
     check(file_hash(closure) == baseline["closure_sha256"], "v1_closure_digest")
     registration = load(repo/"studies/dated_discrepancy/registration.json")
+    check(file_hash(repo/"studies/dated_discrepancy/registration.json") == baseline["registration_sha256"], "v1_registration_digest")
+    with risk.readonly(root/LEDGER) as db:
+        header = json.loads(db.execute("SELECT body FROM header WHERE id=1").fetchone()[0])
+        check(header["manifest_sha256"] == baseline["registration_sha256"], "v1_manifest_binding")
     audited = audit_v1(root/LEDGER, registration["assignments"])
     base = v1_campaign.spending("development", audited["project_id"], active_stage=True)
     total, held = combine(base, audited, baseline)
@@ -90,6 +94,8 @@ def reconstruct(repo, root=None):
     public = dict(schema="dated-discrepancy-v2-prior-exposure/v1", passed=True,
                   baseline_receipt_sha256=file_hash(repo/BASELINE),
                   prior_inventory_sha256=base["inventory_sha256"],
+                  prior_independent_billing_sha256=file_hash(repo/"reports/authored-failure-feedback-v1/independent-billing.json"),
+                  v1_registration_sha256=baseline["registration_sha256"],
                   v1_settled_nanousd=audited["settled_nanousd"],v1_held_nanousd=audited["held_nanousd"],
                   v1_rows_reconciled=audited["rows"],v1_ledger_sha256=baseline["ledger_sha256"],
                   v1_closure_sha256=baseline["closure_sha256"],

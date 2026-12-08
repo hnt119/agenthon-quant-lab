@@ -8,6 +8,7 @@
     "complete financial specification and language semantics",
     "public synthetic path",
     "ordinary checks and public program observations",
+    "starting-book metrics for the active and passive accounts, calculated before submission",
     "independent verifier pass/fail on public path"
   ],
   "intervention": "Only the dated arm receives the earliest public-path ledger discrepancy as (UTC date, qualified field, observed value, expected value). A clean verdict supplies no discrepancy. No location in source, patch, withheld values, case category, private seeds, or reference program are supplied.",
@@ -84,7 +85,7 @@
   },
   "predecessor": {
     "study": "dated-discrepancy-v1",
-    "registration_sha256": "60db69d706038a2bfe80d3ffd11d4e42d68ada64085ce42c0977be33d97a1842",
+    "registration_sha256": "13226a41381844d01bdbc00ef22cc72387f28764a010489f253b0f3e196ff0b9",
     "status": "Closed at the fifth development generation with an incomplete reply. Its scored cases remain sealed. No v1 responses or scores enter v2."
   },
   "decision_question": "Given a failed backtest and a common summary of its starting books, does the first dated public discrepancy help the same model repair the ledger and report its two investment winners?",
@@ -105,6 +106,10 @@
     "singapore": "2026-12-10T23:59:59+08:00",
     "comparison": "Dispatch only strictly before cutoff. Bound each request by remaining time."
   },
-  "prior_exposure_sha256": "4f89c7bbb37b0def1cec40200540338b8d493e52010191806faba8a4b718744b",
-  "registration_tariff_sha256": "2ed7455d8897ad16eb081ec85df4f92874bdbebd3d0874c78222667c35134d3e"
+  "prior_exposure_sha256": "cb69428f02a809e340a6dedecb32fa80f87b10984ff87c513f6e9cc40d8a660e",
+  "registration_tariff_sha256": "2ed7455d8897ad16eb081ec85df4f92874bdbebd3d0874c78222667c35134d3e",
+  "collection_bound": {
+    "maximum_candidate_paths_per_program": 1800,
+    "selection": "Draw a cryptographically random private seed. Preassign parameter permutations independently of case category. Select for a correct active Sharpe leader in exactly half of each stage and both directions of Sharpe/wealth disagreement. Balance on the starting programs only. Keep every accepted and rejected attempt. Abort on exhaustion."
+  }
 }
