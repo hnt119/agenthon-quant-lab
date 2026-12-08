@@ -8,7 +8,7 @@ study corpus, uses credentials, or calls a provider.
 
 ## Check your own book
 
-From the repository root, use Python 3.12+ and the standard library. The checker reads two files: a contract declaring the prices and assumptions, and the daily ledger produced by your implementation. No package installation is required for this command.
+Extract the [pinned source ZIP](https://github.com/hnt119/agenthon-quant-lab/archive/8a620a8d588c36afe79ca033e6b78863938a66c9.zip). From its repository root, use Python 3.12+ and the standard library. The checker reads two files: a contract declaring the prices and assumptions, and the daily ledger produced by your implementation. No package installation is required for this command.
 
 ```sh
 python3.12 scripts/check_candidate_ledger.py \

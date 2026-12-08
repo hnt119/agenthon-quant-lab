@@ -49,7 +49,7 @@ Momentum held BTC on 11 of 59 closing dates. Lower exposure during a decline hel
 
 The original Decimal transfer check reconstructs balances, trades and numerical metrics. A second standard-library checker reads the recorded execution timestamps, quotes and close marks against admitted data, and recomputes both categorical leaders. Both checks run during reproduction. [Independent market readback](../transfer-bitstamp-octnov2026-v1/independent-stdlib.json)
 
-The 21-artifact replay is available from the [pinned research source ZIP](https://github.com/hnt119/agenthon-quant-lab/archive/0800d693350c74cad524302d86ad589accda78d5.zip). Extract it and open a terminal in the extracted repository root. That revision also contains the supplied-ledger checker. The later usability assessment has its own fixture and source link. The PyPI v0.5.0 commands cover the earlier four BTC studies.
+The 21-artifact replay is available from the [pinned research source ZIP](https://github.com/hnt119/agenthon-quant-lab/archive/8a620a8d588c36afe79ca033e6b78863938a66c9.zip). Extract it and open a terminal in the extracted repository root. The same ZIP contains the supplied-ledger checker, the [independent usability fixture](../ledger-review-usability-v1/README.md) and the reader assessment. The PyPI v0.5.0 commands cover the earlier four BTC studies.
 
 Set up Python 3.12 once with access to the pinned dependencies, then run the replay to a **new** output directory. With an existing environment containing the repository's pinned NumPy and SciPy, its Python interpreter can run the second command directly in place of `.venv/bin/python`. Only setup requires package access. The replay reads bundled sessions and public scoring evidence offline.
 
