@@ -1,5 +1,7 @@
 # Agenthon Quant Lab
 
+[Maintenance status, offline replay and paper observation duties](docs/current-state.md)
+
 **How can we trust AI-generated financial software and the investment decisions derived from it?**
 
 [Research synthesis](reports/independent-research-v1/README.md) · [Check a candidate ledger](studies/ledger_review/README.md) · [Interactive portfolio walkthrough](https://hnt119.github.io/projects/quant-finance-agents/) · [Install the Python toolkit](#quickstart)
